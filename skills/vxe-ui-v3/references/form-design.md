@@ -28,64 +28,64 @@ vxe-design 提供的零代码表单设计器，拖拉拽直接生成表单 JSON 
 
 ### vxe-form-design Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string |  | "small" \| "medium" \| "mini" |  | 尺寸 |
-| height | number \| string | 400 |  |  | 高度 |
-| widgets | any[] |  |  |  | 自定义控件分组列表 |
-| widgets[].group |  |  |  |  | 使用内置分组 |
-| widgets[].customGroup |  |  |  |  | 自定义分组名称 |
-| widgets[].children | string[] |  |  |  | 控件列表 |
-| show-pc | boolean | true |  |  | 显示电脑端设计 |
-| show-mobile | boolean | false |  |  | 显示移动端设计 |
-| show-style-setting | boolean | false |  |  | 是否显示样式设置面板 |
-| form-render | any |  |  |  | 表单渲染 |
-| form-render.name | string |  |  |  | 名称 |
-| menu-config | VxeFormDesignPropTypes.MenuConfig |  |  | 3.12.1 | 右键菜单配置项 |
-| menu-config.enabled | boolean | false |  |  | 是否启用 |
-| menu-config.options |  |  |  |  |  |
-| menu-config.options.code | string |  |  |  |  |
-| menu-config.options.name | string |  |  |  |  |
-| menu-config.options.permissionCode | string |  |  | 3.21.26 |  |
-| menu-config.options.prefixConfig |  |  |  |  |  |
-| menu-config.options.prefixConfig.icon | string |  |  |  |  |
-| menu-config.options.prefixConfig.content | string |  |  |  |  |
-| menu-config.options.prefixConfig.className | string |  |  |  |  |
-| menu-config.options.prefixIcon | string |  |  |  |  |
-| menu-config.options.suffixConfig |  |  |  |  |  |
-| menu-config.options.suffixConfig.icon | string |  |  |  |  |
-| menu-config.options.suffixConfig.content | string |  |  |  |  |
-| menu-config.options.suffixConfig.className | string |  |  |  |  |
-| menu-config.options.suffixIcon | string |  |  |  |  |
-| menu-config.options.className | string |  |  |  |  |
-| menu-config.options.loading | boolean | false |  |  |  |
-| menu-config.options.visible | boolean | true |  |  |  |
-| menu-config.options.disabled | boolean | false |  |  |  |
-| menu-config.options.children | array |  |  |  |  |
-| menu-config.options.children[].code | string |  |  |  |  |
-| menu-config.options.children[].name | string |  |  |  |  |
-| menu-config.options.children[].permissionCode | string |  |  | 3.21.26 |  |
-| menu-config.options.children[].prefixConfig |  |  |  |  |  |
-| menu-config.options.children[].prefixConfig.icon | string |  |  |  |  |
-| menu-config.options.children[].prefixConfig.content | string |  |  |  |  |
-| menu-config.options.children[].prefixConfig.className | string |  |  |  |  |
-| menu-config.options.children[].prefixIcon | string |  |  |  |  |
-| menu-config.options.children[].suffixConfig |  |  |  |  |  |
-| menu-config.options.children[].suffixConfig.icon | string |  |  |  |  |
-| menu-config.options.children[].suffixConfig.content | string |  |  |  |  |
-| menu-config.options.children[].suffixConfig.className | string |  |  |  |  |
-| menu-config.options.children[].suffixIcon | string |  |  |  |  |
-| menu-config.options.children[].className | string |  |  |  |  |
-| menu-config.options.children[].loading | boolean | false |  |  |  |
-| menu-config.options.children[].visible | boolean | true |  |  |  |
-| menu-config.options.children[].disabled | boolean | false |  |  |  |
-| menu-config.options.children[].params | any |  |  |  |  |
-| menu-config.options.children[].slots |  |  |  |  |  |
-| menu-config.options.children[].slots.content |  | { option } |  |  |  |
-| menu-config.options.params | any |  |  |  |  |
-| menu-config.options.slots |  |  |  |  |  |
-| menu-config.options.slots.content |  | { option } |  |  |  |
-| menu-config.visibleMethod | ({ widget, options }) => boolean |  |  |  | 该函数的返回值用来决定是否允许显示右键菜单（对于需要对菜单进行权限控制时可能会用到） |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string |  | "small" \| "medium" \| "mini" |  | 尺寸 |  |
+| height | number \| string | 400 |  |  | 高度 |  |
+| widgets | any[] |  |  |  | 自定义控件分组列表 |  |
+| widgets[].group |  |  |  |  | 使用内置分组 |  |
+| widgets[].customGroup |  |  |  |  | 自定义分组名称 |  |
+| widgets[].children | string[] |  |  |  | 控件列表 |  |
+| show-pc | boolean | true |  |  | 显示电脑端设计 |  |
+| show-mobile | boolean | false |  |  | 显示移动端设计 |  |
+| show-style-setting | boolean | false |  |  | 是否显示样式设置面板 |  |
+| form-render | any |  |  |  | 表单渲染 |  |
+| form-render.name | string |  |  |  | 名称 |  |
+| menu-config | VxeFormDesignPropTypes.MenuConfig |  |  | 3.12.1 | 右键菜单配置项 |  |
+| menu-config.enabled | boolean | false |  |  | 是否启用 |  |
+| menu-config.options |  |  |  |  |  |  |
+| menu-config.options.code | string |  |  |  |  |  |
+| menu-config.options.name | string |  |  |  |  |  |
+| menu-config.options.permissionCode | string |  |  | 3.21.26 |  |  |
+| menu-config.options.prefixConfig |  |  |  |  |  |  |
+| menu-config.options.prefixConfig.icon | string |  |  |  |  |  |
+| menu-config.options.prefixConfig.content | string |  |  |  |  |  |
+| menu-config.options.prefixConfig.className | string |  |  |  |  |  |
+| menu-config.options.prefixIcon | string |  |  |  |  |  |
+| menu-config.options.suffixConfig |  |  |  |  |  |  |
+| menu-config.options.suffixConfig.icon | string |  |  |  |  |  |
+| menu-config.options.suffixConfig.content | string |  |  |  |  |  |
+| menu-config.options.suffixConfig.className | string |  |  |  |  |  |
+| menu-config.options.suffixIcon | string |  |  |  |  |  |
+| menu-config.options.className | string |  |  |  |  |  |
+| menu-config.options.loading | boolean | false |  |  |  |  |
+| menu-config.options.visible | boolean | true |  |  |  |  |
+| menu-config.options.disabled | boolean | false |  |  |  |  |
+| menu-config.options.children | array |  |  |  |  |  |
+| menu-config.options.children[].code | string |  |  |  |  |  |
+| menu-config.options.children[].name | string |  |  |  |  |  |
+| menu-config.options.children[].permissionCode | string |  |  | 3.21.26 |  |  |
+| menu-config.options.children[].prefixConfig |  |  |  |  |  |  |
+| menu-config.options.children[].prefixConfig.icon | string |  |  |  |  |  |
+| menu-config.options.children[].prefixConfig.content | string |  |  |  |  |  |
+| menu-config.options.children[].prefixConfig.className | string |  |  |  |  |  |
+| menu-config.options.children[].prefixIcon | string |  |  |  |  |  |
+| menu-config.options.children[].suffixConfig |  |  |  |  |  |  |
+| menu-config.options.children[].suffixConfig.icon | string |  |  |  |  |  |
+| menu-config.options.children[].suffixConfig.content | string |  |  |  |  |  |
+| menu-config.options.children[].suffixConfig.className | string |  |  |  |  |  |
+| menu-config.options.children[].suffixIcon | string |  |  |  |  |  |
+| menu-config.options.children[].className | string |  |  |  |  |  |
+| menu-config.options.children[].loading | boolean | false |  |  |  |  |
+| menu-config.options.children[].visible | boolean | true |  |  |  |  |
+| menu-config.options.children[].disabled | boolean | false |  |  |  |  |
+| menu-config.options.children[].params | any |  |  |  |  |  |
+| menu-config.options.children[].slots |  |  |  |  |  |  |
+| menu-config.options.children[].slots.content |  | { option } |  |  |  |  |
+| menu-config.options.params | any |  |  |  |  |  |
+| menu-config.options.slots |  |  |  |  |  |  |
+| menu-config.options.slots.content |  | { option } |  |  |  |  |
+| menu-config.visibleMethod | ({ widget, options }) => boolean |  |  |  | 该函数的返回值用来决定是否允许显示右键菜单（对于需要对菜单进行权限控制时可能会用到） |  |
 
 ### vxe-form-design Slots
 
@@ -113,33 +113,33 @@ vxe-design 提供的零代码表单设计器，拖拉拽直接生成表单 JSON 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | getConfig() |  |  |  |  | 获取配置 |
-| loadConfig(config) |  |  |  |  |  |
+| loadConfig(config) |  |  |  |  | 加载配置 |
 | clearConfig() |  |  |  |  | 清除配置 |
 | openStyleSetting() |  |  |  |  | 手动打开样式设置面板 |
 | refreshPreviewView() |  |  |  |  | 手动刷新预览视图 |
 
 ### vxe-form-view Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |
-| config | any |  |  |  | 设计器配置 |
-| readonly | boolean | false |  |  | 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能将被不会生效 |
-| disabled | boolean | false |  |  | 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的 |
-| view-render | boolean | true |  |  | 视图渲染 |
-| view-render.name | string |  |  |  | 名称 |
-| create-form-config | (params: {}) => any |  |  |  | 自定义创建表单数据 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | any |  |  |  | v-model 绑定值 |  |
+| config | any |  |  |  | 设计器配置 |  |
+| readonly | boolean | false |  |  | 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能将被不会生效 |  |
+| disabled | boolean | false |  |  | 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的 |  |
+| view-render | boolean | true |  |  | 视图渲染 |  |
+| view-render.name | string |  |  |  | 名称 |  |
+| create-form-config | (params: {}) => any |  |  |  | 自定义创建表单数据 |  |
 
 ### vxe-form-view Methods
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| loadConfig(config) |  |  |  |  |  |
-| reloadConfig(config) |  |  |  |  |  |
+| loadConfig(config) |  |  |  |  | 加载设计器配置 |
+| reloadConfig(config) |  |  |  |  | 重新加载设计器配置 |
 | clearConfig() |  |  |  |  | 清除配置 |
-| parseConfig(config) | { formConfig, formRules, formData, widgetData } | config: VxeFormDesignDefines.FormDesignConfig |  |  |  |
-| updateWidgetStatus(updateWidgetStatus) | Promise<any> | widget?: any |  |  |  |
+| parseConfig(config) | { formConfig, formRules, formData, widgetData } | config: VxeFormDesignDefines.FormDesignConfig |  |  | 解析配置 |
+| updateWidgetStatus(updateWidgetStatus) | Promise<any> | widget?: any |  |  | 更新控件状态 |
 | reset() | Promise<any> |  |  |  | 重置表单 |
 | validate() | Promise<ErrMap> |  |  |  | 对表单进行校验 |
-| validateWidget(widget) | Promise<ErrMap> | widget?: any |  |  |  |
-| clearValidate(widget) | Promise | widget?: any |  |  |  |
+| validateWidget(widget) | Promise<ErrMap> | widget?: any |  |  | 对指定控件进行校验 |
+| clearValidate(widget) | Promise | widget?: any |  |  | 手动清除校验 |

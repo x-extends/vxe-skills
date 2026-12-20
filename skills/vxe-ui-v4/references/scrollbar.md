@@ -45,9 +45,20 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `height`、`width` 设置容器宽高，内容超出容器时出现滚动条，也可通过键盘匀速或翻页滚动：
+**滚动条**：通过 `height`, `width` 设置容器宽高
+
+            | Arrow Up ↑ | 匀速向上滚动数据 |
+            | Arrow Down ↓ | 匀速向下滚动数据 |
+            | Arrow Left ← | 匀速向左滚动数据 |
+            | Arrow Right → | 匀速向右滚动数据 |
+            | Page Up | 向上翻页滚动 |
+            | Page Down | 向下翻页滚动 |
+            | Spacebar | 翻页滚动 |
+            | Home | 滚动到顶部 |
+            | End | 滚动到底部 |
+          
 
 ```vue
 <template>
@@ -60,6 +71,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
   </div>
 </template>
 
+<script lang="ts" setup>
+</script>
+
 <style lang="scss" scoped>
 .my-scrollbar-item {
   margin: 10px 0;
@@ -69,9 +83,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
 </style>
 ```
 
-### 2. 纵向与横向滚动条
-
-纵向滚动条演示内容较短、仅纵向溢出的场景；横向滚动条演示不设置高度、依靠内容横向溢出出现滚动条的场景：
+**纵向滚动条**：演示 `scrollbar` 的纵向滚动条
 
 ```vue
 <template>
@@ -84,6 +96,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
   </div>
 </template>
 
+<script lang="ts" setup>
+</script>
+
 <style lang="scss" scoped>
 .my-scrollbar-item {
   margin: 10px 0;
@@ -92,6 +107,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
 }
 </style>
 ```
+
+**横向滚动条**：演示 `scrollbar` 的横向滚动条
 
 ```vue
 <template>
@@ -104,36 +121,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 滚动条组件代码。当用户要求�
   </div>
 </template>
 
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-  width: 6000px;
-}
-</style>
-```
-
-### 3. 自动隐藏
-
-通过 `auto-hide` 设置滚动条自动隐藏，配合 `vxe-switch` 切换：
-
-```vue
-<template>
-  <div>
-    自动隐藏:<vxe-switch v-model="isAutoHide"></vxe-switch>
-
-    <vxe-scrollbar height="300" :auto-hide="isAutoHide">
-      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { ref } from 'vue'
-
-const isAutoHide = ref(true)
 </script>
 
 <style lang="scss" scoped>
@@ -145,9 +133,139 @@ const isAutoHide = ref(true)
 </style>
 ```
 
-### 4. 滚动条宽度
+### 2. 加载中
 
-通过 `xConfig.height` 和 `yConfig.width` 设置任意一个都会同步滚动条宽度和高度，也可单独设置；官方示例配合 `vxe-slider`（`immediate`、`show-tooltip`）实时调整，`padding` 控制边距：
+**加载中**：设置 `loading` 显示加载中
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="loadList(3)">加载3</vxe-button>
+    <vxe-button @click="loadList(5)">加载5</vxe-button>
+    <vxe-button @click="loadList(20)">加载20</vxe-button>
+    <vxe-button @click="loadList(100)">加载100</vxe-button>
+    <vxe-button @click="loadList(500)">加载500</vxe-button>
+    <vxe-button @click="loadList(2000)">加载2000</vxe-button>
+
+    <vxe-scrollbar height="300" :loading="loading">
+      <div v-for="item in myList" :key="item.id" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface RowVO {
+  id: number
+  name: string
+}
+
+const loading = ref(false)
+const myList = ref<RowVO[]>([])
+
+let rowKey = 1000000
+
+const loadList = (size: number) => {
+  if (loading.value) {
+    return
+  }
+  // 模拟后端接口
+  loading.value = true
+  setTimeout(() => {
+    const dataList: RowVO[] = []
+    for (let i = 0; i < size; i++) {
+      rowKey++
+      dataList.push({
+        id: rowKey,
+        name: 'Test' + rowKey
+      })
+    }
+    myList.value = dataList
+    loading.value = false
+  }, 1000)
+}
+
+loadList(20)
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+}
+</style>
+```
+
+### 3. 原生滚动条
+
+**原生滚动条**：通过 `native` 设置为原生滚动条
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isNative"></vxe-switch>
+
+    <vxe-scrollbar height="300" :native="isNative">
+      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const isNative = ref(true)
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+  width: 6000px;
+}
+</style>
+```
+
+### 4. 边距
+
+**内边距**：通过 `padding` 设置滚动条是否占用内边距，用于控制滚动条是否悬浮在内容之上
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isPadding"></vxe-switch>
+
+    <vxe-scrollbar class="my-padding-scrollbar" height="300" :padding="isPadding">
+      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const isPadding = ref(true)
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+  width: 6000px;
+}
+</style>
+```
+
+### 5. 滚动条宽度
+
+**滚动条宽度**：通过 `x-config`.`height` 和`y-config`.`width` 设置任意一个都会同步滚动条宽度和高度
 
 ```vue
 <template>
@@ -182,6 +300,8 @@ const isPadding = ref(false)
 }
 </style>
 ```
+
+**滚动条宽度**：通过 `x-config`.`height` 和`y-config`.`width` 单独设置滚动条宽度
 
 ```vue
 <template>
@@ -221,9 +341,105 @@ const isPadding = ref(false)
 </style>
 ```
 
-### 5. 显示位置
+### 6. 禁用滚动条
 
-通过 `xConfig.position` 和 `yConfig.position` 设置滚动条显示位置，横向滚动条可选 `top`/`bottom`，纵向滚动条可选 `left`/`right`：
+**禁用滚动条**：通过 `x-config`.`visible` 和 `y-config`.`visible` 来禁用滚动条
+
+```vue
+<template>
+  <div>
+    X:<vxe-switch v-model="xConfig.visible"></vxe-switch>
+    Y:<vxe-switch v-model="yConfig.visible"></vxe-switch>
+
+    <vxe-scrollbar height="300" :x-config="xConfig" :y-config="yConfig">
+      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeScrollbarPropTypes } from 'vxe-pc-ui'
+
+const xConfig = reactive<VxeScrollbarPropTypes.XConfig>({
+  visible: false
+})
+const yConfig = reactive<VxeScrollbarPropTypes.YConfig>({
+  visible: false
+})
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+  width: 6000px;
+}
+</style>
+```
+
+### 7. 悬浮滚动条
+
+**悬浮滚动条**：通过 `fluent-overlay` 是否启用悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽
+
+```vue
+<template>
+  <div>
+    启用:<vxe-switch v-model="isFluentOverlay"></vxe-switch>
+
+    <vxe-scrollbar height="300" :fluent-overlay="isFluentOverlay">
+      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const isFluentOverlay = ref(true)
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+  width: 6000px;
+}
+</style>
+```
+
+**配合自动隐藏**：通过 `fluent-overlay` 设置配合自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-scrollbar height="300" fluent-overlay auto-hide>
+      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
+      </div>
+    </vxe-scrollbar>
+  </div>
+</template>
+
+<script lang="ts" setup>
+</script>
+
+<style lang="scss" scoped>
+.my-scrollbar-item {
+  margin: 10px 0;
+  line-height: 30px;
+  width: 6000px;
+}
+</style>
+```
+
+### 8. 显示位置
+
+**显示位置**：通过 `x-config`.`position` 和`y-config`.`position` 设置滚动条显示位置
 
 ```vue
 <template>
@@ -269,55 +485,16 @@ const isPadding = ref(false)
 </style>
 ```
 
-### 6. 禁用滚动条
+### 9. 自动隐藏
 
-通过 `xConfig.visible` 和 `yConfig.visible` 来禁用滚动条：
-
-```vue
-<template>
-  <div>
-    X:<vxe-switch v-model="xConfig.visible"></vxe-switch>
-    Y:<vxe-switch v-model="yConfig.visible"></vxe-switch>
-
-    <vxe-scrollbar height="300" :x-config="xConfig" :y-config="yConfig">
-      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxeScrollbarPropTypes } from 'vxe-pc-ui'
-
-const xConfig = reactive<VxeScrollbarPropTypes.XConfig>({
-  visible: false
-})
-const yConfig = reactive<VxeScrollbarPropTypes.YConfig>({
-  visible: false
-})
-</script>
-
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-  width: 6000px;
-}
-</style>
-```
-
-### 7. 原生滚动条
-
-通过 `native` 设置为原生滚动条：
+**自动隐藏**：通过 `autoHide` 设置设置滚动条自动隐藏
 
 ```vue
 <template>
   <div>
-    <vxe-switch v-model="isNative"></vxe-switch>
+    自动隐藏:<vxe-switch v-model="isAutoHide"></vxe-switch>
 
-    <vxe-scrollbar height="300" :native="isNative">
+    <vxe-scrollbar height="300" :auto-hide="isAutoHide">
       <div v-for="item in 20" :key="item" class="my-scrollbar-item">
         <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
       </div>
@@ -328,7 +505,7 @@ const yConfig = reactive<VxeScrollbarPropTypes.YConfig>({
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const isNative = ref(true)
+const isAutoHide = ref(true)
 </script>
 
 <style lang="scss" scoped>
@@ -340,17 +517,21 @@ const isNative = ref(true)
 </style>
 ```
 
-### 8. 悬浮滚动条
+### 10. 手动滚动
 
-通过 `fluent-overlay` 启用悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽；也可配合 `auto-hide` 自动隐藏使用：
+**手动滚动**：通过调用 `scrollTo` 方法来将滚动条滚动到指定位置
 
 ```vue
 <template>
   <div>
-    启用:<vxe-switch v-model="isFluentOverlay"></vxe-switch>
+    <vxe-button @click="handleScrollLeft(200)">滚动x=200</vxe-button>
+    <vxe-button @click="handleScrollLeft(500)">滚动x=500</vxe-button>
+    <vxe-button @click="handleScrollTop(100)">滚动y=100</vxe-button>
+    <vxe-button @click="handleScrollTop(400)">滚动y=400</vxe-button>
+    <vxe-button @click="handleScroll(800, 800)">滚动x=800y=800</vxe-button>
 
-    <vxe-scrollbar height="300" :fluent-overlay="isFluentOverlay">
-      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
+    <vxe-scrollbar ref="scrollbarRef" height="400">
+      <div v-for="item in 40" :key="item" class="my-scrollbar-item">
         <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
       </div>
     </vxe-scrollbar>
@@ -359,8 +540,37 @@ const isNative = ref(true)
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import type { VxeScrollbarInstance } from 'vxe-pc-ui'
 
-const isFluentOverlay = ref(true)
+const scrollbarRef = ref<VxeScrollbarInstance>()
+
+const handleScrollTop = (top: number) => {
+  const $scrollbar = scrollbarRef.value
+  if ($scrollbar) {
+    $scrollbar.scrollTo({
+      top
+    })
+  }
+}
+
+const handleScrollLeft = (left: number) => {
+  const $scrollbar = scrollbarRef.value
+  if ($scrollbar) {
+    $scrollbar.scrollTo({
+      left
+    })
+  }
+}
+
+const handleScroll = (left: number, top: number) => {
+  const $scrollbar = scrollbarRef.value
+  if ($scrollbar) {
+    $scrollbar.scrollTo({
+      left,
+      top
+    })
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -372,61 +582,9 @@ const isFluentOverlay = ref(true)
 </style>
 ```
 
-```vue
-<template>
-  <div>
-    <vxe-scrollbar height="300" fluent-overlay auto-hide>
-      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
+### 11. 滚动事件
 
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-  width: 6000px;
-}
-</style>
-```
-
-### 9. 内边距
-
-通过 `padding` 设置滚动条是否占用内边距，用于控制滚动条是否悬浮在内容之上：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isPadding"></vxe-switch>
-
-    <vxe-scrollbar class="my-padding-scrollbar" height="300" :padding="isPadding">
-      <div v-for="item in 20" :key="item" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const isPadding = ref(true)
-</script>
-
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-  width: 6000px;
-}
-</style>
-```
-
-### 10. 滚动事件
-
-监听 `scroll` 可以获取滚动信息，回调参数含 `direction`、`isTop`、`isBottom`、`isLeft`、`isRight` 等：
+**滚动事件**：监听 `scroll` 可以获取滚动信息
 
 ```vue
 <template>
@@ -459,9 +617,11 @@ const scrollEvent: VxeScrollbarEvents.Scroll = (eventParams) => {
 </style>
 ```
 
-### 11. 边界阈值与加载更多
+### 12. 无限加载
 
-通过 `y-config.threshold` 设置阈值，当滚动到边缘指定阈值时触发 `scroll-boundary` 事件，从而实现加载：
+#### 指定阈值加载行
+
+**指定阈值加载行**：通过 `x-config`.`scroll-boundary`.`threshold` 当滚动到边缘指定阈值的时候，触发 `scroll-boundary` 事件，从而使用实现加载
 
 ```vue
 <template>
@@ -543,175 +703,44 @@ loadList(20)
 </style>
 ```
 
-### 12. 加载中
-
-设置 `loading` 显示加载中，配合按钮模拟加载不同数量数据：
-
-```vue
-<template>
-  <div>
-    <vxe-button @click="loadList(3)">加载3</vxe-button>
-    <vxe-button @click="loadList(5)">加载5</vxe-button>
-    <vxe-button @click="loadList(20)">加载20</vxe-button>
-    <vxe-button @click="loadList(100)">加载100</vxe-button>
-    <vxe-button @click="loadList(500)">加载500</vxe-button>
-    <vxe-button @click="loadList(2000)">加载2000</vxe-button>
-
-    <vxe-scrollbar height="300" :loading="loading">
-      <div v-for="item in myList" :key="item.id" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-interface RowVO {
-  id: number
-  name: string
-}
-
-const loading = ref(false)
-const myList = ref<RowVO[]>([])
-
-let rowKey = 1000000
-
-const loadList = (size: number) => {
-  if (loading.value) {
-    return
-  }
-  // 模拟后端接口
-  loading.value = true
-  setTimeout(() => {
-    const dataList: RowVO[] = []
-    for (let i = 0; i < size; i++) {
-      rowKey++
-      dataList.push({
-        id: rowKey,
-        name: 'Test' + rowKey
-      })
-    }
-    myList.value = dataList
-    loading.value = false
-  }, 1000)
-}
-
-loadList(20)
-</script>
-
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-}
-</style>
-```
-
-### 13. 手动滚动
-
-通过组件实例调用 `scrollTo` 方法将滚动条滚动到指定位置，可分别传入 `top`、`left` 或两者：
-
-```vue
-<template>
-  <div>
-    <vxe-button @click="handleScrollLeft(200)">滚动x=200</vxe-button>
-    <vxe-button @click="handleScrollLeft(500)">滚动x=500</vxe-button>
-    <vxe-button @click="handleScrollTop(100)">滚动y=100</vxe-button>
-    <vxe-button @click="handleScrollTop(400)">滚动y=400</vxe-button>
-    <vxe-button @click="handleScroll(800, 800)">滚动x=800y=800</vxe-button>
-
-    <vxe-scrollbar ref="scrollbarRef" height="400">
-      <div v-for="item in 40" :key="item" class="my-scrollbar-item">
-        <div>{{ item }}这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容这是一段很长的内容</div>
-      </div>
-    </vxe-scrollbar>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import type { VxeScrollbarInstance } from 'vxe-pc-ui'
-
-const scrollbarRef = ref<VxeScrollbarInstance>()
-
-const handleScrollTop = (top: number) => {
-  const $scrollbar = scrollbarRef.value
-  if ($scrollbar) {
-    $scrollbar.scrollTo({
-      top
-    })
-  }
-}
-
-const handleScrollLeft = (left: number) => {
-  const $scrollbar = scrollbarRef.value
-  if ($scrollbar) {
-    $scrollbar.scrollTo({
-      left
-    })
-  }
-}
-
-const handleScroll = (left: number, top: number) => {
-  const $scrollbar = scrollbarRef.value
-  if ($scrollbar) {
-    $scrollbar.scrollTo({
-      left,
-      top
-    })
-  }
-}
-</script>
-
-<style lang="scss" scoped>
-.my-scrollbar-item {
-  margin: 10px 0;
-  line-height: 30px;
-  width: 6000px;
-}
-</style>
-```
-
 ## API
 
 ### vxe-scrollbar Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| id | number \| string | 4.20.0 |  |  | 容器ID |
-| view-id | number \| string | 4.20.1 |  |  | 容器视图ID |
-| theme | string |  | dark, light | 4.20.7 | 主题色 |
-| width | number \| string |  |  |  | 容器宽度 |
-| height | number \| string |  |  |  | 容器高度 |
-| min-width | number \| string |  |  |  | 容器最小宽度 |
-| min-height | number \| string |  |  |  | 容器最小高度 |
-| max-width | number \| string |  |  |  | 容器最大宽度 |
-| max-height | number \| string |  |  |  | 容器最大高度 |
-| loading | boolean | false |  |  | 加载中 |
-| native | boolean | false |  |  | 是否原生滚动条 |
-| padding | boolean | false |  | 4.19.5 | 滚动条是否需要边距 |
-| auto-hide | boolean | false |  | 4.20.1 | 是否自动隐藏 |
-| fluent-overlay | boolean | false |  | 4.20.12 | 是否悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽 |
-| visible | boolean | true |  | 4.20.1 | 是否显示 |
-| x-config | VxeScrollbarPropTypes.XConfig |  |  |  | 横向滚动条配置项 |
-| x-config.height | number |  |  |  | 滚动条高度 |
-| x-config.autoHide | boolean | false |  |  | 是否自动隐藏 |
-| x-config.visible | boolean | true |  |  | 滚动条可视类型 |
-| x-config.position | top,bottom | bottom |  | 4.19.5 | 显示位置 |
-| x-config.threshold | number | 1 |  |  | 滚动到边界触发的阈值会触发 scroll-boundary 事件 |
-| y-config | VxeScrollbarPropTypes.YConfig |  |  |  | 纵向滚动条配置项 |
-| y-config.width | number |  |  |  | 滚动条宽度 |
-| y-config.autoHide | boolean | false |  |  | 是否自动隐藏 |
-| y-config.visible | boolean | true |  |  | 滚动条可视类型 |
-| y-config.position | left,right | right |  | 4.19.5 | 显示位置 |
-| y-config.threshold | number | 1 |  |  | 滚动到边界触发的阈值会触发 scroll-boundary 事件 |
-| class-name | string |  |  |  | 给容器附加 className |
-| view-attrs | string |  |  | 4.19.0 | 给视图元素附加属性 |
-| view-style | string |  |  | 4.20.7 | 给视图元素附加样式 |
-| view-class-name | string |  |  |  | 给视图附加 className |
-| view-inner-class-name | string |  |  |  | 给视图内元素附加 class |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| id | number \| string | 4.20.0 |  |  | 容器ID |  |
+| view-id | number \| string | 4.20.1 |  |  | 容器视图ID |  |
+| theme | string |  | dark, light | 4.20.7 | 主题色 |  |
+| width | number \| string |  |  |  | 容器宽度 |  |
+| height | number \| string |  |  |  | 容器高度 |  |
+| min-width | number \| string |  |  |  | 容器最小宽度 |  |
+| min-height | number \| string |  |  |  | 容器最小高度 |  |
+| max-width | number \| string |  |  |  | 容器最大宽度 |  |
+| max-height | number \| string |  |  |  | 容器最大高度 |  |
+| loading | boolean | false |  |  | 加载中 |  |
+| native | boolean | false |  |  | 是否原生滚动条 |  |
+| padding | boolean | false |  | 4.19.5 | 滚动条是否需要边距 |  |
+| auto-hide | boolean | false |  | 4.20.1 | 是否自动隐藏 |  |
+| fluent-overlay | boolean | false |  | 4.20.12 | 是否悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽 |  |
+| visible | boolean | true |  | 4.20.1 | 是否显示 |  |
+| x-config | VxeScrollbarPropTypes.XConfig |  |  |  | 横向滚动条配置项 |  |
+| x-config.height | number |  |  |  | 滚动条高度 |  |
+| x-config.autoHide | boolean | false |  |  | 是否自动隐藏 |  |
+| x-config.visible | boolean | true |  |  | 滚动条可视类型 |  |
+| x-config.position | top,bottom | bottom |  | 4.19.5 | 显示位置 |  |
+| x-config.threshold | number | 1 |  |  | 滚动到边界触发的阈值会触发 scroll-boundary 事件 |  |
+| y-config | VxeScrollbarPropTypes.YConfig |  |  |  | 纵向滚动条配置项 |  |
+| y-config.width | number |  |  |  | 滚动条宽度 |  |
+| y-config.autoHide | boolean | false |  |  | 是否自动隐藏 |  |
+| y-config.visible | boolean | true |  |  | 滚动条可视类型 |  |
+| y-config.position | left,right | right |  | 4.19.5 | 显示位置 |  |
+| y-config.threshold | number | 1 |  |  | 滚动到边界触发的阈值会触发 scroll-boundary 事件 |  |
+| class-name | string |  |  |  | 给容器附加 className |  |
+| view-attrs | string |  |  | 4.19.0 | 给视图元素附加属性 |  |
+| view-style | string |  |  | 4.20.7 | 给视图元素附加样式 |  |
+| view-class-name | string |  |  |  | 给视图附加 className |  |
+| view-inner-class-name | string |  |  |  | 给视图内元素附加 class |  |
 
 ### vxe-scrollbar Slots
 
@@ -730,11 +759,11 @@ const handleScroll = (left: number, top: number) => {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| setScrollTop(top) | void | top: number |  | 4.19.2 |  |
-| setScrollLeft(top) | void | top: number |  | 4.19.2 |  |
+| setScrollTop(top) | void | top: number |  | 4.19.2 | 设置顶部滚动距离 |
+| setScrollLeft(top) | void | top: number |  | 4.19.2 | 设置左侧滚动距离 |
 | getScrollTop() | number |  |  | 4.19.2 | 获取顶部滚动距离 |
 | getScrollLeft() | number |  |  | 4.19.2 | 获取左侧滚动距离 |
 | clearScroll() | void |  |  | 4.19.2 | 清除滚动条距离 |
-| scrollTo(options) | void | options: ScrollToOptions |  |  |  |
+| scrollTo(options) | void | options: ScrollToOptions |  |  | 如果有滚动条，则滚动到对应的位置 |
 | scrollIntoView() | void |  |  |  | 滚动元素到可见位置 |
 | recalculate() | Promise<void> |  |  |  | 重新计算样式（对于某些特殊场景可能会用到，比如更新内容） |

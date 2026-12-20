@@ -29,15 +29,12 @@ description: 基于 vxe-pc-ui 的 Vue 2 级联选择代码。当用户要求从�
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
-    const val1: string[] = []
+    const val1 = []
 
-    const treeList: VxeCascaderPropTypes.Options = [
+    const treeList = [
       { label: '节点2', value: '2' },
       {
         label: '节点3',
@@ -81,35 +78,36 @@ export default Vue.extend({
       treeList
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法（完整路径、层级结构与自定义图标）
+### 1. 基础
 
-`show-full-label` 显示选中值的完整路径内容（默认 `true`，可用开关切换验证）；`tree-config` 配合 `option-props` 支持渲染带有树层级结构的数据；`tree-config.iconOpen`/`iconClose` 自定义展开、收起图标：
+#### 尺寸大小
+
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
   <div>
-    <vxe-switch v-model="showFullLabel"></vxe-switch>
-
-    <vxe-cascader v-model="val1" :options="treeList" :show-full-label="showFullLabel" clearable></vxe-cascader>
+    <vxe-cascader v-model="val1" :options="treeList"></vxe-cascader>
+    <vxe-cascader v-model="val2" :options="treeList" size="medium"></vxe-cascader>
+    <vxe-cascader v-model="val3" :options="treeList" size="small"></vxe-cascader>
+    <vxe-cascader v-model="val4" :options="treeList" size="mini"></vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const val1 = '332'
-
-    const showFullLabel = false
-    const treeList: VxeCascaderPropTypes.Options = [
+<script>
+export default {
+  data() {
+    const val1 = ''
+    const val2 = ''
+    const val3 = ''
+    const val4 = ''
+    const treeList = [
       { label: '节点2', value: '2' },
       {
         label: '节点3',
@@ -147,49 +145,38 @@ export default Vue.extend({
       },
       { label: '节点5', value: '5' }
     ]
-
     return {
       val1,
-      showFullLabel,
+      val2,
+      val3,
+      val4,
       treeList
     }
   }
-})
+}
 </script>
 ```
+
+#### 层级结构
+
+**层级结构**：支持渲染带有树层级结构的数据，例如 `tree-config`.`title-field`、`tree-config`.`children-field`
 
 ```vue
 <template>
   <div>
-    <vxe-cascader
-      v-model="val1"
-      :tree-config="treeConfig"
-      :options="treeList"
-      :option-props="{label: 'title', value: 'id'}">
-    </vxe-cascader>
+    <vxe-cascader v-model="val1" :tree-config="treeConfig" :options="treeList" :option-props="{ label: 'title', value: 'id' }"> </vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  children?: NodeVO[]
-}
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const val1 = '321'
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig = {
+    const treeConfig = {
       keyField: 'id',
       childrenField: 'children'
     }
-
-    const treeList: NodeVO[] = [
+    const treeList = [
       { title: '节点2', id: '2' },
       {
         title: '节点3',
@@ -272,129 +259,37 @@ export default Vue.extend({
       },
       { title: '节点10', id: '10' }
     ]
-
     return {
       val1,
       treeList,
       treeConfig
     }
   }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      clearable
-      v-model="val1"
-      :tree-config="treeConfig"
-      :options="treeList">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const val1 = ''
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig = {
-      iconOpen: 'vxe-icon-square-minus',
-      iconClose: 'vxe-icon-square-plus'
-    }
-
-    const treeList: VxeCascaderPropTypes.Options = [
-      { label: '节点2', value: '2' },
-      {
-        label: '节点3',
-        value: '3',
-        children: [
-          { label: '节点3-1', value: '31' },
-          { label: '节点3-2', value: '32' },
-          {
-            label: '节点3-3',
-            value: '33',
-            children: [
-              { label: '节点3-3-1', value: '331' },
-              { label: '节点3-3-2', value: '332' },
-              { label: '节点3-3-3', value: '333' }
-            ]
-          },
-          { label: '节点3-4', value: '34' }
-        ]
-      },
-      {
-        label: '节点4',
-        value: '4',
-        children: [
-          { label: '节点4-1', value: '41' },
-          { label: '节点4-2', value: '42' },
-          {
-            label: '节点4-3',
-            value: '43',
-            children: [
-              { label: '节点4-3-1', value: '431' },
-              { label: '节点4-3-2', value: '432' }
-            ]
-          }
-        ]
-      },
-      { label: '节点5', value: '5' }
-    ]
-
-    return {
-      val1,
-      treeList,
-      treeConfig
-    }
-  }
-})
-</script>
-```
-
-
-### 2. 平级结构与自定义字段
-
-支持自动转换带有父子层级字段的平级列表数据，只需要设置 `tree-config.transform` 就可以开启自动转换（配合 `keyField`、`parentField`）；通过指定 `option-props` 自定义字段。第一组示例同时监听了 `change` 事件：
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      v-model="val1"
-      :tree-config="treeConfig"
-      :options="treeList"
-      :option-props="{label: 'title', value: 'id'}">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
 }
+</script>
+```
 
-export default Vue.extend({
-  data () {
+#### 平级结构
+
+**平级结构**：支持自动转换带有父子层级字段的平级列表数据，例如 `tree-config`.`title-field`、`tree-config`.`key-field`、`parent-field`。只需要设置 `tree-config`.`transform` 就可以开启自动转换
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" :tree-config="treeConfig" :options="treeList" :option-props="{ label: 'title', value: 'id' }"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
     const val1 = '321'
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig = {
+    const treeConfig = {
       transform: true,
       keyField: 'id',
       parentField: 'parentId'
     }
-
-    const treeList: NodeVO[] = [
+    const treeList = [
       { title: '节点2', id: '2', parentId: null },
       { title: '节点3', id: '3', parentId: null },
       { title: '节点3-1', id: '31', parentId: '3' },
@@ -442,51 +337,166 @@ export default Vue.extend({
       { title: '节点9-9', id: '99', parentId: '9' },
       { title: '节点10', id: '10', parentId: null }
     ]
-
     return {
       val1,
       treeList,
       treeConfig
     }
   }
-})
+}
 </script>
 ```
+
+#### 多选
+
+**多选**：通过 `multiple` 启用多选
 
 ```vue
 <template>
   <div>
-    <vxe-cascader
-      v-model="val1"
-      :tree-config="treeConfig"
-      :options="treeList"
-      :option-props="{label: 'title', value: 'id'}"
-      @change="changeEvent">
-    </vxe-cascader>
+    <vxe-cascader v-model="val1" placeholder="多选" :options="treeList" clearable multiple></vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
+<script>
+export default {
+  data() {
+    const val1 = []
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      treeList
+    }
+  }
 }
+</script>
+```
 
-export default Vue.extend({
-  data () {
+#### 自定义图标
+
+**自定义图标**：通过自定义插槽实现图标，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-cascader clearable v-model="val1" :tree-config="treeConfig" :options="treeList"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
     const val1 = ''
+    const treeConfig = {
+      iconOpen: 'vxe-icon-square-minus',
+      iconClose: 'vxe-icon-square-plus'
+    }
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      treeList,
+      treeConfig
+    }
+  }
+}
+</script>
+```
 
-    const treeConfig: VxeCascaderPropTypes.TreeConfig = {
+#### 自定义字段
+
+**自定义字段**：通过指定 `option-props` 自定义字段
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" :tree-config="treeConfig" :options="treeList" :option-props="{ label: 'title', value: 'id' }" @change="changeEvent"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = ''
+    const treeConfig = {
       transform: true,
       keyField: 'id',
       parentField: 'parentId'
     }
-
-    const treeList: NodeVO[] = [
+    const treeList = [
       { title: '节点2', id: '2', parentId: null },
       { title: '节点3', id: '3', parentId: null },
       { title: '节点3-1', id: '31', parentId: '3' },
@@ -508,7 +518,6 @@ export default Vue.extend({
       { title: '节点4-3-2', id: '432', parentId: '43' },
       { title: '节点5', id: '5', parentId: null }
     ]
-
     return {
       val1,
       treeList,
@@ -516,35 +525,33 @@ export default Vue.extend({
     }
   },
   methods: {
-    changeEvent ({ value, option }) {
+    changeEvent({ value, option }) {
       console.log('选中节点', value, option)
     }
   }
-})
+}
 </script>
 ```
 
+#### 显示完整路径
 
-### 3. 多选与尺寸
-
-通过 `multiple` 启用多选（绑定值为数组），`clearable` 显示清除按钮；`size` 设置尺寸大小：
+**显示为完整路径**：通过设置 `show-full-label` 显示为哦完整路径的内容
 
 ```vue
 <template>
   <div>
-    <vxe-cascader v-model="val1" placeholder="多选" :options="treeList" clearable multiple></vxe-cascader>
+    <vxe-switch v-model="showFullLabel"></vxe-switch>
+
+    <vxe-cascader v-model="val1" :options="treeList" :show-full-label="showFullLabel" clearable></vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const val1: string[] = []
-
-    const treeList: VxeCascaderPropTypes.Options = [
+<script>
+export default {
+  data() {
+    const val1 = '332'
+    const showFullLabel = false
+    const treeList = [
       { label: '节点2', value: '2' },
       {
         label: '节点3',
@@ -582,92 +589,21 @@ export default Vue.extend({
       },
       { label: '节点5', value: '5' }
     ]
-
     return {
       val1,
+      showFullLabel,
       treeList
     }
   }
-})
+}
 </script>
 ```
 
-```vue
-<template>
-  <div>
-    <vxe-cascader v-model="val1" :options="treeList"></vxe-cascader>
-    <vxe-cascader v-model="val2" :options="treeList" size="medium"></vxe-cascader>
-    <vxe-cascader v-model="val3" :options="treeList" size="small"></vxe-cascader>
-    <vxe-cascader v-model="val4" :options="treeList" size="mini"></vxe-cascader>
-  </div>
-</template>
+### 2. 单选框
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
+#### 显示单选框
 
-export default Vue.extend({
-  data () {
-    const val1 = ''
-    const val2 = ''
-    const val3 = ''
-    const val4 = ''
-
-    const treeList: VxeCascaderPropTypes.Options = [
-      { label: '节点2', value: '2' },
-      {
-        label: '节点3',
-        value: '3',
-        children: [
-          { label: '节点3-1', value: '31' },
-          { label: '节点3-2', value: '32' },
-          {
-            label: '节点3-3',
-            value: '33',
-            children: [
-              { label: '节点3-3-1', value: '331' },
-              { label: '节点3-3-2', value: '332' },
-              { label: '节点3-3-3', value: '333' }
-            ]
-          },
-          { label: '节点3-4', value: '34' }
-        ]
-      },
-      {
-        label: '节点4',
-        value: '4',
-        children: [
-          { label: '节点4-1', value: '41' },
-          { label: '节点4-2', value: '42' },
-          {
-            label: '节点4-3',
-            value: '43',
-            children: [
-              { label: '节点4-3-1', value: '431' },
-              { label: '节点4-3-2', value: '432' }
-            ]
-          }
-        ]
-      },
-      { label: '节点5', value: '5' }
-    ]
-
-    return {
-      val1,
-      val2,
-      val3,
-      val4,
-      treeList
-    }
-  }
-})
-</script>
-```
-
-
-### 4. 复选框模式
-
-`multiple` 配合 `show-checkbox` 显示复选框；`checkbox-config.checkStrictly` 使父子节点不关联：
+**显示单选框**：演示 `cascader` 的显示单选框
 
 ```vue
 <template>
@@ -676,377 +612,11 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  label: string
-  value: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
-    const val1 = ['值321']
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
-      multiple: true,
-      showCheckbox: true,
-      treeConfig: {
-        transform: true,
-        keyField: 'value',
-        parentField: 'parentId'
-      },
-      options: [
-        { label: '节点2', value: '值2', parentId: null },
-        { label: '节点3', value: '值3', parentId: null },
-        { label: '节点3-1', value: '值31', parentId: '值3' },
-        { label: '节点3-2', value: '值32', parentId: '值3' },
-        { label: '节点3-2-1', value: '值321', parentId: '值32' },
-        { label: '节点3-2-2', value: '值322', parentId: '值32' },
-        { label: '节点3-3', value: '值33', parentId: '值3' },
-        { label: '节点3-3-1', value: '值331', parentId: '值33' },
-        { label: '节点3-3-2', value: '值332', parentId: '值33' },
-        { label: '节点3-3-3', value: '值333', parentId: '值33' },
-        { label: '节点3-3-4', value: '值334', parentId: '值33' },
-        { label: '节点3-3-5', value: '值335', parentId: '值33' },
-        { label: '节点3-3-6', value: '值336', parentId: '值33' },
-        { label: '节点3-3-7', value: '值337', parentId: '值33' },
-        { label: '节点3-3-8', value: '值338', parentId: '值33' },
-        { label: '节点3-3-9', value: '值339', parentId: '值33' },
-        { label: '节点3-4', value: '值34', parentId: '值3' },
-        { label: '节点4', value: '值4', parentId: null },
-        { label: '节点4-1', value: '值41', parentId: '值4' },
-        { label: '节点4-1-1', value: '值411', parentId: '值42' },
-        { label: '节点4-1-2', value: '值412', parentId: '值42' },
-        { label: '节点4-2', value: '值42', parentId: '值4' },
-        { label: '节点4-3', value: '值43', parentId: '值4' },
-        { label: '节点4-3-1', value: '值431', parentId: '值43' },
-        { label: '节点4-3-2', value: '值432', parentId: '值43' },
-        { label: '节点4-4', value: '值44', parentId: '值4' },
-        { label: '节点4-5', value: '值45', parentId: '值4' },
-        { label: '节点4-6', value: '值46', parentId: '值4' },
-        { label: '节点4-7', value: '值47', parentId: '值4' },
-        { label: '节点4-8', value: '值48', parentId: '值4' },
-        { label: '节点4-9', value: '值49', parentId: '值4' },
-        { label: '节点5', value: '值5', parentId: null },
-        { label: '节点6', value: '值6', parentId: null },
-        { label: '节点7', value: '值7', parentId: null },
-        { label: '节点8', value: '值8', parentId: null },
-        { label: '节点9', value: '值9', parentId: null },
-        { label: '节点9-1', value: '值91', parentId: '值9' },
-        { label: '节点9-2', value: '值92', parentId: '值9' },
-        { label: '节点9-3', value: '值93', parentId: '值9' },
-        { label: '节点9-4', value: '值94', parentId: '值9' },
-        { label: '节点9-5', value: '值95', parentId: '值9' },
-        { label: '节点9-6', value: '值96', parentId: '值9' },
-        { label: '节点9-7', value: '值97', parentId: '值9' },
-        { label: '节点9-8', value: '值98', parentId: '值9' },
-        { label: '节点9-9', value: '值99', parentId: '值9' },
-        { label: '节点10', value: '值10', parentId: null }
-      ]
-    }
-
-    return {
-      val1,
-      cascaderOptions
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      multiple
-      show-checkbox
-      v-model="val1"
-      :checkbox-config="checkboxConfig"
-      :options="treeList">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface RowVO {
-  label: string
-  value: string
-  children?: RowVO[]
-}
-
-export default Vue.extend({
-  data () {
-    const val1: string[] = []
-
-    const checkboxConfig: VxeCascaderPropTypes.CheckboxConfig<RowVO> = {
-      checkStrictly: true
-    }
-
-    const treeList: VxeCascaderPropTypes.Options = [
-      { label: '节点2', value: '2' },
-      {
-        label: '节点3',
-        value: '3',
-        children: [
-          { label: '节点3-1', value: '31' },
-          { label: '节点3-2', value: '32' },
-          {
-            label: '节点3-3',
-            value: '33',
-            children: [
-              { label: '节点3-3-1', value: '331' },
-              { label: '节点3-3-2', value: '332' },
-              { label: '节点3-3-3', value: '333' }
-            ]
-          },
-          { label: '节点3-4', value: '34' }
-        ]
-      },
-      {
-        label: '节点4',
-        value: '4',
-        children: [
-          { label: '节点4-1', value: '41' },
-          { label: '节点4-2', value: '42' },
-          {
-            label: '节点4-3',
-            value: '43',
-            children: [
-              { label: '节点4-3-1', value: '431' },
-              { label: '节点4-3-2', value: '432' }
-            ]
-          }
-        ]
-      },
-      { label: '节点5', value: '5' }
-    ]
-
-    return {
-      val1,
-      treeList,
-      checkboxConfig
-    }
-  }
-})
-</script>
-```
-
-
-### 5. 复选框触发与只允许选中子节点
-
-`tree-config.trigger: 'node'` 使点击节点也展开；`checkbox-config.visibleMode`、`checkMode` 设为 `last` 只允许选中子节点；也可通过 `visibleMethod`、`checkMethod` 自定义复选框是否显示、是否可选中，当需要进行判断逻辑时就非常有用了：
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      multiple
-      show-checkbox
-      v-model="val1"
-      :tree-config="treeConfig"
-      :checkbox-config="checkboxConfig"
-      :options="treeList">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface RowVO {
-  label: string
-  value: string
-  children?: RowVO[]
-}
-
-export default Vue.extend({
-  data () {
-    const val1: string[] = []
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig<RowVO> = {
-      trigger: 'node'
-    }
-
-    const checkboxConfig: VxeCascaderPropTypes.CheckboxConfig<RowVO> = {
-      checkStrictly: true,
-      visibleMode: 'last',
-      checkMode: 'last'
-    }
-
-    const treeList: VxeCascaderPropTypes.Options = [
-      { label: '节点2', value: '2' },
-      {
-        label: '节点3',
-        value: '3',
-        children: [
-          { label: '节点3-1', value: '31' },
-          { label: '节点3-2', value: '32' },
-          {
-            label: '节点3-3',
-            value: '33',
-            children: [
-              { label: '节点3-3-1', value: '331' },
-              { label: '节点3-3-2', value: '332' },
-              { label: '节点3-3-3', value: '333' }
-            ]
-          },
-          { label: '节点3-4', value: '34' }
-        ]
-      },
-      {
-        label: '节点4',
-        value: '4',
-        children: [
-          { label: '节点4-1', value: '41' },
-          { label: '节点4-2', value: '42' },
-          {
-            label: '节点4-3',
-            value: '43',
-            children: [
-              { label: '节点4-3-1', value: '431' },
-              { label: '节点4-3-2', value: '432' }
-            ]
-          }
-        ]
-      },
-      { label: '节点5', value: '5' }
-    ]
-
-    return {
-      val1,
-      treeList,
-      treeConfig,
-      checkboxConfig
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      multiple
-      show-checkbox
-      v-model="val1"
-      :tree-config="treeConfig"
-      :checkbox-config="checkboxConfig"
-      :options="treeList">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface RowVO {
-  label: string
-  value: string
-  children?: RowVO[]
-}
-
-export default Vue.extend({
-  data () {
-    const val1: string[] = []
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig<RowVO> = {
-      trigger: 'node'
-    }
-
-    const checkboxConfig: VxeCascaderPropTypes.CheckboxConfig<RowVO> = {
-      checkStrictly: true,
-      visibleMethod ({ node }) {
-        return !(node.children && node.children.length)
-      },
-      checkMethod ({ node }) {
-        return !(node.children && node.children.length)
-      }
-    }
-
-    const treeList: VxeCascaderPropTypes.Options = [
-      { label: '节点2', value: '2' },
-      {
-        label: '节点3',
-        value: '3',
-        children: [
-          { label: '节点3-1', value: '31' },
-          { label: '节点3-2', value: '32' },
-          {
-            label: '节点3-3',
-            value: '33',
-            children: [
-              { label: '节点3-3-1', value: '331' },
-              { label: '节点3-3-2', value: '332' },
-              { label: '节点3-3-3', value: '333' }
-            ]
-          },
-          { label: '节点3-4', value: '34' }
-        ]
-      },
-      {
-        label: '节点4',
-        value: '4',
-        children: [
-          { label: '节点4-1', value: '41' },
-          { label: '节点4-2', value: '42' },
-          {
-            label: '节点4-3',
-            value: '43',
-            children: [
-              { label: '节点4-3-1', value: '431' },
-              { label: '节点4-3-2', value: '432' }
-            ]
-          }
-        ]
-      },
-      { label: '节点5', value: '5' }
-    ]
-
-    return {
-      val1,
-      treeList,
-      treeConfig,
-      checkboxConfig
-    }
-  }
-})
-</script>
-```
-
-
-### 6. 单选框模式
-
-`show-radio` 显示单选框；同样可通过 `tree-config.trigger: 'node'` 与 `radio-config` 的 `visibleMode`、`checkMode`（`last`）或 `visibleMethod`、`checkMethod` 只允许选中子节点：
-
-```vue
-<template>
-  <div>
-    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  label: string
-  value: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const val1 = '值321'
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
+    const cascaderOptions = {
       showRadio: true,
       treeConfig: {
         transform: true,
@@ -1102,53 +672,38 @@ export default Vue.extend({
         { label: '节点10', value: '值10', parentId: null }
       ]
     }
-
     return {
       val1,
       cascaderOptions
     }
   }
-})
+}
 </script>
 ```
+
+#### 选中子节点
+
+**只允许选中子节点**：通过 `tree-config`.`radio-config`.`visibleMode` 设置单选框是否显示
 
 ```vue
 <template>
   <div>
-    <vxe-cascader
-      show-radio
-      v-model="val1"
-      :tree-config="treeConfig"
-      :radio-config="radioConfig"
-      :options="treeList">
-    </vxe-cascader>
+    <vxe-cascader show-radio v-model="val1" :tree-config="treeConfig" :radio-config="radioConfig" :options="treeList"> </vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface RowVO {
-  label: string
-  value: string
-  children?: RowVO[]
-}
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const val1 = ''
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig<RowVO> = {
+    const treeConfig = {
       trigger: 'node'
     }
-
-    const radioConfig: VxeCascaderPropTypes.RadioConfig<RowVO> = {
+    const radioConfig = {
       visibleMode: 'last',
       checkMode: 'last'
     }
-
-    const treeList: VxeCascaderPropTypes.Options = [
+    const treeList = [
       { label: '节点2', value: '2' },
       {
         label: '节点3',
@@ -1186,7 +741,6 @@ export default Vue.extend({
       },
       { label: '节点5', value: '5' }
     ]
-
     return {
       val1,
       treeList,
@@ -1194,51 +748,35 @@ export default Vue.extend({
       radioConfig
     }
   }
-})
+}
 </script>
 ```
+
+**自定义单选框**：通过 `tree-config`.`radio-config`.`visibleMethod` 自定义单选框是否显示，当需要进行判断逻辑时就非常有用了
 
 ```vue
 <template>
   <div>
-    <vxe-cascader
-      show-radio
-      v-model="val1"
-      :tree-config="treeConfig"
-      :radio-config="radioConfig"
-      :options="treeList">
-    </vxe-cascader>
+    <vxe-cascader show-radio v-model="val1" :tree-config="treeConfig" :radio-config="radioConfig" :options="treeList"> </vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
-
-interface RowVO {
-  label: string
-  value: string
-  children?: RowVO[]
-}
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const val1 = ''
-
-    const treeConfig: VxeCascaderPropTypes.TreeConfig<RowVO> = {
+    const treeConfig = {
       trigger: 'node'
     }
-
-    const radioConfig: VxeCascaderPropTypes.RadioConfig<RowVO> = {
-      visibleMethod ({ node }) {
+    const radioConfig = {
+      visibleMethod({ node }) {
         return !(node.children && node.children.length)
       },
-      checkMethod ({ node }) {
+      checkMethod({ node }) {
         return !(node.children && node.children.length)
       }
     }
-
-    const treeList: VxeCascaderPropTypes.Options = [
+    const treeList = [
       { label: '节点2', value: '2' },
       {
         label: '节点3',
@@ -1276,7 +814,6 @@ export default Vue.extend({
       },
       { label: '节点5', value: '5' }
     ]
-
     return {
       val1,
       treeList,
@@ -1284,14 +821,15 @@ export default Vue.extend({
       radioConfig
     }
   }
-})
+}
 </script>
 ```
 
+### 3. 复选框
 
-### 7. 操作按钮
+#### 显示复选框
 
-通过 `show-total-button`（已选数量）、`show-checked-button`（全选按钮）、`show-clear-button`（清除按钮）、`show-close-button`（关闭按钮）显示操作按钮；通过 `checked-closable`、`clear-closable` 设置点击操作按钮后自动关闭下拉面板：
+**显示复选框**：演示 `cascader` 的显示复选框
 
 ```vue
 <template>
@@ -1300,20 +838,552 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
+<script>
+export default {
+  data() {
+    const val1 = ['值321']
+    const cascaderOptions = {
+      multiple: true,
+      showCheckbox: true,
+      treeConfig: {
+        transform: true,
+        keyField: 'value',
+        parentField: 'parentId'
+      },
+      options: [
+        { label: '节点2', value: '值2', parentId: null },
+        { label: '节点3', value: '值3', parentId: null },
+        { label: '节点3-1', value: '值31', parentId: '值3' },
+        { label: '节点3-2', value: '值32', parentId: '值3' },
+        { label: '节点3-2-1', value: '值321', parentId: '值32' },
+        { label: '节点3-2-2', value: '值322', parentId: '值32' },
+        { label: '节点3-3', value: '值33', parentId: '值3' },
+        { label: '节点3-3-1', value: '值331', parentId: '值33' },
+        { label: '节点3-3-2', value: '值332', parentId: '值33' },
+        { label: '节点3-3-3', value: '值333', parentId: '值33' },
+        { label: '节点3-3-4', value: '值334', parentId: '值33' },
+        { label: '节点3-3-5', value: '值335', parentId: '值33' },
+        { label: '节点3-3-6', value: '值336', parentId: '值33' },
+        { label: '节点3-3-7', value: '值337', parentId: '值33' },
+        { label: '节点3-3-8', value: '值338', parentId: '值33' },
+        { label: '节点3-3-9', value: '值339', parentId: '值33' },
+        { label: '节点3-4', value: '值34', parentId: '值3' },
+        { label: '节点4', value: '值4', parentId: null },
+        { label: '节点4-1', value: '值41', parentId: '值4' },
+        { label: '节点4-1-1', value: '值411', parentId: '值42' },
+        { label: '节点4-1-2', value: '值412', parentId: '值42' },
+        { label: '节点4-2', value: '值42', parentId: '值4' },
+        { label: '节点4-3', value: '值43', parentId: '值4' },
+        { label: '节点4-3-1', value: '值431', parentId: '值43' },
+        { label: '节点4-3-2', value: '值432', parentId: '值43' },
+        { label: '节点4-4', value: '值44', parentId: '值4' },
+        { label: '节点4-5', value: '值45', parentId: '值4' },
+        { label: '节点4-6', value: '值46', parentId: '值4' },
+        { label: '节点4-7', value: '值47', parentId: '值4' },
+        { label: '节点4-8', value: '值48', parentId: '值4' },
+        { label: '节点4-9', value: '值49', parentId: '值4' },
+        { label: '节点5', value: '值5', parentId: null },
+        { label: '节点6', value: '值6', parentId: null },
+        { label: '节点7', value: '值7', parentId: null },
+        { label: '节点8', value: '值8', parentId: null },
+        { label: '节点9', value: '值9', parentId: null },
+        { label: '节点9-1', value: '值91', parentId: '值9' },
+        { label: '节点9-2', value: '值92', parentId: '值9' },
+        { label: '节点9-3', value: '值93', parentId: '值9' },
+        { label: '节点9-4', value: '值94', parentId: '值9' },
+        { label: '节点9-5', value: '值95', parentId: '值9' },
+        { label: '节点9-6', value: '值96', parentId: '值9' },
+        { label: '节点9-7', value: '值97', parentId: '值9' },
+        { label: '节点9-8', value: '值98', parentId: '值9' },
+        { label: '节点9-9', value: '值99', parentId: '值9' },
+        { label: '节点10', value: '值10', parentId: null }
+      ]
+    }
+    return {
+      val1,
+      cascaderOptions
+    }
+  }
 }
+</script>
+```
 
-export default Vue.extend({
-  data () {
+#### 节点不关联
+
+**节点不关联**：演示 `cascader` 的节点不关联
+
+```vue
+<template>
+  <div>
+    <vxe-cascader multiple show-checkbox v-model="val1" :checkbox-config="checkboxConfig" :options="treeList"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = []
+    const checkboxConfig = {
+      checkStrictly: true
+    }
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      treeList,
+      checkboxConfig
+    }
+  }
+}
+</script>
+```
+
+#### 选中子节点
+
+**只允许选中子节点**：通过 `tree-config`.`checkbox-config`.`visibleMode` 设置复选框是否显示
+
+```vue
+<template>
+  <div>
+    <vxe-cascader multiple show-checkbox v-model="val1" :tree-config="treeConfig" :checkbox-config="checkboxConfig" :options="treeList"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = []
+    const treeConfig = {
+      trigger: 'node'
+    }
+    const checkboxConfig = {
+      checkStrictly: true,
+      visibleMode: 'last',
+      checkMode: 'last'
+    }
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      treeList,
+      treeConfig,
+      checkboxConfig
+    }
+  }
+}
+</script>
+```
+
+**自定义复选框**：通过 `tree-config`.`checkbox-config`.`visibleMethod` 自定义复选框是否显示，当需要进行判断逻辑时就非常有用了
+
+```vue
+<template>
+  <div>
+    <vxe-cascader multiple show-checkbox v-model="val1" :tree-config="treeConfig" :checkbox-config="checkboxConfig" :options="treeList"> </vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = []
+    const treeConfig = {
+      trigger: 'node'
+    }
+    const checkboxConfig = {
+      checkStrictly: true,
+      visibleMethod({ node }) {
+        return !(node.children && node.children.length)
+      },
+      checkMethod({ node }) {
+        return !(node.children && node.children.length)
+      }
+    }
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      treeList,
+      treeConfig,
+      checkboxConfig
+    }
+  }
+}
+</script>
+```
+
+### 4. 搜索
+
+#### 过滤节点
+
+**过滤节点**：通过 `filterable` 就可以设置过滤功能
+
+**注意事项**：过滤功能只支持 `tree-config`.`transform` 模式
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = null
+    const cascaderOptions = {
+      filterable: true,
+      showRadio: true,
+      optionProps: {
+        label: 'title',
+        value: 'id'
+      },
+      treeConfig: {
+        transform: true,
+        keyField: 'id',
+        parentField: 'parentId'
+      },
+      options: [
+        { title: 'Node22', id: '2', parentId: null },
+        { title: 'Node23', id: '3', parentId: null },
+        { title: 'Node23-1', id: '31', parentId: '3' },
+        { title: 'Node23-2', id: '32', parentId: '3' },
+        { title: 'Node23-2-1', id: '321', parentId: '32' },
+        { title: 'Node23-2-2', id: '322', parentId: '32' },
+        { title: 'Node23-3', id: '33', parentId: '3' },
+        { title: 'Node23-3-1', id: '331', parentId: '33' },
+        { title: 'Node23-3-2', id: '332', parentId: '33' },
+        { title: 'Node23-3-3', id: '333', parentId: '33' },
+        { title: 'Node23-4', id: '34', parentId: '3' },
+        { title: '节点4', id: '4', parentId: null },
+        { title: '节点4-1', id: '41', parentId: '4' },
+        { title: '节点4-1-1', id: '411', parentId: '42' },
+        { title: '节点4-1-2', id: '412', parentId: '42' },
+        { title: '节点4-2', id: '42', parentId: '4' },
+        { title: '节点4-3', id: '43', parentId: '4' },
+        { title: '节点4-3-1', id: '431', parentId: '43' },
+        { title: '节点4-3-2', id: '432', parentId: '43' },
+        { title: '节点5', id: '5', parentId: null }
+      ]
+    }
+    return {
+      val1,
+      cascaderOptions
+    }
+  }
+}
+</script>
+```
+
+**多选**：演示 `cascader` 的多选
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = []
+    const cascaderOptions = {
+      multiple: true,
+      filterable: true,
+      showCheckbox: true,
+      optionProps: {
+        label: 'title',
+        value: 'id'
+      },
+      treeConfig: {
+        transform: true,
+        keyField: 'id',
+        parentField: 'parentId'
+      },
+      options: [
+        { title: 'Node22', id: '2', parentId: null },
+        { title: 'Node23', id: '3', parentId: null },
+        { title: 'Node23-1', id: '31', parentId: '3' },
+        { title: 'Node23-2', id: '32', parentId: '3' },
+        { title: 'Node23-2-1', id: '321', parentId: '32' },
+        { title: 'Node23-2-2', id: '322', parentId: '32' },
+        { title: 'Node23-3', id: '33', parentId: '3' },
+        { title: 'Node23-3-1', id: '331', parentId: '33' },
+        { title: 'Node23-3-2', id: '332', parentId: '33' },
+        { title: 'Node23-3-3', id: '333', parentId: '33' },
+        { title: 'Node23-4', id: '34', parentId: '3' },
+        { title: '节点4', id: '4', parentId: null },
+        { title: '节点4-1', id: '41', parentId: '4' },
+        { title: '节点4-1-1', id: '411', parentId: '42' },
+        { title: '节点4-1-2', id: '412', parentId: '42' },
+        { title: '节点4-2', id: '42', parentId: '4' },
+        { title: '节点4-3', id: '43', parentId: '4' },
+        { title: '节点4-3-1', id: '431', parentId: '43' },
+        { title: '节点4-3-2', id: '432', parentId: '43' },
+        { title: '节点5', id: '5', parentId: null }
+      ]
+    }
+    return {
+      val1,
+      cascaderOptions
+    }
+  }
+}
+</script>
+```
+
+#### 自定义过滤方法
+
+**自定义过滤方法**：通过 `filter-config`.`filterMethod` 自定义过滤方法来重写匹配逻辑
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = []
+    const cascaderOptions = {
+      multiple: true,
+      filterable: true,
+      showCheckbox: true,
+      filterConfig: {
+        filterMethod({ filterValue, node }) {
+          // 重写为精确匹配
+          return node.title === filterValue
+        }
+      },
+      optionProps: {
+        label: 'title',
+        value: 'id'
+      },
+      treeConfig: {
+        transform: true,
+        keyField: 'id',
+        parentField: 'parentId'
+      },
+      options: [
+        { title: '节点2', id: '2', parentId: null },
+        { title: '节点3', id: '3', parentId: null },
+        { title: '节点3-1', id: '31', parentId: '3' },
+        { title: '节点3-2', id: '32', parentId: '3' },
+        { title: '节点3-2-1', id: '321', parentId: '32' },
+        { title: '节点3-2-2', id: '322', parentId: '32' },
+        { title: '节点3-3', id: '33', parentId: '3' },
+        { title: '节点3-3-1', id: '331', parentId: '33' },
+        { title: '节点3-3-2', id: '332', parentId: '33' },
+        { title: '节点3-3-3', id: '333', parentId: '33' },
+        { title: '节点3-4', id: '34', parentId: '3' },
+        { title: '节点4', id: '4', parentId: null },
+        { title: '节点4-1', id: '41', parentId: '4' },
+        { title: '节点4-1-1', id: '411', parentId: '42' },
+        { title: '节点4-1-2', id: '412', parentId: '42' },
+        { title: '节点4-2', id: '42', parentId: '4' },
+        { title: '节点4-3', id: '43', parentId: '4' },
+        { title: '节点4-3-1', id: '431', parentId: '43' },
+        { title: '节点4-3-2', id: '432', parentId: '43' },
+        { title: '节点5', id: '5', parentId: null }
+      ]
+    }
+    return {
+      val1,
+      cascaderOptions
+    }
+  }
+}
+</script>
+```
+
+### 5. 操作按钮
+
+#### 关闭按钮
+
+**关闭按钮**：通过设置 `show-close-button` 是否显示关闭按钮
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
     const val1 = ''
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
+    const cascaderOptions = {
+      showRadio: true,
+      showCloseButton: true,
+      optionProps: {
+        label: 'title',
+        value: 'id'
+      },
+      treeConfig: {
+        transform: true,
+        keyField: 'id',
+        parentField: 'parentId'
+      },
+      options: [
+        { title: '节点2', id: '2', parentId: null },
+        { title: '节点3', id: '3', parentId: null },
+        { title: '节点3-1', id: '31', parentId: '3' },
+        { title: '节点3-2', id: '32', parentId: '3' },
+        { title: '节点3-2-1', id: '321', parentId: '32' },
+        { title: '节点3-2-2', id: '322', parentId: '32' },
+        { title: '节点3-3', id: '33', parentId: '3' },
+        { title: '节点3-3-1', id: '331', parentId: '33' },
+        { title: '节点3-3-2', id: '332', parentId: '33' },
+        { title: '节点3-3-3', id: '333', parentId: '33' },
+        { title: '节点3-4', id: '34', parentId: '3' },
+        { title: '节点4', id: '4', parentId: null },
+        { title: '节点4-1', id: '41', parentId: '4' },
+        { title: '节点4-1-1', id: '411', parentId: '42' },
+        { title: '节点4-1-2', id: '412', parentId: '42' },
+        { title: '节点4-2', id: '42', parentId: '4' },
+        { title: '节点4-3', id: '43', parentId: '4' },
+        { title: '节点4-3-1', id: '431', parentId: '43' },
+        { title: '节点4-3-2', id: '432', parentId: '43' },
+        { title: '节点5', id: '5', parentId: null }
+      ]
+    }
+    return {
+      val1,
+      cascaderOptions
+    }
+  }
+}
+</script>
+```
+
+#### 多选按钮
+
+**多选按钮**：通过 `show-checked-button` 启用全选按钮、`show-clear-button` 清除按钮钮等
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = ''
+    const cascaderOptions = {
       multiple: true,
       clearable: true,
       showCheckbox: true,
@@ -1353,15 +1423,16 @@ export default Vue.extend({
         { title: '节点5', id: '5', parentId: null }
       ]
     }
-
     return {
       val1,
       cascaderOptions
     }
   }
-})
+}
 </script>
 ```
+
+**自动关闭**：通过 `checked-closable`, `clear-closable` 设置点击操作按钮后自动关闭
 
 ```vue
 <template>
@@ -1370,20 +1441,11 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const val1 = ''
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
+    const cascaderOptions = {
       multiple: true,
       clearable: true,
       showCheckbox: true,
@@ -1424,385 +1486,88 @@ export default Vue.extend({
         { title: '节点5', id: '5', parentId: null }
       ]
     }
-
     return {
       val1,
       cascaderOptions
     }
   }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
 }
-
-export default Vue.extend({
-  data () {
-    const val1 = ''
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
-      showRadio: true,
-      showCloseButton: true,
-      optionProps: {
-        label: 'title',
-        value: 'id'
-      },
-      treeConfig: {
-        transform: true,
-        keyField: 'id',
-        parentField: 'parentId'
-      },
-      options: [
-        { title: '节点2', id: '2', parentId: null },
-        { title: '节点3', id: '3', parentId: null },
-        { title: '节点3-1', id: '31', parentId: '3' },
-        { title: '节点3-2', id: '32', parentId: '3' },
-        { title: '节点3-2-1', id: '321', parentId: '32' },
-        { title: '节点3-2-2', id: '322', parentId: '32' },
-        { title: '节点3-3', id: '33', parentId: '3' },
-        { title: '节点3-3-1', id: '331', parentId: '33' },
-        { title: '节点3-3-2', id: '332', parentId: '33' },
-        { title: '节点3-3-3', id: '333', parentId: '33' },
-        { title: '节点3-4', id: '34', parentId: '3' },
-        { title: '节点4', id: '4', parentId: null },
-        { title: '节点4-1', id: '41', parentId: '4' },
-        { title: '节点4-1-1', id: '411', parentId: '42' },
-        { title: '节点4-1-2', id: '412', parentId: '42' },
-        { title: '节点4-2', id: '42', parentId: '4' },
-        { title: '节点4-3', id: '43', parentId: '4' },
-        { title: '节点4-3-1', id: '431', parentId: '43' },
-        { title: '节点4-3-2', id: '432', parentId: '43' },
-        { title: '节点5', id: '5', parentId: null }
-      ]
-    }
-
-    return {
-      val1,
-      cascaderOptions
-    }
-  }
-})
 </script>
 ```
 
+### 6. 功能示例
 
-### 8. 搜索过滤
+#### 省市区
 
-通过 `filterable` 就可以设置过滤功能（官方提示：过滤功能只支持 `tree-config.transform` 模式）；通过 `filter-config.filterMethod` 自定义过滤方法来重写匹配逻辑：
+**省市区**：演示 `cascader` 的省市区
 
 ```vue
 <template>
   <div>
-    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
+    <vxe-cascader show-radio filterable clearable show-clear-button show-total-button show-close-button v-model="val1" :options="treeList" :option-props="{ value: 'id', label: 'name' }"> </vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
-    const val1 = null
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
-      filterable: true,
-      showRadio: true,
-      optionProps: {
-        label: 'title',
-        value: 'id'
-      },
-      treeConfig: {
-        transform: true,
-        keyField: 'id',
-        parentField: 'parentId'
-      },
-      options: [
-        { title: 'Node22', id: '2', parentId: null },
-        { title: 'Node23', id: '3', parentId: null },
-        { title: 'Node23-1', id: '31', parentId: '3' },
-        { title: 'Node23-2', id: '32', parentId: '3' },
-        { title: 'Node23-2-1', id: '321', parentId: '32' },
-        { title: 'Node23-2-2', id: '322', parentId: '32' },
-        { title: 'Node23-3', id: '33', parentId: '3' },
-        { title: 'Node23-3-1', id: '331', parentId: '33' },
-        { title: 'Node23-3-2', id: '332', parentId: '33' },
-        { title: 'Node23-3-3', id: '333', parentId: '33' },
-        { title: 'Node23-4', id: '34', parentId: '3' },
-        { title: '节点4', id: '4', parentId: null },
-        { title: '节点4-1', id: '41', parentId: '4' },
-        { title: '节点4-1-1', id: '411', parentId: '42' },
-        { title: '节点4-1-2', id: '412', parentId: '42' },
-        { title: '节点4-2', id: '42', parentId: '4' },
-        { title: '节点4-3', id: '43', parentId: '4' },
-        { title: '节点4-3-1', id: '431', parentId: '43' },
-        { title: '节点4-3-2', id: '432', parentId: '43' },
-        { title: '节点5', id: '5', parentId: null }
-      ]
-    }
-
-    return {
-      val1,
-      cascaderOptions
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
-    const val1 = []
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
-      multiple: true,
-      filterable: true,
-      showCheckbox: true,
-      optionProps: {
-        label: 'title',
-        value: 'id'
-      },
-      treeConfig: {
-        transform: true,
-        keyField: 'id',
-        parentField: 'parentId'
-      },
-      options: [
-        { title: 'Node22', id: '2', parentId: null },
-        { title: 'Node23', id: '3', parentId: null },
-        { title: 'Node23-1', id: '31', parentId: '3' },
-        { title: 'Node23-2', id: '32', parentId: '3' },
-        { title: 'Node23-2-1', id: '321', parentId: '32' },
-        { title: 'Node23-2-2', id: '322', parentId: '32' },
-        { title: 'Node23-3', id: '33', parentId: '3' },
-        { title: 'Node23-3-1', id: '331', parentId: '33' },
-        { title: 'Node23-3-2', id: '332', parentId: '33' },
-        { title: 'Node23-3-3', id: '333', parentId: '33' },
-        { title: 'Node23-4', id: '34', parentId: '3' },
-        { title: '节点4', id: '4', parentId: null },
-        { title: '节点4-1', id: '41', parentId: '4' },
-        { title: '节点4-1-1', id: '411', parentId: '42' },
-        { title: '节点4-1-2', id: '412', parentId: '42' },
-        { title: '节点4-2', id: '42', parentId: '4' },
-        { title: '节点4-3', id: '43', parentId: '4' },
-        { title: '节点4-3-1', id: '431', parentId: '43' },
-        { title: '节点4-3-2', id: '432', parentId: '43' },
-        { title: '节点5', id: '5', parentId: null }
-      ]
-    }
-
-    return {
-      val1,
-      cascaderOptions
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-cascader v-model="val1" v-bind="cascaderOptions"></vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderProps } from 'vxe-pc-ui'
-
-interface NodeVO {
-  title: string
-  id: string
-  parentId?: string | null
-}
-
-export default Vue.extend({
-  data () {
-    const val1 = []
-    const cascaderOptions: VxeCascaderProps<NodeVO> = {
-      multiple: true,
-      filterable: true,
-      showCheckbox: true,
-      filterConfig: {
-        filterMethod ({ filterValue, node }) {
-          // 重写为精确匹配
-          return node.title === filterValue
-        }
-      },
-      optionProps: {
-        label: 'title',
-        value: 'id'
-      },
-      treeConfig: {
-        transform: true,
-        keyField: 'id',
-        parentField: 'parentId'
-      },
-      options: [
-        { title: '节点2', id: '2', parentId: null },
-        { title: '节点3', id: '3', parentId: null },
-        { title: '节点3-1', id: '31', parentId: '3' },
-        { title: '节点3-2', id: '32', parentId: '3' },
-        { title: '节点3-2-1', id: '321', parentId: '32' },
-        { title: '节点3-2-2', id: '322', parentId: '32' },
-        { title: '节点3-3', id: '33', parentId: '3' },
-        { title: '节点3-3-1', id: '331', parentId: '33' },
-        { title: '节点3-3-2', id: '332', parentId: '33' },
-        { title: '节点3-3-3', id: '333', parentId: '33' },
-        { title: '节点3-4', id: '34', parentId: '3' },
-        { title: '节点4', id: '4', parentId: null },
-        { title: '节点4-1', id: '41', parentId: '4' },
-        { title: '节点4-1-1', id: '411', parentId: '42' },
-        { title: '节点4-1-2', id: '412', parentId: '42' },
-        { title: '节点4-2', id: '42', parentId: '4' },
-        { title: '节点4-3', id: '43', parentId: '4' },
-        { title: '节点4-3-1', id: '431', parentId: '43' },
-        { title: '节点4-3-2', id: '432', parentId: '43' },
-        { title: '节点5', id: '5', parentId: null }
-      ]
-    }
-
-    return {
-      val1,
-      cascaderOptions
-    }
-  }
-})
-</script>
-```
-
-
-### 9. 其他：省市区级联
-
-加载省市区数据实现级联选择，平级数据通过 `XEUtils.toArrayTree` 转换为树形结构；第二组示例为多选：
-
-```vue
-<template>
-  <div>
-    <vxe-cascader
-      show-radio
-      filterable
-      clearable
-      show-clear-button
-      show-total-button
-      show-close-button
-      v-model="val1"
-      :options="treeList"
-      :option-props="{value: 'id', label: 'name'}">
-    </vxe-cascader>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
+<script>
 import XEUtils from 'xe-utils'
-
-export default Vue.extend({
-  data () {
+export default {
+  data() {
     const val1 = 1202
-    const treeList: VxeCascaderPropTypes.Options = []
-
+    const treeList = []
     return {
       val1,
       treeList
     }
   },
-  created () {
+  created() {
     this.loadList()
   },
   methods: {
-    loadList () {
-      fetch('https://vxeui.com/resource/json/provinces_list.json').then(res => res.json()).then((data) => {
-        this.treeList = XEUtils.toArrayTree(data, { key: 'id', parentKey: 'parentId' })
-      })
+    loadList() {
+      fetch('https://vxeui.com/resource/json/provinces_list.json')
+        .then((res) => res.json())
+        .then((data) => {
+          this.treeList = XEUtils.toArrayTree(data, { key: 'id', parentKey: 'parentId' })
+        })
     }
   }
-})
+}
 </script>
 ```
+
+**多选**：通过 `multiple` 开启多选模式
 
 ```vue
 <template>
   <div>
-    <vxe-cascader
-      multiple
-      show-checkbox
-      filterable
-      clearable
-      show-checked-button
-      show-clear-button
-      show-total-button
-      show-close-button
-      v-model="val1"
-      :options="treeList"
-      :option-props="{value: 'id', label: 'name'}">
-    </vxe-cascader>
+    <vxe-cascader multiple show-checkbox filterable clearable show-checked-button show-clear-button show-total-button show-close-button v-model="val1" :options="treeList" :option-props="{ value: 'id', label: 'name' }"> </vxe-cascader>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCascaderPropTypes } from 'vxe-pc-ui'
+<script>
 import XEUtils from 'xe-utils'
-
-export default Vue.extend({
-  data () {
+export default {
+  data() {
     const val1 = [1202]
-    const treeList: VxeCascaderPropTypes.Options = []
-
+    const treeList = []
     return {
       val1,
       treeList
     }
   },
-  created () {
+  created() {
     this.loadList()
   },
   methods: {
-    loadList () {
-      fetch('https://vxeui.com/resource/json/provinces_list.json').then(res => res.json()).then((data) => {
-        this.treeList = XEUtils.toArrayTree(data, { key: 'id', parentKey: 'parentId' })
-      })
+    loadList() {
+      fetch('https://vxeui.com/resource/json/provinces_list.json')
+        .then((res) => res.json())
+        .then((data) => {
+          this.treeList = XEUtils.toArrayTree(data, { key: 'id', parentKey: 'parentId' })
+        })
     }
   }
-})
+}
 </script>
 ```
 
@@ -1810,45 +1575,45 @@ export default Vue.extend({
 
 ### vxe-cascader Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| multiple | boolean |  | false |  | 是否多选 |
-| clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |
-| placeholder | string | 请选择 |  |  | 当值为空时，显示的占位符 |
-| show-total-button | boolean | false |  |  | 是否显示已选数量按钮 |
-| show-checked-button | boolean | false |  |  | 是否显示全选按钮 |
-| show-clear-button | boolean | false |  |  | 是否显示清除按钮 |
-| class-name | string \| (({}) => string) |  |  |  | 附加 className |
-| disabled | boolean | false |  |  | 是否禁用 |
-| show-radio | boolean | false |  | 3.15.1 | 是否显示单选框 |
-| show-checkbox | boolean | false |  | 3.15.1 | 是否显示复选框 |
-| show-full-label | boolean | true |  |  | 输入框中是否显示选中值的完整路径 |
-| separator | string | / |  |  | 用于分隔选项的字符 |
-| options | any[] |  |  |  | 下拉选项列表 |
-| option-props | any | { value, label, children } |  |  | 选项属性参数配置 |
-| filterable | boolean | false |  | 4.15.4 | 是否启用过滤功能 |
-| filter-config | object |  |  | 3.15.4 | 搜索配置项 |
-| filter-config.autoExpandMode | string | first | first,last |  | 过滤后是否自动展开节点的方式 |
-| filter-config.filterMethod | (params: { node, filterValue }) => boolean |  |  |  | 自定义查找方法，当触发过滤时会调用该函数，返回是否有效 |
-| filter-config.beforeFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之前的方法 |
-| filter-config.afterFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之后的方法 |
-| popup-config | any |  |  | 4.7.95 | 下拉面板配置项 |
-| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom |  | 默认显示下拉面板的方向 |
-| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
-| popup-config.nodeWidth | number \| string |  |  |  | 节点宽度 |
-| popup-config.nodeHeight | number \| string |  |  |  | 节点高度 |
-| popup-config.zIndex | number \| string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |
-| tree-config | any |  |  |  | 树形结构配置项 |
-| tree-config.slots |  |  |  | 4.11.37 | 自定义树节点插槽模板 |
-| tree-config.slots.title |  | { node, isExpand } |  |  | 自定义树节点标题的模板 |
-| tree-config.slots.icon |  | { node, isExpand } |  |  | 自定义树节点图标模板 |
-| checked-closable | boolean | false |  |  | 点击全选按钮是否自动关闭下拉面板 |
-| clear-closable | boolean | false |  |  | 点击清除按钮是否自动关闭下拉面板 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | any |  |  |  | v-model 绑定值 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| multiple | boolean |  | false |  | 是否多选 |  |
+| clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
+| placeholder | string | 请选择 |  |  | 当值为空时，显示的占位符 |  |
+| show-total-button | boolean | false |  |  | 是否显示已选数量按钮 |  |
+| show-checked-button | boolean | false |  |  | 是否显示全选按钮 |  |
+| show-clear-button | boolean | false |  |  | 是否显示清除按钮 |  |
+| class-name | string \| (({}) => string) |  |  |  | 附加 className |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| show-radio | boolean | false |  | 3.15.1 | 是否显示单选框 |  |
+| show-checkbox | boolean | false |  | 3.15.1 | 是否显示复选框 |  |
+| show-full-label | boolean | true |  |  | 输入框中是否显示选中值的完整路径 |  |
+| separator | string | / |  |  | 用于分隔选项的字符 |  |
+| options | any[] |  |  |  | 下拉选项列表 |  |
+| option-props | any | { value, label, children } |  |  | 选项属性参数配置 |  |
+| filterable | boolean | false |  | 4.15.4 | 是否启用过滤功能 |  |
+| filter-config | object |  |  | 3.15.4 | 搜索配置项 |  |
+| filter-config.autoExpandMode | string | first | first,last |  | 过滤后是否自动展开节点的方式 |  |
+| filter-config.filterMethod | (params: { node, filterValue }) => boolean |  |  |  | 自定义查找方法，当触发过滤时会调用该函数，返回是否有效 |  |
+| filter-config.beforeFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之前的方法 |  |
+| filter-config.afterFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之后的方法 |  |
+| popup-config | any |  |  | 4.7.95 | 下拉面板配置项 |  |
+| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom |  | 默认显示下拉面板的方向 |  |
+| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |  |
+| popup-config.nodeWidth | number \| string |  |  |  | 节点宽度 |  |
+| popup-config.nodeHeight | number \| string |  |  |  | 节点高度 |  |
+| popup-config.zIndex | number \| string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
+| popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |  |
+| tree-config | any |  |  |  | 树形结构配置项 |  |
+| tree-config.slots |  |  |  | 4.11.37 | 自定义树节点插槽模板 |  |
+| tree-config.slots.title |  | { node, isExpand } |  |  | 自定义树节点标题的模板 |  |
+| tree-config.slots.icon |  | { node, isExpand } |  |  | 自定义树节点图标模板 |  |
+| checked-closable | boolean | false |  |  | 点击全选按钮是否自动关闭下拉面板 |  |
+| clear-closable | boolean | false |  |  | 点击清除按钮是否自动关闭下拉面板 |  |
 
 ## 已知差异
 

@@ -312,177 +312,177 @@ const tableData = ref<RowVO[]>([
 
 ### vxe-toolbar Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| loading | boolean | false |  |  | 是否加载中 |
-| class-name | string \| (({}) => string) |  |  | 4.0.7 | 给工具栏 className |
-| import | boolean | false |  |  | 导入按钮配置（需要设置 "import-config"） |
-| import-options | object | 默认继承 setConfig.toolbar.importOptions |  | 4.13.41 | 导入参数配置项 |
-| import-options.icon | string |  |  |  | 自定义图标 |
-| export | boolean | false |  |  | 导出按钮配置（需要设置 "export-config"） |
-| export-options | object | 默认继承 setConfig.toolbar.exportOptions |  | 4.13.41 | 导出参数配置项 |
-| export-options.icon | string |  |  |  | 自定义图标 |
-| print | boolean | false |  |  | 打印按钮配置 |
-| print-options | object | 默认继承 setConfig.toolbar.printOptions |  | 4.13.41 | 打印参数配置项 |
-| print-options.icon | string |  |  |  | 自定义图标 |
-| refresh | boolean | false |  |  | 刷新按钮配置 |
-| refresh-options | object | 默认继承 setConfig.toolbar.refreshOptions |  | 4.13.41 | 刷新参数配置项 |
-| refresh-options.queryMethod | () => Promise<any> |  |  | 4.3.1 | 查询的方法 |
-| refresh-options.query | () => Promise<any> |  |  |  | 查询的方法 |
-| refresh-options.code | string | reload | query,reload | 4.3.1 | 刷新方式，query仅查询，reload重置并查询 |
-| refresh-options.icon | string |  |  |  | 自定义图标 |
-| refresh-options.iconLoading | string |  |  |  | 自定义加载中图标 |
-| custom | boolean | false |  |  | 个性化列配置 |
-| custom-options | object | 默认继承 setConfig.toolbar.customOptions |  | 4.13.41 | 个性化列参数配置项 |
-| custom-options.trigger | string | click | manual,click,hover |  | 触发方式 |
-| custom-options.immediate | boolean | false |  |  | 是否实时同步操作 |
-| custom-options.isFooter | boolean | true |  |  | 已废弃，请使用 showFooter |
-| custom-options.showFooter | boolean | true |  |  | 是否显示底部操作按钮 |
-| custom-options.icon | string |  |  |  | 自定义图标 |
-| custom-options.allowFixed | boolean | true |  | 4.5.0 | 是否允许自定义冻结列 |
-| custom-options.confirmButtonText | string | 确定 |  | 4.5.0 | 确定按钮的文本内容 |
-| custom-options.resetButtonText | string | 重置 |  | 4.5.0 | 重置按钮的文本内容 |
-| buttons | any[] | 默认继承 setConfig.toolbar.buttons |  |  | 左侧按钮列表 |
-| buttons[].content | string |  |  |  |  |
-| buttons[].mode | string | 默认 button，继承 button-group.mode | text,button |  |  |
-| buttons[].title | string |  |  |  |  |
-| buttons[].type | string |  | submit,reset |  |  |
-| buttons[].size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |
-| buttons[].name | string |  |  |  | 按钮名称（支持开启国际化） |
-| buttons[].icon | string |  |  |  |  |
-| buttons[].iconRender |  |  |  | 4.7.4 |  |
-| buttons[].iconRender.name | string |  |  |  |  |
-| buttons[].iconRender.props |  |  |  |  |  |
-| buttons[].iconRender.events |  |  |  |  |  |
-| buttons[].prefixIcon | string |  |  | 4.6.42 |  |
-| buttons[].prefixRender |  |  |  | 4.7.4 |  |
-| buttons[].prefixRender.name | string |  |  |  |  |
-| buttons[].prefixRender.props |  |  |  |  |  |
-| buttons[].prefixRender.events |  |  |  |  |  |
-| buttons[].prefixTooltip |  |  |  | 4.9.16 |  |
-| buttons[].prefixTooltip.icon | string |  |  |  |  |
-| buttons[].prefixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |
-| buttons[].prefixTooltip.content | string |  |  |  |  |
-| buttons[].prefixTooltip.theme | string | dark | light,dark |  |  |
-| buttons[].prefixTooltip.enterable | boolean | false |  |  |  |
-| buttons[].prefixTooltip.useHTML | boolean | false |  |  |  |
-| buttons[].suffixIcon | string |  |  | 4.6.42 |  |
-| buttons[].suffixRender |  |  |  | 4.7.4 |  |
-| buttons[].suffixRender.name | string |  |  |  |  |
-| buttons[].suffixRender.props |  |  |  |  |  |
-| buttons[].suffixRender.events |  |  |  |  |  |
-| buttons[].suffixTooltip |  |  |  | 4.9.16 |  |
-| buttons[].suffixTooltip.icon | string |  |  |  |  |
-| buttons[].suffixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |
-| buttons[].suffixTooltip.content | string |  |  |  |  |
-| buttons[].suffixTooltip.theme | string | dark | light,dark |  |  |
-| buttons[].suffixTooltip.enterable | boolean | false |  |  |  |
-| buttons[].suffixTooltip.useHTML | boolean | false |  |  |  |
-| buttons[].round | boolean | 默认 false，继承 button-group.round |  |  | 圆角边框 |
-| buttons[].circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |
-| buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |
-| buttons[].disabled | boolean | false |  |  |  |
-| buttons[].permissionCode | string |  |  | 4.0.40 |  |
-| buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |
-| buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |
-| buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className |
-| buttons[].loading | boolean | false |  |  |  |
-| buttons[].placement | string | bottom | top, bottom |  |  |
-| buttons[].destroyOnClose | boolean | false |  |  | 在下拉容器关闭时销毁内容 |
-| buttons[].trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |
-| buttons[].zIndex | number |  |  | 4.9.21 |  |
-| buttons[].popupConfig |  |  |  | 4.12.0 |  |
-| buttons[].popupConfig.placement | string | bottom | top, bottom |  |  |
-| buttons[].popupConfig.zIndex | number, string |  |  |  |  |
-| buttons[].popupConfig.transfer | boolean |  |  |  |  |
-| buttons[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |
-| buttons[].popupConfig.className | string \| (({}) => string) |  |  |  |  |
-| buttons[].showDropdownIcon | boolean | true |  | 4.11.31 |  |
-| buttons[].dropdownOpenIcon | string |  |  | 4.18.3 |  |
-| buttons[].dropdownCloseIcon | string |  |  | 4.18.3 |  |
-| buttons[].transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  |  |
-| buttons[].code | string |  |  |  | 指令编码 |
-| buttons[].code.print | string |  |  | 4.13.41 | 打印 |
-| buttons[].code.custom | string |  |  | 4.13.41 | 个性化列 |
-| buttons[].code.export | string |  |  | 4.13.41 | 导出 |
-| buttons[].code.open_export | string |  |  | 4.13.41 | 高级导出 |
-| buttons[].code.import | string |  |  | 4.13.41 | 导入 |
-| buttons[].code.open_import | string |  |  | 4.13.41 | 高级导入 |
-| buttons[].code.refresh | string |  |  | 4.13.41 | 刷新 |
-| buttons[].dropdowns | any[] |  |  |  | 下拉按钮列表 |
-| buttons[].dropdowns[].name | string |  |  |  | 按钮名称（支持开启国际化） |
-| buttons[].dropdowns[].code | string |  |  |  | 指令编码 |
-| tools | any[] | 默认继承 setConfig.toolbar.tools |  | 4.0.7 | 右侧工具列表 |
-| tools[].content | string |  |  |  |  |
-| tools[].mode | string | 默认 button，继承 button-group.mode | text,button |  |  |
-| tools[].title | string |  |  |  |  |
-| tools[].type | string |  | submit,reset |  |  |
-| tools[].size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |
-| tools[].name | string |  |  |  | 按钮名称（支持开启国际化） |
-| tools[].icon | string |  |  |  |  |
-| tools[].iconRender |  |  |  | 4.7.4 |  |
-| tools[].iconRender.name | string |  |  |  |  |
-| tools[].iconRender.props |  |  |  |  |  |
-| tools[].iconRender.events |  |  |  |  |  |
-| tools[].prefixIcon | string |  |  | 4.6.42 |  |
-| tools[].prefixRender |  |  |  | 4.7.4 |  |
-| tools[].prefixRender.name | string |  |  |  |  |
-| tools[].prefixRender.props |  |  |  |  |  |
-| tools[].prefixRender.events |  |  |  |  |  |
-| tools[].prefixTooltip |  |  |  | 4.9.16 |  |
-| tools[].prefixTooltip.icon | string |  |  |  |  |
-| tools[].prefixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |
-| tools[].prefixTooltip.content | string |  |  |  |  |
-| tools[].prefixTooltip.theme | string | dark | light,dark |  |  |
-| tools[].prefixTooltip.enterable | boolean | false |  |  |  |
-| tools[].prefixTooltip.useHTML | boolean | false |  |  |  |
-| tools[].suffixIcon | string |  |  | 4.6.42 |  |
-| tools[].suffixRender |  |  |  | 4.7.4 |  |
-| tools[].suffixRender.name | string |  |  |  |  |
-| tools[].suffixRender.props |  |  |  |  |  |
-| tools[].suffixRender.events |  |  |  |  |  |
-| tools[].suffixTooltip |  |  |  | 4.9.16 |  |
-| tools[].suffixTooltip.icon | string |  |  |  |  |
-| tools[].suffixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |
-| tools[].suffixTooltip.content | string |  |  |  |  |
-| tools[].suffixTooltip.theme | string | dark | light,dark |  |  |
-| tools[].suffixTooltip.enterable | boolean | false |  |  |  |
-| tools[].suffixTooltip.useHTML | boolean | false |  |  |  |
-| tools[].round | boolean | 默认 false，继承 button-group.round |  |  | 圆角边框 |
-| tools[].circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |
-| tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |
-| tools[].disabled | boolean | false |  |  |  |
-| tools[].permissionCode | string |  |  | 4.0.40 |  |
-| tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |
-| tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |
-| tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className |
-| tools[].loading | boolean | false |  |  |  |
-| tools[].placement | string | bottom | top, bottom |  |  |
-| tools[].destroyOnClose | boolean | false |  |  | 在下拉容器关闭时销毁内容 |
-| tools[].trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |
-| tools[].zIndex | number |  |  | 4.9.21 |  |
-| tools[].popupConfig |  |  |  | 4.12.0 |  |
-| tools[].popupConfig.placement | string | bottom | top, bottom |  |  |
-| tools[].popupConfig.zIndex | number, string |  |  |  |  |
-| tools[].popupConfig.transfer | boolean |  |  |  |  |
-| tools[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |
-| tools[].popupConfig.className | string \| (({}) => string) |  |  |  |  |
-| tools[].showDropdownIcon | boolean | true |  | 4.11.31 |  |
-| tools[].dropdownOpenIcon | string |  |  | 4.18.3 |  |
-| tools[].dropdownCloseIcon | string |  |  | 4.18.3 |  |
-| tools[].transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  |  |
-| tools[].code | string |  |  |  | 指令编码 |
-| tools[].code.print | string |  |  | 4.13.41 | 打印 |
-| tools[].code.custom | string |  |  | 4.13.41 | 个性化列 |
-| tools[].code.export | string |  |  | 4.13.41 | 导出 |
-| tools[].code.open_export | string |  |  | 4.13.41 | 高级导出 |
-| tools[].code.import | string |  |  | 4.13.41 | 导入 |
-| tools[].code.open_import | string |  |  | 4.13.41 | 高级导入 |
-| tools[].code.refresh | string |  |  | 4.13.41 | 刷新 |
-| tools[].dropdowns | any[] |  |  |  | 下拉按钮列表 |
-| tools[].dropdowns[].name | string |  |  |  | 按钮名称（支持开启国际化） |
-| tools[].dropdowns[].code | string |  |  |  | 指令编码 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| loading | boolean | false |  |  | 是否加载中 |  |
+| class-name | string \| (({}) => string) |  |  | 4.0.7 | 给工具栏 className |  |
+| import | boolean | false |  |  | 导入按钮配置（需要设置 "import-config"） |  |
+| import-options | object | 默认继承 setConfig.toolbar.importOptions |  | 4.13.41 | 导入参数配置项 |  |
+| import-options.icon | string |  |  |  | 自定义图标 |  |
+| export | boolean | false |  |  | 导出按钮配置（需要设置 "export-config"） |  |
+| export-options | object | 默认继承 setConfig.toolbar.exportOptions |  | 4.13.41 | 导出参数配置项 |  |
+| export-options.icon | string |  |  |  | 自定义图标 |  |
+| print | boolean | false |  |  | 打印按钮配置 |  |
+| print-options | object | 默认继承 setConfig.toolbar.printOptions |  | 4.13.41 | 打印参数配置项 |  |
+| print-options.icon | string |  |  |  | 自定义图标 |  |
+| refresh | boolean | false |  |  | 刷新按钮配置 |  |
+| refresh-options | object | 默认继承 setConfig.toolbar.refreshOptions |  | 4.13.41 | 刷新参数配置项 |  |
+| refresh-options.queryMethod | () => Promise<any> |  |  | 4.3.1 | 查询的方法 |  |
+| refresh-options.query | () => Promise<any> |  |  |  | 查询的方法 | ❌ 已废弃 |
+| refresh-options.code | string | reload | query,reload | 4.3.1 | 刷新方式，query仅查询，reload重置并查询 |  |
+| refresh-options.icon | string |  |  |  | 自定义图标 |  |
+| refresh-options.iconLoading | string |  |  |  | 自定义加载中图标 |  |
+| custom | boolean | false |  |  | 个性化列配置 |  |
+| custom-options | object | 默认继承 setConfig.toolbar.customOptions |  | 4.13.41 | 个性化列参数配置项 |  |
+| custom-options.trigger | string | click | manual,click,hover |  | 触发方式 |  |
+| custom-options.immediate | boolean | false |  |  | 是否实时同步操作 |  |
+| custom-options.isFooter | boolean | true |  |  | 已废弃，请使用 showFooter | ❌ 已废弃 |
+| custom-options.showFooter | boolean | true |  |  | 是否显示底部操作按钮 |  |
+| custom-options.icon | string |  |  |  | 自定义图标 |  |
+| custom-options.allowFixed | boolean | true |  | 4.5.0 | 是否允许自定义冻结列 |  |
+| custom-options.confirmButtonText | string | 确定 |  | 4.5.0 | 确定按钮的文本内容 |  |
+| custom-options.resetButtonText | string | 重置 |  | 4.5.0 | 重置按钮的文本内容 |  |
+| buttons | any[] | 默认继承 setConfig.toolbar.buttons |  |  | 左侧按钮列表 |  |
+| buttons[].content | string |  |  |  |  |  |
+| buttons[].mode | string | 默认 button，继承 button-group.mode | text,button |  |  |  |
+| buttons[].title | string |  |  |  |  |  |
+| buttons[].type | string |  | submit,reset |  |  |  |
+| buttons[].size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |  |
+| buttons[].name | string \| number |  |  |  | 按钮名称（支持开启国际化） |  |
+| buttons[].icon | string |  |  |  |  |  |
+| buttons[].iconRender |  |  |  | 4.7.4 |  |  |
+| buttons[].iconRender.name | string |  |  |  |  |  |
+| buttons[].iconRender.props |  |  |  |  |  |  |
+| buttons[].iconRender.events |  |  |  |  |  |  |
+| buttons[].prefixIcon | string |  |  | 4.6.42 |  |  |
+| buttons[].prefixRender |  |  |  | 4.7.4 |  |  |
+| buttons[].prefixRender.name | string |  |  |  |  |  |
+| buttons[].prefixRender.props |  |  |  |  |  |  |
+| buttons[].prefixRender.events |  |  |  |  |  |  |
+| buttons[].prefixTooltip |  |  |  | 4.9.16 |  |  |
+| buttons[].prefixTooltip.icon | string |  |  |  |  |  |
+| buttons[].prefixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |  |
+| buttons[].prefixTooltip.content | string |  |  |  |  |  |
+| buttons[].prefixTooltip.theme | string | dark | light,dark |  |  |  |
+| buttons[].prefixTooltip.enterable | boolean | false |  |  |  |  |
+| buttons[].prefixTooltip.useHTML | boolean | false |  |  |  |  |
+| buttons[].suffixIcon | string |  |  | 4.6.42 |  |  |
+| buttons[].suffixRender |  |  |  | 4.7.4 |  |  |
+| buttons[].suffixRender.name | string |  |  |  |  |  |
+| buttons[].suffixRender.props |  |  |  |  |  |  |
+| buttons[].suffixRender.events |  |  |  |  |  |  |
+| buttons[].suffixTooltip |  |  |  | 4.9.16 |  |  |
+| buttons[].suffixTooltip.icon | string |  |  |  |  |  |
+| buttons[].suffixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |  |
+| buttons[].suffixTooltip.content | string |  |  |  |  |  |
+| buttons[].suffixTooltip.theme | string | dark | light,dark |  |  |  |
+| buttons[].suffixTooltip.enterable | boolean | false |  |  |  |  |
+| buttons[].suffixTooltip.useHTML | boolean | false |  |  |  |  |
+| buttons[].round | boolean | 默认 false，继承 button-group.round |  |  | 圆角边框 |  |
+| buttons[].circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |  |
+| buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
+| buttons[].disabled | boolean | false |  |  |  |  |
+| buttons[].permissionCode | string |  |  | 4.0.40 |  |  |
+| buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
+| buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
+| buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
+| buttons[].loading | boolean | false |  |  |  |  |
+| buttons[].placement | string | bottom | top, bottom |  |  | ⚠️不建议使用 |
+| buttons[].destroyOnClose | boolean | false |  |  | 在下拉容器关闭时销毁内容 |  |
+| buttons[].trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |  |
+| buttons[].zIndex | number |  |  | 4.9.21 |  | ⚠️不建议使用 |
+| buttons[].popupConfig |  |  |  | 4.12.0 |  |  |
+| buttons[].popupConfig.placement | string | bottom | top, bottom |  |  |  |
+| buttons[].popupConfig.zIndex | number, string |  |  |  |  |  |
+| buttons[].popupConfig.transfer | boolean |  |  |  |  |  |
+| buttons[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |  |
+| buttons[].popupConfig.className | string \| (({}) => string) |  |  |  |  |  |
+| buttons[].showDropdownIcon | boolean | true |  | 4.11.31 |  |  |
+| buttons[].dropdownOpenIcon | string |  |  | 4.18.3 |  |  |
+| buttons[].dropdownCloseIcon | string |  |  | 4.18.3 |  |  |
+| buttons[].transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  |  | ⚠️不建议使用 |
+| buttons[].code | string |  |  |  | 指令编码 |  |
+| buttons[].code.print | string |  |  | 4.13.41 | 打印 |  |
+| buttons[].code.custom | string |  |  | 4.13.41 | 个性化列 |  |
+| buttons[].code.export | string |  |  | 4.13.41 | 导出 |  |
+| buttons[].code.open_export | string |  |  | 4.13.41 | 高级导出 |  |
+| buttons[].code.import | string |  |  | 4.13.41 | 导入 |  |
+| buttons[].code.open_import | string |  |  | 4.13.41 | 高级导入 |  |
+| buttons[].code.refresh | string |  |  | 4.13.41 | 刷新 |  |
+| buttons[].dropdowns | any[] |  |  |  | 下拉按钮列表 |  |
+| buttons[].dropdowns[].name | string |  |  |  | 按钮名称（支持开启国际化） |  |
+| buttons[].dropdowns[].code | string |  |  |  | 指令编码 |  |
+| tools | any[] | 默认继承 setConfig.toolbar.tools |  | 4.0.7 | 右侧工具列表 |  |
+| tools[].content | string |  |  |  |  |  |
+| tools[].mode | string | 默认 button，继承 button-group.mode | text,button |  |  |  |
+| tools[].title | string |  |  |  |  |  |
+| tools[].type | string |  | submit,reset |  |  |  |
+| tools[].size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |  |
+| tools[].name | string \| number |  |  |  | 按钮名称（支持开启国际化） |  |
+| tools[].icon | string |  |  |  |  |  |
+| tools[].iconRender |  |  |  | 4.7.4 |  |  |
+| tools[].iconRender.name | string |  |  |  |  |  |
+| tools[].iconRender.props |  |  |  |  |  |  |
+| tools[].iconRender.events |  |  |  |  |  |  |
+| tools[].prefixIcon | string |  |  | 4.6.42 |  |  |
+| tools[].prefixRender |  |  |  | 4.7.4 |  |  |
+| tools[].prefixRender.name | string |  |  |  |  |  |
+| tools[].prefixRender.props |  |  |  |  |  |  |
+| tools[].prefixRender.events |  |  |  |  |  |  |
+| tools[].prefixTooltip |  |  |  | 4.9.16 |  |  |
+| tools[].prefixTooltip.icon | string |  |  |  |  |  |
+| tools[].prefixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |  |
+| tools[].prefixTooltip.content | string |  |  |  |  |  |
+| tools[].prefixTooltip.theme | string | dark | light,dark |  |  |  |
+| tools[].prefixTooltip.enterable | boolean | false |  |  |  |  |
+| tools[].prefixTooltip.useHTML | boolean | false |  |  |  |  |
+| tools[].suffixIcon | string |  |  | 4.6.42 |  |  |
+| tools[].suffixRender |  |  |  | 4.7.4 |  |  |
+| tools[].suffixRender.name | string |  |  |  |  |  |
+| tools[].suffixRender.props |  |  |  |  |  |  |
+| tools[].suffixRender.events |  |  |  |  |  |  |
+| tools[].suffixTooltip |  |  |  | 4.9.16 |  |  |
+| tools[].suffixTooltip.icon | string |  |  |  |  |  |
+| tools[].suffixTooltip.iconStatus | string |  | primary, success, info, warning, error |  |  |  |
+| tools[].suffixTooltip.content | string |  |  |  |  |  |
+| tools[].suffixTooltip.theme | string | dark | light,dark |  |  |  |
+| tools[].suffixTooltip.enterable | boolean | false |  |  |  |  |
+| tools[].suffixTooltip.useHTML | boolean | false |  |  |  |  |
+| tools[].round | boolean | 默认 false，继承 button-group.round |  |  | 圆角边框 |  |
+| tools[].circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |  |
+| tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
+| tools[].disabled | boolean | false |  |  |  |  |
+| tools[].permissionCode | string |  |  | 4.0.40 |  |  |
+| tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
+| tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
+| tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
+| tools[].loading | boolean | false |  |  |  |  |
+| tools[].placement | string | bottom | top, bottom |  |  | ⚠️不建议使用 |
+| tools[].destroyOnClose | boolean | false |  |  | 在下拉容器关闭时销毁内容 |  |
+| tools[].trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |  |
+| tools[].zIndex | number |  |  | 4.9.21 |  | ⚠️不建议使用 |
+| tools[].popupConfig |  |  |  | 4.12.0 |  |  |
+| tools[].popupConfig.placement | string | bottom | top, bottom |  |  |  |
+| tools[].popupConfig.zIndex | number, string |  |  |  |  |  |
+| tools[].popupConfig.transfer | boolean |  |  |  |  |  |
+| tools[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |  |
+| tools[].popupConfig.className | string \| (({}) => string) |  |  |  |  |  |
+| tools[].showDropdownIcon | boolean | true |  | 4.11.31 |  |  |
+| tools[].dropdownOpenIcon | string |  |  | 4.18.3 |  |  |
+| tools[].dropdownCloseIcon | string |  |  | 4.18.3 |  |  |
+| tools[].transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  |  | ⚠️不建议使用 |
+| tools[].code | string |  |  |  | 指令编码 |  |
+| tools[].code.print | string |  |  | 4.13.41 | 打印 |  |
+| tools[].code.custom | string |  |  | 4.13.41 | 个性化列 |  |
+| tools[].code.export | string |  |  | 4.13.41 | 导出 |  |
+| tools[].code.open_export | string |  |  | 4.13.41 | 高级导出 |  |
+| tools[].code.import | string |  |  | 4.13.41 | 导入 |  |
+| tools[].code.open_import | string |  |  | 4.13.41 | 高级导入 |  |
+| tools[].code.refresh | string |  |  | 4.13.41 | 刷新 |  |
+| tools[].dropdowns | any[] |  |  |  | 下拉按钮列表 |  |
+| tools[].dropdowns[].name | string |  |  |  | 按钮名称（支持开启国际化） |  |
+| tools[].dropdowns[].code | string |  |  |  | 指令编码 |  |
 
 ### vxe-toolbar Slots
 

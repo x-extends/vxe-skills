@@ -22,24 +22,22 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写开关代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       val: false
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-`model-value` 绑定开关值，点击开关即可切换状态：
+**基础**：通过 `value` 绑定开关值，点击开关即可切换状态
 
 ```vue
 <template>
@@ -49,23 +47,19 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: true,
       val2: false
     }
   }
-})
+}
 </script>
 ```
 
-### 2. 只读状态
-
-`readonly` 设置只读，只显示文字内容且不能切换：
+**只读状态**：通过 `readonly` 设置只读，只显示文字内容且不能切换
 
 ```vue
 <template>
@@ -74,148 +68,52 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: true
     }
   }
-})
+}
 </script>
 ```
 
-### 3. 禁用状态
-
-`disabled` 设置禁用，禁用后不能点击切换：
+**开关事件**：点击开关会触发 `change` 事件，示例中切换后弹出提示信息
 
 ```vue
 <template>
   <div>
-    <vxe-switch v-model="val1" disabled></vxe-switch>
-    <vxe-switch v-model="val2" size="medium" disabled></vxe-switch>
-    <vxe-switch v-model="val3" size="small" disabled></vxe-switch>
-    <vxe-switch v-model="val4" size="mini" disabled></vxe-switch>
+    <vxe-switch v-model="val1" @change="changeEvent"></vxe-switch>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  data() {
     return {
-      val1: true,
-      val2: false,
-      val3: true,
-      val4: false
+      val1: true
+    }
+  },
+  methods: {
+    changeEvent(params) {
+      VxeUI.modal.message({ content: `开关状态：${params.value}`, status: 'info' })
     }
   }
-})
+}
 </script>
 ```
 
-### 4. 自定义文字
+### 2. 尺寸大小
 
-`open-label`、`close-label` 自定义打开、关闭状态显示的文字：
+**尺寸大小**：通过 `size` 设置尺寸大小
 
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="val1" open-label="开" close-label="关"></vxe-switch>
-    <vxe-switch v-model="val2" size="medium" open-label="是" close-label="否"></vxe-switch>
-    <vxe-switch v-model="val3" size="small" open-label="启用" close-label="禁用"></vxe-switch>
-    <vxe-switch v-model="val4" size="mini" open-label="打开" close-label="关闭"></vxe-switch>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: false,
-      val2: false,
-      val3: true,
-      val4: false
-    }
-  }
-})
-</script>
-```
-
-### 5. 自定义图标
-
-`open-icon`、`close-icon` 自定义打开、关闭状态的图标；`open-active-icon`、`close-active-icon` 自定义打开、关闭状态下滑块上显示的图标：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="val1" open-icon="vxe-icon-check" close-icon="vxe-icon-close"></vxe-switch>
-    <vxe-switch v-model="val2" size="medium" open-icon="vxe-icon-fixed-fill" close-icon="vxe-icon-fixed"></vxe-switch>
-    <vxe-switch v-model="val3" size="small" open-icon="vxe-icon-swap-left" close-icon="vxe-icon-swap-right"></vxe-switch>
-    <vxe-switch v-model="val4" size="mini" open-icon="vxe-icon-star-fill" close-icon="vxe-icon-star"></vxe-switch>
-    <vxe-switch v-model="val5" open-active-icon="vxe-icon-check" close-active-icon="vxe-icon-close"></vxe-switch>
-    <vxe-switch v-model="val6" open-active-icon="vxe-icon-star-fill" close-active-icon="vxe-icon-star"></vxe-switch>
-    <vxe-switch v-model="val7" open-active-icon="vxe-icon-fixed-fill" close-active-icon="vxe-icon-fixed"></vxe-switch>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: false,
-      val2: false,
-      val3: true,
-      val4: false,
-      val5: false,
-      val6: true,
-      val7: false
-    }
-  }
-})
-</script>
-```
-
-### 6. 自定义值
-
-`open-value`、`close-value` 自定义打开、关闭状态对应的值：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="val1" open-value="Y"></vxe-switch>
-    <vxe-switch v-model="val2" size="medium" close-value="N"></vxe-switch>
-    <vxe-switch v-model="val3" size="small" open-value="1" close-value="0"></vxe-switch>
-    <vxe-switch v-model="val4" size="mini" open-value="是" close-value="否"></vxe-switch>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: 'Y',
-      val2: 'N',
-      val3: '0',
-      val4: '否'
-    }
-  }
-})
-</script>
-```
-
-### 7. 尺寸大小
-
-`size` 值域 `xlarge/large/default/medium/small/mini`，未设置时使用默认尺寸：
+            | Tab | 切换到上一个 |
+            | Shift Tab | 切换到下一个 |
+            | Spacebar | 按下点击 |
+            | Enter | 点击 |
+          
 
 ```vue
 <template>
@@ -229,11 +127,9 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: false,
       val2: false,
@@ -243,38 +139,155 @@ export default Vue.extend({
       val6: false
     }
   }
-})
+}
 </script>
 ```
 
-### 8. 开关事件
+### 3. 禁用状态
 
-点击开关触发 `change` 事件，回调参数含 `value`：
+**禁用状态**：通过 `disabled` 设置禁用，禁用后不能点击切换
 
 ```vue
 <template>
   <div>
-    <vxe-switch v-model="val1" @change="changeEvent"></vxe-switch>
+    <vxe-switch v-model="val1" disabled></vxe-switch>
+    <vxe-switch v-model="val2" size="medium" disabled></vxe-switch>
+    <vxe-switch v-model="val3" size="small" disabled></vxe-switch>
+    <vxe-switch v-model="val4" size="mini" disabled></vxe-switch>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeUI } from 'vxe-pc-ui'
-import type { VxeSwitchDefines } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      val1: true
-    }
-  },
-  methods: {
-    changeEvent (params: VxeSwitchDefines.ChangeEventParams & { value: string | number | boolean }) {
-      VxeUI.modal.message({ content: `开关状态：${params.value}`, status: 'info' })
+      val1: true,
+      val2: false,
+      val3: true,
+      val4: false
     }
   }
-})
+}
+</script>
+```
+
+### 4. 自定义显示值
+
+**自定义名称**：通过 `open-label` 和 `close-label` 自定义打开和关闭状态显示的文字
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" open-label="开" close-label="关"></vxe-switch>
+    <vxe-switch v-model="val2" size="medium" open-label="是" close-label="否"></vxe-switch>
+    <vxe-switch v-model="val3" size="small" open-label="启用" close-label="禁用"></vxe-switch>
+    <vxe-switch v-model="val4" size="mini" open-label="打开" close-label="关闭"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: false,
+      val3: true,
+      val4: false
+    }
+  }
+}
+</script>
+```
+
+### 5. 自定义实际值
+
+**自定义值**：通过 `open-value` 和 `close-value` 自定义打开和关闭状态对应的值
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" open-value="Y"></vxe-switch>
+    <vxe-switch v-model="val2" size="medium" close-value="N"></vxe-switch>
+    <vxe-switch v-model="val3" size="small" open-value="1" close-value="0"></vxe-switch>
+    <vxe-switch v-model="val4" size="mini" open-value="是" close-value="否"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 'Y',
+      val2: 'N',
+      val3: '0',
+      val4: '否'
+    }
+  }
+}
+</script>
+```
+
+### 6. 自定义图标
+
+**自定义图标**：通过 `open-icon` 和 `close-icon` 自定义打开和关闭状态的图标
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" open-icon="vxe-icon-check" close-icon="vxe-icon-close"></vxe-switch>
+    <vxe-switch v-model="val2" size="medium" open-icon="vxe-icon-fixed-fill" close-icon="vxe-icon-fixed"></vxe-switch>
+    <vxe-switch v-model="val3" size="small" open-icon="vxe-icon-swap-left" close-icon="vxe-icon-swap-right" class="my-switch1"></vxe-switch>
+    <vxe-switch v-model="val4" size="mini" open-icon="vxe-icon-star-fill" close-icon="vxe-icon-star" class="my-switch2"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: false,
+      val3: true,
+      val4: false
+    }
+  }
+}
+</script>
+
+<style lang="scss">
+.my-switch1.vxe-switch .vxe-switch--button {
+  background-color: #13ce66;
+}
+.my-switch2.vxe-switch.is--on .vxe-switch--button {
+  background-color: #13ce66;
+}
+.my-switch2.vxe-switch.is--off .vxe-switch--button {
+  background-color: #ff4949;
+}
+</style>
+```
+
+**滑块图标**：通过 `open-active-icon` 和 `close-active-icon` 自定义打开和关闭状态下滑块上显示的图标
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" open-active-icon="vxe-icon-check" close-active-icon="vxe-icon-close"></vxe-switch>
+    <vxe-switch v-model="val2" open-active-icon="vxe-icon-star-fill" close-active-icon="vxe-icon-star"></vxe-switch>
+    <vxe-switch v-model="val3" open-active-icon="vxe-icon-fixed-fill" close-active-icon="vxe-icon-fixed"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: false,
+      val2: true,
+      val3: false
+    }
+  }
+}
 </script>
 ```
 
@@ -282,20 +295,20 @@ export default Vue.extend({
 
 ### vxe-switch Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| readonly | boolean | false |  |  | 是否只读 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| open-label | string |  |  |  | 打开时显示的文字 |
-| close-label | string |  |  |  | 关闭时显示的文字 |
-| open-value | string \| number \| boolean | true |  |  | 打开时的值 |
-| close-value | string \| number \| boolean | false |  |  | 关闭时的值 |
-| open-icon | string |  |  |  | 打开时的图标 |
-| close-icon | string |  |  |  | 关闭时的图标 |
-| open-active-icon | string |  |  |  | 自定义打开时动作图标 |
-| close-active-icon | string |  |  |  | 自定义关闭时动作图标 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| readonly | boolean | false |  |  | 是否只读 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| open-label | string |  |  |  | 打开时显示的文字 |  |
+| close-label | string |  |  |  | 关闭时显示的文字 |  |
+| open-value | string \| number \| boolean | true |  |  | 打开时的值 |  |
+| close-value | string \| number \| boolean | false |  |  | 关闭时的值 |  |
+| open-icon | string |  |  |  | 打开时的图标 |  |
+| close-icon | string |  |  |  | 关闭时的图标 |  |
+| open-active-icon | string |  |  |  | 自定义打开时动作图标 |  |
+| close-active-icon | string |  |  |  | 自定义关闭时动作图标 |  |
 
 ### vxe-switch Events
 

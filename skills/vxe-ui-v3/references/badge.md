@@ -24,9 +24,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 
 ## 关键用法模式
 
-### 1. 基础内容与数量
+### 1. 基础
 
-`content` 设置徽标内容，`count` 设置数量，数量显示在内容右上角：
+**基础**：通过 `content` 设置徽章内容，通过 `count` 设置数量，数量显示在内容右上角
 
 ```vue
 <template>
@@ -36,9 +36,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 </template>
 ```
 
-### 2. 最大值
-
-`max` 限制最大数量，未设置时默认按 99 处理，数量超过最大值时显示 `{max}+`：
+**最大值**：通过 content 设置内容，通过 count 设置数量，数量超过 `max` 指定的最大值时显示最大值加号，未设置时默认按 99 处理；示例中第一个徽章显示 99+，第二个徽章设置 max 为 10，显示 10+
 
 ```vue
 <template>
@@ -49,21 +47,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 </template>
 ```
 
-### 3. 小圆点
+### 2. 尺寸大小
 
-`dot` 显示小圆点样式，适用于只需提示、无需显示具体数量的场景：
-
-```vue
-<template>
-  <div>
-    <vxe-badge content="项目数" dot></vxe-badge>
-  </div>
-</template>
-```
-
-### 4. 尺寸
-
-`size` 值域 `xlarge/large/default/medium/small/mini`，未设置时使用默认尺寸：
+**尺寸大小**：通过 content 和 count 设置徽章内容与数量，通过 `size` 设置尺寸大小，示例中演示了 xlarge、large、medium、small、mini 五种尺寸，未设置时使用默认尺寸
 
 ```vue
 <template>
@@ -78,9 +64,36 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 </template>
 ```
 
-### 5. 自定义内容插槽
+**按钮**：通过默认插槽在徽章内嵌套按钮，配合 `size` 和 count 演示不同尺寸下的效果
 
-默认插槽自定义徽标内容，适合嵌入图标、按钮等，数量仍显示在内容右上角：
+```vue
+<template>
+  <div>
+    <vxe-badge count="8" size="xlarge">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+    <vxe-badge count="8" size="large">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+    <vxe-badge count="8">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+    <vxe-badge count="8" size="medium">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+    <vxe-badge count="8" size="small">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+    <vxe-badge count="8" size="mini">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+  </div>
+</template>
+```
+
+### 3. 图标
+
+**图标**：通过默认插槽自定义徽章内容，示例中嵌入图标，徽标数量通过 `count` 设置
 
 ```vue
 <template>
@@ -88,16 +101,25 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
     <vxe-badge count="8">
       <vxe-icon name="user"></vxe-icon>
     </vxe-badge>
-    <vxe-badge count="8" size="large">
-      <vxe-button>操作</vxe-button>
-    </vxe-badge>
   </div>
 </template>
 ```
 
-### 6. 自定义文字
+### 4. 小圆点
 
-`text` 自定义徽标显示的文字，设置后将替代 `count` 显示的数字：
+**小圆点**：通过 `dot` 显示小圆点样式，通过 content 设置徽章内容，适用于只需提示、无需显示具体数量的场景
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" dot></vxe-badge>
+  </div>
+</template>
+```
+
+### 5. 自定义文字
+
+**自定义文字**：通过 content 设置徽章内容，通过 `text` 自定义徽标显示的文字，设置后将替代 count 显示的数字；示例中第一个徽章同时设置 count 和 text，徽标显示 text 的内容，第二个徽章未设置 count，直接显示 text
 
 ```vue
 <template>
@@ -112,13 +134,13 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 
 ### vxe-badge Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| content | string \| number |  |  |  | 内容 |
-| count | number |  |  |  | 显示微标数量 |
-| dot | boolean | false |  |  | 显示小圆点 |
-| max | number | 99 |  | 3.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| content | string \| number |  |  |  | 内容 |  |
+| count | number |  |  |  | 显示微标数量 |  |
+| dot | boolean | false |  |  | 显示小圆点 |  |
+| max | number | 99 |  | 3.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 
 ## 已知差异
 

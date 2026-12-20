@@ -30,9 +30,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `vxe-carousel-item` 子项声明图片，`name` 唯一标识、`url` 图片链接：
+**轮播图**：演示 `carousel` 的轮播图
 
 ```vue
 <template>
@@ -48,7 +48,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 
 ### 2. 高度
 
-通过 `height` 设置轮播图高度（默认 200）：
+**高度**：通过 `height` 设置高度
 
 ```vue
 <template>
@@ -62,25 +62,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 </template>
 ```
 
-### 3. 自动切换
+### 3. 纵向排版
 
-通过 `auto-play` 启用自动切换，并通过 `:interval` 指定切换时间间隔（毫秒）：
-
-```vue
-<template>
-  <div>
-    <vxe-carousel height="400" auto-play :interval="5000">
-      <vxe-carousel-item name="1" url="https://vxeui.com/resource/img/fj577.jpg"></vxe-carousel-item>
-      <vxe-carousel-item name="2" url="https://vxeui.com/resource/img/fj581.jpeg"></vxe-carousel-item>
-      <vxe-carousel-item name="3" url="https://vxeui.com/resource/img/fj573.jpeg"></vxe-carousel-item>
-    </vxe-carousel>
-  </div>
-</template>
-```
-
-### 4. 纵向排版
-
-通过 `vertical` 启用纵向滚动：
+**纵向排版**：演示 `carousel` 的纵向排版
 
 ```vue
 <template>
@@ -94,9 +78,207 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 </template>
 ```
 
-### 5. 指示器
+### 4. 配置式
 
-通过 `show-indicators` 显示指示器，配合默认插槽自定义图片内容：
+**自动切换**：可以通过 `options` 配置数据列表
+
+```vue
+<template>
+  <div>
+    <vxe-carousel :options="imgList" height="400" auto-play></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+**纵向排版**：通过 `options` 设置选项配置
+
+```vue
+<template>
+  <div>
+    <vxe-carousel :options="imgList" height="400" auto-play vertical></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+### 5. 绑定值
+
+**绑定值**：通过 v-model 绑定当前值，绑定值
+
+```vue
+<template>
+  <div>
+    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const activeName = ref('2')
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+**纵向排版**：演示 `carousel` 的纵向排版
+
+```vue
+<template>
+  <div>
+    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play vertical></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const activeName = ref('2')
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+### 6. 预览图片
+
+**预览图片**：可以通过 `show-preview` 启用点击图片预览功能
+
+```vue
+<template>
+  <div>
+    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play show-preview></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const activeName = ref('2')
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+**纵向排版**：通过 `show-preview` 开启纵向排版
+
+```vue
+<template>
+  <div>
+    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play vertical show-preview></vxe-carousel>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCarouselPropTypes } from 'vxe-pc-ui'
+
+const activeName = ref('2')
+
+const imgList = ref<VxeCarouselPropTypes.Options>([
+  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+])
+</script>
+```
+
+### 7. 自定义插槽模板
+
+**自定义模板**：通过自定义插槽实现模板，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-carousel height="400">
+      <vxe-carousel-item name="1">
+        <img class="carousel-img" src="https://vxeui.com/resource/img/fj577.jpg">
+      </vxe-carousel-item>
+      <vxe-carousel-item name="2">
+        <img class="carousel-img" src="https://vxeui.com/resource/img/fj581.jpeg">
+      </vxe-carousel-item>
+      <vxe-carousel-item name="3">
+        <img class="carousel-img" src="https://vxeui.com/resource/img/fj573.jpeg">
+      </vxe-carousel-item>
+    </vxe-carousel>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.carousel-img {
+  width: 100%;
+}
+</style>
+```
+
+### 8. 自动切换
+
+**自动切换**：可以通过 `interval` 指定自动切换的时间
+
+```vue
+<template>
+  <div>
+    <vxe-carousel height="400" auto-play :interval="5000">
+      <vxe-carousel-item name="1" url="https://vxeui.com/resource/img/fj577.jpg"></vxe-carousel-item>
+      <vxe-carousel-item name="2" url="https://vxeui.com/resource/img/fj581.jpeg"></vxe-carousel-item>
+      <vxe-carousel-item name="3" url="https://vxeui.com/resource/img/fj573.jpeg"></vxe-carousel-item>
+    </vxe-carousel>
+  </div>
+</template>
+```
+
+**纵向排版**：通过 `auto-play` 设置自动播放
+
+```vue
+<template>
+  <div>
+    <vxe-carousel height="400" auto-play vertical :interval="8000">
+      <vxe-carousel-item name="1" url="https://vxeui.com/resource/img/fj577.jpg"></vxe-carousel-item>
+      <vxe-carousel-item name="2" url="https://vxeui.com/resource/img/fj581.jpeg"></vxe-carousel-item>
+      <vxe-carousel-item name="3" url="https://vxeui.com/resource/img/fj573.jpeg"></vxe-carousel-item>
+    </vxe-carousel>
+  </div>
+</template>
+```
+
+### 9. 指示器
+
+**指示器**：可以通过 `show-indicators` 来显示指示器
 
 ```vue
 <template>
@@ -122,14 +304,12 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 </style>
 ```
 
-### 6. 自定义模板
-
-通过 `vxe-carousel-item` 的默认插槽自定义内容：
+**纵向排版**：演示 `carousel` 的纵向排版
 
 ```vue
 <template>
   <div>
-    <vxe-carousel height="400">
+    <vxe-carousel height="400" auto-play show-indicators vertical>
       <vxe-carousel-item name="1">
         <img class="carousel-img" src="https://vxeui.com/resource/img/fj577.jpg">
       </vxe-carousel-item>
@@ -145,104 +325,31 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 
 <style lang="scss" scoped>
 .carousel-img {
-  width: 100%;
+  height: 100%;
 }
 </style>
-```
-
-### 7. 图片预览
-
-通过 `show-preview` 启用点击图片预览功能（4.21.9 及以上）：
-
-```vue
-<template>
-  <div>
-    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play show-preview></vxe-carousel>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCarouselPropTypes } from 'vxe-pc-ui'
-
-const activeName = ref('2')
-
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
-</script>
-```
-
-### 8. 配置式
-
-通过 `options` 配置图片列表：
-
-```vue
-<template>
-  <div>
-    <vxe-carousel :options="imgList" height="400" auto-play></vxe-carousel>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCarouselPropTypes } from 'vxe-pc-ui'
-
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
-</script>
-```
-
-### 9. 双向绑定
-
-通过 `v-model` 绑定当前显示项的 name，切换时同步更新绑定值：
-
-```vue
-<template>
-  <div>
-    <vxe-carousel v-model="activeName" :options="imgList" height="400" auto-play></vxe-carousel>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCarouselPropTypes } from 'vxe-pc-ui'
-
-const activeName = ref('2')
-
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
-</script>
 ```
 
 ## API
 
 ### vxe-carousel Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string \| number |  |  |  | v-model 绑定值 |
-| options | any[] |  |  |  | 图片列表配置 |
-| options[].name | string \| number |  |  |  | 用来标识这一项 |
-| options[].url | string |  |  |  | 图片链接 |
-| options[].className | string |  |  |  | 给图片附加 className |
-| height | string \| number | 200 |  |  | 高度 |
-| width | string \| number |  |  |  | 宽度 |
-| show-indicators | boolean | false |  |  | 是否显示指示器 |
-| auto-play | boolean | false |  |  | 是否自动切换 |
-| vertical | boolean | false |  |  | 纵向滚动 |
-| loop | boolean | true |  |  | 是否循环切换 |
-| show-preview | boolean | true |  | 4.21.9 | 是否图片预览 |
-| show-print-button | boolean | true |  | 4.21.9 | 是否打印按钮 |
-| show-download-button | boolean | true |  | 4.21.9 | 是否下载按钮 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string \| number |  |  |  | v-model 绑定值 |  |
+| options | any[] |  |  |  | 图片列表配置 |  |
+| options[].name | string \| number |  |  |  | 用来标识这一项 |  |
+| options[].url | string |  |  |  | 图片链接 |  |
+| options[].className | string |  |  |  | 给图片附加 className |  |
+| height | string \| number | 200 |  |  | 高度 |  |
+| width | string \| number |  |  |  | 宽度 |  |
+| show-indicators | boolean | false |  |  | 是否显示指示器 |  |
+| auto-play | boolean | false |  |  | 是否自动切换 |  |
+| vertical | boolean | false |  |  | 纵向滚动 |  |
+| loop | boolean | true |  |  | 是否循环切换 |  |
+| show-preview | boolean | true |  | 4.21.9 | 是否图片预览 |  |
+| show-print-button | boolean | true |  | 4.21.9 | 是否打印按钮 |  |
+| show-download-button | boolean | true |  | 4.21.9 | 是否下载按钮 |  |
 
 ### vxe-carousel Events
 
@@ -259,11 +366,11 @@ const imgList = ref<VxeCarouselPropTypes.Options>([
 
 ### vxe-carousel-item Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| name | string \| number |  |  |  | 唯一 name |
-| url | string |  |  |  | 图片路径 |
-| class-name | string |  |  |  | 自定义 class |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| name | string \| number |  |  |  | 唯一 name |  |
+| url | string |  |  |  | 图片路径 |  |
+| class-name | string |  |  |  | 自定义 class |  |
 
 ### vxe-carousel-item Slots
 

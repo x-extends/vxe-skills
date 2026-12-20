@@ -39,129 +39,194 @@ const val1 = ref('')
 
 ## 关键用法模式
 
-### 1. 基础用法（清除按钮）
+### 1. 全局调用
 
-`v-model` 绑定色值字符串，`clearable` 有值时显示清除按钮：
+#### 格式转换
 
-```vue
-<template>
-  <div>
-    <vxe-color-picker v-model="val1" clearable></vxe-color-picker>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('')
-</script>
-```
-
-### 2. 颜色类型 hex 与 rgb
-
-`type` 设为 `hex` 或 `rgb`（默认 `rgb`），配合 `show-alpha` 控制透明度面板：
+**类型转换**：调用 VxeUI.color.toHexString(color) 方法 RGB 转换 HEX 值
 
 ```vue
 <template>
   <div>
-    <vxe-color-picker v-model="val1" type="rgb" :show-alpha="false" clearable></vxe-color-picker>
-    <div>{{ val1 }}</div>
-    <vxe-color-picker v-model="val2" type="rgb" show-alpha clearable></vxe-color-picker>
-    <div>{{ val2 }}</div>
+    <vxe-color-picker v-model="val1" type="rgb" show-alpha clearable></vxe-color-picker>
+    <div>
+      <span>{{ val1 }}</span>
+      <vxe-icon name="arrow-double-right"></vxe-icon>
+      <span>{{ txt1 }}</span>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('rgb(0, 0, 139, 0.8)')
+const val1 = ref('#5467D6')
+
+const txt1 = computed(() => {
+  return VxeUI.color.toHexString(val1.value)
+})
 </script>
 ```
 
-### 3. 颜色列表与默认色值
-
-`colors` 自定义颜色列表，`default-color` 设置默认色值（4.17.7+）：
+**RGB 字符串**：调用 VxeUI.color.toRgbString(color) 方法 HEX 转换 RGB 值
 
 ```vue
 <template>
   <div>
-    <vxe-color-picker v-model="val1" :colors="colorList" type="hex" clearable></vxe-color-picker>
-    <vxe-color-picker v-model="val2" default-color="#e8f3ff" clearable></vxe-color-picker>
+    <vxe-color-picker v-model="val1" type="hex" show-alpha clearable></vxe-color-picker>
+    <div>
+      <span>{{ val1 }}</span>
+      <vxe-icon name="arrow-double-right"></vxe-icon>
+      <span>{{ txt1 }}</span>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('')
-const colorList = ref([
-  '#DC143C', '#FF1493', '#FF00FF', '#9932CC', '#6A5ACD',
-  '#0000FF', '#00008B', '#778899', '#1E90FF', '#00BFFF',
-  '#5F9EA0', '#00FFFF', '#008080', '#7FFFAA', '#3CB371',
-  '#8FBC8F', '#008000', '#7CFC00', '#556B2F', '#FFFFE0',
-  '#FFFF00', '#808000', '#EEE8AA', '#FFD700', '#FFA500',
-  '#FF4500', '#FA8072', '#FF0000', '#800000', '#C0C0C0'
-])
+const val1 = ref('#5467D6')
+
+const txt1 = computed(() => {
+  return VxeUI.color.toRgbString(val1.value)
+})
 </script>
 ```
 
-### 4. 取色器
+#### 解析为指定格式
 
-`show-eye-dropper` 显示取色器（4.4.0+）：
+**解析格式**：调用 VxeUI.color.parseColor(color) 方法解析当前颜色格式
 
 ```vue
 <template>
   <div>
-    <vxe-color-picker v-model="val1" type="rgb" show-eye-dropper clearable></vxe-color-picker>
-    <vxe-color-picker v-model="val2" :colors="colorList" type="hex" show-eye-dropper clearable></vxe-color-picker>
+    <vxe-color-picker v-model="val1" show-alpha clearable></vxe-color-picker>
+    <div v-if="colorObj">
+      <span>类型：{{ colorObj.type }}</span>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('#FF00FF')
-const colorList = ref([
-  '#DC143C', '#FF1493', '#FF00FF', '#9932CC', '#6A5ACD',
-  '#0000FF', '#00008B', '#778899', '#1E90FF', '#00BFFF',
-  '#5F9EA0', '#00FFFF', '#008080', '#7FFFAA', '#3CB371',
-  '#8FBC8F', '#008000', '#7CFC00', '#556B2F', '#FFFFE0',
-  '#FFFF00', '#808000', '#EEE8AA', '#FFD700', '#FFA500',
-  '#FF4500', '#FA8072', '#FF0000', '#800000', '#C0C0C0'
-])
+const val1 = ref('#5467D6')
+
+const colorObj = computed(() => {
+  return VxeUI.color.parseColor(val1.value)
+})
 </script>
 ```
 
-### 5. 尺寸大小
-
-`size` 设置尺寸，值域 `xlarge/large/default/medium/small/mini`：
+**HEX 格式**：调用 VxeUI.color.toHex(color) 方法将值解析为 HEX 格式
 
 ```vue
 <template>
   <div>
-    <vxe-color-picker v-model="val1"></vxe-color-picker>
-    <vxe-color-picker v-model="val2" size="medium"></vxe-color-picker>
-    <vxe-color-picker v-model="val3" size="small"></vxe-color-picker>
-    <vxe-color-picker v-model="val4" size="mini"></vxe-color-picker>
+    <vxe-color-picker v-model="val1" show-alpha clearable></vxe-color-picker>
+    <div v-if="hexObj">
+      <span>Hex：{{ hexObj.hex }}，</span>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref('rgb(255,0,0)')
-const val2 = ref('rgba(255,0,0,1)')
-const val3 = ref('#ff0000')
-const val4 = ref('#ff0000')
+const val1 = ref('#5467D6')
+
+const hexObj = computed(() => {
+  return VxeUI.color.toHex(val1.value)
+})
 </script>
 ```
 
-### 6. 全局颜色工具方法
+**RGB 格式**：调用 VxeUI.color.toRgb(color) 方法将值解析为 RGB 格式
 
-使用全局 `VxeUI.color.lighten/darken` 等方法处理色值（官方示例用 `lighten` 变浅）：
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" show-alpha clearable></vxe-color-picker>
+    <div v-if="rgbObj">
+      <span>R：{{ rgbObj.r }}，</span>
+      <span>G：{{ rgbObj.g }}，</span>
+      <span>B：{{ rgbObj.b }}，</span>
+      <span>A：{{ rgbObj.a }}</span>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+const val1 = ref('#5467D6')
+
+const rgbObj = computed(() => {
+  return VxeUI.color.toRgb(val1.value)
+})
+</script>
+```
+
+**HSL 格式**：调用 VxeUI.color.toHsl(color) 方法将值解析为 HSL 格式
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" show-alpha clearable></vxe-color-picker>
+    <div v-if="hslObj">
+      <span>H：{{ hslObj.h }}，</span>
+      <span>S：{{ hslObj.s }}，</span>
+      <span>L：{{ hslObj.l }}，</span>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+const val1 = ref('#5467D6')
+
+const hslObj = computed(() => {
+  return VxeUI.color.toHsl(val1.value)
+})
+</script>
+```
+
+**HSV 格式**：调用 VxeUI.color.toHsv(color) 方法将值解析为 HSV 格式
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" show-alpha clearable></vxe-color-picker>
+    <div v-if="hsvObj">
+      <span>H：{{ hsvObj.h }}，</span>
+      <span>S：{{ hsvObj.s }}，</span>
+      <span>V：{{ hsvObj.v }}，</span>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+const val1 = ref('#5467D6')
+
+const hsvObj = computed(() => {
+  return VxeUI.color.toHsv(val1.value)
+})
+</script>
+```
+
+#### 效果处理
+
+**效果处理**：调用 VxeUI.color.lighten(color, ratio) 方法给颜色高亮
 
 ```vue
 <template>
@@ -187,33 +252,248 @@ const txt1 = computed(() => {
 </script>
 ```
 
+**颜色加深**：调用 VxeUI.color.darken(color, ratio) 方法给颜色加深
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" clearable></vxe-color-picker>
+    <div>
+      <span :style="{background: val1}">{{ val1 }}</span>
+      <vxe-icon name="arrow-double-right"></vxe-icon>
+      <span :style="{background: txt1}">{{ txt1 }}</span>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+const val1 = ref('#5467D6')
+
+const txt1 = computed(() => {
+  return VxeUI.color.darken(val1.value, 10)
+})
+</script>
+```
+
+### 2. 尺寸大小
+
+**图标选择**：通过 `size` 设置尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1"></vxe-color-picker>
+    <vxe-color-picker v-model="val2" size="medium"></vxe-color-picker>
+    <vxe-color-picker v-model="val3" size="small"></vxe-color-picker>
+    <vxe-color-picker v-model="val4" size="mini"></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('rgb(255,0,0)')
+const val2 = ref('rgba(255,0,0,1)')
+const val3 = ref('#ff0000')
+const val4 = ref('#ff0000')
+</script>
+```
+
+### 3. 可清除
+
+**可清除**：通过 `clearable` 开启可清除状态
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" clearable></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+</script>
+```
+
+### 4. 面板默认颜色
+
+**默认面板颜色**：当绑定值为空时，可以通过 `default-color` 设置面板的颜色
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" default-color="#e8f3ff" clearable></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+</script>
+```
+
+### 5. 快捷颜色
+
+**自定义快捷颜色**：通过自定义插槽实现快捷颜色，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" :colors="colorList" type="hex" clearable></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const colorList = ref([
+  '#DC143C', '#FF1493', '#FF00FF', '#9932CC', '#6A5ACD',
+  '#0000FF', '#00008B', '#778899', '#1E90FF', '#00BFFF',
+  '#5F9EA0', '#00FFFF', '#008080', '#7FFFAA', '#3CB371',
+  '#8FBC8F', '#008000', '#7CFC00', '#556B2F', '#FFFFE0',
+  '#FFFF00', '#808000', '#EEE8AA', '#FFD700', '#FFA500',
+  '#FF4500', '#FA8072', '#FF0000', '#800000', '#C0C0C0'
+])
+</script>
+```
+
+**颜色列表**：也可以使用 rgb 类型颜色列表
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" :colors="colorList" type="rgb" clearable></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const colorList = ref([
+  'rgb(60,179,113)',
+  'rgb(255,20,147)',
+  'rgb(255,0,25)',
+  'rgba(153,50,204,1)',
+  'rgba(106,90,205,1)'
+])
+</script>
+```
+
+### 6. RGB 格式
+
+**RGB 类型**：默认是 RGB 格式
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" type="rgb" :show-alpha="false" clearable></vxe-color-picker>
+    <div>{{ val1 }}</div>
+    <vxe-color-picker v-model="val2" type="rgb" :show-alpha="false" clearable></vxe-color-picker>
+    <div>{{ val2 }}</div>
+    <vxe-color-picker v-model="val3" type="rgb" show-alpha clearable></vxe-color-picker>
+    <div>{{ val3 }}</div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const val2 = ref('rgb(220, 20, 60)')
+const val3 = ref('rgb(0, 0, 139, 0.8)')
+</script>
+```
+
+### 7. HEX 格式
+
+**HEX 类型**：设置为 HEX 类型
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" type="hex" :show-alpha="false" clearable></vxe-color-picker>
+    <div>{{ val1 }}</div>
+    <vxe-color-picker v-model="val2" type="hex" :show-alpha="false" clearable></vxe-color-picker>
+    <div>{{ val2 }}</div>
+    <vxe-color-picker v-model="val3" type="hex" show-alpha clearable></vxe-color-picker>
+    <div>{{ val3 }}</div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const val2 = ref('#00FFFF')
+const val3 = ref('#00ffffcc')
+</script>
+```
+
+### 8. 取色器
+
+**显示取色器**：通过 `show-eye-dropper` 启用取色器功能
+
+**注意事项**：需要注意取色器功能仅支持部分浏览器，对于不支持的浏览器该功能将自动关闭
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" type="rgb" show-eye-dropper clearable></vxe-color-picker>
+    <vxe-color-picker v-model="val2" :colors="colorList" type="hex" show-eye-dropper clearable></vxe-color-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const val2 = ref('#FF00FF')
+const colorList = ref([
+  '#DC143C', '#FF1493', '#FF00FF', '#9932CC', '#6A5ACD',
+  '#0000FF', '#00008B', '#778899', '#1E90FF', '#00BFFF',
+  '#5F9EA0', '#00FFFF', '#008080', '#7FFFAA', '#3CB371',
+  '#8FBC8F', '#008000', '#7CFC00', '#556B2F', '#FFFFE0',
+  '#FFFF00', '#808000', '#EEE8AA', '#FFD700', '#FFA500',
+  '#FF4500', '#FA8072', '#FF0000', '#800000', '#C0C0C0'
+])
+</script>
+```
+
 ## API
 
 ### vxe-color-picker Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |
-| default-color | string |  |  | 4.17.7 | 默认值 |
-| clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |
-| type | string | rgb | hex,rgb |  | 颜色类型，支持 hex 和 rgb |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| class-name | string |  |  |  | 给展示选择器附加 className |
-| popup-class-name | string |  |  |  | 请使用 popup-config.className |
-| colors | any[] |  |  |  | 颜色列表 |
-| show-alpha | boolean | true |  |  | 是否显示透明度设置面板 |
-| show-eye-dropper | boolean | false |  | 4.4.0 | 显示取色器 |
-| show-color-extractor | boolean | true |  |  | 是否显示取色器面板 |
-| show-quick | boolean | true |  |  | 是否显示快捷选择颜色面板 |
-| readonly | boolean | false |  |  | 是否只读 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| click-to-copy | boolean | true |  |  | 是否允许点击当前颜色按钮，自动将色值复制到剪贴板 |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer |
-| popup-config | VxeColorPickerPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |
-| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string |  |  |  | v-model 绑定值 |  |
+| default-color | string |  |  | 4.17.7 | 默认值 |  |
+| clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |  |
+| type | string | rgb | hex,rgb |  | 颜色类型，支持 hex 和 rgb |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| class-name | string |  |  |  | 给展示选择器附加 className |  |
+| popup-class-name | string |  |  |  | 请使用 popup-config.className |  |
+| colors | any[] |  |  |  | 颜色列表 |  |
+| show-alpha | boolean | true |  |  | 是否显示透明度设置面板 |  |
+| show-eye-dropper | boolean | false |  | 4.4.0 | 显示取色器 |  |
+| show-color-extractor | boolean | true |  |  | 是否显示取色器面板 |  |
+| show-quick | boolean | true |  |  | 是否显示快捷选择颜色面板 |  |
+| readonly | boolean | false |  |  | 是否只读 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| click-to-copy | boolean | true |  |  | 是否允许点击当前颜色按钮，自动将色值复制到剪贴板 |  |
+| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |  |
+| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |  |
+| transfer | boolean | false |  |  | 请使用 popup-config.transfer |  |
+| popup-config | VxeColorPickerPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |  |
+| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
 
 ### vxe-color-picker Events
 

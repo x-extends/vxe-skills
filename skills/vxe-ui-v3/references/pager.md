@@ -26,10 +26,8 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）分页组件代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     const pageVO = {
       currentPage: 1,
@@ -41,360 +39,23 @@ export default Vue.extend({
       pageVO
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 对齐方式
+### 1. 尺寸大小
 
-通过 `align` 设置对齐方式，官方示例演示居左（`left`）、居中（`center`）、居右（`right`）三种：
+**尺寸**：通过 `size` 设置尺寸
 
-```vue
-<template>
-  <div>
-    <vxe-pager
-      align="left"
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total">
-    </vxe-pager>
-    <vxe-pager
-      align="center"
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total">
-    </vxe-pager>
-    <vxe-pager
-      align="right"
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total">
-    </vxe-pager>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 20,
-      total: 8
-    }
-
-    return {
-      pageVO
-    }
-  }
-})
-</script>
-```
-
-### 2. 自定义布局
-
-通过 `layouts` 可以随意自由组合搭配自定义布局。`PrevPage` 上一页、`NextPage` 下一页：
-
-```vue
-<template>
-  <div>
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['PrevPage', 'NextPage']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 10,
-      total: 150
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-`Jump` 跳页、`FullJump` 完整跳页、`PageCount` 总页数、`Total` 总条数：
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-pager
-        :current-page.sync="pageVO.currentPage"
-        :page-size.sync="pageVO.pageSize"
-        :total="pageVO.total"
-        :layouts="['Jump', 'PageCount']"
-        @page-change="pageChangeEvent">
-      </vxe-pager>
-    </p>
-    <p>
-      <vxe-pager
-        :current-page.sync="pageVO.currentPage"
-        :page-size.sync="pageVO.pageSize"
-        :total="pageVO.total"
-        :layouts="['FullJump']"
-        @page-change="pageChangeEvent">
-      </vxe-pager>
-    </p>
-    <p>
-      <vxe-pager
-        :current-page.sync="pageVO.currentPage"
-        :page-size.sync="pageVO.pageSize"
-        :total="pageVO.total"
-        :layouts="['Total']"
-        @page-change="pageChangeEvent">
-      </vxe-pager>
-    </p>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 10,
-      total: 150
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-`PrevJump` 前几页、`NextJump` 后几页、`Home` 首页、`End` 末页、`Sizes` 每页条数下拉：
-
-```vue
-<template>
-  <div>
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['PrevJump', 'NextJump']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['Home', 'End']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['Sizes']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 10,
-      total: 150
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-简版组合、标准版组合、详细版组合：
-
-```vue
-<template>
-  <div>
-    <!-- 简版组合 -->
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['PrevPage', 'Jump', 'PageCount', 'NextPage']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-    <!-- 标准版组合 -->
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['PrevJump', 'PrevPage', 'Jump', 'PageCount', 'NextPage', 'NextJump', 'Sizes', 'Total']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-    <!-- 详细版组合 -->
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'Total']"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 10,
-      total: 150
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-### 3. 自定义每页大小
-
-通过 `page-sizes` 自定义每页大小下拉列表选项，支持数字与 `{ label, value }` 对象；通过 `page-size-placement` 设置每页大小下拉框的方向：
-
-```vue
-<template>
-  <div>
-    <vxe-pager
-      :current-page.sync="pageVO.currentPage"
-      :page-size.sync="pageVO.pageSize"
-      :total="pageVO.total"
-      :page-sizes="[10, 20, 100, {label: '大量数据', value: 1000}, {label: '全量数据', value: -1}]"
-      @page-change="pageChangeEvent">
-    </vxe-pager>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 20,
-      total: 8
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-pager
-        :current-page.sync="pageVO.currentPage"
-        :page-size.sync="pageVO.pageSize"
-        :total="pageVO.total"
-        page-size-placement="top"
-        @page-change="pageChangeEvent">
-      </vxe-pager>
-    </p>
-    <p>
-      <vxe-pager
-        :current-page.sync="pageVO.currentPage"
-        :page-size.sync="pageVO.pageSize"
-        :total="pageVO.total"
-        page-size-placement="bottom"
-        @page-change="pageChangeEvent">
-      </vxe-pager>
-    </p>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO = {
-      currentPage: 1,
-      pageSize: 20,
-      total: 8
-    }
-
-    return {
-      pageVO
-    }
-  },
-  methods: {
-    pageChangeEvent () {
-      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
-    }
-  }
-})
-</script>
-```
-
-### 4. 尺寸
-
-通过 `size` 设置尺寸，官方示例演示 `xlarge`、`large`、`default`（未设置时）、`medium`、`small`、`mini` 六种尺寸：
+            | Arrow Up ↑ | 如果在当前页输入框内则向上翻页 |
+            | Arrow Down ↓ | 如果在当前页输入框内则向下翻页 |
+            | Tab | 切换到上一个 |
+            | Shift + Tab | 切换到下一个 |
+            | Spacebar | 按下点击 |
+            | Enter | 点击 |
+          
 
 ```vue
 <template>
@@ -408,47 +69,39 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const pageVO1 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     const pageVO2 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     const pageVO3 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     const pageVO4 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     const pageVO5 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     const pageVO6 = {
       currentPage: 1,
       pageSize: 20,
       total: 88
     }
-
     return {
       pageVO1,
       pageVO2,
@@ -458,105 +111,430 @@ export default Vue.extend({
       pageVO6
     }
   }
-})
+}
 </script>
 ```
 
-### 5. 自定义功能区插槽
+### 2. 对齐方式
 
-通过 `#home`、`#prevJump`、`#prevPage`、`#number`、`#nextPage`、`#nextJump`、`#end`、`#sizes`、`#fullJump`、`#pageCount`、`#total` 插槽自定义各功能按钮，插槽参数提供 `numList`、`pageCount`、`total`、`options` 等数据：
+**对齐方式**：通过 `align` 设置对齐方式
+
+            | Arrow Up ↑ | 如果在当前页输入框内则向上翻页 |
+            | Arrow Down ↓ | 如果在当前页输入框内则向下翻页 |
+            | Tab | 切换到上一个 |
+            | Shift + Tab | 切换到下一个 |
+            | Spacebar | 按下点击 |
+            | Enter | 点击 |
+          
 
 ```vue
 <template>
   <div>
-    <vxe-pager
-      :current-page.sync="pageVO1.currentPage"
-      :page-size.sync="pageVO1.pageSize"
-      :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']"
-      :total="pageVO1.total">
-    </vxe-pager>
-
-    <vxe-pager
-      :current-page.sync="pageVO2.currentPage"
-      :page-size.sync="pageVO2.pageSize"
-      :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']"
-      :total="pageVO2.total">
-      <template #home>
-        <span style="background: #f7b6b6;" @click="pageVO2.currentPage = 1">首页</span>
-      </template>
-      <template #prevJump>
-        <span style="background: #8989d7;" @click="pageVO2.currentPage -= 3">向上跳页</span>
-      </template>
-      <template #prevPage>
-        <span style="background: #f785ef;" @click="pageVO2.currentPage--">上一页</span>
-      </template>
-      <template #number="{ numList }">
-        <span>
-          <span v-for="(num, i) in numList" :key="i" @click="pageVO2.currentPage = num">{{ num }}，</span>
-        </span>
-      </template>
-      <template #nextPage>
-        <span style="background: #c0f9dc;" @click="pageVO2.currentPage++">下一页</span>
-      </template>
-      <template #nextJump>
-        <span style="background: #48f146;" @click="pageVO2.currentPage += 3">向下跳页</span>
-      </template>
-      <template #end="{ pageCount }">
-        <span style="background: #f9f192;" @click="pageVO2.currentPage = pageCount">末页</span>
-      </template>
-      <template #sizes="{ options }">
-        <span style="background: #cff395;">选择页大小 <vxe-select v-model="pageVO2.pageSize" :options="options" transfer></vxe-select></span>
-      </template>
-      <template #fullJump>
-        <span style="background: #dbd7d7;">跳页<vxe-number-input v-model="pageVO2.currentPage" type="integer"></vxe-number-input></span>
-      </template>
-      <template #pageCount="{ pageCount }">
-        <span style="background: #f3b27a;">总页数 {{ pageCount }}</span>
-      </template>
-      <template #total="{ total }">
-        <span style="background: #f95e5e;">总条数 {{ total }}</span>
-      </template>
-    </vxe-pager>
+    <vxe-pager align="left" :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total"> </vxe-pager>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const pageVO1 = {
+<script>
+export default {
+  data() {
+    const pageVO = {
       currentPage: 1,
-      pageSize: 15,
-      total: 200
+      pageSize: 20,
+      total: 8
     }
-
-    const pageVO2 = {
-      currentPage: 1,
-      pageSize: 15,
-      total: 200
-    }
-
     return {
-      pageVO1,
-      pageVO2
+      pageVO
     }
   }
-})
+}
 </script>
 ```
 
-### 6. 自定义左侧插槽
-
-通过 `#left` 插槽自定义分页左侧内容，官方示例放置了图片与带下拉菜单的按钮：
+**居左对齐**：通过 `align` 设置对齐方式
 
 ```vue
 <template>
   <div>
-    <vxe-pager
-      :current-page.sync="pageVO1.currentPage"
-      :page-size.sync="pageVO1.pageSize"
-      :total="pageVO1.total">
+    <vxe-pager align="center" :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+    return {
+      pageVO
+    }
+  }
+}
+</script>
+```
+
+**右对齐**：通过 `align` 设置对齐方式
+
+```vue
+<template>
+  <div>
+    <vxe-pager align="right" :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+    return {
+      pageVO
+    }
+  }
+}
+</script>
+```
+
+### 3. 自定义页大小列表
+
+**自定义每页大小**：通过参数 `page-sizes` 自定义下拉列表选项
+
+            | Arrow Up ↑ | 如果在当前页输入框内则向上翻页 |
+            | Arrow Down ↓ | 如果在当前页输入框内则向下翻页 |
+            | Tab | 切换到上一个 |
+            | Shift + Tab | 切换到下一个 |
+            | Spacebar | 按下点击 |
+            | Enter | 点击 |
+          
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :page-sizes="[10, 20, 100, { label: '大量数据', value: 1000 }, { label: '全量数据', value: -1 }]" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**下拉方向**：自定义每页大小下拉框的方向，通过参数 `page-size-placement` 设置
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" page-size-placement="top" @page-change="pageChangeEvent"> </vxe-pager>
+    </p>
+    <p>
+      <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" page-size-placement="bottom" @page-change="pageChangeEvent"> </vxe-pager>
+    </p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+### 4. 自定义布局
+
+**可以随意的自由组合搭配自定义布局**：PrevPage 一页、NextPage 下一页
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['PrevPage', 'NextPage']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**跳页与总数**：Jump 跳页、FullJump 完整跳页、PageCount 总页数、Total 总条数
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['Jump', 'PageCount']" @page-change="pageChangeEvent"> </vxe-pager>
+    </p>
+    <p>
+      <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['FullJump']" @page-change="pageChangeEvent"> </vxe-pager>
+    </p>
+    <p>
+      <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['Total']" @page-change="pageChangeEvent"> </vxe-pager>
+    </p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**前几页与后几页**：PrevJump 前几页、NextJump 后几页
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['PrevJump', 'NextJump']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**首页与末页**：Home 首页、End 末页
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['Home', 'End']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**Sizes 每页条数下拉**：演示 `pager` 的Sizes 每页条数下拉
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['Sizes']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**简版组合**：演示 `pager` 的简版组合
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['PrevPage', 'Jump', 'PageCount', 'NextPage']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**标准版组合**：演示 `pager` 的标准版组合
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['PrevJump', 'PrevPage', 'Jump', 'PageCount', 'NextPage', 'NextJump', 'Sizes', 'Total']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+**详细版组合**：演示 `pager` 的详细版组合
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'Total']" @page-change="pageChangeEvent"> </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent() {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
+}
+</script>
+```
+
+### 5. 自定义模板
+
+#### 左侧区域
+
+**自定义左侧插槽**：通过自定义插槽实现左侧插槽，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO1.currentPage" :page-size.sync="pageVO1.pageSize" :total="pageVO1.total">
       <template #left>
         <vxe-image src="https://vxeui.com/resource/img/546.gif" height="24"></vxe-image>
         <vxe-button content="下拉按钮">
@@ -572,36 +550,30 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const pageVO1 = {
       currentPage: 1,
       pageSize: 15,
       total: 100
     }
-
     return {
       pageVO1
     }
   }
-})
+}
 </script>
 ```
 
-### 7. 自定义右侧插槽
+#### 右侧区域
 
-通过 `#right` 插槽自定义分页右侧内容：
+**自定义右侧插槽**：通过自定义插槽实现右侧插槽，可按需替换默认渲染内容
 
 ```vue
 <template>
   <div>
-    <vxe-pager
-      :current-page.sync="pageVO1.currentPage"
-      :page-size.sync="pageVO1.pageSize"
-      :total="pageVO1.total">
+    <vxe-pager :current-page.sync="pageVO1.currentPage" :page-size.sync="pageVO1.pageSize" :total="pageVO1.total">
       <template #right>
         <vxe-image src="https://vxeui.com/resource/img/546.gif" height="24"></vxe-image>
         <vxe-button content="下拉按钮">
@@ -617,22 +589,90 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     const pageVO1 = {
       currentPage: 1,
       pageSize: 15,
       total: 100
     }
-
     return {
       pageVO1
     }
   }
-})
+}
+</script>
+```
+
+#### 功能区
+
+**自定义功能区插槽**：通过自定义插槽实现功能区插槽，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-pager :current-page.sync="pageVO1.currentPage" :page-size.sync="pageVO1.pageSize" :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']" :total="pageVO1.total"> </vxe-pager>
+
+    <vxe-pager :current-page.sync="pageVO2.currentPage" :page-size.sync="pageVO2.pageSize" :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']" :total="pageVO2.total">
+      <template #home>
+        <span style="background: #f7b6b6" @click="pageVO2.currentPage = 1">首页</span>
+      </template>
+      <template #prevJump>
+        <span style="background: #8989d7" @click="pageVO2.currentPage -= 3">向上跳页</span>
+      </template>
+      <template #prevPage>
+        <span style="background: #f785ef" @click="pageVO2.currentPage--">上一页</span>
+      </template>
+      <template #number="{ numList }">
+        <span>
+          <span v-for="(num, i) in numList" :key="i" @click="pageVO2.currentPage = num">{{ num }}，</span>
+        </span>
+      </template>
+      <template #nextPage>
+        <span style="background: #c0f9dc" @click="pageVO2.currentPage++">下一页</span>
+      </template>
+      <template #nextJump>
+        <span style="background: #48f146" @click="pageVO2.currentPage += 3">向下跳页</span>
+      </template>
+      <template #end="{ pageCount }">
+        <span style="background: #f9f192" @click="pageVO2.currentPage = pageCount">末页</span>
+      </template>
+      <template #sizes="{ options }">
+        <span style="background: #cff395">选择页大小 <vxe-select v-model="pageVO2.pageSize" :options="options" transfer></vxe-select></span>
+      </template>
+      <template #fullJump>
+        <span style="background: #dbd7d7">跳页<vxe-number-input v-model="pageVO2.currentPage" type="integer"></vxe-number-input></span>
+      </template>
+      <template #pageCount="{ pageCount }">
+        <span style="background: #f3b27a">总页数 {{ pageCount }}</span>
+      </template>
+      <template #total="{ total }">
+        <span style="background: #f95e5e">总条数 {{ total }}</span>
+      </template>
+    </vxe-pager>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const pageVO1 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 200
+    }
+    const pageVO2 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 200
+    }
+    return {
+      pageVO1,
+      pageVO2
+    }
+  }
+}
 </script>
 ```
 
@@ -640,27 +680,27 @@ export default Vue.extend({
 
 ### vxe-pager Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| loading | boolean | false |  |  | 是否加载中 |
-| layouts | string[] | 默认 [PrevJump, PrevPage, Jump, PageCount, NextPage, NextJump, Sizes, Total]，继承 setConfig.pager.layouts | Home, PrevJump, PrevPage, Number, JumpNumber, NextPage, NextJump, End, Sizes, Jump, FullJump, PageCount, Total |  | 自定义布局 |
-| current-page | number | 1 |  |  | 当前页 |
-| page-size | number | 默认 10，继承 setConfig.pager.pageSize |  |  | 每页大小 |
-| total | number | 0 |  |  | 总条数 |
-| pager-count | number | 默认 7，继承 setConfig.pager.pagerCount |  |  | 显示页码按钮的数量 |
-| page-sizes | number[] \| Array<{label: string, value: number}> | 默认 [10,15,20,50,100]，继承 setConfig.pager.pageSizes |  |  | 每页大小选项列表 |
-| page-size-placement | string | 继承 setConfig.pager.pageSizePlacement |  |  | 自定义每页大小下拉框的方向 |
-| align | string | 默认 right，继承 setConfig.pager.align | left（左对齐）, center（居中对齐）, right（右对齐） |  | 对齐方式 |
-| border | boolean | 默认 false，继承 setConfig.pager.border |  |  | 带边框 |
-| background | boolean | 默认 false，继承 setConfig.pager.background |  |  | 带背景颜色 |
-| class-name | string, ({}) => string |  |  |  | 给分页附加 className |
-| auto-hidden | boolean | 默认 false，继承 setConfig.pager.autoHidden |  |  | 当只有一页时自动隐藏 |
-| icon-prev-page | string |  |  |  | 自定义上一页图标 |
-| icon-jump-prev | string |  |  |  | 自定义向上跳页图标 |
-| icon-jump-next | string |  |  |  | 自定义向下跳页图标 |
-| icon-next-page | string |  |  |  | 自定义下一页图标 |
-| icon-jump-more | string |  |  |  | 自定义跳页显示图标 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| loading | boolean | false |  |  | 是否加载中 |  |
+| layouts | string[] | 默认 [PrevJump, PrevPage, Jump, PageCount, NextPage, NextJump, Sizes, Total]，继承 setConfig.pager.layouts | Home, PrevJump, PrevPage, Number, JumpNumber, NextPage, NextJump, End, Sizes, Jump, FullJump, PageCount, Total |  | 自定义布局 |  |
+| current-page | number | 1 |  |  | 当前页 |  |
+| page-size | number | 默认 10，继承 setConfig.pager.pageSize |  |  | 每页大小 |  |
+| total | number | 0 |  |  | 总条数 |  |
+| pager-count | number | 默认 7，继承 setConfig.pager.pagerCount |  |  | 显示页码按钮的数量 |  |
+| page-sizes | number[] \| Array<{label: string, value: number}> | 默认 [10,15,20,50,100]，继承 setConfig.pager.pageSizes |  |  | 每页大小选项列表 |  |
+| page-size-placement | string | 继承 setConfig.pager.pageSizePlacement |  |  | 自定义每页大小下拉框的方向 |  |
+| align | string | 默认 right，继承 setConfig.pager.align | left（左对齐）, center（居中对齐）, right（右对齐） |  | 对齐方式 |  |
+| border | boolean | 默认 false，继承 setConfig.pager.border |  |  | 带边框 |  |
+| background | boolean | 默认 false，继承 setConfig.pager.background |  |  | 带背景颜色 |  |
+| class-name | string, ({}) => string |  |  |  | 给分页附加 className |  |
+| auto-hidden | boolean | 默认 false，继承 setConfig.pager.autoHidden |  |  | 当只有一页时自动隐藏 |  |
+| icon-prev-page | string |  |  |  | 自定义上一页图标 |  |
+| icon-jump-prev | string |  |  |  | 自定义向上跳页图标 |  |
+| icon-jump-next | string |  |  |  | 自定义向下跳页图标 |  |
+| icon-next-page | string |  |  |  | 自定义下一页图标 |  |
+| icon-jump-more | string |  |  |  | 自定义跳页显示图标 |  |
 
 ### vxe-pager Slots
 
@@ -693,18 +733,18 @@ export default Vue.extend({
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | homePage() |  |  |  |  | 手动跳转到首页页 |
-| homePageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
+| homePageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 首页，区别是会触发对应的事件 |
 | endPage() |  |  |  |  | 手动跳转到末页 |
-| endPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
+| endPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 末页，区别是会触发对应的事件 |
 | prevPage() |  |  |  |  | 手动跳转到上一页 |
-| prevPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
+| prevPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 上一页，区别是会触发对应的事件 |
 | nextPage() |  |  |  |  | 手动跳转到下一页 |
-| nextPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
+| nextPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 下一页，区别是会触发对应的事件 |
 | prevJump() |  |  |  |  | 跨页跳转到上一页 |
-| prevJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
+| prevJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 向上翻页，区别是会触发对应的事件 |
 | nextJump() |  |  |  |  | 跨页跳转到下一页 |
-| nextJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
-| setCurrentPage(currentPage) |  | currentPage: number |  |  | 跳转到指定页 |
-| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 3.7.30 |  |
-| setPageSize(pageSize) |  | pageSize: number |  | 3.7.30 |  |
-| setPageSizeByEvent(evnt, pageSize) |  | evnt: Event, pageSize: number |  | 3.7.30 |  |
+| nextJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 向下翻页，区别是会触发对应的事件 |
+| setCurrentPage(currentPage) |  | currentPage: number |  |  | 修改每当前页数 |
+| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 3.7.30 | 修改每当前页数，区别是会触发对应的事件 |
+| setPageSize(pageSize) |  | pageSize: number |  | 3.7.30 | 修改每页大小 |
+| setPageSizeByEvent(evnt, pageSize) |  | evnt: Event, pageSize: number |  | 3.7.30 | 修改每页大小，区别是会触发对应的事件 |

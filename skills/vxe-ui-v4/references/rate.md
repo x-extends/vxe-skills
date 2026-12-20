@@ -29,14 +29,46 @@ const val = ref(2)
 
 ## 关键用法模式
 
-### 1. 基础用法与评分事件
+### 1. 基础
 
-`model-value`（v-model）绑定评分值，点击星星即可评分并触发 `change` 事件：
+**基础**：通过 `model-value` 设置评分值，点击星星即可评分
 
 ```vue
 <template>
   <div>
-    <vxe-rate v-model="val" @change="changeEvent" />
+    <vxe-rate v-model="val1"></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(2)
+</script>
+```
+
+**只读状态**：通过 `readonly` 设置只读，评分不能修改
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" readonly></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3)
+</script>
+```
+
+**评分事件**：点击星星会触发 `change` 事件，示例中点击后弹出提示信息
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" @change="changeEvent"></vxe-rate>
   </div>
 </template>
 
@@ -45,7 +77,7 @@ import { ref } from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 import type { VxeRateDefines } from 'vxe-pc-ui'
 
-const val = ref(2)
+const val1 = ref(2)
 
 const changeEvent = (params: VxeRateDefines.RateEventParams & { value: number }) => {
   VxeUI.modal.message({ content: `当前评分：${params.value}`, status: 'info' })
@@ -53,43 +85,24 @@ const changeEvent = (params: VxeRateDefines.RateEventParams & { value: number })
 </script>
 ```
 
-### 2. 只读与禁用
+### 2. 尺寸大小
 
-`readonly` 只读，评分不能修改；`disabled` 禁用，评分不能点击修改：
-
-```vue
-<template>
-  <div>
-    <vxe-rate v-model="val" readonly />
-    <vxe-rate v-model="val" disabled />
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val = ref(3)
-</script>
-```
-
-### 3. 尺寸
-
-`size` 值域 `xlarge/large/default/medium/small/mini`：
+**尺寸大小**：通过 `size` 设置评分组件的尺寸大小
 
 ```vue
 <template>
   <div>
     <div>
-      <vxe-rate v-model="val1" />
+      <vxe-rate v-model="val1"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val2" size="medium" />
+      <vxe-rate v-model="val2" size="medium"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val3" size="small" />
+      <vxe-rate v-model="val3" size="small"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val4" size="mini" />
+      <vxe-rate v-model="val4" size="mini"></vxe-rate>
     </div>
   </div>
 </template>
@@ -104,30 +117,30 @@ const val4 = ref(4)
 </script>
 ```
 
-### 4. 状态颜色
+### 3. 状态颜色
 
-`status` 设置状态颜色，值域 `primary/success/info/warning/error`：
+**状态颜色**：通过 `status` 设置评分组件的状态颜色
 
 ```vue
 <template>
   <div>
     <div>
-      <vxe-rate v-model="val1" />
+      <vxe-rate v-model="val1"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val2" status="primary" />
+      <vxe-rate v-model="val2" status="primary"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val3" status="success" />
+      <vxe-rate v-model="val3" status="success"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val4" status="info" />
+      <vxe-rate v-model="val4" status="info"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val5" status="warning" />
+      <vxe-rate v-model="val5" status="warning"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val6" status="error" />
+      <vxe-rate v-model="val6" status="error"></vxe-rate>
     </div>
   </div>
 </template>
@@ -144,15 +157,33 @@ const val6 = ref(5)
 </script>
 ```
 
+### 4. 禁用状态
+
+**禁用状态**：通过 `disabled` 禁用评分组件，评分不能点击修改
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" disabled></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(2)
+</script>
+```
+
 ## API
 
 ### vxe-rate Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | number \| string |  |  |  | v-model 绑定值 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | number \| string |  |  |  | v-model 绑定值 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 
 ## 已知差异
 

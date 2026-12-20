@@ -39,190 +39,9 @@ const dataList = ref([
 
 ## 关键用法模式
 
-### 1. 配置式
+### 1. 尺寸大小
 
-通过 `options` 配置步骤列表，`v-model` 绑定当前进度：
-
-```vue
-<template>
-  <div>
-    <vxe-steps v-model="val1" :options="dataList"></vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-const dataList = ref([
-  { title: '提交申请', content: '2024-01-01 09:00 提交' },
-  { title: '部门审核', content: '2024-01-01 10:30 审核通过' },
-  { title: '财务复核', content: '2024-01-02 09:15 复核中' },
-  { title: '完成打款', content: '等待财务处理' }
-])
-</script>
-```
-
-### 2. 绑定值
-
-通过 `v-model` 绑定当前进度，配合上一步、下一步按钮控制：
-
-```vue
-<template>
-  <div>
-    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
-    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
-
-    <vxe-steps v-model="val1">
-      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
-      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
-      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
-      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
-    </vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-</script>
-```
-
-### 3. 步骤序号
-
-通过 `show-number` 显示步骤序号：
-
-```vue
-<template>
-  <div>
-    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
-    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
-
-    <vxe-steps v-model="val1" show-number>
-      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
-      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
-      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
-      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
-    </vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-</script>
-```
-
-### 4. 状态图标
-
-通过 `show-icon` 显示状态图标，可与 `show-number` 组合：
-
-```vue
-<template>
-  <div>
-    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
-    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
-
-    <vxe-steps v-model="val1" show-number show-icon>
-      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
-      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
-      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
-      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
-    </vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-</script>
-```
-
-### 5. 状态颜色
-
-在 `options` 列表项中附加 `status` 字段自定义每个步骤的状态颜色（`error` 为危险状态，`finish` 为已完成）：
-
-```vue
-<template>
-  <div>
-    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
-    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
-
-    <vxe-steps v-model="val1" :options="dataList"></vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-const dataList = ref([
-  { title: '提交申请', content: '2024-01-01 09:00 提交' },
-  { title: '部门审核', content: '2024-01-01 10:30 驳回', status: 'error' },
-  { title: '财务复核', content: '2024-01-02 09:15 复核中' },
-  { title: '完成打款', content: '等待财务处理' }
-])
-</script>
-```
-
-### 6. 简化样式
-
-通过 `type="simple"` 设置简化样式的步骤条：
-
-```vue
-<template>
-  <div>
-    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
-    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
-
-    <vxe-steps v-model="val1" type="simple">
-      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
-      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
-      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
-      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
-    </vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-</script>
-```
-
-### 7. 布局方式
-
-通过 `vertical` 设置垂直布局或横向布局，官方示例通过开关切换：
-
-```vue
-<template>
-  <div>
-    垂直布局：<vxe-switch v-model="isVertical"></vxe-switch>
-
-    <vxe-steps v-model="val1" :vertical="isVertical">
-      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
-      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
-      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
-      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
-    </vxe-steps>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref(1)
-const isVertical = ref(true)
-</script>
-```
-
-### 8. 尺寸大小
-
-`size` 值域 `xlarge/large/default/medium/small/mini`：
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
@@ -259,22 +78,346 @@ const isVertical = ref(true)
     </vxe-steps>
   </div>
 </template>
+
+<script lang="ts" setup>
+</script>
+```
+
+**横向布局**：通过 `size` 设置尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-steps size="xlarge" vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+    <vxe-steps size="large" vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+    <vxe-steps vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+    <vxe-steps size="medium" vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+    <vxe-steps size="small" vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+    <vxe-steps size="mini" vertical>
+      <vxe-step-item title="步骤一" content="已完成"></vxe-step-item>
+      <vxe-step-item title="步骤二" content="进行中"></vxe-step-item>
+      <vxe-step-item title="步骤三" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+</script>
+```
+
+### 2. 绑定值
+
+**绑定值**：通过 v-model 绑定当前进度
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1">
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
+```
+
+**步骤序号**：通过 `show-number` 显示步骤序号
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" show-number>
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
+```
+
+**状态图标**：通过 `show-icon` 显示状态图标
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" show-number show-icon>
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
+```
+
+### 3. 显示步骤序号
+
+**显示步骤序号**：通过 `show-number` 显示步骤序号
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" show-number>
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
+```
+
+### 4. 显示状态图标
+
+**显示状态图标**：通过 `show-icon` 和 `show-number` 显示状态图标
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" show-number show-icon>
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
+```
+
+### 5. 布局方式
+
+**布局方式**：通过 `vertical` 设置垂直布局或横向布局
+
+```vue
+<template>
+  <div>
+    垂直布局：<vxe-switch v-model="isVertical"></vxe-switch>
+
+    <vxe-steps v-model="val1" :vertical="isVertical">
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+const isVertical = ref(true)
+</script>
+```
+
+### 6. 配置式
+
+**配置式**：通过 `options` 配置列表
+
+```vue
+<template>
+  <div>
+    <vxe-steps v-model="val1" :options="dataList"></vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+const dataList = ref([
+  { title: '提交申请', content: '2024-01-01 09:00 提交' },
+  { title: '部门审核', content: '2024-01-01 10:30 审核通过' },
+  { title: '财务复核', content: '2024-01-02 09:15 复核中' },
+  { title: '完成打款', content: '等待财务处理' }
+])
+</script>
+```
+
+### 7. 状态颜色
+
+**状态颜色**：通过 `status` 自定义每个步骤的状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" :options="dataList"></vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+const dataList = ref([
+  { title: '提交申请', content: '2024-01-01 09:00 提交' },
+  { title: '部门审核', content: '2024-01-01 10:30 驳回', status: 'error' },
+  { title: '财务复核', content: '2024-01-02 09:15 复核中' },
+  { title: '完成打款', content: '等待财务处理' }
+])
+</script>
+```
+
+**步骤序号**：通过 `show-number` 显示步骤序号
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" :options="dataList" show-number></vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(2)
+const dataList = ref([
+  { title: '提交申请', content: '2024-01-01 09:00 提交' },
+  { title: '部门审核', content: '2024-01-01 10:30 审核通过' },
+  { title: '财务复核', content: '2024-01-02 09:15 复核中', status: 'finish' },
+  { title: '完成打款', content: '等待财务处理' }
+])
+</script>
+```
+
+**状态图标**：通过 `show-icon` 显示状态图标
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" :options="dataList" show-number show-icon></vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3)
+const dataList = ref([
+  { title: '提交申请', content: '2024-01-01 09:00 提交' },
+  { title: '部门审核', content: '2024-01-01 10:30 驳回', status: 'error' },
+  { title: '财务复核', content: '2024-01-02 09:15 复核中' },
+  { title: '完成打款', content: '等待财务处理', status: 'finish' }
+])
+</script>
+```
+
+### 8. 简化样式
+
+**简化样式**：通过 `type` 设置简化样式的步骤条
+
+```vue
+<template>
+  <div>
+    <vxe-button :disabled="val1 < 1" @click="val1--">上一步</vxe-button>
+    <vxe-button :disabled="val1 > 2" @click="val1++">下一步</vxe-button>
+
+    <vxe-steps v-model="val1" type="simple">
+      <vxe-step-item title="注册账号" content="2024-01-01 已完成"></vxe-step-item>
+      <vxe-step-item title="实名认证" content="2024-01-02 已完成"></vxe-step-item>
+      <vxe-step-item title="绑定手机" content="处理中"></vxe-step-item>
+      <vxe-step-item title="完成" content="待处理"></vxe-step-item>
+    </vxe-steps>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(1)
+</script>
 ```
 
 ## API
 
 ### vxe-steps Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| vertical | boolean | true |  |  | 是否垂直布局 |
-| options | {title,content}[] |  |  |  | 配置列表 |
-| option-props | any | { title, content } |  |  | 选项属性参数配置 |
-| separator | string |  |  |  | 分隔符 |
-| show-icon | boolean | false |  |  | 是否显示状态图标 |
-| show-number | boolean | false |  |  | 是否显示步骤序号 |
-| type | string | default | simple,default |  | 渲染类型 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| vertical | boolean | true |  |  | 是否垂直布局 |  |
+| options | {title,content}[] |  |  |  | 配置列表 |  |
+| option-props | any | { title, content } |  |  | 选项属性参数配置 |  |
+| separator | string |  |  |  | 分隔符 |  |
+| show-icon | boolean | false |  |  | 是否显示状态图标 |  |
+| show-number | boolean | false |  |  | 是否显示步骤序号 |  |
+| type | string | default | simple,default |  | 渲染类型 |  |
 
 ### vxe-steps Slots
 
@@ -286,11 +429,11 @@ const isVertical = ref(true)
 
 ### vxe-step-item Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| title | string \| number |  |  |  | 标题 |
-| content | string \| number |  |  |  | 内容 |
-| status | string | default | default,process,finish,error |  | 状态颜色 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| title | string \| number |  |  |  | 标题 |  |
+| content | string \| number |  |  |  | 内容 |  |
+| status | string | default | default,process,finish,error |  | 状态颜色 |  |
 
 ## 已知差异
 

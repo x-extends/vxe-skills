@@ -20,80 +20,90 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写评分代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       val: 2
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法与评分事件
+### 1. 基础
 
-`model-value`（v-model）绑定评分值，点击星星即可评分并触发 `change` 事件：
+**基础**：通过 `value` 设置评分值，点击星星即可评分
 
 ```vue
 <template>
   <div>
-    <vxe-rate v-model="val" @change="changeEvent"></vxe-rate>
+    <vxe-rate v-model="val1"></vxe-rate>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeUI } from 'vxe-pc-ui'
-import type { VxeRateDefines } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      val: 2
+      val1: 2
+    }
+  }
+}
+</script>
+```
+
+**只读状态**：通过 `readonly` 设置只读，评分不能修改
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" readonly></vxe-rate>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 3
+    }
+  }
+}
+</script>
+```
+
+**评分事件**：点击星星会触发 `change` 事件，示例中点击后弹出提示信息
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" @change="changeEvent"></vxe-rate>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  data() {
+    return {
+      val1: 2
     }
   },
   methods: {
-    changeEvent (params: VxeRateDefines.RateEventParams & { value: number }) {
+    changeEvent(params) {
       VxeUI.modal.message({ content: `当前评分：${params.value}`, status: 'info' })
     }
   }
-})
+}
 </script>
 ```
 
-### 2. 只读与禁用
+### 2. 尺寸大小
 
-`readonly` 只读，评分不能修改；`disabled` 禁用，评分不能点击修改：
-
-```vue
-<template>
-  <div>
-    <vxe-rate v-model="val" readonly></vxe-rate>
-    <vxe-rate v-model="val" disabled></vxe-rate>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val: 3
-    }
-  }
-})
-</script>
-```
-
-### 3. 尺寸
-
-`size` 值域 `xlarge/large/default/medium/small/mini`：
+**尺寸大小**：通过 `size` 设置评分组件的尺寸大小
 
 ```vue
 <template>
@@ -113,11 +123,9 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: 1,
       val2: 2,
@@ -125,13 +133,13 @@ export default Vue.extend({
       val4: 4
     }
   }
-})
+}
 </script>
 ```
 
-### 4. 状态颜色
+### 3. 状态颜色
 
-`status` 设置状态颜色，值域 `primary/success/info/warning/error`：
+**状态颜色**：通过 `status` 设置评分组件的状态颜色
 
 ```vue
 <template>
@@ -157,11 +165,9 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: null,
       val2: 1,
@@ -171,7 +177,29 @@ export default Vue.extend({
       val6: 5
     }
   }
-})
+}
+</script>
+```
+
+### 4. 禁用状态
+
+**禁用状态**：通过 `disabled` 禁用评分组件，评分不能点击修改
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" disabled></vxe-rate>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 2
+    }
+  }
+}
 </script>
 ```
 
@@ -179,11 +207,11 @@ export default Vue.extend({
 
 ### vxe-rate Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | number \| string |  |  |  | v-model 绑定值 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | number \| string |  |  |  | v-model 绑定值 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 
 ## 已知差异
 

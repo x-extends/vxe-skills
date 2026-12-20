@@ -28,24 +28,127 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）图标选择器代码。当用户要
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       val1: ''
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法（图标列表）
+### 1. 基础
 
-`icons` 传字符串数组（简写，自动加 `vxe-icon-` 前缀），`clearable` 显示清除按钮：
+#### 尺寸大小
+
+**图标选择**：通过 `size` 设置尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val2" size="medium"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val3" size="small"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val4" size="mini"></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 'vxe-icon-home',
+      val2: 'vxe-icon-home',
+      val3: 'vxe-icon-home',
+      val4: 'vxe-icon-home'
+    }
+  }
+}
+</script>
+```
+
+#### 可清除
+
+**可清除**：通过 `clearable` 开启可清除状态
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
+</script>
+```
+
+#### 只读
+
+**只读**：通过 `readonly` 开启只读状态
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isReadonly"></vxe-switch>
+    <vxe-icon-picker v-model="val1" :readonly="isReadonly" clearable></vxe-icon-picker>
+
+    <div>
+      <span>查看：</span>
+      <i :class="val1"></i>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      isReadonly: false
+    }
+  }
+}
+</script>
+```
+
+#### 禁用
+
+**禁用**：通过 `disabled` 开启禁用状态
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isDisabled"></vxe-switch>
+    <vxe-icon-picker v-model="val1" :disabled="isDisabled"></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      isDisabled: false
+    }
+  }
+}
+</script>
+```
+
+#### 内置图标
+
+**自定义图标列表**：支持内置图标
 
 ```vue
 <template>
@@ -54,34 +157,75 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const iconList: VxeIconPickerPropTypes.Icons = [
-      'home',
-      'company',
-      'comment',
-      'setting',
-      'send',
-      'envelope',
-      'envelope-open'
-    ]
-
+<script>
+export default {
+  data() {
+    const iconList = ['home', 'company', 'comment', 'setting', 'send', 'envelope', 'envelope-open']
     return {
       val1: 'vxe-icon-comment',
       iconList
     }
   }
-})
+}
 </script>
 ```
 
-### 2. 对象列表与图标标题
+**自定义图标配置**：通过自定义图标配置配置实现个性化展示，可按需替换默认渲染内容
 
-`icons` 传对象数组（`icon`、`title`），`show-icon-title` 显示图标标题：
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="iconList" clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const iconList = [
+      { icon: 'vxe-icon-home', title: 'home' },
+      { icon: 'vxe-icon-company', title: 'company' },
+      { icon: 'vxe-icon-comment', title: 'comment' },
+      { icon: 'vxe-icon-setting', title: 'setting' },
+      { icon: 'vxe-icon-send', title: 'send' },
+      { icon: 'vxe-icon-envelope', title: 'henvelopeome' },
+      { icon: 'vxe-icon-envelope-open', title: 'envelope-open' }
+    ]
+    return {
+      val1: 'vxe-icon-comment',
+      iconList
+    }
+  }
+}
+</script>
+```
+
+#### 自定义图标
+
+**自定义图标**：也可以使用任意自定义的 class 图标、任意的地方 class 图标
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="iconList" clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 'vxe-icon-comment',
+      iconList: [{ icon: 'vxe-icon-home' }, { icon: 'vxe-icon-company' }, { icon: 'vxe-icon-comment' }, { icon: 'vxe-icon-setting' }, { icon: 'vxe-icon-send' }, { icon: 'vxe-icon-envelope' }, { icon: 'vxe-icon-envelope-open' }]
+    }
+  }
+}
+</script>
+```
+
+#### 显示图标标题
+
+**显示图标标题**：显示图标标题
 
 ```vue
 <template>
@@ -90,34 +234,52 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const iconList: VxeIconPickerPropTypes.Icons = [
-      { icon: 'vxe-icon-home', title: 'home' },
-      { icon: 'vxe-icon-company', title: 'company' },
-      { icon: 'vxe-icon-comment', title: 'comment' },
-      { icon: 'vxe-icon-setting', title: 'setting' },
-      { icon: 'vxe-icon-send', title: 'send' },
-      { icon: 'vxe-icon-envelope', title: 'envelope' },
-      { icon: 'vxe-icon-envelope-open', title: 'envelope-open' }
-    ]
-
+<script>
+export default {
+  data() {
+    const iconList = ['home', 'company', 'comment', 'setting', 'send', 'envelope', 'envelope-open']
     return {
       val1: 'vxe-icon-comment',
       iconList
     }
   }
-})
+}
 </script>
 ```
 
-### 3. 图标颜色样式
+**自定义图标配置**：通过自定义图标配置配置实现个性化展示，可按需替换默认渲染内容
 
-图标字符串列表后可附加自定义类名，配合样式改变图标颜色（官方示例用附加类名 + scss）：
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="iconList" show-icon-title clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const iconList = [
+      { icon: 'vxe-icon-home', title: 'home' },
+      { icon: 'vxe-icon-company', title: 'company' },
+      { icon: 'vxe-icon-comment', title: 'comment' },
+      { icon: 'vxe-icon-setting', title: 'setting' },
+      { icon: 'vxe-icon-send', title: 'send' },
+      { icon: 'vxe-icon-envelope', title: 'henvelopeome' },
+      { icon: 'vxe-icon-envelope-open', title: 'envelope-open' }
+    ]
+    return {
+      val1: 'vxe-icon-comment',
+      iconList
+    }
+  }
+}
+</script>
+```
+
+#### 图标颜色
+
+**自定义图标颜色**：通过自定义插槽实现图标颜色，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -126,19 +288,15 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '',
-      iconList: [
-        'home my-icon-red', 'company my-icon-blue', 'comment my-icon-orange', 'setting my-icon-green', 'send', 'envelope', 'envelope-open', 'bell', 'search', 'print', 'pc', 'goods', 'chart-line', 'edit', 'delete', 'save', 'sunny', 'rmb', 'usd', 'user'
-      ]
+      iconList: ['home my-icon-red', 'company my-icon-blue', 'comment my-icon-orange', 'setting my-icon-green', 'send', 'envelope', 'envelope-open', 'bell', 'search', 'print', 'pc', 'goods', 'chart-line', 'edit', 'delete', 'save', 'sunny', 'rmb', 'usd', 'user']
     }
   }
-})
+}
 </script>
 
 <style lang="scss">
@@ -157,9 +315,11 @@ export default Vue.extend({
 </style>
 ```
 
-### 4. 搜索
+### 2. 可搜索
 
-`filterable` 启用搜索（3.15.14+），配合 `popup-config.width` 展示搜索面板；`filter-config.filterMethod` 可自定义查找方法：
+#### 可搜索
+
+**可搜索**：演示 `icon-picker` 的可搜索
 
 ```vue
 <template>
@@ -168,26 +328,24 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const popupConfig: VxeIconPickerPropTypes.PopupConfig = {
+<script>
+export default {
+  data() {
+    const popupConfig = {
       width: 400
     }
-
     return {
       val1: '',
       popupConfig
     }
   }
-})
+}
 </script>
 ```
 
-通过 `filter-config.filterMethod` 自定义查找方法（官方示例实现精确查找）：
+#### 自定义查找方法
+
+**自定义搜索方法**：通过自定义插槽实现搜索方法，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -196,66 +354,302 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const popupConfig: VxeIconPickerPropTypes.PopupConfig = {
+<script>
+export default {
+  data() {
+    const popupConfig = {
       width: 400
     }
-    const filterConfig: VxeIconPickerPropTypes.FilterConfig = {
-      filterMethod ({ option, searchValue }) {
+    const filterConfig = {
+      filterMethod({ option, searchValue }) {
         // 实现精确查找
         return option.icon === searchValue
       }
     }
-
     return {
       val1: '',
       popupConfig,
       filterConfig
     }
   }
-})
+}
 </script>
 ```
 
-### 5. 面板宽高
+### 3. 面板设置
 
-`popup-config.width`、`height` 自定义面板尺寸：
+#### 宽高
+
+**面板宽高**：演示 `icon-picker` 的面板宽高
 
 ```vue
 <template>
   <div>
-    <vxe-icon-picker v-model="val1" :popup-config="popupConfig" clearable></vxe-icon-picker>
+    <vxe-icon-picker v-model="val1" :icon="iconList" :popup-config="popupConfig" clearable></vxe-icon-picker>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const popupConfig: VxeIconPickerPropTypes.PopupConfig = {
+<script>
+export default {
+  data() {
+    const popupConfig = {
       width: 500,
       height: 400
     }
-
+    const iconList = [
+      'add',
+      'add-sub',
+      'add-user',
+      'add-users',
+      'align-center',
+      'align-left',
+      'align-right',
+      'alipay',
+      'arrow-double-left',
+      'arrow-double-right',
+      'arrow-down',
+      'arrow-left',
+      'arrow-right',
+      'arrow-up',
+      'arrows-down',
+      'arrows-left',
+      'arrows-right',
+      'arrows-up',
+      'association-form',
+      'bell',
+      'bell-fill',
+      'bottom',
+      'calendar',
+      'caret-down',
+      'caret-left',
+      'caret-right',
+      'caret-up',
+      'carousel',
+      'chart-bar-x',
+      'chart-bar-y',
+      'chart-line',
+      'chart-pie',
+      'chart-radar',
+      'chat',
+      'chat-fill',
+      'check',
+      'checkbox-checked',
+      'checkbox-checked-fill',
+      'checkbox-indeterminate-fill',
+      'checkbox-unchecked',
+      'checkbox-unchecked-fill',
+      'click-button',
+      'close',
+      'cloud-download',
+      'cloud-upload',
+      'cloudy',
+      'code',
+      'comment',
+      'company',
+      'copy',
+      'custom-column',
+      'cut',
+      'delete',
+      'delete-fill',
+      'dot',
+      'download',
+      'drag-handle',
+      'dropper',
+      'edit',
+      'ellipsis-h',
+      'ellipsis-v',
+      'empty',
+      'end-page',
+      'envelope',
+      'envelope-fill',
+      'envelope-open',
+      'envelope-open-fill',
+      'error-circle',
+      'error-circle-fill',
+      'exclamation',
+      'eye-fill',
+      'eye-fill-close',
+      'feedback',
+      'file',
+      'file-excel',
+      'file-image',
+      'file-markdown',
+      'file-pdf',
+      'file-ppt',
+      'file-txt',
+      'file-word',
+      'file-zip',
+      'fixed-left',
+      'fixed-left-fill',
+      'fixed-right',
+      'fixed-right-fill',
+      'flag',
+      'flag-fill',
+      'flow-branch',
+      'folder',
+      'folder-open',
+      'fullscreen',
+      'funnel',
+      'funnel-clear',
+      'gitee-fill',
+      'github-fill',
+      'goods',
+      'goods-fill',
+      'grouping',
+      'heavy-rain',
+      'home',
+      'home-fill',
+      'home-page',
+      'indicator',
+      'info-circle',
+      'info-circle-fill',
+      'information',
+      'input',
+      'language-switch',
+      'layout',
+      'lightning',
+      'link',
+      'location',
+      'location-fill',
+      'lock',
+      'lock-fill',
+      'maximize',
+      'menu',
+      'menu-fold',
+      'menu-unfold',
+      'merge-cells',
+      'message-fill',
+      'microphone',
+      'microphone-fill',
+      'minimize',
+      'minus',
+      'mobile',
+      'moon',
+      'no-drop',
+      'notice-left-fill',
+      'notice-right-fill',
+      'num-list',
+      'number',
+      'paste',
+      'pc',
+      'pct-1-1',
+      'pct-full',
+      'picture',
+      'picture-fill',
+      'platform',
+      'print',
+      'print-batch',
+      'question',
+      'question-circle',
+      'question-circle-fill',
+      'radio-checked',
+      'radio-checked-fill',
+      'radio-unchecked',
+      'radio-unchecked-fill',
+      'recover',
+      'refresh',
+      'repeat',
+      'rich-text',
+      'rmb',
+      'rotate-left',
+      'rotate-right',
+      'row-col',
+      'save',
+      'search',
+      'search-zoom-in',
+      'search-zoom-out',
+      'select',
+      'send',
+      'send-fill',
+      'service',
+      'setting',
+      'setting-fill',
+      'share',
+      'share-fill',
+      'signature',
+      'slider',
+      'sort',
+      'sort-alpha-asc',
+      'sort-alpha-desc',
+      'sort-asc',
+      'sort-desc',
+      'sort-numeric-asc',
+      'sort-numeric-desc',
+      'spinner',
+      'square',
+      'square-caret-right',
+      'square-caret-right-fill',
+      'square-checked',
+      'square-checked-fill',
+      'square-close',
+      'square-close-fill',
+      'square-down',
+      'square-down-fill',
+      'square-fill',
+      'square-left',
+      'square-left-fill',
+      'square-minus',
+      'square-minus-fill',
+      'square-plus',
+      'square-plus-fill',
+      'square-plus-square',
+      'square-right',
+      'square-right-fill',
+      'square-square',
+      'square-up',
+      'square-up-fill',
+      'star',
+      'star-fill',
+      'star-half',
+      'subtable',
+      'success-circle',
+      'success-circle-fill',
+      'sunny',
+      'swap',
+      'swap-down',
+      'swap-left',
+      'swap-right',
+      'swap-up',
+      'switch',
+      'table',
+      'tabs',
+      'tag',
+      'text',
+      'textarea',
+      'time',
+      'top',
+      'tree-select',
+      'undo',
+      'unlock',
+      'unlock-fill',
+      'upload',
+      'usd',
+      'user',
+      'user-fill',
+      'values',
+      'voice',
+      'voice-fill',
+      'warning-circle',
+      'warning-circle-fill',
+      'warning-triangle',
+      'warning-triangle-fill',
+      'wechat',
+      'zoom-in',
+      'zoom-out'
+    ]
     return {
       val1: '',
-      popupConfig
+      popupConfig,
+      iconList
     }
   }
-})
+}
 </script>
 ```
 
-### 6. 分块显示
+#### 展示数量
 
-`popup-config.chunkSize` 设置每块显示多少个图标（默认 `4`），`popup-config.chunkWidth` 设置每个图标的宽度：
+**每行显示数量**：通过 `popup-config`.`chunkSize` 来设置每行显示数量
 
 ```vue
 <template>
@@ -264,26 +658,24 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const popupConfig: VxeIconPickerPropTypes.PopupConfig = {
+<script>
+export default {
+  data() {
+    const popupConfig = {
       chunkSize: 8,
       width: 600,
       height: 400
     }
-
     return {
       val1: '',
       popupConfig
     }
   }
-})
+}
 </script>
 ```
+
+**图标宽度**：通过 `popup-config`.`chunkWidth` 图标宽度来显示数量
 
 ```vue
 <template>
@@ -292,111 +684,20 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const popupConfig: VxeIconPickerPropTypes.PopupConfig = {
+<script>
+export default {
+  data() {
+    const popupConfig = {
       chunkWidth: 100,
       width: 600,
       height: 400
     }
-
     return {
       val1: '',
       popupConfig
     }
   }
-})
-</script>
-```
-
-### 7. 只读模式
-
-`readonly` 只读（不能修改，仅可查看），配合 `vxe-switch` 切换（官方示例）：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isReadonly"></vxe-switch>
-    <vxe-icon-picker v-model="val1" :readonly="isReadonly" clearable></vxe-icon-picker>
-
-    <div>
-      <span>查看：</span>
-      <i :class="val1"></i>
-    </div>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: '',
-      isReadonly: false
-    }
-  }
-})
-</script>
-```
-
-### 8. 禁用
-
-通过 `disabled` 设置为禁用状态，配合 `vxe-switch` 切换（官方示例）：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isDisabled"></vxe-switch>
-    <vxe-icon-picker v-model="val1" :disabled="isDisabled"></vxe-icon-picker>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: '',
-      isDisabled: false
-    }
-  }
-})
-</script>
-```
-
-### 9. 尺寸大小
-
-`size` 设置尺寸，值域 `xlarge/large/default/medium/small/mini`：
-
-```vue
-<template>
-  <div>
-    <vxe-icon-picker v-model="val1"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val2" size="medium"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val3" size="small"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val4" size="mini"></vxe-icon-picker>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: 'vxe-icon-home',
-      val2: 'vxe-icon-home',
-      val3: 'vxe-icon-home',
-      val4: 'vxe-icon-home'
-    }
-  }
-})
+}
 </script>
 ```
 
@@ -404,42 +705,42 @@ export default Vue.extend({
 
 ### vxe-icon-picker Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |
-| clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| filterable | boolean | false |  | 3.15.14 | 是否启用过滤功能 |
-| filter-config | any |  |  | 3.15.14 | 搜索配置项 |
-| filter-config.filterMethod | ({ searchValue, option, value }) => boolean |  |  |  | 自定义查找方法 |
-| icons | string[] \| object[] | 继承 setConfig.iconPicker.icons |  |  | 自定义图标列表 |
-| icons[].icon | string |  |  |  | 图标名称 |
-| icons[].title | string |  |  |  | 图标标题 |
-| icons[].iconRender |  |  |  | 3.7.3 | 图标渲染器配置项 |
-| icons[].iconRender.name | string |  |  |  | 渲染器名称 |
-| icons[].iconRender.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |
-| icons[].iconRender.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |
-| class-name | string |  |  |  | 附加 className |
-| popup-class-name | string |  |  |  | 请使用 popup-config.className |
-| show-icon-title | boolean | false |  |  | 是否显示图标的标题 |
-| readonly | boolean | false |  |  | 是否只读 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |
-| z-index | number |  |  | 3.9.21 | 请使用 popup-config.placement |
-| popup-config | VxeIconPickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |
-| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |
-| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
-| popup-config.width | number, string |  |  |  | 宽度 |
-| popup-config.height | number, string |  |  |  | 高度 |
-| popup-config.maxHeight | number, string |  |  | 3.15.14 | 最大高度 |
-| popup-config.chunkSize | number, string | 4 |  | 3.15.14 | 分块显示多少个图标 |
-| popup-config.chunkWidth | number |  |  | 3.16.5 | 每个图标的宽度 |
-| popup-config.zIndex | number |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |
-| popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string |  |  |  | v-model 绑定值 |  |
+| clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| filterable | boolean | false |  | 3.15.14 | 是否启用过滤功能 |  |
+| filter-config | any |  |  | 3.15.14 | 搜索配置项 |  |
+| filter-config.filterMethod | ({ searchValue, option, value }) => boolean |  |  |  | 自定义查找方法 |  |
+| icons | string[] \| object[] | 继承 setConfig.iconPicker.icons |  |  | 自定义图标列表 |  |
+| icons[].icon | string |  |  |  | 图标名称 |  |
+| icons[].title | string |  |  |  | 图标标题 |  |
+| icons[].iconRender |  |  |  | 3.7.3 | 图标渲染器配置项 |  |
+| icons[].iconRender.name | string |  |  |  | 渲染器名称 |  |
+| icons[].iconRender.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |  |
+| icons[].iconRender.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |  |
+| class-name | string |  |  |  | 附加 className |  |
+| popup-class-name | string |  |  |  | 请使用 popup-config.className |  |
+| show-icon-title | boolean | false |  |  | 是否显示图标的标题 |  |
+| readonly | boolean | false |  |  | 是否只读 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |  |
+| z-index | number |  |  | 3.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| popup-config | VxeIconPickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |  |
+| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |  |
+| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |  |
+| popup-config.width | number, string |  |  |  | 宽度 |  |
+| popup-config.height | number, string |  |  |  | 高度 |  |
+| popup-config.maxHeight | number, string |  |  | 3.15.14 | 最大高度 |  |
+| popup-config.chunkSize | number, string | 4 |  | 3.15.14 | 分块显示多少个图标 |  |
+| popup-config.chunkWidth | number |  |  | 3.16.5 | 每个图标的宽度 |  |
+| popup-config.zIndex | number |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
+| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
+| popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
+| transfer | boolean | false |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
 
 ### vxe-icon-picker Events
 

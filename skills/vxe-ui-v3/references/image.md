@@ -31,56 +31,31 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）图片显示代码。当用户要求
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 设置宽高
 
-通过 `src` 设置图片路径，`width`、`height` 设置宽度、高度：
+**设置宽度**：通过 `width` 设置宽度
 
 ```vue
 <template>
   <div>
     <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="100"></vxe-image>
+  </div>
+</template>
+```
+
+**设置高度**：通过 `height` 设置高度
+
+```vue
+<template>
+  <div>
     <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :height="300"></vxe-image>
   </div>
 </template>
 ```
 
-### 2. 多张图片与预览
+### 2. 圆形图片
 
-`src` 传入字符串数组可预览多张图片；`show-preview` 默认开启预览，通过开关切换关闭；`mask-closable` 控制点击遮罩层是否关闭预览：
-
-```vue
-<template>
-  <div>
-    <vxe-image :src="imgList1" :width="200"></vxe-image>
-    <vxe-button @click="showPreview = !showPreview">切换预览 {{ showPreview }}</vxe-button>
-    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="200" :show-preview="showPreview"></vxe-image>
-    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="100" mask-closable></vxe-image>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const imgList1 = [
-      'https://vxeui.com/resource/img/fj577.jpg',
-      'https://vxeui.com/resource/img/fj581.jpeg',
-      'https://vxeui.com/resource/img/fj573.jpeg'
-    ]
-
-    return {
-      imgList1,
-      showPreview: true
-    }
-  }
-})
-</script>
-```
-
-### 3. 圆形图片
-
-通过 `circle` 显示圆形图片：
+**圆形图片**：通过 `circle` 开启圆形按钮
 
 ```vue
 <template>
@@ -92,9 +67,61 @@ export default Vue.extend({
 </template>
 ```
 
-### 4. 懒加载
+### 3. 预览链接
 
-通过 `loading="lazy"` 开启懒加载，只有图片被滚动到可视区时才会请求加载：
+**预览链接**：当加载高清图片时，会比较慢，这时预览不需要加载大图，只需要加载轻量级的小图预览，可以通过 `get-thumbnail-url-method` 来设置
+
+```vue
+<template>
+  <div>
+    <vxe-image :src="imgUrl" :get-thumbnail-url-method="getThumbnailUrlMethod" :width="100"></vxe-image>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const imgUrl = 'https://vxeui.com/resource/img/fj577.jpg'
+    return {
+      imgUrl
+    }
+  },
+  methods: {
+    getThumbnailUrlMethod({ url }) {
+      // 返回对应预览图片的链接
+      return url ? `${url}?w=100&h=100` : url
+    }
+  }
+}
+</script>
+```
+
+### 4. 预览多张图片
+
+**预览多张图片**：演示 `image` 的预览多张图片
+
+```vue
+<template>
+  <div>
+    <vxe-image :src="imgList1" :width="200"></vxe-image>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const imgList1 = ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj581.jpeg', 'https://vxeui.com/resource/img/fj573.jpeg']
+    return {
+      imgList1
+    }
+  }
+}
+</script>
+```
+
+### 5. 懒加载
+
+**懒加载**：开启懒加载后只有当图片被滚动到可视区时，才会请求加载图片
 
 ```vue
 <template>
@@ -102,19 +129,66 @@ export default Vue.extend({
     <p>
       <vxe-image src="https://vxeui.com/resource/img/fj581.jpeg" loading="lazy" :width="600"></vxe-image>
     </p>
-    <p style="margin-top: 500px;">
+    <p style="margin-top: 500px">
       <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" loading="lazy" :width="600"></vxe-image>
     </p>
-    <p style="margin-top: 500px;">
+    <p style="margin-top: 500px">
       <vxe-image src="https://vxeui.com/resource/img/fj562.png" loading="lazy" :width="600"></vxe-image>
+    </p>
+    <p style="margin-top: 500px">
+      <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" loading="lazy" :width="600"></vxe-image>
+    </p>
+    <p style="margin-top: 500px">
+      <vxe-image src="https://vxeui.com/resource/img/fj187.jpg" loading="lazy" :width="600"></vxe-image>
+    </p>
+    <p style="margin-top: 500px">
+      <vxe-image src="https://vxeui.com/resource/img/fj573.jpeg" loading="lazy" :width="600"></vxe-image>
+    </p>
+    <p style="margin-top: 500px">
+      <vxe-image src="https://vxeui.com/resource/img/fj567.jpeg" loading="lazy" :width="600"></vxe-image>
     </p>
   </div>
 </template>
 ```
 
-### 5. 自定义预览工具栏
+### 6. 预览
 
-通过 `toolbar-config` 自定义预览工具栏按钮，设置为 `false` 隐藏对应按钮，设置为对象时通过 `icon` 自定义图标：
+**图片预览**：默认开启图片预览，通过设置 `show-preview` 关闭图片预览
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="showPreview = !showPreview">切换预览 {{ showPreview }}</vxe-button>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="200" :show-preview="showPreview"></vxe-image>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      showPreview: true
+    }
+  }
+}
+</script>
+```
+
+### 7. 点击遮罩层关闭
+
+**点击遮罩层关闭**：通过 `mask-closable` 设置点击遮罩关闭
+
+```vue
+<template>
+  <div>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="100" mask-closable></vxe-image>
+  </div>
+</template>
+```
+
+### 8. 工具栏按钮
+
+**自定义工具栏按钮**：通过设置 `toolbar-config` 来自定义
 
 ```vue
 <template>
@@ -123,13 +197,42 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeImagePropTypes } from 'vxe-pc-ui'
+<script>
+export default {
+  data() {
+    const toolbarConfig = {
+      zoomOut: true,
+      zoomIn: true,
+      pctFull: false,
+      pct11: false,
+      rotateLeft: true,
+      rotateRight: true,
+      print: false,
+      download: false
+    }
+    return {
+      toolbarConfig
+    }
+  }
+}
+</script>
+```
 
-export default Vue.extend({
-  data () {
-    const toolbarConfig: VxeImagePropTypes.ToolbarConfig = {
+**下载按钮**：演示 `image` 的下载按钮
+
+**注意事项**：如果启用下载功能，则需要注意图片路径是否允许跨域请求，如果不支持跨域则无法下载
+
+```vue
+<template>
+  <div>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="200" :toolbar-config="toolbarConfig"></vxe-image>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const toolbarConfig = {
       zoomOut: true,
       zoomIn: true,
       pctFull: true,
@@ -139,50 +242,65 @@ export default Vue.extend({
       print: true,
       download: true
     }
-
     return {
       toolbarConfig
     }
   }
-})
+}
 </script>
 ```
 
-### 6. 自定义缩略图路径
+### 9. 工具栏图标
 
-通过 `get-thumbnail-url-method` 自定义获取缩略图路径的方法，加载高清大图时预览只加载轻量级小图：
+**自定义工具栏按钮图标**：通过自定义插槽实现工具栏按钮图标，可按需替换默认渲染内容
 
 ```vue
 <template>
   <div>
-    <vxe-image :src="imgUrl" :get-thumbnail-url-method="getThumbnailUrlMethod" :width="100"></vxe-image>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="200" :toolbar-config="toolbarConfig"></vxe-image>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const imgUrl = 'https://vxeui.com/resource/img/fj577.jpg'
-
-    return {
-      imgUrl
+<script>
+export default {
+  data() {
+    const toolbarConfig = {
+      zoomOut: {
+        icon: 'vxe-icon-square-minus'
+      },
+      zoomIn: {
+        icon: 'vxe-icon-square-plus'
+      },
+      pctFull: {
+        icon: 'vxe-icon-mobile'
+      },
+      pct11: {
+        icon: 'vxe-icon-minimize'
+      },
+      rotateLeft: {
+        icon: 'vxe-icon-swap-left'
+      },
+      rotateRight: {
+        icon: 'vxe-icon-swap-right'
+      },
+      print: {
+        icon: 'vxe-icon-envelope'
+      },
+      download: {
+        icon: 'vxe-icon-cloud-upload'
+      }
     }
-  },
-  methods: {
-    getThumbnailUrlMethod ({ url }) {
-      // 返回对应预览图片的链接
-      return url ? `${url}?w=100&h=100` : url
+    return {
+      toolbarConfig
     }
   }
-})
+}
 </script>
 ```
 
-### 7. 事件监听
+### 10. 事件监听
 
-监听 `change`（多图切换）与 `rotate`（旋转）事件：
+**事件监听**：演示 `image` 的事件监听
 
 ```vue
 <template>
@@ -191,30 +309,23 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    const imgList1 = [
-      'https://vxeui.com/resource/img/fj577.jpg',
-      'https://vxeui.com/resource/img/fj581.jpeg',
-      'https://vxeui.com/resource/img/fj573.jpeg'
-    ]
-
+<script>
+export default {
+  data() {
+    const imgList1 = ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj581.jpeg', 'https://vxeui.com/resource/img/fj573.jpeg']
     return {
       imgList1
     }
   },
   methods: {
-    changeEvent ({ url }) {
+    changeEvent({ url }) {
       console.log(`切换事件 url=${url}`)
     },
-    rotateEvent ({ url, rotateValue }) {
+    rotateEvent({ url, rotateValue }) {
       console.log(`旋转事件 ${rotateValue}度 url=${url}`)
     }
   }
-})
+}
 </script>
 ```
 
@@ -222,42 +333,42 @@ export default Vue.extend({
 
 ### vxe-image Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| src | string \| string[] |  |  |  | 路径 |
-| get-thumbnail-url-method | (params: { url }) => string |  |  | 3.7.9 | 自定义获取图片缩略图路径的方法 |
-| alt | string |  |  |  | 当图像无法显示时的替代文本 |
-| loading | string |  | lazy |  | 懒加载 |
-| title | string |  |  |  | 标题 |
-| width | number \| string |  |  |  | 宽度 |
-| height | number \| string |  |  |  | 高度 |
-| min-width | number \| string |  |  | 3.14.1 | 最小宽度 |
-| min-height | number \| string |  |  | 3.14.1 | 最小高度 |
-| max-width | number \| string |  |  | 3.14.1 | 最大宽度 |
-| max-height | number \| string |  |  | 3.14.1 | 最大高度 |
-| draggable | boolean | false |  | 3.3.32 | 是否允许拖拽 |
-| circle | boolean |  |  | 3.3.35 | 圆形 |
-| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| show-preview | boolean | 默认 true，继承 setConfig.image.showPreview |  |  | 点击图片后打开预览 |
-| mask-closable | boolean | 默认 true，继承 setConfig.image.maskClosable |  | 3.2.9 | 是否允许点击遮罩层关闭图片预览 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| toolbar-config | VxeImagePropTypes.ToolbarConfig |  |  | 3.6.9 | 工具栏配置 |
-| toolbar-config.zoomOut |  |  |  |  | 缩小按钮 |
-| toolbar-config.zoomOut.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.zoomIn |  |  |  |  | 放大按钮 |
-| toolbar-config.zoomIn.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.pctFull |  |  |  |  | 全屏等比例按钮 |
-| toolbar-config.pctFull.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.pct11 |  |  |  |  | 原始比例按钮 |
-| toolbar-config.pct11.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.rotateLeft |  |  |  |  | 向左旋转按钮 |
-| toolbar-config.rotateLeft.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.rotateRight |  |  |  |  | 向右旋转按钮 |
-| toolbar-config.rotateRight.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.print |  |  |  |  | 打印按钮 |
-| toolbar-config.print.icon |  |  |  |  | 自定义图标 |
-| toolbar-config.download |  |  |  |  | 下载按钮 |
-| toolbar-config.download.icon |  |  |  |  | 自定义图标 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| src | string \| string[] |  |  |  | 路径 |  |
+| get-thumbnail-url-method | (params: { url }) => string |  |  | 3.7.9 | 自定义获取图片缩略图路径的方法 |  |
+| alt | string |  |  |  | 当图像无法显示时的替代文本 |  |
+| loading | string |  | lazy |  | 懒加载 |  |
+| title | string |  |  |  | 标题 |  |
+| width | number \| string |  |  |  | 宽度 |  |
+| height | number \| string |  |  |  | 高度 |  |
+| min-width | number \| string |  |  | 3.14.1 | 最小宽度 |  |
+| min-height | number \| string |  |  | 3.14.1 | 最小高度 |  |
+| max-width | number \| string |  |  | 3.14.1 | 最大宽度 |  |
+| max-height | number \| string |  |  | 3.14.1 | 最大高度 |  |
+| draggable | boolean | false |  | 3.3.32 | 是否允许拖拽 |  |
+| circle | boolean |  |  | 3.3.35 | 圆形 |  |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| show-preview | boolean | 默认 true，继承 setConfig.image.showPreview |  |  | 点击图片后打开预览 |  |
+| mask-closable | boolean | 默认 true，继承 setConfig.image.maskClosable |  | 3.2.9 | 是否允许点击遮罩层关闭图片预览 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| toolbar-config | VxeImagePropTypes.ToolbarConfig |  |  | 3.6.9 | 工具栏配置 |  |
+| toolbar-config.zoomOut |  |  |  |  | 缩小按钮 |  |
+| toolbar-config.zoomOut.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.zoomIn |  |  |  |  | 放大按钮 |  |
+| toolbar-config.zoomIn.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.pctFull |  |  |  |  | 全屏等比例按钮 |  |
+| toolbar-config.pctFull.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.pct11 |  |  |  |  | 原始比例按钮 |  |
+| toolbar-config.pct11.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.rotateLeft |  |  |  |  | 向左旋转按钮 |  |
+| toolbar-config.rotateLeft.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.rotateRight |  |  |  |  | 向右旋转按钮 |  |
+| toolbar-config.rotateRight.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.print |  |  |  |  | 打印按钮 |  |
+| toolbar-config.print.icon |  |  |  |  | 自定义图标 |  |
+| toolbar-config.download |  |  |  |  | 下载按钮 |  |
+| toolbar-config.download.icon |  |  |  |  | 自定义图标 |  |
 
 ### vxe-image Events
 

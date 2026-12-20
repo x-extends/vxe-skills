@@ -26,60 +26,60 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写提示代码。当用户要求使�
 
 ## 关键用法模式
 
-### 1. 状态颜色
+### 1. 状态
 
-`status` 设置状态颜色，值域 `primary/success/info/warning/error`：
+**提示**：用于在页面中显示各种提示
 
 ```vue
 <template>
   <div>
-    <vxe-tip status="primary">主题色</vxe-tip>
-    <vxe-tip status="success">成功颜色</vxe-tip>
-    <vxe-tip status="info">信息颜色</vxe-tip>
-    <vxe-tip status="warning">警告颜色</vxe-tip>
-    <vxe-tip status="error">错误颜色</vxe-tip>
+    <vxe-tip status="primary" title="主题色"></vxe-tip>
+    <vxe-tip status="success" title="成功颜色"></vxe-tip>
+    <vxe-tip status="info" title="信息颜色"></vxe-tip>
+    <vxe-tip status="warning" title="警告颜色"></vxe-tip>
+    <vxe-tip status="error" title="错误颜色"></vxe-tip>
   </div>
 </template>
 ```
 
 ### 2. 图标
 
-`icon` 设置提示图标；也可以用 `#icon` 插槽自定义图标：
+**小贴士**：用于在页面中显示各种提示
 
 ```vue
 <template>
   <div>
-    <vxe-tip status="primary" icon="vxe-icon-info-circle">主题色</vxe-tip>
-    <vxe-tip status="success" icon="vxe-icon-info-circle">成功颜色</vxe-tip>
-    <vxe-tip status="warning" icon="vxe-icon-info-circle">警告颜色</vxe-tip>
+    <vxe-tip status="primary" title="主题色" icon="vxe-icon-info-circle"></vxe-tip>
+    <vxe-tip status="success" title="成功颜色" icon="vxe-icon-info-circle"></vxe-tip>
+    <vxe-tip status="info" title="信息颜色" icon="vxe-icon-info-circle"></vxe-tip>
+    <vxe-tip status="warning" title="警告颜色" icon="vxe-icon-info-circle"></vxe-tip>
+    <vxe-tip status="error" title="错误颜色" icon="vxe-icon-info-circle"></vxe-tip>
   </div>
 </template>
 ```
 
-### 3. 标题
+### 3. 带标题
 
-`title` 设置提示标题，通常与图标搭配显示；未设置时继承全局 `tips.title`：
-
-```vue
-<template>
-  <div>
-    <vxe-tip title="带图标" status="primary" icon="vxe-icon-info-circle">主题色</vxe-tip>
-    <vxe-tip title="带图标" status="success" icon="vxe-icon-info-circle">成功颜色</vxe-tip>
-    <vxe-tip title="带图标" status="error" icon="vxe-icon-info-circle">错误颜色</vxe-tip>
-  </div>
-</template>
-```
-
-### 4. 其他属性
-
-`size` 值域 `xlarge/large/default/medium/small/mini`；`content` 属性直接写提示内容（与默认插槽等价）；`permission-code` 设置权限码，会根据全局权限控制自动隐藏：
+**小贴士**：用于在页面中显示各种提示
 
 ```vue
 <template>
   <div>
-    <vxe-tip size="small" content="小型尺寸提示" />
-    <vxe-tip size="mini" content="超小尺寸提示" />
-    <vxe-tip permission-code="UserManagePage" content="权限提示" />
+    <vxe-tip title="带图标" status="primary" icon="vxe-icon-info-circle">
+      主题色
+    </vxe-tip>
+    <vxe-tip title="带图标" status="success" icon="vxe-icon-info-circle">
+      成功颜色
+    </vxe-tip>
+    <vxe-tip title="带图标" status="info" icon="vxe-icon-info-circle">
+      信息颜色
+    </vxe-tip>
+    <vxe-tip title="带图标" status="warning" icon="vxe-icon-info-circle">
+      警告颜色
+    </vxe-tip>
+    <vxe-tip title="带图标" status="error" icon="vxe-icon-info-circle">
+      错误颜色
+    </vxe-tip>
   </div>
 </template>
 ```
@@ -88,14 +88,14 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写提示代码。当用户要求使�
 
 ### vxe-tip Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| title | string | 继承全局 tips.title |  |  | 标题 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸大小 |
-| content | string |  |  |  | 内容 |
-| status | string |  | primary, success, info, warning, error |  | 状态颜色 |
-| icon | string |  |  |  | 图标 |
-| permission-code | string |  |  | 4.0.87 | 权限码 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| title | string | 继承全局 tips.title |  |  | 标题 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸大小 |  |
+| content | string |  |  |  | 内容 |  |
+| status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| icon | string |  |  |  | 图标 |  |
+| permission-code | string |  |  | 4.0.87 | 权限码 |  |
 
 ### vxe-tip Slots
 

@@ -54,7 +54,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写页面布局代码。当用户
 
 ### 1. 基础布局
 
-`vxe-layout-container` 加 `vertical` 为垂直布局，整个页面不固定、随滚动条滚动：
+**基础布局**：整个页面不固定，随滚动条而滚动
 
 ```vue
 <template>
@@ -91,10 +91,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写页面布局代码。当用户
 </style>
 ```
 
-
 ### 2. 固定头部和底部
 
-通过 header 的 `fixed` 与 footer 的 `fixed` 固定头部和尾部，内容区显示滚动条：
+**固定头部和尾部**：通过 `fixed` 和 `fixed` 固定头部和尾部，内容区显示滚动条
 
 ```vue
 <template>
@@ -135,10 +134,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写页面布局代码。当用户
 </style>
 ```
 
+### 3. 侧边栏，内容区滚动条
 
-### 3. 侧边栏布局
-
-外层 container 包含 `vxe-layout-aside` 与内层 vertical container，通过 aside 的 `collapsed` 控制折叠、`loading` 显示加载中，body 通过 `show-backtop` 显示回到顶部按钮：
+**侧边栏，内容区滚动条**：左侧区显示滚动条、内容区滚动条，通过 `collapsed` 控制左侧区折叠，`loading` 显示加载中
 
 ```vue
 <template>
@@ -157,8 +155,8 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写页面布局代码。当用户
 
         <vxe-layout-body class="bg3" show-backtop>
           <vxe-button mode="text" status="error" @click="toggleLeftAside">点击展开/收起左侧</vxe-button>
-          <div style="height: 400px;width: 3000px;">内容</div>
-          <div style="height: 400px;width: 3000px;">内容</div>
+          <div style="height: 400px; width: 3000px">内容</div>
+          <div style="height: 400px; width: 3000px">内容</div>
         </vxe-layout-body>
 
         <vxe-layout-footer class="bg4">
@@ -169,28 +167,26 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写页面布局代码。当用户
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       loading: false,
       showLeftAside: true
     }
   },
   methods: {
-    toggleLeftAside () {
+    toggleLeftAside() {
       this.showLeftAside = !this.showLeftAside
     },
-    openLoading () {
+    openLoading() {
       this.loading = true
       setTimeout(() => {
         this.loading = false
       }, 3000)
     }
   }
-})
+}
 </script>
 
 <style lang="scss" scoped>
@@ -212,10 +208,7 @@ export default Vue.extend({
 </style>
 ```
 
-
-### 4. 侧边栏宽度与折叠动画
-
-通过 aside 的 `width`、`collapseWidth` 自定义宽度与折叠后宽度，`collapse-config.animation` 控制是否显示折叠动画：
+**自定义宽度与折叠动画**：通过 `width` 与 `collapse-width` 自定义宽度与折叠后宽度，`collapse-config`.`animation` 控制是否显示折叠动画
 
 ```vue
 <template>
@@ -238,27 +231,24 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeLayoutAsidePropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const collapseConfig: VxeLayoutAsidePropTypes.CollapseConfig = { animation: true }
+<script>
+export default {
+  data() {
+    const collapseConfig = { animation: true }
     return {
       collapsed: false,
       collapseConfig
     }
   },
   methods: {
-    toggleAside () {
+    toggleAside() {
       this.collapsed = !this.collapsed
     },
-    toggleAnimation () {
+    toggleAnimation() {
       this.collapseConfig = { animation: !this.collapseConfig.animation }
     }
   }
-})
+}
 </script>
 
 <style lang="scss" scoped>
@@ -274,10 +264,9 @@ export default Vue.extend({
 </style>
 ```
 
+### 4. 头部固定，中间内容区滚动
 
-### 5. 头部区域嵌套布局
-
-头部位于顶部，左侧区与中间内容区滚动，底部位于内容区下方（footer 放在内层 vertical container）；body 通过 `backtop-config` 配置回到顶部按钮：
+**固定头部和底部**：头部位于顶部，左侧区与中间内容区滚动，底部位于内容区下方
 
 ```vue
 <template>
@@ -296,8 +285,8 @@ export default Vue.extend({
         <vxe-layout-container vertical>
           <vxe-layout-body class="bg3" show-backtop :backtop-config="backtopConfig">
             <vxe-button mode="text" status="error" @click="toggleLeftAside">点击展开/收起左侧</vxe-button>
-            <div style="height: 400px;width: 3000px;">内容</div>
-            <div style="height: 400px;width: 3000px;">内容</div>
+            <div style="height: 400px; width: 3000px">内容</div>
+            <div style="height: 400px; width: 3000px">内容</div>
           </vxe-layout-body>
 
           <vxe-layout-footer class="bg4">
@@ -309,28 +298,24 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeLayoutBodyPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const backtopConfig: VxeLayoutBodyPropTypes.BacktopConfig = {
+<script>
+export default {
+  data() {
+    const backtopConfig = {
       circle: true,
       status: 'success'
     }
-
     return {
       showLeftAside: true,
       backtopConfig
     }
   },
   methods: {
-    toggleLeftAside () {
+    toggleLeftAside() {
       this.showLeftAside = !this.showLeftAside
     }
   }
-})
+}
 </script>
 
 <style lang="scss" scoped>
@@ -352,10 +337,9 @@ export default Vue.extend({
 </style>
 ```
 
+### 5. 左侧与内容区滚动
 
-### 6. 内容区嵌套布局
-
-左侧区与中间内容区滚动，头部和底部位于上下两侧；body 配合 `backtop-config`、`loading` 使用：
+**左侧与内容区滚动**：左侧区与中间内容区滚动，头部和底部位于上下两侧
 
 ```vue
 <template>
@@ -375,8 +359,8 @@ export default Vue.extend({
           <vxe-layout-body class="bg3" show-backtop :backtop-config="backtopConfig" :loading="loading">
             <vxe-button mode="text" status="error" @click="openLoading">点击加载中</vxe-button>
             <vxe-button mode="text" status="error" @click="toggleLeftAside">点击展开/收起左侧</vxe-button>
-            <div style="height: 400px;width: 3000px;">内容</div>
-            <div style="height: 400px;width: 3000px;">内容</div>
+            <div style="height: 400px; width: 3000px">内容</div>
+            <div style="height: 400px; width: 3000px">内容</div>
           </vxe-layout-body>
         </vxe-layout-container>
       </vxe-layout-container>
@@ -388,17 +372,13 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeLayoutBodyPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const backtopConfig: VxeLayoutBodyPropTypes.BacktopConfig = {
+<script>
+export default {
+  data() {
+    const backtopConfig = {
       circle: true,
       status: 'primary'
     }
-
     return {
       loading: false,
       showLeftAside: true,
@@ -406,17 +386,17 @@ export default Vue.extend({
     }
   },
   methods: {
-    toggleLeftAside () {
+    toggleLeftAside() {
       this.showLeftAside = !this.showLeftAside
     },
-    openLoading () {
+    openLoading() {
       this.loading = true
       setTimeout(() => {
         this.loading = false
       }, 3000)
     }
   }
-})
+}
 </script>
 
 <style lang="scss" scoped>
@@ -438,10 +418,9 @@ export default Vue.extend({
 </style>
 ```
 
+### 6. 底部对齐方式
 
-### 7. 底部对齐方式
-
-通过 footer 的 `align` 设置底部内容的对齐方式：
+**底部对齐方式**：通过 `align` 设置底部内容的对齐方式，示例中设置为 center 居中对齐
 
 ```vue
 <template>
@@ -479,10 +458,9 @@ export default Vue.extend({
 </style>
 ```
 
+### 7. 其他
 
-### 8. 内边距
-
-通过 aside 与 body 的 `padding` 属性显示内边距：
+**内边距**：通过 `padding` 和 `padding` 显示内边距
 
 ```vue
 <template>
@@ -516,10 +494,7 @@ export default Vue.extend({
 </style>
 ```
 
-
-### 9. 自定义回到顶部
-
-通过 body 的 `show-backtop` 显示回到顶部按钮，通过 `backtop-top` 与 `backtop-bottom` 插槽自定义按钮上方和下方的内容；`backtop-config` 可配置按钮样式（如 `circle: true`、`status` 状态颜色）：
+**自定义回到顶部**：通过 `show-backtop` 显示回到顶部按钮，通过 layout-body 的 backtop-top 与 backtop-bottom 插槽自定义按钮上方和下方的内容
 
 ```vue
 <template>
@@ -553,91 +528,91 @@ export default Vue.extend({
 
 ### vxe-layout-container Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| vertical | boolean |  |  |  | 使用垂直布局 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| vertical | boolean |  |  |  | 使用垂直布局 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 
 ### vxe-layout-aside Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| width | number |  |  |  | 宽度 |
-| loading | boolan | false |  |  | 加载中 |
-| collapsed | boolean |  |  |  | 是否折叠 |
-| collapse-width | number \| string |  |  |  | 折叠的宽度 |
-| padding | boolean |  |  |  | 显示边距 |
-| collapse-config | VxeLayoutAsidePropTypes.CollapseConfig |  |  | 3.14.35 | 折叠配置项 |
-| collapse-config.animation | boolean | true |  |  | 是否启用动画 |
-| use-scrollbar | boolean | false |  | 3.19.1 | 是否使用虚拟滚动条 |
-| scrollbar-config | VxeLayoutAsidePropTypes.ScrollbarConfig |  |  | 3.19.1 | 滚动条配置项 |
-| scrollbar-config.width | number \| string |  |  |  |  |
-| scrollbar-config.height | number \| string |  |  |  |  |
-| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |
-| scrollbar-config.yConfig |  |  |  |  |  |
-| scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |
-| scrollbar-config.viewClassName | string |  |  |  |  |
-| scrollbar-config.viewInnerClassName | string |  |  |  |  |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| width | number |  |  |  | 宽度 |  |
+| loading | boolan | false |  |  | 加载中 |  |
+| collapsed | boolean |  |  |  | 是否折叠 |  |
+| collapse-width | number \| string |  |  |  | 折叠的宽度 |  |
+| padding | boolean |  |  |  | 显示边距 |  |
+| collapse-config | VxeLayoutAsidePropTypes.CollapseConfig |  |  | 3.14.35 | 折叠配置项 |  |
+| collapse-config.animation | boolean | true |  |  | 是否启用动画 |  |
+| use-scrollbar | boolean | false |  | 3.19.1 | 是否使用虚拟滚动条 |  |
+| scrollbar-config | VxeLayoutAsidePropTypes.ScrollbarConfig |  |  | 3.19.1 | 滚动条配置项 |  |
+| scrollbar-config.width | number \| string |  |  |  |  |  |
+| scrollbar-config.height | number \| string |  |  |  |  |  |
+| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |  |
+| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |  |
+| scrollbar-config.yConfig |  |  |  |  |  |  |
+| scrollbar-config.yConfig.width | number |  |  |  |  |  |
+| scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.className | string |  |  |  |  |  |
+| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
+| scrollbar-config.viewClassName | string |  |  |  |  |  |
+| scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 
 ### vxe-layout-header Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| fixed | boolean |  |  |  | 固定在顶部 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixed | boolean |  |  |  | 固定在顶部 |  |
 
 ### vxe-layout-body Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| padding | boolean |  |  |  | 显示边距 |
-| loading | boolean |  |  |  | 加载中 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| show-backtop | boolean | false |  | 3.11.29 | 是否显示回到顶部按钮 |
-| backtop-config | object |  |  | 3.11.29 | 回到顶部配置项 |
-| backtop-config.size | string |  | primary, success, info, warning, error |  |  |
-| backtop-config.right | string \| number |  |  |  |  |
-| backtop-config.bottom | string \| number |  |  |  |  |
-| backtop-config.circle | boolean | false |  |  |  |
-| backtop-config.icon | string |  |  |  |  |
-| backtop-config.showIcon | boolean | true |  |  |  |
-| backtop-config.content | string \| number |  |  |  |  |
-| backtop-config.showContent | boolean | true |  |  |  |
-| backtop-config.showTop | boolean | true |  | 3.11.42 |  |
-| backtop-config.showBottom | boolean | true |  | 3.11.42 |  |
-| backtop-config.shadow | boolean | true |  | 3.11.42 |  |
-| backtop-config.zIndex | number | 9 |  |  |  |
-| backtop-config.threshold | number | 100 |  |  |  |
-| backtop-config.position | string | absolute | absolute,fixed |  |  |
-| use-scrollbar | boolean | false |  | 3.19.1 | 是否使用虚拟滚动条 |
-| scrollbar-config | VxeLayoutBodyPropTypes.ScrollbarConfig |  |  | 3.19.1 | 滚动条配置项 |
-| scrollbar-config.width | number \| string |  |  |  |  |
-| scrollbar-config.height | number \| string |  |  |  |  |
-| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |
-| scrollbar-config.xConfig |  |  |  |  |  |
-| scrollbar-config.xConfig.height | number |  |  |  |  |
-| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.xConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |
-| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |
-| scrollbar-config.yConfig |  |  |  |  |  |
-| scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |
-| scrollbar-config.viewClassName | string |  |  |  |  |
-| scrollbar-config.viewInnerClassName | string |  |  |  |  |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| padding | boolean |  |  |  | 显示边距 |  |
+| loading | boolean |  |  |  | 加载中 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| show-backtop | boolean | false |  | 3.11.29 | 是否显示回到顶部按钮 |  |
+| backtop-config | object |  |  | 3.11.29 | 回到顶部配置项 |  |
+| backtop-config.size | string |  | primary, success, info, warning, error |  |  |  |
+| backtop-config.right | string \| number |  |  |  |  |  |
+| backtop-config.bottom | string \| number |  |  |  |  |  |
+| backtop-config.circle | boolean | false |  |  |  |  |
+| backtop-config.icon | string |  |  |  |  |  |
+| backtop-config.showIcon | boolean | true |  |  |  |  |
+| backtop-config.content | string \| number |  |  |  |  |  |
+| backtop-config.showContent | boolean | true |  |  |  |  |
+| backtop-config.showTop | boolean | true |  | 3.11.42 |  |  |
+| backtop-config.showBottom | boolean | true |  | 3.11.42 |  |  |
+| backtop-config.shadow | boolean | true |  | 3.11.42 |  |  |
+| backtop-config.zIndex | number | 9 |  |  |  |  |
+| backtop-config.threshold | number | 100 |  |  |  |  |
+| backtop-config.position | string | absolute | absolute,fixed |  |  |  |
+| use-scrollbar | boolean | false |  | 3.19.1 | 是否使用虚拟滚动条 |  |
+| scrollbar-config | VxeLayoutBodyPropTypes.ScrollbarConfig |  |  | 3.19.1 | 滚动条配置项 |  |
+| scrollbar-config.width | number \| string |  |  |  |  |  |
+| scrollbar-config.height | number \| string |  |  |  |  |  |
+| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |  |
+| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |  |
+| scrollbar-config.xConfig |  |  |  |  |  |  |
+| scrollbar-config.xConfig.height | number |  |  |  |  |  |
+| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.xConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |  |
+| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |  |
+| scrollbar-config.yConfig |  |  |  |  |  |  |
+| scrollbar-config.yConfig.width | number |  |  |  |  |  |
+| scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.className | string |  |  |  |  |  |
+| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
+| scrollbar-config.viewClassName | string |  |  |  |  |  |
+| scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
 
 ### vxe-layout-body Slots
 
@@ -649,10 +624,10 @@ export default Vue.extend({
 
 ### vxe-layout-footer Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| fixed | boolean |  |  |  | 固定在底部 |
-| align | string |  |  |  | 对齐方式 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixed | boolean |  |  |  | 固定在底部 |  |
+| align | string |  |  |  | 对齐方式 |  |
 
 ## 已知差异
 

@@ -38,216 +38,11 @@ const loading = ref(true)
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 全局调用
 
-通过 `v-model` 绑定 `loading` 为 `true` 即可显示加载状态：
+**全屏加载中**：演示 `loading` 的全屏加载中
 
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading"></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 2. 加载文字
-
-通过 `text` 属性设置加载提示文字，未设置时使用默认提示：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" text="正则加载中，请稍后..."></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 3. 加载图标
-
-通过 `icon` 属性设置加载图标，未设置时使用默认图标：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" icon="vxe-icon-indicator roll"></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 4. 隐藏图标
-
-设置 `:show-icon="false"` 后显示默认加载动画。即使同时设置 `icon`，`show-icon` 为 `false` 时也不显示图标：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" icon="vxe-icon-indicator roll"></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 5. 状态颜色
-
-通过 `status` 属性设置状态颜色，官方示例演示默认、`primary`、`success`、`info`、`warning`、`error` 六种状态：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" status="primary"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" status="success"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" status="info"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" status="warning"></vxe-loading>
-    </div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading" status="error"></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 6. 尺寸大小
-
-通过 `size` 属性设置尺寸，支持 `xlarge`、`large`、`default`（未设置时）、`medium`、`small`、`mini`，官方示例配合 `:show-icon="false"` 演示各尺寸下的加载动画大小：
-
-```vue
-<template>
-  <div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" size="xlarge"></vxe-loading>
-    </div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" size="large"></vxe-loading>
-    </div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false"></vxe-loading>
-    </div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" size="medium"></vxe-loading>
-    </div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" size="small"></vxe-loading>
-    </div>
-    <div style="height: 120px; position: relative;">
-      <vxe-loading v-model="loading" :show-icon="false" size="mini"></vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 7. 自定义图标和提示（插槽）
-
-通过 `#icon` 插槽自定义加载图标，通过 `#text` 插槽自定义提示文字：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading">
-        <template #icon>
-          <vxe-icon name="indicator" roll></vxe-icon>
-        </template>
-        <template #text>
-          <span>正则加载中，请稍后...</span>
-        </template>
-      </vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 8. 自定义插槽模板
-
-通过 `#default` 插槽完全自定义加载内容，官方示例显示为图片和提示文字：
-
-```vue
-<template>
-  <div>
-    <div style="height: 200px; position: relative;">
-      <vxe-loading v-model="loading">
-        <template #default>
-          <span>
-            <img src="https://vxeui.com/resource/img/546.gif" />
-            <div>请稍后...</div>
-          </span>
-        </template>
-      </vxe-loading>
-    </div>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-</script>
-```
-
-### 9. 全屏加载
-
-全屏加载通过 `VxeUI.loading` 全局方法：`VxeUI.loading.open({})` 打开，`VxeUI.loading.close()` 关闭，示例中 1 秒后自动关闭：
+**调用方式**：打开加载中：VxeUI.loading.open({}) 关闭加载中：VxeUI.loading.close()
 
 ```vue
 <template>
@@ -295,17 +90,237 @@ const open3Event = () => {
 </script>
 ```
 
+### 2. 加载中
+
+**加载中**：通过 `model-value` 控制是否显示加载状态，示例中设置为 true 显示加载中
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 3. 状态
+
+**状态**：通过 `status` 设置状态颜色，示例中演示了默认、primary、success、info、warning、error 六种状态
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading"></vxe-loading>
+    </div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" status="primary"></vxe-loading>
+    </div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" status="success"></vxe-loading>
+    </div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" status="info"></vxe-loading>
+    </div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" status="warning"></vxe-loading>
+    </div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" status="error"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 4. 自定义图标
+
+**自定义图标**：通过 `icon` 设置加载图标，未设置时使用默认图标
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" icon="vxe-icon-indicator roll"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 5. 显示图标
+
+**隐藏图标**：通过 `show-icon` 控制是否显示图标，设置为 false 时显示默认加载动画
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+**隐藏图标并设置图标**：设置 `show-icon` 为 false 后即使设置了 `icon` 也不显示图标，始终显示默认加载动画
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" icon="vxe-icon-indicator roll"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 6. 尺寸大小
+
+**尺寸大小**：通过 `size` 设置尺寸大小，支持 xlarge、large、medium、small、mini，未设置时使用默认尺寸，示例中配合 `show-icon` 为 false 演示各尺寸下的加载动画大小
+
+```vue
+<template>
+  <div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" size="xlarge"></vxe-loading>
+    </div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" size="large"></vxe-loading>
+    </div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false"></vxe-loading>
+    </div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" size="medium"></vxe-loading>
+    </div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" size="small"></vxe-loading>
+    </div>
+    <div style="height: 120px;position: relative;">
+      <vxe-loading v-model="loading" :show-icon="false" size="mini"></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 7. 自定义提示
+
+**自定义提示**：通过 `text` 设置加载提示文字，未设置时使用默认提示
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading" text="正则加载中，请稍后..."></vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+### 8. 自定义插槽模板
+
+**自定义图标和提示**：通过 icon 插槽自定义加载图标，通过 text 插槽自定义提示文字
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading">
+        <template #icon>
+          <vxe-icon name="indicator" roll></vxe-icon>
+        </template>
+        <template #text>
+          <span>正则加载中，请稍后...</span>
+        </template>
+      </vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
+**自定义插槽模板**：通过 default 插槽完全自定义加载内容，示例中显示为图片和提示文字
+
+```vue
+<template>
+  <div>
+    <div style="height: 200px;position: relative;">
+      <vxe-loading v-model="loading">
+        <template #default>
+          <span>
+            <img src="https://vxeui.com/resource/img/546.gif" />
+            <div>请稍后...</div>
+          </span>
+        </template>
+      </vxe-loading>
+    </div>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+
+const loading = ref(true)
+</script>
+```
+
 ## API
 
 ### vxe-loading Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | boolean |  |  |  | v-model 绑定值 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| icon | string |  |  |  | 图标 |
-| text | string | 加载中 |  |  | 内容 |
-| status | string |  | info, success, warning, error, loading |  | 状态颜色 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | boolean |  |  |  | v-model 绑定值 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| icon | string |  |  |  | 图标 |  |
+| text | string | 加载中 |  |  | 内容 |  |
+| status | string |  | info, success, warning, error, loading |  | 状态颜色 |  |
 
 ## 已知差异
 

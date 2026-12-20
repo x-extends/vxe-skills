@@ -37,222 +37,9 @@ const val1 = ref('')
 
 ## 关键用法模式
 
-### 1. 可清除
+### 1. 尺寸大小
 
-配合 `vxe-form` 使用，设置 `clearable` 后可清除：
-
-```vue
-<template>
-  <div>
-    <vxe-form>
-      <vxe-form-item>
-        <vxe-input v-model="userName" placeholder="用户名" clearable></vxe-input>
-      </vxe-form-item>
-      <vxe-form-item>
-        <vxe-password-input v-model="val1" placeholder="可清除" clearable></vxe-password-input>
-      </vxe-form-item>
-    </vxe-form>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const userName = ref('')
-const val1 = ref('')
-</script>
-```
-
-### 2. 控制按钮
-
-默认显示控制按钮，设置 `:controls="false"` 可隐藏控制按钮：
-
-```vue
-<template>
-  <div>
-    <vxe-form>
-      <vxe-form-item>
-        <vxe-input v-model="userName" placeholder="用户名"></vxe-input>
-      </vxe-form-item>
-      <vxe-form-item>
-        <vxe-password-input v-model="val1" placeholder="隐藏控制按钮" :controls="false"></vxe-password-input>
-      </vxe-form-item>
-    </vxe-form>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const userName = ref('')
-const val1 = ref('')
-</script>
-```
-
-### 3. 禁用
-
-通过 `disabled` 设置为禁用状态：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isDisabled"></vxe-switch>
-    <vxe-password-input v-model="val1" placeholder="禁用" :disabled="isDisabled"></vxe-password-input>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('abc123456')
-const isDisabled = ref(true)
-</script>
-```
-
-### 4. 编辑模式
-
-通过 `editable` 设置为 `false` 禁止输入：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isEdit"></vxe-switch>
-    <vxe-password-input v-model="val1" placeholder="禁止输入" :editable="isEdit"></vxe-password-input>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('abc123456')
-const isEdit = ref(false)
-</script>
-```
-
-### 5. 浮动标签
-
-通过 `float-content` 设置上方浮动标签：
-
-```vue
-<template>
-  <div>
-    <vxe-form>
-      <vxe-form-item>
-        <vxe-input v-model="userName" placeholder="用户名" float-content="手机号或邮箱" clearable></vxe-input>
-      </vxe-form-item>
-      <vxe-form-item>
-        <vxe-password-input v-model="val1" placeholder="密码" float-content="6-12为字母或数字" clearable></vxe-password-input>
-      </vxe-form-item>
-    </vxe-form>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const userName = ref('')
-const val1 = ref('')
-</script>
-```
-
-### 6. 浮动标签对齐方式
-
-通过 `float-align` 设置浮动标签的对齐方式，可选 `left`、`center`、`right`：
-
-```vue
-<template>
-  <div>
-    <vxe-password-input v-model="val1" placeholder="左对齐" width="300" float-content="6-12为字母或数字" float-align="left"></vxe-password-input>
-    <vxe-password-input v-model="val2" placeholder="居中对齐" width="300" float-content="6-12为字母或数字" float-align="center"></vxe-password-input>
-    <vxe-password-input v-model="val3" placeholder="右对齐" width="300" float-content="6-12为字母或数字" float-align="right"></vxe-password-input>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-</script>
-```
-
-### 7. 图标
-
-通过 `prefix-icon`、`suffix-icon` 显示前缀和后缀图标，图标类名用 `vxe-icon-*` 前缀：
-
-```vue
-<template>
-  <div>
-    <vxe-form>
-      <vxe-form-item>
-        <vxe-input v-model="userName" placeholder="用户名" prefix-icon="vxe-icon-user-fill"></vxe-input>
-      </vxe-form-item>
-      <vxe-form-item>
-        <vxe-password-input v-model="val1" placeholder="密码" prefix-icon="vxe-icon-lock-fill" suffix-icon="vxe-icon-question-circle-fill"></vxe-password-input>
-      </vxe-form-item>
-    </vxe-form>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const userName = ref('')
-const val1 = ref('')
-</script>
-```
-
-### 8. 只读模式
-
-通过 `readonly` 设置查看模式：
-
-```vue
-<template>
-  <div>
-    <vxe-switch v-model="isReadonly"></vxe-switch>
-    <vxe-password-input v-model="val1" :readonly="isReadonly"></vxe-password-input>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('abc123456')
-const isReadonly = ref(true)
-</script>
-```
-
-### 9. 显示 Tooltip 提示
-
-通过 `show-tooltip` 启用工具提示；使用 `tooltip-config.contentMethod` 自定义提示内容：
-
-```vue
-<template>
-  <div>
-    <vxe-password-input v-model="val1" placeholder="实时显示工具提示" show-tooltip></vxe-password-input>
-    <vxe-password-input v-model="val2" placeholder="实时显示工具提示" :tooltip-config="tooltipConfig" show-tooltip clearable></vxe-password-input>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
-import type { VxeNumberInputPropTypes } from 'vxe-pc-ui'
-
-const val1 = ref('')
-const val2 = ref('')
-
-const tooltipConfig = reactive<VxeNumberInputPropTypes.TooltipConfig>({
-  contentMethod ({ value }) {
-    return value ? `密码：${value}` : ''
-  }
-})
-</script>
-```
-
-### 10. 尺寸大小
-
-通过 `size` 设置尺寸，官方示例配合 `vxe-form` 演示 `xlarge`、`large`、`default`（未设置时）、`medium`、`small`、`mini` 六种尺寸：
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
@@ -336,37 +123,95 @@ const pawd6 = ref('abc123456')
 </script>
 ```
 
-### 11. 自定义前缀与后缀插槽
+### 2. 可清除
 
-通过 `#prefix` 插槽自定义前缀内容，通过 `#suffix` 插槽自定义后缀内容：
+**可清除**：通过 `clearable` 开启可清除状态
 
 ```vue
 <template>
   <div>
-    <vxe-password-input v-model="val1" placeholder="自定义前缀插槽">
-      <template #prefix>
-        <vxe-icon name="lock-fill"></vxe-icon>
-      </template>
-    </vxe-password-input>
-    <vxe-password-input v-model="val2" placeholder="自定义后缀插槽">
-      <template #suffix>
-        <vxe-icon name="question-circle-fill"></vxe-icon>
-      </template>
-    </vxe-password-input>
+    <vxe-form>
+      <vxe-form-item>
+        <vxe-input v-model="userName" placeholder="用户名" clearable></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item>
+        <vxe-password-input v-model="val1" placeholder="可清除" clearable></vxe-password-input>
+      </vxe-form-item>
+    </vxe-form>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
+const userName = ref('')
 const val1 = ref('')
-const val2 = ref('')
 </script>
 ```
 
-### 12. 宽度
+### 3. 只读模式
 
-通过 `width` 设置宽度，支持固定数值与百分比：
+**只读模式**：通过 `readonly` 设置查看模式
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isReadonly"></vxe-switch>
+    <vxe-password-input v-model="val1" :readonly="isReadonly"></vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('abc123456')
+const isReadonly = ref(true)
+</script>
+```
+
+### 4. 不可编辑
+
+**编辑模式**：通过 `editable` 设置禁止输入
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isEdit"></vxe-switch>
+    <vxe-password-input v-model="val1" placeholder="禁止输入" :editable="isEdit"></vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('abc123456')
+const isEdit = ref(false)
+</script>
+```
+
+### 5. 禁用
+
+**禁用**：通过 `disabled` 设置为禁用状态
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isDisabled"></vxe-switch>
+    <vxe-password-input v-model="val1" placeholder="禁用" :disabled="isDisabled"></vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('abc123456')
+const isDisabled = ref(true)
+</script>
+```
+
+### 6. 宽度
+
+**宽度**：通过 `width` 设置宽度
 
 ```vue
 <template>
@@ -384,33 +229,175 @@ const val2 = ref('')
 </script>
 ```
 
+### 7. 图标
+
+**图标**：可以通过 `prefix-icon`, `suffix-icon` 来显示前缀和后缀图标
+
+```vue
+<template>
+  <div>
+    <vxe-form>
+      <vxe-form-item>
+        <vxe-input v-model="userName" placeholder="用户名" prefix-icon="vxe-icon-user-fill"></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item>
+        <vxe-password-input v-model="val1" placeholder="密码" prefix-icon="vxe-icon-lock-fill" suffix-icon="vxe-icon-question-circle-fill"></vxe-password-input>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const userName = ref('')
+const val1 = ref('')
+</script>
+```
+
+### 8. 浮动文字
+
+**浮动标签**：通过 `float-content` 设置上方浮动标签
+
+```vue
+<template>
+  <div>
+    <vxe-form>
+      <vxe-form-item>
+        <vxe-input v-model="userName" placeholder="用户名" float-content="手机号或邮箱" clearable></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item>
+        <vxe-password-input v-model="val1" placeholder="密码" float-content="6-12为字母或数字" clearable></vxe-password-input>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const userName = ref('')
+const val1 = ref('')
+</script>
+```
+
+### 9. 对齐方式
+
+**对齐方式**：通过 `float-align` 设置浮动标签的对齐方式，可选 left、center、right
+
+```vue
+<template>
+  <div>
+    <vxe-password-input v-model="val1" placeholder="左对齐" width="300" float-content="6-12为字母或数字" float-align="left"></vxe-password-input>
+    <vxe-password-input v-model="val2" placeholder="居中对齐" width="300" float-content="6-12为字母或数字" float-align="center"></vxe-password-input>
+    <vxe-password-input v-model="val3" placeholder="右对齐" width="300" float-content="6-12为字母或数字" float-align="right"></vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const val2 = ref('')
+const val3 = ref('')
+</script>
+```
+
+### 10. 控制按钮
+
+**控制按钮**：默认显示控制按钮，可以通过 `controls` 来隐藏控制按钮
+
+```vue
+<template>
+  <div>
+    <vxe-form>
+      <vxe-form-item>
+        <vxe-input v-model="userName" placeholder="用户名"></vxe-input>
+      </vxe-form-item>
+      <vxe-form-item>
+        <vxe-password-input v-model="val1" placeholder="隐藏控制按钮" :controls="false"></vxe-password-input>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const userName = ref('')
+const val1 = ref('')
+</script>
+```
+
+### 11. 自定义模板
+
+**自定义前缀插槽**：通过 prefix 插槽自定义前缀内容
+
+```vue
+<template>
+  <div>
+    <vxe-password-input v-model="val1" placeholder="自定义前缀插槽">
+      <template #prefix>
+        <vxe-icon name="lock-fill"></vxe-icon>
+      </template>
+    </vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+</script>
+```
+
+**自定义后缀插槽**：通过 suffix 插槽自定义后缀内容
+
+```vue
+<template>
+  <div>
+    <vxe-password-input v-model="val1" placeholder="自定义后缀插槽">
+      <template #suffix>
+        <vxe-icon name="question-circle-fill"></vxe-icon>
+      </template>
+    </vxe-password-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+</script>
+```
+
 ## API
 
 ### vxe-password-input Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
-| clearable | boolean | 默认 false，继承 setConfig.passwordInput.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |
-| placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |
-| float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |
-| float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
-| editable | boolean | true |  | 4.17.2 | 是否允许编辑，该模式下会保持输入框样式 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| controls | boolean | true |  | 4.1.29 | 是否显示控制按钮 |
-| show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |
-| tooltip-config | VxePasswordInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |
-| tooltip-config.theme | string | dark | dark, light |  |  |
-| tooltip-config.contentMethod | (params: { type, value, label, inputValue }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |
-| tooltip-config.enterable | boolean | true |  |  |  |
-| tooltip-config.isArrow | boolean | true |  |  |  |
-| tooltip-config.useHtml | boolean | false |  |  |  |
-| tooltip-config.enterDelay | number | 0 |  |  |  |
-| tooltip-config.leaveDelay | number | 300 |  |  |  |
-| prefix-icon | string |  |  |  | 前缀图标 |
-| suffix-icon | string |  |  |  | 后缀图标 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string |  |  |  | v-model 绑定值 |  |
+| width | string \| number |  |  | 4.18.4 | 宽度 |  |
+| clearable | boolean | 默认 false，继承 setConfig.passwordInput.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |  |
+| placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |  |
+| float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |  |
+| float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |  |
+| readonly | boolean | false |  | 4.0.50 | 是否只读 |  |
+| editable | boolean | true |  | 4.17.2 | 是否允许编辑，该模式下会保持输入框样式 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| controls | boolean | true |  | 4.1.29 | 是否显示控制按钮 |  |
+| show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |  |
+| tooltip-config | VxePasswordInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |  |
+| tooltip-config.theme | string | dark | dark, light |  |  |  |
+| tooltip-config.contentMethod | (params: { type, value, label, inputValue }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |  |
+| tooltip-config.enterable | boolean | true |  |  |  |  |
+| tooltip-config.isArrow | boolean | true |  |  |  |  |
+| tooltip-config.useHtml | boolean | false |  |  |  |  |
+| tooltip-config.enterDelay | number | 0 |  |  |  |  |
+| tooltip-config.leaveDelay | number | 300 |  |  |  |  |
+| prefix-icon | string |  |  |  | 前缀图标 |  |
+| suffix-icon | string |  |  |  | 后缀图标 |  |
 
 ### vxe-password-input Slots
 

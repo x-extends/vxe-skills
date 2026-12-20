@@ -35,41 +35,84 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写锚点导航代码。当用户要�
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `container` 指定滚动容器，点击 `href` 链接定位到容器内对应内容：
+**基础**：通过 `container` 指定滚动容器，点击 `href` 链接定位到对应内容
 
 ```vue
 <template>
-  <div style="display: flex;">
-    <vxe-anchor container="#www1">
-      <vxe-anchor-link href="#xxx11">菜单1</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx12">菜单2</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx13">菜单3</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx14">菜单4</vxe-anchor-link>
-    </vxe-anchor>
-    <vxe-scrollbar view-id="www1" height="300">
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx11">菜单1</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx12">菜单2</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx13">菜单3</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx14">菜单4</div>
-      <div>内容</div>
-    </vxe-scrollbar>
+  <div>
+    <div style="display: flex;">
+      <vxe-anchor container="#www1">
+        <vxe-anchor-link href="#xxx11">菜单1</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx12">菜单2</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx13">菜单3</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx14">菜单4</vxe-anchor-link>
+      </vxe-anchor>
+      <vxe-scrollbar view-id="www1" height="300">
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx11">菜单11111</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容1</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx12">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx13">菜单33333333333</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容3</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx14">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+      </vxe-scrollbar>
+    </div>
   </div>
 </template>
 ```
 
-### 2. 双向绑定
-
-通过 `v-model` 绑定当前激活项，点击链接后会同步更新绑定值：
+**双向绑定**：通过 v-model 绑定当前激活项，点击链接后会同步更新绑定值
 
 ```vue
 <template>
@@ -85,16 +128,59 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写锚点导航代码。当用户要�
       <vxe-scrollbar view-id="www4" height="300">
         <div>内容</div>
         <div>内容</div>
-        <div id="xxx41">菜单1</div>
+        <div id="xxx41">菜单11111</div>
         <div>内容</div>
         <div>内容</div>
-        <div id="xxx42">菜单2</div>
         <div>内容</div>
         <div>内容</div>
-        <div id="xxx43">菜单3</div>
+        <div>内容1</div>
         <div>内容</div>
         <div>内容</div>
-        <div id="xxx44">菜单4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx42">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx43">菜单33333333333</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容3</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx44">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
         <div>内容</div>
       </vxe-scrollbar>
     </div>
@@ -108,34 +194,156 @@ const activeHref = ref('#xxx41')
 </script>
 ```
 
-### 3. 点击事件
+### 2. 显示标记
 
-点击链接会触发 `click` 事件，回调参数携带 `href`，示例中点击后弹出提示信息：
+**隐藏标记**：通过 `show-marker` 设置是否显示右侧标记，设置为 false 时隐藏标记
 
 ```vue
 <template>
-  <div style="display: flex;">
-    <vxe-anchor container="#www2" @click="clickAnchor">
-      <vxe-anchor-link href="#xxx21">菜单1</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx22">菜单2</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx23">菜单3</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx24">菜单4</vxe-anchor-link>
-    </vxe-anchor>
-    <vxe-scrollbar view-id="www2" height="300">
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx21">菜单1</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx22">菜单2</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx23">菜单3</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx24">菜单4</div>
-      <div>内容</div>
-    </vxe-scrollbar>
+  <div>
+    <div style="display: flex;">
+      <vxe-anchor container="#www3" :show-marker="false">
+        <vxe-anchor-link href="#xxx31">菜单1</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx32">菜单2</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx33">菜单3</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx34">菜单4</vxe-anchor-link>
+      </vxe-anchor>
+      <vxe-scrollbar view-id="www3" height="300">
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx31">菜单11111</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容1</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx32">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx33">菜单33333333333</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容3</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx34">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+      </vxe-scrollbar>
+    </div>
+  </div>
+</template>
+```
+
+### 3. 事件监听
+
+**点击事件**：点击链接会触发 `click` 事件，示例中点击链接后弹出提示信息
+
+```vue
+<template>
+  <div>
+    <div style="display: flex;">
+      <vxe-anchor container="#www2" @click="clickAnchor">
+        <vxe-anchor-link href="#xxx21">菜单1</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx22">菜单2</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx23">菜单3</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx24">菜单4</vxe-anchor-link>
+      </vxe-anchor>
+      <vxe-scrollbar view-id="www2" height="300">
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx21">菜单11111</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容1</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx22">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx23">菜单33333333333</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容3</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx24">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+      </vxe-scrollbar>
+    </div>
   </div>
 </template>
 
@@ -148,34 +356,77 @@ const clickAnchor = (params: any) => {
 </script>
 ```
 
-### 4. 切换事件
-
-锚点切换时会触发 `change` 事件，示例中切换后弹出提示信息：
+**切换事件**：锚点切换时会触发 `change` 事件，示例中切换后弹出提示信息
 
 ```vue
 <template>
-  <div style="display: flex;">
-    <vxe-anchor container="#www5" @change="changeEvent">
-      <vxe-anchor-link href="#xxx51">菜单1</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx52">菜单2</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx53">菜单3</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx54">菜单4</vxe-anchor-link>
-    </vxe-anchor>
-    <vxe-scrollbar view-id="www5" height="300">
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx51">菜单1</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx52">菜单2</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx53">菜单3</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx54">菜单4</div>
-      <div>内容</div>
-    </vxe-scrollbar>
+  <div>
+    <div style="display: flex;">
+      <vxe-anchor container="#www5" @change="changeEvent">
+        <vxe-anchor-link href="#xxx51">菜单1</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx52">菜单2</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx53">菜单3</vxe-anchor-link>
+        <vxe-anchor-link href="#xxx54">菜单4</vxe-anchor-link>
+      </vxe-anchor>
+      <vxe-scrollbar view-id="www5" height="300">
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx51">菜单11111</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容1</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx52">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx53">菜单33333333333</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容3</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="xxx54">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容4</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+      </vxe-scrollbar>
+    </div>
   </div>
 </template>
 
@@ -188,31 +439,40 @@ const changeEvent = () => {
 </script>
 ```
 
-### 5. 配置式
+### 4. 配置式
 
-通过 `options` 配置锚点链接，`children` 配置嵌套子级：
+**配置式**：通过 `options` 配置锚点链接，通过 `children` 配置嵌套子级
 
 ```vue
 <template>
-  <div style="display: flex;">
-    <vxe-anchor :options="options" container="#www2"></vxe-anchor>
-    <vxe-scrollbar view-id="www2" height="300">
-      <div>内容</div>
-      <div>内容</div>
-      <div id="yyy1">菜单1</div>
-      <div>内容</div>
-      <div id="yyy11">菜单1-1</div>
-      <div>内容</div>
-      <div id="yyy12">菜单1-2</div>
-      <div>内容</div>
-      <div id="yyy2">菜单2</div>
-      <div>内容</div>
-      <div id="yyy3">菜单3</div>
-      <div id="yyy31">菜单3-1</div>
-      <div>内容</div>
-      <div id="yyy4">菜单4</div>
-      <div>内容</div>
-    </vxe-scrollbar>
+  <div>
+    <div style="display: flex;">
+      <vxe-anchor :options="options" container="#www2"></vxe-anchor>
+      <vxe-scrollbar view-id="www2" height="300">
+        <div>内容</div>
+        <div>内容</div>
+        <div id="yyy1">菜单11111</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="yyy11">菜单1-1</div>
+        <div>内容</div>
+        <div id="yyy12">菜单1-2</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="yyy2">菜单2222</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="yyy3">菜单33333333333</div>
+        <div>内容</div>
+        <div id="yyy31">菜单3-1</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div id="yyy4">菜单4444444444</div>
+        <div>内容</div>
+        <div>内容</div>
+        <div>内容</div>
+      </vxe-scrollbar>
+    </div>
   </div>
 </template>
 
@@ -245,56 +505,24 @@ const options = [
 </script>
 ```
 
-### 6. 隐藏标记
-
-通过 `:show-marker="false"` 隐藏右侧标记：
-
-```vue
-<template>
-  <div style="display: flex;">
-    <vxe-anchor container="#www3" :show-marker="false">
-      <vxe-anchor-link href="#xxx31">菜单1</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx32">菜单2</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx33">菜单3</vxe-anchor-link>
-      <vxe-anchor-link href="#xxx34">菜单4</vxe-anchor-link>
-    </vxe-anchor>
-    <vxe-scrollbar view-id="www3" height="300">
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx31">菜单1</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx32">菜单2</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx33">菜单3</div>
-      <div>内容</div>
-      <div>内容</div>
-      <div id="xxx34">菜单4</div>
-      <div>内容</div>
-    </vxe-scrollbar>
-  </div>
-</template>
-```
-
 ## API
 
 ### vxe-anchor Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |
-| options | any[] |  |  |  | 配置列表 |
-| container | string \| Element \| ((params) => Element) |  |  |  | 指定容器 |
-| show-marker | boolean | true |  |  |  |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string |  |  |  | v-model 绑定值 |  |
+| options | any[] |  |  |  | 配置列表 |  |
+| container | string \| Element \| ((params) => Element) |  |  |  | 指定容器 |  |
+| show-marker | boolean | true |  |  |  |  |
 
 ### vxe-anchor-link Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| content | string |  |  |  | 内容 |
-| title | string |  |  |  | 标题 |
-| href | string |  |  |  | 链接 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| content | string |  |  |  | 内容 |  |
+| title | string |  |  |  | 标题 |  |
+| href | string |  |  |  | 链接 |  |
 
 ## 已知差异
 

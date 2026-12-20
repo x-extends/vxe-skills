@@ -22,154 +22,54 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写多行文本输入代码。当
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       val: ''
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 自适应文本高度
+### 1. 尺寸大小
 
-通过 `auto-size` 设置默认行高以及最大最小行高：
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="2行高度" :auto-size="{ minRows: 2, maxRows: 2 }"></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
   <div>
-    <vxe-textarea v-model="val1" placeholder="自适应高度" :auto-size="{ minRows: 2, maxRows: 6 }"></vxe-textarea>
+    <vxe-textarea v-model="val1" size="xlarge" placeholder="特大尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val2" size="large" placeholder="大型尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val3" placeholder="默认尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val4" size="medium" placeholder="中等尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val5" size="small" placeholder="小型尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val6" size="mini" placeholder="超小尺寸"></vxe-textarea>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      val1: ''
+      val1: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
+      val2: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
+      val3: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
+      val4: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
+      val5: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
+      val6: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本'
     }
   }
-})
+}
 </script>
 ```
 
+### 2. 查看模式
 
-### 2. 调节方式
-
-`resize` 值域 `none/both/horizontal/vertical`，控制是否可手动调节元素的高度、宽度：
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="关闭调节元素" resize="none"></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="可以调节元素的高度" resize="vertical"></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="可以调节元素的宽度" resize="horizontal"></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="可以调节元素的宽度和高度" resize="both"></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
-
-
-### 3. 只读查看模式
-
-通过 `readonly` 设置为只读查看模式，该模式下会渲染成文本，默认情况下是自适应高度；也可通过 `auto-size` 设置指定行高：
+**只读查看模式**：通过 `readonly` 设置为只读查看模式，该模式下会渲染成文本，默认情况下是自适应高度
 
 ```vue
 <template>
@@ -179,19 +79,19 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       isReadonly: true
     }
   }
-})
+}
 </script>
 ```
+
+**指定行高**：通过 `auto-size` 设置指定行高
 
 ```vue
 <template>
@@ -201,24 +101,21 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       isReadonly: true
     }
   }
-})
+}
 </script>
 ```
 
+### 3. 不可编辑
 
-### 4. 不可编辑模式
-
-通过 `editable`=false 设置为不可编辑，该模式下会保持输入框但不可输入：
+**不可编辑模式**：通过 `editable`=false 设置为不可编辑，该模式下会保持输入框当不可输入
 
 ```vue
 <template>
@@ -228,24 +125,67 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       isEditable: false
     }
   }
-})
+}
 </script>
 ```
 
+### 4. 可清除
 
-### 5. 禁用
+**可清除**：通过 `clearable` 设置为当有值时，是否在右侧显示清除按钮
 
-通过 `disabled` 设置为禁用状态，该模式下会保持输入框并显示禁用状态：
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="可清除" clearable></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
+</script>
+```
+
+### 5. 自动去掉左右空格
+
+**自动去掉左右空格**：通过 `trim` 启用输入文本后自动去掉左右空格
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isTrim"></vxe-switch>
+    <vxe-textarea v-model="val1" placeholder="去掉左右空格" :trim="isTrim"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      isTrim: true
+    }
+  }
+}
+</script>
+```
+
+### 6. 禁用
+
+**只读查看模式**：通过 `disabled` 设置为禁用状态，该模式下会保持输入框并显示禁用状态
 
 ```vue
 <template>
@@ -255,49 +195,21 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       isDisabled: true
     }
   }
-})
+}
 </script>
 ```
-
-
-### 6. 可清除
-
-通过 `clearable`（3.17.15）设置为当有值时，在右侧显示清除按钮：
-
-```vue
-<template>
-  <div>
-    <vxe-textarea v-model="val1" placeholder="可清除" clearable></vxe-textarea>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: ''
-    }
-  }
-})
-</script>
-```
-
 
 ### 7. 字数统计
 
-`show-word-count` 显示字数统计，配合 `max-length` 限制最大长度；`count-method` 自定义字数计算逻辑，`count-position`（3.21.23）自定义显示位置（值域 `inside-top/inside-bottom/outside-top/outside-bottom`）：
+**显示字数统计**：演示 `textarea` 的显示字数统计
 
 ```vue
 <template>
@@ -306,18 +218,18 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本'
     }
   }
-})
+}
 </script>
 ```
+
+**自定义字数计算**：通过 `count-method` 自定义字数计算逻辑
 
 ```vue
 <template>
@@ -326,24 +238,22 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeTextareaPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const countMethod: VxeTextareaPropTypes.CountMethod = ({ value }) => {
+<script>
+export default {
+  data() {
+    const countMethod = ({ value }) => {
       return value.length * 2
     }
-
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       countMethod
     }
   }
-})
+}
 </script>
 ```
+
+**显示位置**：通过 `count-position` 自定义显示位置
 
 ```vue
 <template>
@@ -359,82 +269,140 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeTextareaPropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const countPosition: VxeTextareaPropTypes.CountPosition = 'outside-bottom'
-
+<script>
+export default {
+  data() {
+    const countPosition = 'outside-bottom'
     return {
       val1: '这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本\n这是一段多行文本',
       countPosition
     }
   }
-})
+}
 </script>
 ```
 
+### 8. 自适应高度
 
-### 8. 尺寸大小
-
-`size` 值域 `xlarge/large/default/medium/small/mini`：
+**自适应文本高度**：可以`auto-size` 设置默认行高以及最大最小行高
 
 ```vue
 <template>
   <div>
-    <vxe-textarea v-model="val1" size="xlarge" placeholder="特大尺寸"></vxe-textarea>
-    <vxe-textarea v-model="val2" size="large" placeholder="大型尺寸"></vxe-textarea>
-    <vxe-textarea v-model="val3" placeholder="默认尺寸"></vxe-textarea>
-    <vxe-textarea v-model="val4" size="medium" placeholder="中等尺寸"></vxe-textarea>
-    <vxe-textarea v-model="val5" size="small" placeholder="小型尺寸"></vxe-textarea>
-    <vxe-textarea v-model="val6" size="mini" placeholder="超小尺寸"></vxe-textarea>
+    <vxe-textarea v-model="val1" placeholder="2行高度" :auto-size="{ minRows: 2, maxRows: 2 }"></vxe-textarea>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      val1: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
-      val2: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
-      val3: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
-      val4: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
-      val5: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本',
-      val6: '这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本这是一段多行文本'
+      val1: ''
     }
   }
-})
+}
 </script>
 ```
 
-
-### 9. 自动去掉左右空格
-
-通过 `trim`（3.12.19）启用输入文本后自动去掉左右空格：
+**最小2行最大6行高度**：演示 `textarea` 的最小2行最大6行高度
 
 ```vue
 <template>
   <div>
-    <vxe-switch v-model="isTrim"></vxe-switch>
-    <vxe-textarea v-model="val1" placeholder="去掉左右空格" :trim="isTrim"></vxe-textarea>
+    <vxe-textarea v-model="val1" placeholder="自适应高度" :auto-size="{ minRows: 2, maxRows: 6 }"></vxe-textarea>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      val1: '',
-      isTrim: true
+      val1: ''
     }
   }
-})
+}
+</script>
+```
+
+### 9. 可调节高度
+
+**可调节元素的高度**：关闭调节元素
+
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="关闭调节元素" resize="none"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
+</script>
+```
+
+**可以调节元素的高度**：通过 `resize` 设置可调整尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="可以调节元素的高度" resize="vertical"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
+</script>
+```
+
+**可以调节元素的宽度**：通过 `resize` 设置可调整尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="可以调节元素的宽度" resize="horizontal"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
+</script>
+```
+
+**可以调节元素的宽度和高度**：通过 `resize` 设置可调整尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="可以调节元素的宽度和高度" resize="both"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: ''
+    }
+  }
+}
 </script>
 ```
 
@@ -442,29 +410,29 @@ export default Vue.extend({
 
 ### vxe-textarea Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| value | any |  |  |  | v-model 绑定值 |
-| clearable | boolean | 默认 false，继承 setConfig.textarea.clearable |  | 3.17.15 | 当有值时，是否在右侧显示清除按钮 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| name | string |  |  |  | 原生 name 属性 |
-| form | string |  |  |  | 原生 form 属性 |
-| placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |
-| class-name | string |  |  |  | 附加 className |
-| rows | string \| number |  |  |  | 原生 rows 属性 |
-| maxlength | string \| number |  |  |  | 最大长度 |
-| max-length | string \| number |  |  |  | 最大长度 |
-| readonly | boolean | false |  |  | 只读查看模式，该模式下会渲染成文本 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| editable | boolean | 默认 true，继承 setConfig.textarea.editable |  |  | 是否允许编辑，该模式下会保持输入框样式 |
-| trim | boolean | false |  | 3.12.19 | 自动去掉左右空格 |
-| resize | string |  | none, both, horizontal, vertical |  | 调整文本域大小的方式 |
-| autosize | boolean \| object | 继承 setConfig.textarea.autosize |  |  | 自适应文本高度 |
-| autosize.minRows | number | 1 |  |  | 最小行 |
-| autosize.maxRows | number | 10 |  |  | 最大行 |
-| show-word-count | boolean | false |  |  | 是否显示字数统计 |
-| count-position | string | inside-bottom | inside-top,inside-bottom,outside-top,outside-bottom | 3.21.23 | 只对 showWordCount 有效，字数统计的显示位置 |
-| count-method | ({ value }) => number |  |  |  | 只对 showWordCount 有效，自定义字数计算方法 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| value | any |  |  |  | v-model 绑定值 |  |
+| clearable | boolean | 默认 false，继承 setConfig.textarea.clearable |  | 3.17.15 | 当有值时，是否在右侧显示清除按钮 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| name | string |  |  |  | 原生 name 属性 |  |
+| form | string |  |  |  | 原生 form 属性 |  |
+| placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |  |
+| class-name | string |  |  |  | 附加 className |  |
+| rows | string \| number |  |  |  | 原生 rows 属性 |  |
+| maxlength | string \| number |  |  |  | 最大长度 | ⚠️不建议使用 |
+| max-length | string \| number |  |  |  | 最大长度 |  |
+| readonly | boolean | false |  |  | 只读查看模式，该模式下会渲染成文本 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| editable | boolean | 默认 true，继承 setConfig.textarea.editable |  |  | 是否允许编辑，该模式下会保持输入框样式 |  |
+| trim | boolean | false |  | 3.12.19 | 自动去掉左右空格 |  |
+| resize | string |  | none, both, horizontal, vertical |  | 调整文本域大小的方式 |  |
+| autosize | boolean \| object | 继承 setConfig.textarea.autosize |  |  | 自适应文本高度 |  |
+| autosize.minRows | number | 1 |  |  | 最小行 |  |
+| autosize.maxRows | number | 10 |  |  | 最大行 |  |
+| show-word-count | boolean | false |  |  | 是否显示字数统计 |  |
+| count-position | string | inside-bottom | inside-top,inside-bottom,outside-top,outside-bottom | 3.21.23 | 只对 showWordCount 有效，字数统计的显示位置 |  |
+| count-method | ({ value }) => number |  |  |  | 只对 showWordCount 有效，自定义字数计算方法 |  |
 
 ### vxe-textarea Events
 

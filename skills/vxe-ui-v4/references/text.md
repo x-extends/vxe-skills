@@ -25,9 +25,24 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 
 ## 关键用法模式
 
-### 1. 状态颜色
+### 1. 尺寸大小
 
-`status` 设置状态颜色：
+**尺寸大小**：通过 `size` 设置尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-text>默认尺寸</vxe-text>
+    <vxe-text size="medium">中等尺寸</vxe-text>
+    <vxe-text size="small">小型尺寸</vxe-text>
+    <vxe-text size="mini">超小尺寸</vxe-text>
+  </div>
+</template>
+```
+
+### 2. 状态颜色
+
+**状态颜色**：演示 `text` 的状态颜色
 
 ```vue
 <template>
@@ -42,24 +57,26 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 </template>
 ```
 
-### 2. 尺寸
+### 3. 加载中
 
-`size` 值域 `xlarge/large/default/medium/small/mini`：
+**加载中**：通过 `loading` 开启加载状态
 
 ```vue
 <template>
   <div>
-    <vxe-text>默认尺寸</vxe-text>
-    <vxe-text size="medium">中等尺寸</vxe-text>
-    <vxe-text size="small">小型尺寸</vxe-text>
-    <vxe-text size="mini">超小尺寸</vxe-text>
+    <vxe-text loading>默认颜色</vxe-text>
+    <vxe-text status="primary" loading>主要颜色</vxe-text>
+    <vxe-text status="success" loading>成功颜色</vxe-text>
+    <vxe-text status="info" loading>信息颜色</vxe-text>
+    <vxe-text status="warning" loading>警告颜色</vxe-text>
+    <vxe-text status="error" loading>错误颜色</vxe-text>
   </div>
 </template>
 ```
 
-### 3. 前缀图标
+### 4. 前缀图标
 
-`icon` 是 `prefix-icon` 的简写，图标颜色跟随 `status` 状态颜色：
+**前缀图标**：参数 `icon` 是 `prefix-icon` 的简写
 
 ```vue
 <template>
@@ -76,9 +93,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 </template>
 ```
 
-### 4. 后缀图标
+### 5. 后缀图标
 
-`suffix-icon` 设置后缀图标：
+**后缀图标**：通过 `suffix-icon` 设置后缀图标
 
 ```vue
 <template>
@@ -95,35 +112,67 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 </template>
 ```
 
-### 5. 加载中
+### 6. 点击复制内容
 
-`loading` 显示加载中状态：
-
-```vue
-<template>
-  <div>
-    <vxe-text loading>默认颜色</vxe-text>
-    <vxe-text status="primary" loading>主要颜色</vxe-text>
-    <vxe-text status="success" loading>成功颜色</vxe-text>
-    <vxe-text status="info" loading>信息颜色</vxe-text>
-    <vxe-text status="warning" loading>警告颜色</vxe-text>
-    <vxe-text status="error" loading>错误颜色</vxe-text>
-  </div>
-</template>
-```
-
-### 6. 点击复制
-
-`click-to-copy` 启用点击自动复制内容到剪贴板；`copy-config` 自定义复制按钮：`icon` 自定义按钮图标，`layout` 设置按钮显示位置（默认 `left`，可设 `right`），`trigger` 设置触发方式（默认 `click`，可设 `dblclick`），`status` 设置按钮状态颜色：
+**点击复制内容**：通过 `click-to-copy` 启用点击图标后可以将内容复制到剪贴板
 
 ```vue
 <template>
   <div>
     <p>
       <vxe-text content="点击图标复制内容123" click-to-copy></vxe-text>
+    </p>
+    <p>
+      <vxe-text click-to-copy>点击图标复制内容321</vxe-text>
+    </p>
+  </div>
+</template>
+```
+
+**自定义图标**：通过 `copy-config`.`icon` 自定义复制功能的图标
+
+```vue
+<template>
+  <div>
+    <p>
       <vxe-text content="点击图标复制内容456" :copy-config="{icon: 'vxe-icon-cut'}" click-to-copy></vxe-text>
+    </p>
+  </div>
+</template>
+```
+
+**图标位置**：通过 `copy-config`.`layout` 设置复制图标位置显示在右边
+
+```vue
+<template>
+  <div>
+    <p>
       <vxe-text content="点击图标复制内容789" :copy-config="{layout: 'right'}" click-to-copy></vxe-text>
+    </p>
+  </div>
+</template>
+```
+
+**按钮状态颜色**：通过 `copy-config`.`status` 设置按钮状态颜色
+
+```vue
+<template>
+  <div>
+    <p>
       <vxe-text content="双击图标复制内容111" :copy-config="{status: 'primary'}" click-to-copy></vxe-text>
+      <vxe-text content="双击图标复制内容222" :copy-config="{status: 'success'}" click-to-copy></vxe-text>
+      <vxe-text content="双击图标复制内容333" :copy-config="{status: 'error'}" click-to-copy></vxe-text>
+    </p>
+  </div>
+</template>
+```
+
+**触发方式**：通过 `copy-config`.`trigger` 设置单击还是双击触发
+
+```vue
+<template>
+  <div>
+    <p>
       <vxe-text content="双击图标复制内容666" :copy-config="{trigger: 'dblclick'}" click-to-copy></vxe-text>
     </p>
   </div>
@@ -134,22 +183,22 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 
 ### vxe-text Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
-| loading | boolean |  |  |  | 加载中 |
-| status | string |  |  |  | 状态颜色 |
-| title | string |  |  |  | 标题 |
-| icon | string |  |  |  | 前缀图标 prefix-icon 的缩写 |
-| prefix-icon | string |  |  | 4.9.16 | 前缀图标 |
-| suffix-icon | string |  |  | 4.9.16 | 后缀图标 |
-| content | string |  |  |  | 内容 |
-| click-to-copy | boolean | false |  |  | 点击自动将内容复制到剪贴板 |
-| copy-config | object |  |  | 4.9.18 | 复制按钮配置项 |
-| copy-config.icon | string |  |  |  | 自定义按钮图标 |
-| copy-config.showMessage | boolean |  |  |  | 是否显示复制提示 |
-| copy-config.layout | string | left | left,right |  | 按钮显示位置 |
-| copy-config.trigger | string | click | click,dblclick |  | 按钮的触发方式 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |  |
+| loading | boolean |  |  |  | 加载中 |  |
+| status | string |  |  |  | 状态颜色 |  |
+| title | string |  |  |  | 标题 |  |
+| icon | string |  |  |  | 前缀图标 prefix-icon 的缩写 |  |
+| prefix-icon | string |  |  | 4.9.16 | 前缀图标 |  |
+| suffix-icon | string |  |  | 4.9.16 | 后缀图标 |  |
+| content | string |  |  |  | 内容 |  |
+| click-to-copy | boolean | false |  |  | 点击自动将内容复制到剪贴板 |  |
+| copy-config | object |  |  | 4.9.18 | 复制按钮配置项 |  |
+| copy-config.icon | string |  |  |  | 自定义按钮图标 |  |
+| copy-config.showMessage | boolean |  |  |  | 是否显示复制提示 |  |
+| copy-config.layout | string | left | left,right |  | 按钮显示位置 |  |
+| copy-config.trigger | string | click | click,dblclick |  | 按钮的触发方式 |  |
 
 ### vxe-text Slots
 

@@ -29,9 +29,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写布局代码。当用户要求
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-子元素放入 `vxe-space`，默认间距排列：
+**间距**：演示 `space` 的间距
 
 ```vue
 <template>
@@ -53,9 +53,140 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写布局代码。当用户要求
 </template>
 ```
 
-### 2. 垂直布局
+### 2. 尺寸大小
 
-`vertical` 设置垂直布局：
+**尺寸大小**：通过 `size` 设置尺寸
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="customSize">
+      <vxe-radio-button checked-value="xlarge" content="特大尺寸"></vxe-radio-button>
+      <vxe-radio-button checked-value="large" content="大型尺寸"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="默认尺寸"></vxe-radio-button>
+      <vxe-radio-button checked-value="medium" content="中等尺寸"></vxe-radio-button>
+      <vxe-radio-button checked-value="small" content="小型尺寸"></vxe-radio-button>
+      <vxe-radio-button checked-value="mini" content="超小尺寸"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <div>
+      <vxe-space :size="customSize">
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
+      </vxe-space>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const customSize = ''
+    return {
+      customSize
+    }
+  }
+}
+</script>
+```
+
+### 3. 宽度
+
+**宽度**：通过 `width` 设置宽度
+
+```vue
+<template>
+  <div>
+    <vxe-space width="100%">
+      <vxe-card title="卡片1" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片2" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片3" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+    </vxe-space>
+  </div>
+</template>
+```
+
+### 4. 填充容器
+
+**填充容器**：通过 `fill` 设置子项填充铺满
+
+```vue
+<template>
+  <div>
+    <vxe-space :fill="isFill" wrap>
+      <vxe-card title="卡片1" width="100%" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片2" width="100%" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片3" width="100%" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
+      </vxe-card>
+    </vxe-space>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      isFill: true
+    }
+  }
+}
+</script>
+```
+
+### 5. 自定义间距
+
+**自定义间距**：通过 `gap` 自定义间距
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="customGap" show-tooltip immediate></vxe-slider>
+    <vxe-space :gap="customGap">
+      <vxe-card title="卡片1" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片2" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片3" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
+      </vxe-card>
+    </vxe-space>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      customGap: 12
+    }
+  }
+}
+</script>
+```
+
+### 6. 纵向排版
+
+**垂直布局**：通过 `vertical` 设置垂直布局
 
 ```vue
 <template>
@@ -69,9 +200,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写布局代码。当用户要求
 </template>
 ```
 
-### 3. 自动换行
+### 7. 自动换行
 
-`wrap` 设置自动换行：
+**自动换行**：通过 `wrap` 设置自动换行
 
 ```vue
 <template>
@@ -105,71 +236,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写布局代码。当用户要求
 </template>
 ```
 
-### 4. 宽度
+### 8. 对齐方式
 
-`width` 设置整体宽度：
-
-```vue
-<template>
-  <div>
-    <vxe-space width="100%">
-      <vxe-card title="卡片1" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片2" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片3" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-    </vxe-space>
-  </div>
-</template>
-```
-
-### 5. 自定义间距
-
-`gap` 自定义间距：
-
-```vue
-<template>
-  <div>
-    <vxe-slider v-model="customGap" show-tooltip immediate></vxe-slider>
-
-    <vxe-space :gap="customGap">
-      <vxe-card title="卡片1" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片2" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片3" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
-      </vxe-card>
-    </vxe-space>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      customGap: 12
-    }
-  }
-})
-</script>
-```
-
-### 6. 对齐方式
-
-`align` 设置对齐方式，官方示例使用 `start/center/end`，类型用 `VxeSpacePropTypes.Align`：
+**对齐方式**：通过 `align` 设置对齐方式
 
 ```vue
 <template>
@@ -195,6 +264,33 @@ export default Vue.extend({
         <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="140"></vxe-image>
       </vxe-card>
     </vxe-space>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const customAlign = 'center'
+    return {
+      customAlign
+    }
+  }
+}
+</script>
+```
+
+**垂直布局**：通过 `align` 设置对齐方式
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-radio-group v-model="customAlign">
+        <vxe-radio-button checked-value="start" content="起始对齐"></vxe-radio-button>
+        <vxe-radio-button checked-value="center" content="居中对齐"></vxe-radio-button>
+        <vxe-radio-button checked-value="end" content="终点对齐"></vxe-radio-button>
+      </vxe-radio-group>
+    </div>
 
     <vxe-space :align="customAlign" vertical>
       <vxe-card title="卡片1" border>
@@ -212,24 +308,59 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import type { VxeSpacePropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const customAlign: VxeSpacePropTypes.Align = 'center'
+<script>
+export default {
+  data() {
+    const customAlign = 'center'
     return {
       customAlign
     }
   }
-})
+}
 </script>
 ```
 
-### 7. 项宽度
+### 9. 项宽度
 
-`item-width` 设置每一项的宽度，还可配合 `item-min-width`、`item-max-width` 设置最小、最大宽度，并与 `fill` 组合铺满容器：
+**项宽度**：通过 `item-width`、`item-min-width`、`item-max-width` 分别设置每一项的宽度、最小宽度、最大宽度等
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="customWidth" show-tooltip immediate></vxe-slider>
+
+    <vxe-space :item-width="customWidth + '%'" wrap>
+      <vxe-card title="卡片1" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片2" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片3" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
+      </vxe-card>
+
+      <vxe-card title="卡片3" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
+      </vxe-card>
+    </vxe-space>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      customWidth: 25
+    }
+  }
+}
+</script>
+```
+
+**铺满容器**：还可以通过 `fill` 设置是否铺满容器
 
 ```vue
 <template>
@@ -249,65 +380,27 @@ export default Vue.extend({
         <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
       </vxe-card>
 
-      <vxe-card title="卡片4" border>
+      <vxe-card title="卡片3" border>
         <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" max-width="100%"></vxe-image>
       </vxe-card>
     </vxe-space>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       customWidth: 25
     }
   }
-})
+}
 </script>
 ```
 
-### 8. 填充容器
+### 10. 间隔符
 
-`fill` 设置子项填充铺满：
-
-```vue
-<template>
-  <div>
-    <vxe-space :fill="isFill" wrap>
-      <vxe-card title="卡片1" width="100%" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片2" width="100%" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-
-      <vxe-card title="卡片3" width="100%" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="160"></vxe-image>
-      </vxe-card>
-    </vxe-space>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      isFill: true
-    }
-  }
-})
-</script>
-```
-
-### 9. 分隔符
-
-`separator` 设置文本分隔符；`#separator` 插槽自定义分隔符内容：
+**间隔符**：通过 `separator` 设置间隔符
 
 ```vue
 <template>
@@ -319,7 +412,25 @@ export default Vue.extend({
       <vxe-button>按钮2</vxe-button>
       <vxe-button>按钮3</vxe-button>
     </vxe-space>
+  </div>
+</template>
 
+<script>
+export default {
+  data() {
+    return {
+      isVertical: false
+    }
+  }
+}
+</script>
+```
+
+**使用插槽模板**：通过自定义插槽实现使用内容，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
     <vxe-space>
       <template #default>
         <vxe-button>按钮1</vxe-button>
@@ -333,82 +444,29 @@ export default Vue.extend({
     </vxe-space>
   </div>
 </template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      isVertical: false
-    }
-  }
-})
-</script>
-```
-
-### 10. 尺寸大小
-
-`size` 值域 `xlarge/large/default/medium/small/mini`，类型用 `VxeComponentSizeType`：
-
-```vue
-<template>
-  <div>
-    <vxe-radio-group v-model="customSize">
-      <vxe-radio-button checked-value="xlarge" content="特大尺寸"></vxe-radio-button>
-      <vxe-radio-button checked-value="large" content="大型尺寸"></vxe-radio-button>
-      <vxe-radio-button checked-value="" content="默认尺寸"></vxe-radio-button>
-      <vxe-radio-button checked-value="medium" content="中等尺寸"></vxe-radio-button>
-      <vxe-radio-button checked-value="small" content="小型尺寸"></vxe-radio-button>
-      <vxe-radio-button checked-value="mini" content="超小尺寸"></vxe-radio-button>
-    </vxe-radio-group>
-
-    <div>
-      <vxe-space :size="customSize">
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="200"></vxe-image>
-      </vxe-space>
-    </div>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-import type { VxeComponentSizeType } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const customSize = '' as VxeComponentSizeType
-    return {
-      customSize
-    }
-  }
-})
-</script>
 ```
 
 ## API
 
 ### vxe-space Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| width | string \| number |  |  | 3.18.4 | 宽度 |
-| vertical | boolean | false |  |  | 是否垂直布局 |
-| gap | number \| string \| number[] \| object |  |  |  | 自定义间距 |
-| gap.rowGap | number \| string | 12 |  |  | 行边距 |
-| gap.columGap | number \| string | 12 |  |  | 列边距 |
-| wrap | boolean | false |  |  | 是否自动换行 |
-| class-name | string |  |  |  | 附加 className |
-| item-class-name | string |  |  |  | 给子项附加 className |
-| separator | string |  |  | 3.17.21 | 分隔符 |
-| align | string |  | stretch,start,end,center,baseline | 3.17.21 | 对齐方式 |
-| item-width | string \| number |  |  | 3.17.30 | 每一项的宽度 |
-| item-min-width | string \| number |  |  | 3.17.30 | 每一项的最小宽度 |
-| item-max-width | string \| number |  |  | 3.17.30 | 每一项的最大宽度 |
-| separator-width | string \| number |  |  | 3.17.30 | 分隔符宽度 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| width | string \| number |  |  | 3.18.4 | 宽度 |  |
+| vertical | boolean | false |  |  | 是否垂直布局 |  |
+| gap | number \| string \| number[] \| object |  |  |  | 自定义间距 |  |
+| gap.rowGap | number \| string | 12 |  |  | 行边距 |  |
+| gap.columGap | number \| string | 12 |  |  | 列边距 |  |
+| wrap | boolean | false |  |  | 是否自动换行 |  |
+| class-name | string |  |  |  | 附加 className |  |
+| item-class-name | string |  |  |  | 给子项附加 className |  |
+| separator | string |  |  | 3.17.21 | 分隔符 |  |
+| align | string |  | stretch,start,end,center,baseline | 3.17.21 | 对齐方式 |  |
+| item-width | string \| number |  |  | 3.17.30 | 每一项的宽度 |  |
+| item-min-width | string \| number |  |  | 3.17.30 | 每一项的最小宽度 |  |
+| item-max-width | string \| number |  |  | 3.17.30 | 每一项的最大宽度 |  |
+| separator-width | string \| number |  |  | 3.17.30 | 分隔符宽度 |  |
 
 ### vxe-space Slots
 

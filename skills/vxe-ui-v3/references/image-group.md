@@ -25,10 +25,8 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）图片组代码。当用户要求使
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       urlList: [
@@ -38,123 +36,121 @@ export default Vue.extend({
       ]
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 设置宽高
 
-通过 `url-list` 传入图片链接列表，`image-style` 设置每张图片的宽高：
-
-```vue
-<template>
-  <div>
-    <vxe-image-group :url-list="urlList" :image-style="{width: 60, height: 60}"></vxe-image-group>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      urlList: [
-        'https://vxeui.com/resource/img/fj573.jpeg',
-        'https://vxeui.com/resource/img/fj562.png',
-        'https://vxeui.com/resource/img/fj187.jpg'
-      ]
-    }
-  }
-})
-</script>
-```
-
-### 2. 对象数组格式
-
-`url-list` 也可以传入对象数组，默认按 `url` 字段取图片链接：
+**图片组**：用于显示一组图片
 
 ```vue
 <template>
   <div>
-    <vxe-image-group :url-list="urlList" :image-style="{width: 200, height: 200}"></vxe-image-group>
+    <vxe-image-group :url-list="urlList" :image-style="{ width: 60, height: 60 }"></vxe-image-group>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      urlList: [
-        { url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-        { url: 'https://vxeui.com/resource/img/fj562.png' },
-        { url: 'https://vxeui.com/resource/img/fj187.jpg' }
-      ]
+      urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg']
     }
   }
-})
+}
 </script>
 ```
 
-### 3. 显示下载按钮
-
-通过 `show-download-button` 显示下载按钮：
+**对象格式**：演示 `image-group` 的对象格式
 
 ```vue
 <template>
   <div>
-    <vxe-image-group :url-list="urlList" :image-style="{width: 100, height: 100}" show-download-button></vxe-image-group>
+    <vxe-image-group :url-list="urlList" :image-style="{ width: 200, height: 200 }"></vxe-image-group>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
-      urlList: [
-        'https://vxeui.com/resource/img/fj573.jpeg',
-        'https://vxeui.com/resource/img/fj562.png',
-        'https://vxeui.com/resource/img/fj187.jpg'
-      ]
+      urlList: [{ url: 'https://vxeui.com/resource/img/fj573.jpeg' }, { url: 'https://vxeui.com/resource/img/fj562.png' }, { url: 'https://vxeui.com/resource/img/fj187.jpg' }]
     }
   }
-})
+}
 </script>
 ```
 
-### 4. 图片预览
+### 2. 预览
 
-默认开启图片预览，通过设置 `show-preview` 关闭图片预览：
+**图片预览**：默认开启图片预览，通过设置 `show-preview` 关闭图片预览
 
 ```vue
 <template>
   <div>
     <vxe-button @click="showPreview = !showPreview">切换预览 {{ showPreview }}</vxe-button>
-    <vxe-image-group :url-list="urlList" :image-style="{width: 100, height: 100}" :show-preview="showPreview"></vxe-image-group>
+    <vxe-image-group :url-list="urlList" :image-style="{ width: 100, height: 100 }" :show-preview="showPreview"></vxe-image-group>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       showPreview: true,
-      urlList: [
-        'https://vxeui.com/resource/img/fj573.jpeg',
-        'https://vxeui.com/resource/img/fj562.png',
-        'https://vxeui.com/resource/img/fj187.jpg'
-      ]
+      urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg']
     }
   }
-})
+}
+</script>
+```
+
+### 3. 打印按钮
+
+**显示打印按钮**：默认显示打印按钮，通过设置 `show-preview` 和 `show-print-button` 关闭打印按钮
+
+```vue
+<template>
+  <div>
+    <vxe-image-group :url-list="urlList" :image-style="{ width: 100, height: 100 }" :show-print-button="false"></vxe-image-group>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg']
+    }
+  }
+}
+</script>
+```
+
+### 4. 下载按钮
+
+**显示下载按钮**：通过设置 `show-preview` 和 `show-download-button` 显示下载按钮
+
+**注意事项**：需要注意图片路径是否允许跨域请求，如果不支持则无法下载
+
+```vue
+<template>
+  <div>
+    <vxe-image-group :url-list="urlList" :image-style="{ width: 100, height: 100 }" show-download-button></vxe-image-group>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg']
+    }
+  }
+}
 </script>
 ```
 
@@ -162,16 +158,16 @@ export default Vue.extend({
 
 ### vxe-image-group Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| url-list | string[] |  |  |  | 链接列表 |
-| show-preview | boolean | 默认 true，继承 setConfig.imageGroup.showPreview |  |  | 点击图片后打开预览 |
-| image-style | object | 继承 setConfig.imageGroup.imageStyle |  |  | 图片样式 |
-| image-style.width | number \| string |  |  |  | 图片宽度 |
-| image-style.height | number \| string |  |  |  | 图片高度 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| show-download-button | boolean | 默认 false，继承 setConfig.imageGroup.showDownloadButton |  |  | 显示下载按钮 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| url-list | string[] |  |  |  | 链接列表 |  |
+| show-preview | boolean | 默认 true，继承 setConfig.imageGroup.showPreview |  |  | 点击图片后打开预览 |  |
+| image-style | object | 继承 setConfig.imageGroup.imageStyle |  |  | 图片样式 |  |
+| image-style.width | number \| string |  |  |  | 图片宽度 |  |
+| image-style.height | number \| string |  |  |  | 图片高度 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| show-download-button | boolean | 默认 false，继承 setConfig.imageGroup.showDownloadButton |  |  | 显示下载按钮 |  |
 
 ### vxe-image-group Events
 

@@ -47,9 +47,9 @@ const showPull = ref(false)
 
 ## 关键用法模式
 
-### 1. 基础用法（插槽自定义内容）
+### 1. 基础
 
-`#default` 插槽放置触发按钮，`#dropdown` 插槽自定义面板内容，`v-model` 控制显示：
+**下拉容器**：使用 `popup-config`.`trigger` 设置点击触发，点击容器展开下拉菜单，展开与隐藏时触发 `visible-change` 事件
 
 ```vue
 <template>
@@ -63,6 +63,8 @@ const showPull = ref(false)
           <vxe-link class="my-dropdown-link" @click="clickEvent(1)">菜单1</vxe-link>
           <vxe-link class="my-dropdown-link" @click="clickEvent(2)">菜单2</vxe-link>
           <vxe-link class="my-dropdown-link" @click="clickEvent(3)">菜单3</vxe-link>
+          <vxe-link class="my-dropdown-link" @click="clickEvent(4)">菜单4</vxe-link>
+          <vxe-link class="my-dropdown-link" @click="clickEvent(5)">菜单5</vxe-link>
         </div>
       </template>
     </vxe-pulldown>
@@ -94,9 +96,9 @@ const visibleChangeEvent: VxePulldownEvents.VisibleChange = ({ visible }) => {
 </style>
 ```
 
-### 2. options 配置与选项点击
+### 2. 配置列表
 
-用 `options`（`label`、`value`）配置选项列表，监听 `option-click` 事件：
+**配置下拉选项**：通过 `options` 配置下拉选项列表，配合 `popup-config`.`trigger` 设置触发方式与 `show-popup-shadow` 显示面板阴影，点击选项触发 `option-click` 事件
 
 ```vue
 <template>
@@ -117,7 +119,10 @@ import { VxeUI, VxePulldownPropTypes, VxePulldownEvents } from 'vxe-pc-ui'
 const pullOptions = ref<VxePulldownPropTypes.Options>([
   { label: '选项1', value: '1' },
   { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' }
+  { label: '选项3', value: '3' },
+  { label: '选项4', value: '4' },
+  { label: '选项5', value: '5' },
+  { label: '选项6', value: '6' }
 ])
 
 const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
@@ -129,16 +134,87 @@ const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
 </script>
 ```
 
-### 3. 事件监听
+### 3. 尺寸大小
 
-监听 `show-panel`、`hide-panel`、`visible-change` 事件（官方示例同时使用了 `click` 事件）：
+**尺寸大小**：通过 `size` 设置尺寸大小，支持 xlarge、large、medium、small、mini，未设置时使用默认尺寸，尺寸影响下拉选项的字号与行高
 
 ```vue
 <template>
   <div>
-    <vxe-pulldown v-model="showPull" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow @click="clickEvent" @show-panel="showPanelEvent" @hide-panel="hidePanelEvent">
+    <vxe-pulldown v-model="show1" size="xlarge" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
       <template #default>
-        <vxe-button mode="text">下拉按钮</vxe-button>
+        <vxe-button mode="text">xlarge 尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show2" size="large" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">large 尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show3" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">默认尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show4" size="medium" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">medium 尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show5" size="small" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">small 尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show6" size="mini" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">mini 尺寸</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxePulldownPropTypes } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+])
+
+const show1 = ref(false)
+const show2 = ref(false)
+const show3 = ref(false)
+const show4 = ref(false)
+const show5 = ref(false)
+const show6 = ref(false)
+</script>
+```
+
+### 4. 禁用
+
+**禁用**：通过 `disabled` 设置是否禁用，禁用后点击容器不会展开下拉面板，示例中左侧未禁用可正常展开，右侧已禁用无法展开
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="show1" :options="pullOptions" show-popup-shadow @visible-change="visibleChangeEvent">
+      <template #default>
+        <vxe-button mode="text">未禁用</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+    <vxe-pulldown v-model="show2" disabled :options="pullOptions" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">已禁用</vxe-button>
         <vxe-icon name="arrow-down"></vxe-icon>
       </template>
     </vxe-pulldown>
@@ -155,34 +231,62 @@ const pullOptions = ref<VxePulldownPropTypes.Options>([
   { label: '选项3', value: '3' }
 ])
 
-const showPull = ref(false)
+const show1 = ref(false)
+const show2 = ref(false)
 
-const clickEvent: VxePulldownEvents.Click = () => {
+const visibleChangeEvent: VxePulldownEvents.VisibleChange = ({ visible }) => {
   VxeUI.modal.message({
-    content: '触发了 click 事件',
+    content: visible ? '面板已展开' : '面板已隐藏',
     status: 'info'
-  })
-}
-
-const showPanelEvent: VxePulldownEvents.ShowPanel = () => {
-  VxeUI.modal.message({
-    content: '触发了 show-panel 事件',
-    status: 'success'
-  })
-}
-
-const hidePanelEvent: VxePulldownEvents.HidePanel = () => {
-  VxeUI.modal.message({
-    content: '触发了 hide-panel 事件',
-    status: 'warning'
   })
 }
 </script>
 ```
 
-### 4. 面板配置 popup-config
+### 5. 固定方向
 
-通过 `popup-config` 配置触发方式（`click`、`manual`）、方向、附加样式类；`manual` 模式下可用实例方法 `togglePanel()` 切换面板：
+**固定方向**：通过 `placement` 固定下拉面板的展示方向，支持 top、bottom，未设置时根据容器位置自动计算，示例中分别演示了上方与下方固定展开
+
+```vue
+<template>
+  <div style="height: 320px;">
+    <div style="margin-top: 120px;">
+      <vxe-pulldown v-model="show1" placement="bottom" :options="pullOptions" show-popup-shadow>
+        <template #default>
+          <vxe-button mode="text">下方展开</vxe-button>
+          <vxe-icon name="arrow-down"></vxe-icon>
+        </template>
+      </vxe-pulldown>
+    </div>
+    <div style="position: absolute; top: 10px; left: 300px;">
+      <vxe-pulldown v-model="show2" placement="top" :options="pullOptions" show-popup-shadow>
+        <template #default>
+          <vxe-button mode="text">上方展开</vxe-button>
+          <vxe-icon name="arrow-up"></vxe-icon>
+        </template>
+      </vxe-pulldown>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxePulldownPropTypes } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+])
+
+const show1 = ref(false)
+const show2 = ref(false)
+</script>
+```
+
+### 6. 弹出面板配置
+
+**弹出面板配置**：通过 `popup-config` 统一配置弹出面板，支持 `trigger` 设置触发方式、`placement` 设置面板方向、`className` 设置面板样式类，示例中左侧为点击触发并自定义面板边框，右侧为手动触发并配合方法切换面板
 
 ```vue
 <template>
@@ -241,23 +345,85 @@ const toggleEvent = () => {
 </style>
 ```
 
-### 5. 禁用与阴影
+### 7. 元素挂载
 
-`disabled` 禁用下拉，`show-popup-shadow` 显示阴影：
+**元素挂载**：通过 `transfer` 将下拉面板插入 body 内，适用于容器内嵌到表格或弹窗中被遮挡的场景，示例中两个容器均设置了裁剪溢出，未开启挂载时面板会被裁剪，开启挂载后面板完整显示
 
 ```vue
 <template>
   <div>
-    <vxe-pulldown v-model="show1" :options="pullOptions" show-popup-shadow @visible-change="visibleChangeEvent">
+    <div class="transfer-wrapper">
+      <vxe-pulldown v-model="show1" :options="pullOptions" show-popup-shadow>
+        <template #default>
+          <vxe-button mode="text">未开启元素挂载</vxe-button>
+          <vxe-icon name="arrow-down"></vxe-icon>
+        </template>
+      </vxe-pulldown>
+    </div>
+    <div class="transfer-wrapper">
+      <vxe-pulldown v-model="show2" :options="pullOptions" transfer show-popup-shadow>
+        <template #default>
+          <vxe-button mode="text">开启元素挂载</vxe-button>
+          <vxe-icon name="arrow-down"></vxe-icon>
+        </template>
+      </vxe-pulldown>
+    </div>
+    <p class="transfer-tip">面板被容器裁剪时，开启元素挂载可将面板插入 body 内完整显示</p>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxePulldownPropTypes } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+])
+
+const show1 = ref(false)
+const show2 = ref(false)
+</script>
+
+<style lang="scss" scoped>
+.transfer-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  height: 28px;
+  margin-right: 16px;
+}
+.transfer-tip {
+  margin-top: 8px;
+  color: #999;
+}
+</style>
+```
+
+### 8. 自定义插槽模板
+
+#### 自定义头部插槽模板
+
+**自定义头部插槽模板**：通过 `popup-config`.`trigger` 设置点击触发，使用 header 插槽自定义面板头部内容，示例中头部放置了两个按钮
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown :popup-config="{ trigger: 'click' }" :options="pullOptions" show-popup-shadow @option-click="optionClickEvent">
       <template #default>
-        <vxe-button mode="text">未禁用</vxe-button>
+        <vxe-button mode="text">下拉按钮</vxe-button>
         <vxe-icon name="arrow-down"></vxe-icon>
       </template>
-    </vxe-pulldown>
-    <vxe-pulldown v-model="show2" disabled :options="pullOptions" show-popup-shadow>
-      <template #default>
-        <vxe-button mode="text">已禁用</vxe-button>
-        <vxe-icon name="arrow-down"></vxe-icon>
+
+      <template #header>
+        <vxe-row style="background-color: chartreuse;">
+          <vxe-col>
+            <vxe-button mode="text">按钮1</vxe-button>
+          </vxe-col>
+          <vxe-col>
+            <vxe-button mode="text">按钮2</vxe-button>
+          </vxe-col>
+        </vxe-row>
       </template>
     </vxe-pulldown>
   </div>
@@ -270,24 +436,169 @@ import { VxeUI, VxePulldownPropTypes, VxePulldownEvents } from 'vxe-pc-ui'
 const pullOptions = ref<VxePulldownPropTypes.Options>([
   { label: '选项1', value: '1' },
   { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' }
+  { label: '选项3', value: '3' },
+  { label: '选项4', value: '4' },
+  { label: '选项5', value: '5' },
+  { label: '选项6', value: '6' }
 ])
 
-const show1 = ref(false)
-const show2 = ref(false)
-
-const visibleChangeEvent: VxePulldownEvents.VisibleChange = ({ visible }) => {
+const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
   VxeUI.modal.message({
-    content: visible ? '面板已展开' : '面板已隐藏',
-    status: 'info'
+    content: `点击了${option.value}`,
+    status: 'success'
   })
 }
 </script>
 ```
 
-### 6. 可搜索的下拉面板
+#### 自定义尾部插槽模板
 
-`#dropdown` 插槽配合输入框可实现可搜索的下拉选择（官方 select 示例）：
+**自定义尾部插槽模板**：通过 `popup-config`.`trigger` 设置点击触发，使用 footer 插槽自定义面板尾部内容，示例中尾部放置了两个按钮
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown :popup-config="{ trigger: 'click' }" :options="pullOptions" show-popup-shadow @option-click="optionClickEvent">
+      <template #default>
+        <vxe-button mode="text">下拉按钮</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+
+      <template #footer>
+        <vxe-row style="background-color: chartreuse;">
+          <vxe-col>
+            <vxe-button mode="text">按钮1</vxe-button>
+          </vxe-col>
+          <vxe-col>
+            <vxe-button mode="text">按钮2</vxe-button>
+          </vxe-col>
+        </vxe-row>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI, VxePulldownPropTypes, VxePulldownEvents } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' },
+  { label: '选项4', value: '4' },
+  { label: '选项5', value: '5' },
+  { label: '选项6', value: '6' }
+])
+
+const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
+  VxeUI.modal.message({
+    content: `点击了${option.value}`,
+    status: 'success'
+  })
+}
+</script>
+```
+
+#### 自定义面板插槽模板
+
+**自定义面板插槽模板**：使用 dropdown 插槽自定义面板内容，通过 `popup-config`.`trigger` 设置点击触发，配合 `show-popup-shadow` 显示面板阴影，示例中面板内容为人员投票列表
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="showPull" :popup-config="{ trigger: 'click' }" :options="pullOptions" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">选择人员</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+
+      <template #dropdown>
+        <div class="dropdown-body-wrapper">
+          <div v-for="item in pullOptions" :key="item.value" class="dropdown-body-item" @click="selectEvent(item)">
+            <div class="dropdown-item-img">
+              <vxe-image :src="item.imgUrl" width="40" height="40" :show-preview="false"></vxe-image>
+            </div>
+            <div class="dropdown-item-wrapper">
+              <div class="dropdown-body-label">{{ item.label }}</div>
+              <div class="dropdown-body-label">投票：{{ item.count }}</div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface ItemVO {
+  label: string
+  value: string
+  count: number
+  imgUrl: string
+}
+
+const showPull = ref(false)
+const pullOptions = ref<ItemVO[]>([
+  { label: '小明', value: '1', count: 998, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar3.jpeg' },
+  { label: '张三', value: '2', count: 1035, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar6.jpeg' },
+  { label: '老徐', value: '3', count: 4856, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar9.jpeg' },
+  { label: '李四', value: '4', count: 1025, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar14.jpeg' },
+  { label: '老六', value: '5', count: 1436, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' },
+  { label: '小东', value: '6', count: 4756, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar17.jpeg' }
+])
+
+const selectEvent = (item: ItemVO) => {
+  VxeUI.modal.message({
+    content: `点击了${item.value}`,
+    status: 'success'
+  })
+  showPull.value = false
+}
+</script>
+
+<style lang="scss" scoped>
+.dropdown-body-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 600px;
+  padding: 8px;
+  overflow: auto;
+}
+.dropdown-body-item {
+  display: flex;
+  flex-direction: row;
+  width: 25%;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+.dropdown-item-img {
+  padding: 10px;
+}
+.dropdown-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+  justify-content: center;
+}
+.dropdown-body-label {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+</style>
+```
+
+### 9. 可搜索的下拉框
+
+**实现可搜索的下拉选择**：使用 `popup-config`.`trigger` 设置触发方式与 `show-popup-shadow` 显示面板阴影，配合 `model-value` 控制面板展开，下拉内容通过 dropdown 插槽自定义实现搜索选择
 
 ```vue
 <template>
@@ -323,7 +634,14 @@ const mockData: ItemVO[] = [
   { label: '选项2', value: '2', isOnline: true },
   { label: '选项3', value: '3', isOnline: true },
   { label: '选项4', value: '4', isOnline: false },
-  { label: '选项5', value: '5', isOnline: true }
+  { label: '选项5', value: '5', isOnline: true },
+  { label: '选项6', value: '6', isOnline: false },
+  { label: '选项7', value: '7', isOnline: false },
+  { label: '选项8', value: '8', isOnline: true },
+  { label: '选项9', value: '9', isOnline: false },
+  { label: '选项10', value: '10', isOnline: true },
+  { label: '选项11', value: '11', isOnline: false },
+  { label: '选项12', value: '12', isOnline: false }
 ]
 
 const showPull = ref(false)
@@ -368,35 +686,369 @@ const selectEvent = (item: ItemVO) => {
 </style>
 ```
 
+### 10. 实现人员选择
+
+**实现人员选择**：使用 `popup-config`.`trigger` 设置点击触发，配合 `show-popup-shadow` 显示面板阴影，下拉内容通过 dropdown 插槽自定义实现人员选择
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="showPull" :popup-config="{ trigger: 'click' }" :options="pullOptions" show-popup-shadow>
+      <template #default>
+        <vxe-button mode="text">选择人员</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+
+      <template #dropdown>
+        <div class="dropdown-body-wrapper">
+          <div v-for="item in pullOptions" :key="item.value" class="dropdown-body-item" @click="selectEvent(item)">
+            <div class="dropdown-item-img">
+              <vxe-image :src="item.imgUrl" width="40" height="40" :show-preview="false"></vxe-image>
+            </div>
+            <div class="dropdown-item-wrapper">
+              <div class="dropdown-body-label">{{ item.label }}</div>
+              <div class="dropdown-body-label">投票：{{ item.count }}</div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface ItemVO {
+  label: string
+  value: string
+  count: number
+  imgUrl: string
+}
+
+const showPull = ref(false)
+const pullOptions = ref<ItemVO[]>([
+  { label: '小明', value: '1', count: 998, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar3.jpeg' },
+  { label: '张三', value: '2', count: 1035, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar6.jpeg' },
+  { label: '老徐', value: '3', count: 4856, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar9.jpeg' },
+  { label: '李四', value: '4', count: 1025, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar14.jpeg' },
+  { label: '老六', value: '5', count: 1436, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' },
+  { label: '小东', value: '6', count: 4756, imgUrl: 'https://vxeui.com/resource/avatarImg/avatar17.jpeg' }
+])
+
+const selectEvent = (item: ItemVO) => {
+  VxeUI.modal.message({
+    content: `点击了${item.value}`,
+    status: 'success'
+  })
+  showPull.value = false
+}
+</script>
+
+<style lang="scss" scoped>
+.dropdown-body-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 600px;
+  padding: 8px;
+  overflow: auto;
+}
+.dropdown-body-item {
+  display: flex;
+  flex-direction: row;
+  width: 25%;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+.dropdown-item-img {
+  padding: 10px;
+}
+.dropdown-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+  justify-content: center;
+}
+.dropdown-body-label {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+</style>
+```
+
+### 11. 实现下拉表格
+
+**实现下拉表格**：使用 `transfer` 将面板插入 body 内避免被遮挡，配合 `show-popup-shadow` 显示面板阴影与 `popup-config`.`className` 设置面板样式，下拉内容通过 dropdown 插槽自定义实现分页表格
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown ref="pulldownRef" :popup-config="{ className: 'dropdown-table' }" show-popup-shadow transfer>
+      <template #default>
+        <vxe-input v-model="searchName" suffix-icon="vxe-icon-table" placeholder="实现下拉分页表格" @keyup="keyupEvent" @focus="focusEvent"></vxe-input>
+      </template>
+
+      <template #dropdown>
+        <div class="dropdown-table-body">
+          <vxe-grid v-bind="gridOptions" v-on="gridEvents"></vxe-grid>
+        </div>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridProps, VxeGridListeners } from 'vxe-table'
+import { VxePulldownInstance, VxeWithRequired } from 'vxe-pc-ui'
+
+interface RowVO {
+  name: string
+  role: string
+  sex: string
+}
+
+const searchName = ref('')
+
+const mockList: RowVO[] = [
+  { name: 'Test1', role: '前端', sex: '男' },
+  { name: 'Test2', role: '后端', sex: '女' },
+  { name: 'Test3', role: '测试', sex: '男' },
+  { name: 'Test43', role: '设计师', sex: '女' },
+  { name: 'Test512', role: '前端', sex: '男' },
+  { name: 'Test61', role: '前端', sex: '男' },
+  { name: 'Test71', role: '设计师', sex: '女' },
+  { name: 'Test58', role: '前端', sex: '男' },
+  { name: 'Test77', role: '后端', sex: '女' },
+  { name: 'Test916', role: '前端', sex: '男' },
+  { name: 'Test28', role: '后端', sex: '女' },
+  { name: 'Test121', role: '前端', sex: '男' },
+  { name: 'Test834', role: '测试', sex: '女' },
+  { name: 'Test316', role: '前端', sex: '女' },
+  { name: 'Test97', role: '测试', sex: '男' },
+  { name: 'Test41', role: '前端', sex: '女' },
+  { name: 'Test27', role: '测试', sex: '男' },
+  { name: 'Test3218', role: '测试', sex: '女' }
+]
+
+const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'pagerConfig'>>({
+  border: true,
+  autoResize: true,
+  loading: false,
+  height: '100%',
+  rowConfig: {
+    isHover: true
+  },
+  pagerConfig: {
+    total: 0,
+    currentPage: 1,
+    pageSize: 5,
+    pageSizes: [5, 10, 20]
+  },
+  columns: [
+    { field: 'name', title: 'Name' },
+    { field: 'role', title: 'Role' },
+    { field: 'sex', title: 'Sex' }
+  ],
+  data: []
+})
+
+const pulldownRef = ref<VxePulldownInstance>()
+
+const gridEvents: VxeGridListeners<RowVO> = {
+  cellClick ({ row }) {
+    const $pulldown = pulldownRef.value
+    if ($pulldown) {
+      searchName.value = row.name
+      $pulldown.hidePanel()
+    }
+  },
+  pageChange ({ currentPage, pageSize }) {
+    gridOptions.pagerConfig.currentPage = currentPage
+    gridOptions.pagerConfig.pageSize = pageSize
+    loadList()
+  }
+}
+
+// 模拟后端接口
+const findList = (currentPage = 1, pageSize = 5) => {
+  return new Promise<{
+    list: RowVO[]
+    total: number
+  }>(resolve => {
+    setTimeout(() => {
+      const list = mockList.filter((row) => row.name.indexOf(searchName.value) > -1)
+      const limit = (currentPage - 1) * pageSize
+      const result = list.slice(limit, limit + pageSize)
+      resolve({
+        list: result,
+        total: list.length
+      })
+    }, 200)
+  })
+}
+
+const loadList = () => {
+  gridOptions.loading = true
+  findList(gridOptions.pagerConfig.currentPage, gridOptions.pagerConfig.pageSize).then(({ list, total }) => {
+    gridOptions.data = list
+    gridOptions.loading = false
+    gridOptions.pagerConfig.total = total
+  })
+}
+
+const focusEvent = () => {
+  const $pulldown = pulldownRef.value
+  if ($pulldown) {
+    $pulldown.showPanel()
+  }
+}
+
+const keyupEvent = () => {
+  loadList()
+}
+
+loadList()
+</script>
+
+<style lang="scss">
+.dropdown-table {
+  .dropdown-table-body {
+    width: 600px;
+    height: 300px;
+  }
+}
+</style>
+```
+
+### 12. 事件监听
+
+**事件监听**：点击下拉容器会触发 `click` 事件，展开面板触发 `show-panel` 事件，关闭面板触发 `hide-panel` 事件，示例中触发后弹出提示信息
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="showPull" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow @click="clickEvent" @show-panel="showPanelEvent" @hide-panel="hidePanelEvent">
+      <template #default>
+        <vxe-button mode="text">下拉按钮</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI, VxePulldownPropTypes, VxePulldownEvents } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+])
+
+const showPull = ref(false)
+
+const clickEvent: VxePulldownEvents.Click = () => {
+  VxeUI.modal.message({
+    content: '触发了 click 事件',
+    status: 'info'
+  })
+}
+
+const showPanelEvent: VxePulldownEvents.ShowPanel = () => {
+  VxeUI.modal.message({
+    content: '触发了 show-panel 事件',
+    status: 'success'
+  })
+}
+
+const hidePanelEvent: VxePulldownEvents.HidePanel = () => {
+  VxeUI.modal.message({
+    content: '触发了 hide-panel 事件',
+    status: 'warning'
+  })
+}
+</script>
+```
+
+**事件监听**：面板展开与隐藏时触发 `visible-change` 事件，点击选项时触发 `option-click` 事件，示例中触发后弹出提示信息
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="showPull" :options="pullOptions" :popup-config="{ trigger: 'click' }" show-popup-shadow @visible-change="visibleChangeEvent" @option-click="optionClickEvent">
+      <template #default>
+        <vxe-button mode="text">下拉按钮</vxe-button>
+        <vxe-icon name="arrow-down"></vxe-icon>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI, VxePulldownPropTypes, VxePulldownEvents } from 'vxe-pc-ui'
+
+const pullOptions = ref<VxePulldownPropTypes.Options>([
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+])
+
+const showPull = ref(false)
+
+const visibleChangeEvent: VxePulldownEvents.VisibleChange = ({ visible }) => {
+  VxeUI.modal.message({
+    content: visible ? '面板已展开' : '面板已隐藏',
+    status: 'info'
+  })
+}
+
+const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
+  VxeUI.modal.message({
+    content: `触发了 option-click 事件，点击了${option.value}`,
+    status: 'success'
+  })
+}
+</script>
+```
+
 ## API
 
 ### vxe-pulldown Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | boolean | 4.1.18 |  |  | v-model 绑定值 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| options | any[] |  |  | 4.1.0 | 配置列表 |
-| options[].label | string |  |  |  | 显示内容 |
-| options[].value | string |  |  |  | 选项值 |
-| trigger | string | manual | manual,click | 4.0.79 | 触发方式 |
-| class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |
-| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className |
-| show-popup-shadow | boolean | false |  | 4.0.79 | 显示阴影 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |
-| destroy-on-close | boolean | false |  |  | 在下拉容器关闭时销毁内容 |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |
-| popup-config | VxePulldownPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |
-| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |
-| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
-| popup-config.width | number, string |  |  |  | 宽度 |
-| popup-config.height | number, string |  |  |  | 高度 |
-| popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| popup-config.transfer | boolean |  |  | 4.12.0 | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | boolean | 4.1.18 |  |  | v-model 绑定值 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| options | any[] |  |  | 4.1.0 | 配置列表 |  |
+| options[].label | string |  |  |  | 显示内容 |  |
+| options[].value | string |  |  |  | 选项值 |  |
+| trigger | string | manual | manual,click | 4.0.79 | 触发方式 |  |
+| class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
+| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className |  |
+| show-popup-shadow | boolean | false |  | 4.0.79 | 显示阴影 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |  |
+| destroy-on-close | boolean | false |  |  | 在下拉容器关闭时销毁内容 |  |
+| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |  |
+| popup-config | VxePulldownPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |  |
+| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
+| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |  |
+| popup-config.width | number, string |  |  |  | 宽度 |  |
+| popup-config.height | number, string |  |  |  | 高度 |  |
+| popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| popup-config.transfer | boolean |  |  | 4.12.0 | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
+| popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
+| transfer | boolean | false |  |  | 请使用 popup-config.transfer |  |
 
 ### vxe-pulldown Slots
 

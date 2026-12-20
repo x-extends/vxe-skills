@@ -31,22 +31,28 @@ const val = ref('1')
 
 ## 关键用法模式
 
-### 1. 单选组
+### 1. 尺寸大小
 
-`vxe-radio-group` 包裹多个 `vxe-radio`，子项用 `checked-value` 标识，组的 `v-model` 为选中值；组上可设 `readonly`（只读）、`disabled`（禁用）、`vertical`（垂直布局）：
+**尺寸大小**：通过 `size` 设置尺寸
+
+            | Tab | 切换到上一个 |
+            | Shift + Tab | 切换到下一个 |
+            | Arrow Up ↑ | 如果在分组内则移动到上一个选项 |
+            | Arrow Left ← | 如果在分组内则移动到上一个选项 |
+            | Arrow Down ↓ | 如果在分组内则移动到下一个选项 |
+            | Arrow Right → | 如果在分组内则移动到下一个选项 |
+            | Spacebar | 按下勾选 |
+          
 
 ```vue
 <template>
   <div>
-    <vxe-radio-group v-model="val1">
-      <vxe-radio checked-value="1" content="HTML"></vxe-radio>
-      <vxe-radio checked-value="2" content="CSS"></vxe-radio>
-      <vxe-radio checked-value="3" content="Javascript"></vxe-radio>
-    </vxe-radio-group>
-    <vxe-radio-group v-model="val2" vertical>
-      <vxe-radio checked-value="1" content="HTML"></vxe-radio>
-      <vxe-radio checked-value="2" content="CSS"></vxe-radio>
-    </vxe-radio-group>
+    <vxe-radio v-model="val1" checked-value="2" size="xlarge">特大尺寸</vxe-radio>
+    <vxe-radio v-model="val2" checked-value="2" size="large">大型尺寸</vxe-radio>
+    <vxe-radio v-model="val3" checked-value="1">默认尺寸</vxe-radio>
+    <vxe-radio v-model="val4" checked-value="2" size="medium">中等尺寸</vxe-radio>
+    <vxe-radio v-model="val5" checked-value="3" size="small">小型尺寸</vxe-radio>
+    <vxe-radio v-model="val6" checked-value="4" size="mini">超小尺寸</vxe-radio>
   </div>
 </template>
 
@@ -55,12 +61,227 @@ import { ref } from 'vue'
 
 const val1 = ref()
 const val2 = ref()
+const val3 = ref()
+const val4 = ref()
+const val5 = ref()
+const val6 = ref()
 </script>
 ```
 
-### 2. 单选按钮 vxe-radio-button
+### 2. 自定义值
 
-`vxe-radio-button` 是按钮样式的单选框，放在 `vxe-radio-group` 内；可设 `icon`、`content`、`status`、`disabled`：
+**自定义值**：通过 `radio-value` 自定义选中值
+
+**重要提示**：参数 `label` 已不建议使用，最新版本统一 `checked-value`
+
+```vue
+<template>
+  <div>
+    <vxe-radio v-model="val1" checked-value="1">值1</vxe-radio>
+    <vxe-radio v-model="val1" checked-value="2">值2</vxe-radio>
+    <vxe-radio v-model="val1" checked-value="3">值3</vxe-radio>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('2')
+</script>
+```
+
+### 3. 禁用状态
+
+**禁用状态**：通过 `disabled` 开启禁用状态
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-radio v-model="val1" checked-value="1" content="选项一" disabled></vxe-radio>
+      <vxe-radio v-model="val1" checked-value="2" content="选项二" disabled></vxe-radio>
+      <vxe-radio v-model="val1" checked-value="3" content="选项三" disabled></vxe-radio>
+    </div>
+    <div>
+      <vxe-radio v-model="val2" checked-value="1" content="选项一" disabled></vxe-radio>
+      <vxe-radio v-model="val2" checked-value="2" content="选项二" disabled></vxe-radio>
+      <vxe-radio v-model="val2" checked-value="3" content="选项三" disabled></vxe-radio>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(null)
+const val2 = ref('2')
+</script>
+```
+
+### 4. 允许取消
+
+**取消选中**：支持取消，如果为选择状态，再次点击则取消
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" :strict="false">
+      <vxe-radio checked-value="1" content="支持取消1"></vxe-radio>
+      <vxe-radio checked-value="2" content="支持取消2"></vxe-radio>
+      <vxe-radio checked-value="3" content="支持取消3"></vxe-radio>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+**图标按钮**：通过 `strict` 设置严格匹配
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" :strict="false">
+      <vxe-radio-button checked-value="1" icon="vxe-icon-align-left"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" icon="vxe-icon-align-center"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" icon="vxe-icon-align-right"></vxe-radio-button>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('2')
+</script>
+```
+
+### 5. 单选组
+
+**单选组**：演示 `radio` 的单选组
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1">
+      <vxe-radio checked-value="1" content="HTML"></vxe-radio>
+      <vxe-radio checked-value="2" content="CSS"></vxe-radio>
+      <vxe-radio checked-value="3" content="Javascript"></vxe-radio>
+      <vxe-radio checked-value="4" content="SASS"></vxe-radio>
+      <vxe-radio checked-value="5" content="LESS"></vxe-radio>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+### 6. 垂直布局
+
+**垂直布局**：通过 `vertical` 开启纵向排列
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" vertical>
+      <vxe-radio checked-value="1" content="HTML"></vxe-radio>
+      <vxe-radio checked-value="2" content="CSS"></vxe-radio>
+      <vxe-radio checked-value="3" content="Javascript"></vxe-radio>
+      <vxe-radio checked-value="4" content="SASS"></vxe-radio>
+      <vxe-radio checked-value="5" content="LESS"></vxe-radio>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('3')
+</script>
+```
+
+### 7. 单选按钮
+
+**单选按钮**：演示 `radio` 的单选按钮
+
+**重要提示**：参数 `label` 已不建议使用，最新版本统一 `checked-value`
+
+            | Tab | 切换到上一个 |
+            | Shift + Tab | 切换到下一个 |
+            | Arrow Up ↑ | 如果在分组内则移动到上一个选项 |
+            | Arrow Left ← | 如果在分组内则移动到上一个选项 |
+            | Arrow Down ↓ | 如果在分组内则移动到下一个选项 |
+            | Arrow Right → | 如果在分组内则移动到下一个选项 |
+            | Spacebar | 按下勾选 |
+          
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-radio-group v-model="val2" size="medium">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-radio-group v-model="val3" size="small" :strict="false">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-radio-group v-model="val4" size="mini" :strict="false">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+const val2 = ref('2')
+const val3 = ref()
+const val4 = ref('1')
+</script>
+```
+
+**使用垂直布局**：演示 `radio` 的使用垂直布局
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" vertical>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+### 8. 按钮状态颜色
+
+**按钮状态颜色**：演示 `radio` 的按钮状态颜色
 
 ```vue
 <template>
@@ -72,6 +293,114 @@ const val2 = ref()
     </vxe-radio-group>
     <br>
     <vxe-radio-group v-model="val2" status="primary">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val3" status="success">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val4" status="info">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val5" status="warning">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val6" status="error">
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('1')
+const val2 = ref('2')
+const val3 = ref('3')
+const val4 = ref('1')
+const val5 = ref('2')
+const val6 = ref('3')
+</script>
+```
+
+### 9. 按钮禁用
+
+**按钮禁用**：通过 `disabled` 开启禁用状态
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val2" status="primary" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val3" status="success" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val4" status="info" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val5" status="warning" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+    <br>
+    <vxe-radio-group v-model="val6" status="error" disabled>
+      <vxe-radio-button checked-value="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('1')
+const val2 = ref('2')
+const val3 = ref('3')
+const val4 = ref('1')
+const val5 = ref('2')
+const val6 = ref('3')
+</script>
+```
+
+### 10. 按钮图标
+
+**按钮图标**：演示 `radio` 的按钮图标
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1">
       <vxe-radio-button checked-value="1" icon="vxe-icon-align-left"></vxe-radio-button>
       <vxe-radio-button checked-value="2" icon="vxe-icon-align-center"></vxe-radio-button>
       <vxe-radio-button checked-value="3" icon="vxe-icon-align-right"></vxe-radio-button>
@@ -82,26 +411,45 @@ const val2 = ref()
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('2')
+const val1 = ref('2')
 </script>
 ```
 
-### 3. 配置式选项
-
-`vxe-radio-group` 通过 `options` 配置选项列表（`{ value, label, disabled }`），`option-props` 可自定义取值字段；`#option` 插槽自定义每项内容：
+**图标和文字**：演示 `radio` 的图标和文字
 
 ```vue
 <template>
   <div>
-    <vxe-radio-group v-model="val" :options="btnOptions"></vxe-radio-group>
+    <vxe-radio-group v-model="val1">
+      <vxe-radio-button checked-value="1" icon="vxe-icon-align-left" content="居左"></vxe-radio-button>
+      <vxe-radio-button checked-value="2" icon="vxe-icon-align-center" content="居中"></vxe-radio-button>
+      <vxe-radio-button checked-value="3" icon="vxe-icon-align-right" content="居右"></vxe-radio-button>
+    </vxe-radio-group>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const val = ref()
+const val1 = ref('2')
+</script>
+```
+
+### 11. 配置式选项
+
+**配置式选项**：通过 `options` 配置选项列表
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" :options="btnOptions"></vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
 
 const btnOptions = [
   { value: '1', label: '按钮1' },
@@ -112,60 +460,16 @@ const btnOptions = [
 </script>
 ```
 
-### 4. 严格模式（允许取消选中）
+### 12. 默认值
 
-默认 `strict=true` 选中后不能取消；`:strict="false"` 后可以再次点击取消选中：
+**默认值**：通过 `default-config`.`selectMode` 可以提前设置默认值，会在初始化的时候触发一次默认值行为
 
-```vue
-<template>
-  <div>
-    <vxe-radio-group v-model="val" :strict="false">
-      <vxe-radio checked-value="1" content="支持取消1"></vxe-radio>
-      <vxe-radio checked-value="2" content="支持取消2"></vxe-radio>
-      <vxe-radio checked-value="3" content="支持取消3"></vxe-radio>
-    </vxe-radio-group>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val = ref()
-</script>
-```
-
-### 5. 尺寸
-
-`size` 值域 `xlarge/large/default/medium/small/mini`，组上设置被子项继承：
+**注意事项**：仅对 `options` 有效，当绑定值为 null 或 undefined 且首次初始化时自动触发默认值行为
 
 ```vue
 <template>
   <div>
-    <vxe-radio-group v-model="val1" size="large">
-      <vxe-radio checked-value="1" content="大型尺寸"></vxe-radio>
-    </vxe-radio-group>
-    <vxe-radio-group v-model="val2" size="small">
-      <vxe-radio checked-value="1" content="小型尺寸"></vxe-radio>
-    </vxe-radio-group>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val1 = ref('1')
-const val2 = ref('1')
-</script>
-```
-
-### 6. 默认值
-
-`default-config.selectMode`（`first/last`）提前设置默认值，只在绑定值为 `null` 或 `undefined` 且首次初始化时触发一次，并触发 `default-change` 事件：
-
-```vue
-<template>
-  <div>
-    <vxe-radio-group v-model="val" :options="btnOptions" :default-config="defaultConfig"></vxe-radio-group>
+    <vxe-radio-group v-model="val1" :options="btnOptions" :default-config="defaultConfig"></vxe-radio-group>
   </div>
 </template>
 
@@ -173,7 +477,7 @@ const val2 = ref('1')
 import { ref, reactive } from 'vue'
 import { VxeRadioGroupPropTypes } from 'vxe-pc-ui'
 
-const val = ref<string | null>(null)
+const val1 = ref()
 
 const defaultConfig = reactive<VxeRadioGroupPropTypes.DefaultConfig>({
   selectMode: 'first'
@@ -182,7 +486,37 @@ const defaultConfig = reactive<VxeRadioGroupPropTypes.DefaultConfig>({
 const btnOptions = [
   { value: '1', label: '按钮1' },
   { value: '2', label: '按钮2' },
-  { value: '3', label: '按钮3' }
+  { value: '3', label: '按钮3' },
+  { value: '4', label: '按钮4' }
+]
+</script>
+```
+
+### 13. 自定义插槽模板
+
+**自定义插槽模板**：通过自定义插槽实现内容，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="val1" :options="btnOptions">
+      <template #option="{ option }">
+        <span style="color: red;">🔥{{ option.label }}</span>
+      </template>
+    </vxe-radio-group>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+
+const btnOptions = [
+  { value: '1', label: '按钮1' },
+  { value: '2', label: '按钮2' },
+  { value: '3', label: '按钮3' },
+  { value: '4', label: '按钮4' }
 ]
 </script>
 ```
@@ -191,16 +525,16 @@ const btnOptions = [
 
 ### vxe-radio Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |
-| checked-value | string \| number |  |  | 4.9.14 | 值 |
-| label | string |  |  |  | 已废弃，被 checked-value 替换 |
-| content | string |  |  |  | 内容（支持开启国际化） |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| strict | boolean | true |  |  | 严格模式，选中后不能取消 |
-| name | string |  |  |  | 原生 name 属性 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | any |  |  |  | v-model 绑定值 |  |
+| checked-value | string \| number |  |  | 4.9.14 | 值 |  |
+| label | string |  |  |  | 已废弃，被 checked-value 替换 | ❌ 已废弃 |
+| content | string |  |  |  | 内容（支持开启国际化） |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| strict | boolean | true |  |  | 严格模式，选中后不能取消 |  |
+| name | string |  |  |  | 原生 name 属性 |  |
 
 ### vxe-radio Slots
 
@@ -216,20 +550,20 @@ const btnOptions = [
 
 ### vxe-radio-group Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | any[] |  |  |  | v-model 绑定值 |
-| type | string |  | default,button |  | 按钮类型 |
-| vertical | boolean | false |  | 4.21.12 | 使用垂直布局 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| status | string | 继承 radio-group.status | primary, success, info, warning, error | 4.15.13 | 状态颜色 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
-| strict | boolean | true |  |  | 严格模式，选中后不能取消 |
-| options | { value, label, disabled }[] |  |  |  | 选项列表 |
-| option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |
-| default-config | VxeRadioGroupPropTypes.DefaultConfig |  |  | 4.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
-| default-config.selectMode | string |  | first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | any[] |  |  |  | v-model 绑定值 |  |
+| type | string |  | default,button |  | 按钮类型 |  |
+| vertical | boolean | false |  | 4.21.12 | 使用垂直布局 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| status | string | 继承 radio-group.status | primary, success, info, warning, error | 4.15.13 | 状态颜色 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| readonly | boolean | false |  | 4.0.50 | 是否只读 |  |
+| strict | boolean | true |  |  | 严格模式，选中后不能取消 |  |
+| options | { value, label, disabled }[] |  |  |  | 选项列表 |  |
+| option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |  |
+| default-config | VxeRadioGroupPropTypes.DefaultConfig |  |  | 4.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |  |
+| default-config.selectMode | string |  | first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |  |
 
 ### vxe-radio-group Slots
 
@@ -246,14 +580,14 @@ const btnOptions = [
 
 ### vxe-radio-button Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |
-| checked-value | string \| number |  |  | 4.9.14 | 值 |
-| label | string \| number |  |  |  | 已废弃，被 checked-value 替换 |
-| content | string \| number |  |  |  | 显示内容 |
-| disabled | boolean |  |  |  | 是否禁用 |
-| strict | boolean | true |  |  | 严格模式，选中后不能取消 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | any |  |  |  | v-model 绑定值 |  |
+| checked-value | string \| number |  |  | 4.9.14 | 值 |  |
+| label | string \| number |  |  |  | 已废弃，被 checked-value 替换 | ❌ 已废弃 |
+| content | string \| number |  |  |  | 显示内容 |  |
+| disabled | boolean |  |  |  | 是否禁用 |  |
+| strict | boolean | true |  |  | 严格模式，选中后不能取消 |  |
 
 ### vxe-radio-button Events
 

@@ -31,35 +31,35 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要
 
 ## 关键用法模式
 
-### 1. 滚动方向
+### 1. 尺寸大小
 
-通过 `direction` 属性设置滚动方向，`left` 向左滚动（默认）、`right` 向右滚动：
-
-```vue
-<template>
-  <div>
-    <vxe-notice-bar direction="left" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar direction="right" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-  </div>
-</template>
-```
-
-### 2. 动画时间
-
-通过 `duration` 属性自定义动画时间来自定义控制速度，设置越长时间，滚动速度就越慢：
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
   <div>
-    <vxe-notice-bar duration="30" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar duration="80s" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+    <vxe-notice-bar
+      content="默认尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+    <vxe-notice-bar
+      size="medium"
+      content="中等尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+    <vxe-notice-bar
+      size="small"
+      content="小型尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+    <vxe-notice-bar
+      size="mini"
+      content="超小尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
   </div>
 </template>
 ```
 
-### 3. 横向滚动
+### 2. 横向滚动
 
-横向滚动即默认的滚动展示，直接设置 `content` 即可：
+**横向滚动**：演示 `notice-bar` 的横向滚动
 
 ```vue
 <template>
@@ -69,51 +69,131 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要
 </template>
 ```
 
-### 4. 循环滚动
+### 3. 滚动方向
 
-通过 `loop` 属性设置是否循环滚动，可与 `direction` 组合使用：
+**滚动方向**：向左滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      direction="left"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**向右滚动**：通过 `direction` 设置排列方向
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      direction="right"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+### 4. 滚动速度
+
+**滚动速度**：低速模式
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      speed="slow"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**默认速度**：演示 `notice-bar` 的默认速度
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**快速模式**：通过 `speed` 设置播放速度
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      speed="fast"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+### 5. 动画时间
+
+**动画时间**：可以通过 `duration`='15s' 设置动画时间来自定义控制速度
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      duration="30"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**滚动速度**：设置越长时间，滚动速度就越慢
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar
+      duration="80s"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
+  </div>
+</template>
+```
+
+### 6. 循环滚动
+
+**循环滚动**：通过设置 `loop` 是否循环滚动
 
 ```vue
 <template>
   <div>
     <vxe-notice-bar loop content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar loop direction="right" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
   </div>
 </template>
 ```
 
-### 5. 尺寸大小
-
-通过 `size` 属性设置尺寸，官方示例演示默认、`medium`、`small`、`mini` 四种尺寸：
+**向右滚动**：通过 `loop` 设置循环播放
 
 ```vue
 <template>
   <div>
-    <vxe-notice-bar content="默认尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar size="medium" content="中等尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar size="small" content="小型尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar size="mini" content="超小尺寸，vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+    <vxe-notice-bar
+      loop
+      direction="right"
+      content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"
+    ></vxe-notice-bar>
   </div>
 </template>
 ```
 
-### 6. 滚动速度
+### 7. 自定义插槽模板
 
-通过 `speed` 属性设置滚动速度，可选 `slow`（低速）、默认速度（未设置时）、`fast`（快速）：
+#### 自定义内容模板
 
-```vue
-<template>
-  <div>
-    <vxe-notice-bar speed="slow" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-    <vxe-notice-bar speed="fast" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
-  </div>
-</template>
-```
-
-### 7. 自定义内容（默认插槽）
-
-通过 `#default` 插槽自定义内容：
+**自定义内容**：通过自定义插槽实现内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -127,9 +207,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要
 </template>
 ```
 
-### 8. 自定义前缀
+#### 自定义前缀模板
 
-通过 `#prefix` 插槽自定义前缀内容，官方示例放置了图标：
+**自定义前缀**：通过自定义插槽实现前缀，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -147,9 +227,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要
 </template>
 ```
 
-### 9. 自定义后缀
+#### 自定义后缀模板
 
-通过 `#suffix` 插槽自定义后缀内容，官方示例放置了图标：
+**自定义后缀**：通过自定义插槽实现后缀，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -171,13 +251,13 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要
 
 ### vxe-notice-bar Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| direction | boolean | "left" | "left" \| "right" |  | 滚动方向 |
-| loop | boolean | false |  |  | 是否循环滚动 |
-| speed | string |  | "default" \| "fast" \| "slow" |  | 滚动速度 |
-| duration | string \| number |  |  |  | 自定义动画时间（例如：'15s'） |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| direction | boolean | "left" | "left" \| "right" |  | 滚动方向 |  |
+| loop | boolean | false |  |  | 是否循环滚动 |  |
+| speed | string |  | "default" \| "fast" \| "slow" |  | 滚动速度 |  |
+| duration | string \| number |  |  |  | 自定义动画时间（例如：'15s'） |  |
 
 ### vxe-notice-bar Slots
 

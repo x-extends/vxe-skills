@@ -37,9 +37,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写折叠面板代码。当用户
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `vxe-collapse-pane` 声明面板，`title` 设置标题、`name` 设置唯一标识，默认插槽放置内容：
+**折叠面板**：演示 `collapse` 的折叠面板
 
 ```vue
 <template>
@@ -47,27 +47,27 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写折叠面板代码。当用户
     <vxe-collapse>
       <vxe-collapse-pane title="标题1" name="1">
         <template #default>
-          <div>这是一段内容内容1这是一段内容内容1这是一段内容内容1</div>
+          这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
         </template>
       </vxe-collapse-pane>
       <vxe-collapse-pane title="标题2" name="2">
-        <template #default>
-          <div>这是一段内容内容2这是一段内容内容2</div>
-        </template>
+        <template #default> 这是一段内容内容2这是一段内容内容2 </template>
       </vxe-collapse-pane>
       <vxe-collapse-pane title="标题3" name="3">
-        <template #default>
-          <div>这是一段内容内容3这是一段内容内容3</div>
-        </template>
+        <template #default> 这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> 这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> 这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
       </vxe-collapse-pane>
     </vxe-collapse>
   </div>
 </template>
 ```
 
-### 2. 不显示图标
-
-通过 `expand-config` 配置 `showIcon: false` 隐藏面板图标：
+**不显示图标**：演示 `collapse` 的不显示图标
 
 ```vue
 <template>
@@ -75,39 +75,112 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写折叠面板代码。当用户
     <vxe-collapse :expand-config="expandConfig">
       <vxe-collapse-pane title="标题1" name="1">
         <template #default>
-          <div>这是一段内容内容1这是一段内容内容1</div>
+          这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
         </template>
       </vxe-collapse-pane>
       <vxe-collapse-pane title="标题2" name="2">
-        <template #default>
-          <div>这是一段内容内容2</div>
-        </template>
+        <template #default> 这是一段内容内容2这是一段内容内容2 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题3" name="3">
+        <template #default> 这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> 这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> 这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
       </vxe-collapse-pane>
     </vxe-collapse>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCollapsePropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const expandConfig: VxeCollapsePropTypes.ExpandConfig = {
+<script>
+export default {
+  data() {
+    const expandConfig = {
       showIcon: false
     }
-
     return {
       expandConfig
     }
   }
-})
+}
 </script>
 ```
 
-### 3. 边框与边距
+### 2. 绑定值
 
-通过 `padding`、`border` 属性控制边距与边框的显示（`padding` 默认显示，`border` 默认不显示）：
+**绑定值**：通过 v-model 绑定当前值，绑定值
+
+```vue
+<template>
+  <div>
+    <vxe-collapse v-model="vals" padding>
+      <vxe-collapse-pane title="标题1" name="1">
+        <template #default>
+          这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题2" name="2">
+        <template #default> 这是一段内容内容2这是一段内容内容2 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题3" name="3">
+        <template #default> 这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> 这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> 这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
+      </vxe-collapse-pane>
+    </vxe-collapse>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      vals: []
+    }
+  }
+}
+</script>
+```
+
+### 3. 边距
+
+**边距**：通过 `padding` 设置内边距
+
+```vue
+<template>
+  <div>
+    <vxe-collapse :padding="false">
+      <vxe-collapse-pane title="标题1" name="1">
+        <template #default>
+          这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题2" name="2">
+        <template #default> 这是一段内容内容2这是一段内容内容2 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题3" name="3">
+        <template #default> 这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> 这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> 这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
+      </vxe-collapse-pane>
+    </vxe-collapse>
+  </div>
+</template>
+```
+
+### 4. 边框
+
+**边框**：演示 `collapse` 的边框
 
 ```vue
 <template>
@@ -115,29 +188,29 @@ export default Vue.extend({
     <vxe-collapse padding border>
       <vxe-collapse-pane title="标题1" name="1">
         <template #default>
-          <div>这是一段内容内容1这是一段内容内容1</div>
+          这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
         </template>
       </vxe-collapse-pane>
       <vxe-collapse-pane title="标题2" name="2">
-        <template #default>
-          <div>这是一段内容内容2</div>
-        </template>
+        <template #default> 这是一段内容内容2这是一段内容内容2 </template>
       </vxe-collapse-pane>
-    </vxe-collapse>
-    <vxe-collapse :padding="false">
-      <vxe-collapse-pane title="标题1" name="1">
-        <template #default>
-          <div>这是一段内容内容1这是一段内容内容1</div>
-        </template>
+      <vxe-collapse-pane title="标题3" name="3">
+        <template #default> 这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> 这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> 这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
       </vxe-collapse-pane>
     </vxe-collapse>
   </div>
 </template>
 ```
 
-### 4. 图标
+### 5. 图标
 
-通过 `vxe-collapse-pane` 的 `icon` 属性设置面板图标：
+**图标**：演示 `collapse` 的图标
 
 ```vue
 <template>
@@ -146,50 +219,16 @@ export default Vue.extend({
       <vxe-collapse-pane title="标题1" name="1" icon="vxe-icon-home">内容1</vxe-collapse-pane>
       <vxe-collapse-pane title="标题2" name="2">内容2</vxe-collapse-pane>
       <vxe-collapse-pane title="标题3" name="3" icon="vxe-icon-setting">内容3</vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">内容4</vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">内容5</vxe-collapse-pane>
     </vxe-collapse>
   </div>
 </template>
-```
-
-### 5. 绑定值
-
-通过 `v-model` 绑定展开面板的 name 数组，展开收起时同步更新：
-
-```vue
-<template>
-  <div>
-    <div>{{ vals }}</div>
-    <vxe-collapse v-model="vals" padding>
-      <vxe-collapse-pane title="标题1" name="1">
-        <template #default>
-          <div>这是一段内容内容1这是一段内容内容1</div>
-        </template>
-      </vxe-collapse-pane>
-      <vxe-collapse-pane title="标题2" name="2">
-        <template #default>
-          <div>这是一段内容内容2</div>
-        </template>
-      </vxe-collapse-pane>
-    </vxe-collapse>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      vals: []
-    }
-  }
-})
-</script>
 ```
 
 ### 6. 预加载
 
-通过 `vxe-collapse-pane` 的 `preload` 属性设置为预加载，内容将立刻加载而不是等展开时再加载：
+**预加载**：通过 `preload` 设置为预加载，内容将会被立刻加载而不是等展开时再加载，对于需要提前加载的场景非常有用
 
 ```vue
 <template>
@@ -197,39 +236,61 @@ export default Vue.extend({
     <vxe-collapse>
       <vxe-collapse-pane title="标题1" name="1">
         <template #default>
-          {{ myCollapse1 }}这是一段内容内容1这是一段内容内容1
+          {{
+            myCollapse1
+          }}这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1这是一段内容内容1
         </template>
       </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题2" name="2">
+        <template #default> {{ myCollapse2 }}这是一段内容内容2这是一段内容内容2 </template>
+      </vxe-collapse-pane>
       <vxe-collapse-pane title="标题3（预加载）" name="3" preload>
-        <template #default>
-          {{ myCollapse3 }}这是一段内容内容3这是一段内容内容3
-        </template>
+        <template #default> {{ myCollapse3 }}这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3这是一段内容内容3 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default> {{ myCollapse4 }}这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4这是一段内容内容4 </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default> {{ myCollapse5 }}这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5这是一段内容内容5 </template>
       </vxe-collapse-pane>
     </vxe-collapse>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
+  data() {
+    return {}
+  },
   computed: {
-    myCollapse1 () {
+    myCollapse1() {
       console.log('加载面板1')
       return '加载面板1'
     },
-    myCollapse3 () {
+    myCollapse2() {
+      console.log('加载面板2')
+      return '加载面板2'
+    },
+    myCollapse3() {
       console.log('加载面板3')
       return '加载面板3'
+    },
+    myCollapse4() {
+      console.log('加载面板4')
+      return '加载面板4'
+    },
+    myCollapse5() {
+      console.log('加载面板5')
+      return '加载面板5'
     }
   }
-})
+}
 </script>
 ```
 
 ### 7. 配置式
 
-通过 `options` 配置面板列表，列表项用 `slots: { default: '插槽名' }` 关联面板上的具名插槽模板：
+**配置式**：通过 `options` 设置选项配置
 
 ```vue
 <template>
@@ -238,38 +299,52 @@ export default Vue.extend({
       <template #default1>
         <div>内容1</div>
         <div>内容1</div>
+        <div>内容1</div>
+        <div>内容1</div>
+        <div>内容1</div>
+        <div>内容1</div>
       </template>
 
       <template #default2>
         <div>内容2</div>
         <div>内容2</div>
+        <div>内容2</div>
+        <div>内容2</div>
+        <div>内容2</div>
+        <div>内容2</div>
+      </template>
+
+      <template #default3>
+        <div>内容3</div>
+        <div>内容3</div>
+        <div>内容3</div>
+        <div>内容3</div>
+        <div>内容3</div>
+        <div>内容3</div>
       </template>
     </vxe-collapse>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeCollapsePropTypes } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const itemList: VxeCollapsePropTypes.Options = [
+<script>
+export default {
+  data() {
+    const itemList = [
       { name: '1', title: '标题1', slots: { default: 'default1' } },
-      { name: '2', title: '标题2', slots: { default: 'default2' } }
+      { name: '2', title: '标题2', slots: { default: 'default2' } },
+      { name: '3', title: '标题3', slots: { default: 'default3' } }
     ]
-
     return {
       itemList
     }
   }
-})
+}
 </script>
 ```
 
 ### 8. 自定义标题模板
 
-通过 `vxe-collapse-pane` 的 `#title` 插槽自定义标题内容：
+**自定义标题模板**：通过自定义插槽实现标题模板，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -277,7 +352,7 @@ export default Vue.extend({
     <vxe-collapse padding border>
       <vxe-collapse-pane name="1">
         <template #title>
-          <div style="color:red">标题1</div>
+          <div style="color: red">标题1</div>
         </template>
 
         <template #default>
@@ -286,11 +361,76 @@ export default Vue.extend({
       </vxe-collapse-pane>
       <vxe-collapse-pane name="2">
         <template #title>
-          <div style="color:blue">标题2</div>
+          <div>标题2</div>
         </template>
 
         <template #default>
           <div>内容2</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane name="3">
+        <template #title>
+          <div style="color: blue">标题3</div>
+        </template>
+
+        <template #default>
+          <div>内容3</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane name="4">
+        <template #title>
+          <div>标题4</div>
+        </template>
+
+        <template #default>
+          <div>内容4</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane name="5">
+        <template #title>
+          <div>标题5</div>
+        </template>
+
+        <template #default>
+          <div>内容5</div>
+        </template>
+      </vxe-collapse-pane>
+    </vxe-collapse>
+  </div>
+</template>
+```
+
+### 9. 自定义内容模板
+
+**自定义内容模板**：通过自定义插槽实现内容模板，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-collapse padding border>
+      <vxe-collapse-pane title="标题1" name="1">
+        <template #default>
+          <div>内容1</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题2" name="2">
+        <template #default>
+          <div style="color: red">内容2</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题3" name="3">
+        <template #default>
+          <div>内容3</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题4" name="4">
+        <template #default>
+          <div style="color: blue">内容4</div>
+        </template>
+      </vxe-collapse-pane>
+      <vxe-collapse-pane title="标题5" name="5">
+        <template #default>
+          <div>内容5</div>
         </template>
       </vxe-collapse-pane>
     </vxe-collapse>
@@ -302,20 +442,20 @@ export default Vue.extend({
 
 ### vxe-collapse Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string[] |  |  |  | v-model 绑定值 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| padding | boolean | true |  |  | 显示边距 |
-| border | boolean | false |  | 4.15.5 | 显示边框 |
-| options | VxeCollapsePropTypes.Options |  |  |  | 列表配置 |
-| options.title | string |  |  |  | 标题 |
-| options.name | string |  |  |  | 唯一 Name |
-| options.icon | string |  |  |  | 图标 |
-| options.titleWidth | string |  |  |  | 标题宽度 |
-| options.titleAlign | string |  |  |  | 对齐方式 |
-| options.preload | boolean | false |  |  | 是否预加载 |
-| options.permissionCode | string |  |  |  | 权限码 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string[] |  |  |  | v-model 绑定值 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| padding | boolean | true |  |  | 显示边距 |  |
+| border | boolean | false |  | 4.15.5 | 显示边框 |  |
+| options | VxeCollapsePropTypes.Options |  |  |  | 列表配置 |  |
+| options.title | string |  |  |  | 标题 |  |
+| options.name | string |  |  |  | 唯一 Name |  |
+| options.icon | string |  |  |  | 图标 |  |
+| options.titleWidth | string |  |  |  | 标题宽度 |  |
+| options.titleAlign | string |  |  |  | 对齐方式 |  |
+| options.preload | boolean | false |  |  | 是否预加载 |  |
+| options.permissionCode | string |  |  |  | 权限码 |  |
 
 ### vxe-collapse Events
 
@@ -326,12 +466,12 @@ export default Vue.extend({
 
 ### vxe-collapse-pane Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| title | string |  |  |  | 标题 |
-| name | string |  |  |  | 唯一 Name |
-| icon | string |  |  |  | 图标 |
-| permission-code | string |  |  |  | 权限码 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| title | string |  |  |  | 标题 |  |
+| name | string |  |  |  | 唯一 Name |  |
+| icon | string |  |  |  | 图标 |  |
+| permission-code | string |  |  |  | 权限码 |  |
 
 ## 已知差异
 

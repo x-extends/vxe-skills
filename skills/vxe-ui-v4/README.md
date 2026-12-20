@@ -1,6 +1,6 @@
 # vxe-ui-v4 组件库技能包
 
-基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码。
+基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 6 个企业扩展插件的官方示例。
 
 vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 与示例适用于整个 4.x 系列，4.21.31 为参考版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
 
@@ -96,7 +96,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 1. 将本目录（`vxe-ui-v4/`）放入 Agent 技能目录，或解压 `vxe-ui-v4.zip` 得到同名顶层目录。
 2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）读 `references/guide-*.md`。
-3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）。API 表即 vxe 组件 API 的白名单，禁止使用未列出的 vxe API；不限制其他组件库共存使用。
+3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）；table/grid/gantt 另含「扩展插件（企业版）」章节。API 表即 vxe 组件 API 的白名单，禁止使用未列出的 vxe API；不限制其他组件库共存使用。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
 5. v4 语法为 `<script lang="ts" setup>` + Composition API；禁止混入 v3 的 `Vue.extend`/Options API。若目标项目是 Vue 2 / vxe-pc-ui 3.x，改用 vxe-ui-v3 技能包。
 
@@ -105,6 +105,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 - API 表数据取自官方 `vxe-pc-ui-v4/api/*.json`（本地 `D:\gitee\xe-api-create\dist`），由脚本展开嵌套项生成，说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
 - 示例取自官方文档仓库 `vxe-ui-docs/v4/src/views/<组件>/` 的 `CodeExample.vue` 与 `DemoN.vue`，按功能归类改写。
 - 全局功能指南（guide-*.md）内容取自官方文档仓库 `v4/src/views/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v4/src/views/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
+- 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v4/dist/example/ts/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
 - 版本数据截至 `vxe-pc-ui ~4.21.31` / `vxe-table ~4.24.17`（2026-12）。
 
 ## 已知差异与说明

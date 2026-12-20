@@ -27,11 +27,10 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）图片预览代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
+<script>
 import { VxeUI } from 'vxe-pc-ui'
 
-export default Vue.extend({
+export default {
   methods: {
     clickEvent () {
       VxeUI.previewImage({
@@ -43,15 +42,29 @@ export default Vue.extend({
       })
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `urlList` 传入字符串数组，`activeIndex` 指定初始位置，`events` 监听切换与旋转事件：
+**基础**：通过 VxeUI.previewImage 打开图片预览，通过 `url-list` 传入字符串数组，activeIndex 指定初始位置（对应 `model-value`），切换和旋转会触发 `change` 与 `rotate` 事件
+
+            | ArrowUp ↑ | 放大图片 |
+            | Shift + ArrowUp ↑ | 向上移动图片 |
+            | ArrowDown ↓ | 缩小图片 |
+            | Shift + ArrowDown ↓ | 向下移动图片 |
+            | ArrowLeft ← | 切换上一张图片 |
+            | Shift + ArrowLeft ← | 向左移动图片 |
+            | ArrowRight → | 切换下一张图片 |
+            | Shift + ArrowRight → | 向右移动图片 |
+            | Ctrl + P | 打印图片 |
+            | Ctrl + R | 顺时针旋转图片 |
+            | Ctrl + Shift + R | 逆时针旋转图片 |
+            | Esc | 关闭图片预览 |
+          
 
 ```vue
 <template>
@@ -60,38 +73,30 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
+<script>
 import { VxeUI } from 'vxe-pc-ui'
-
-export default Vue.extend({
+export default {
   methods: {
-    clickEvent () {
+    clickEvent() {
       VxeUI.previewImage({
         activeIndex: 1,
-        urlList: [
-          'https://vxeui.com/resource/img/fj573.jpeg',
-          'https://vxeui.com/resource/img/fj562.png',
-          'https://vxeui.com/resource/img/fj187.jpg'
-        ],
+        urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg'],
         events: {
-          change ({ url }) {
+          change({ url }) {
             console.log(`切换事件 url=${url}`)
           },
-          rotate ({ url, rotateValue }) {
+          rotate({ url, rotateValue }) {
             console.log(`旋转事件 ${rotateValue}度 url=${url}`)
           }
         }
       })
     }
   }
-})
+}
 </script>
 ```
 
-### 2. 对象数组与自定义字段
-
-`urlList` 传入对象数组时默认按 `url` 字段取链接；通过 `urlField` 可自定义字段名（示例中对象使用 `src` 字段）：
+**对象数组**：通过 `url-list` 传入对象数组格式，默认按 `url-field` 指定的字段取图片链接
 
 ```vue
 <template>
@@ -100,74 +105,130 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
+<script>
 import { VxeUI } from 'vxe-pc-ui'
-
-export default Vue.extend({
+export default {
   methods: {
-    clickEvent () {
+    clickEvent() {
       VxeUI.previewImage({
         activeIndex: 1,
-        urlList: [
-          { src: 'https://vxeui.com/resource/img/fj573.jpeg' },
-          { src: 'https://vxeui.com/resource/img/fj562.png' },
-          { src: 'https://vxeui.com/resource/img/fj187.jpg' }
-        ],
+        urlList: [{ url: 'https://vxeui.com/resource/img/fj573.jpeg' }, { url: 'https://vxeui.com/resource/img/fj562.png' }, { url: 'https://vxeui.com/resource/img/fj187.jpg' }],
+        events: {
+          change({ url }) {
+            console.log(`切换事件 url=${url}`)
+          },
+          rotate({ url, rotateValue }) {
+            console.log(`旋转事件 ${rotateValue}度 url=${url}`)
+          }
+        }
+      })
+    }
+  }
+}
+</script>
+```
+
+**自定义字段名**：通过 `url-field` 自定义图片链接的字段名
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="clickEvent">点击预览图片</vxe-button>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  methods: {
+    clickEvent() {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: [{ src: 'https://vxeui.com/resource/img/fj573.jpeg' }, { src: 'https://vxeui.com/resource/img/fj562.png' }, { src: 'https://vxeui.com/resource/img/fj187.jpg' }],
         urlField: 'src'
       })
     }
   }
-})
+}
 </script>
 ```
 
-### 3. 遮罩与工具栏按钮
+### 2. 工具栏
 
-通过 `maskClosable` 控制点击遮罩是否关闭预览；通过 `showPrintButton`、`showDownloadButton` 控制打印、下载按钮显隐：
+**隐藏打印按钮**：通过 `show-print-button` 控制打印按钮显隐，默认显示
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="clickEvent">隐藏打印按钮的预览</vxe-button>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  methods: {
+    clickEvent() {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg'],
+        showPrintButton: false
+      })
+    }
+  }
+}
+</script>
+```
+
+**显示下载按钮**：通过 `show-download-button` 控制下载按钮显隐，默认隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="clickEvent">显示下载按钮的预览</vxe-button>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  methods: {
+    clickEvent() {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg'],
+        showDownloadButton: true
+      })
+    }
+  }
+}
+</script>
+```
+
+### 3. 遮罩
+
+**遮罩**：通过 `mask-closable` 控制点击遮罩是否关闭预览，默认为 true 点击遮罩会关闭；示例中设为 false，点击遮罩不会关闭
 
 ```vue
 <template>
   <div>
     <vxe-button status="primary" @click="clickEvent">点击遮罩不关闭的预览</vxe-button>
-    <vxe-button status="primary" @click="toolbarEvent">隐藏打印按钮并显示下载按钮的预览</vxe-button>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
+<script>
 import { VxeUI } from 'vxe-pc-ui'
-
-export default Vue.extend({
-  data () {
-    const urlList = [
-      'https://vxeui.com/resource/img/fj573.jpeg',
-      'https://vxeui.com/resource/img/fj562.png',
-      'https://vxeui.com/resource/img/fj187.jpg'
-    ]
-
-    return {
-      urlList
-    }
-  },
+export default {
   methods: {
-    clickEvent () {
+    clickEvent() {
       VxeUI.previewImage({
         activeIndex: 1,
-        urlList: this.urlList,
+        urlList: ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg'],
         maskClosable: false
-      })
-    },
-    toolbarEvent () {
-      VxeUI.previewImage({
-        activeIndex: 1,
-        urlList: this.urlList,
-        showPrintButton: false,
-        showDownloadButton: true
       })
     }
   }
-})
+}
 </script>
 ```
 
@@ -175,20 +236,20 @@ export default Vue.extend({
 
 ### vxe-image-preview Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | number |  |  |  | v-model 绑定值 |
-| url-list | string[] |  |  |  | 链接列表 |
-| url-field | string |  |  |  | 路径取值字段 |
-| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| mask-closable | boolean | 默认 false，继承 setConfig.imagePreview.maskClosable |  |  | 是否允许点击遮罩层关闭预览 |
-| esc-closable | boolean | 默认 false，继承 setConfig.imagePreview.escClosable |  |  | 是否允许按 Esc 键关闭预览 |
-| margin-size | number | 默认 16，继承 setConfig.imagePreview.marginSize |  |  | 用于设置图片可拖动界限范围 |
-| show-print-button | boolean | 默认 true，继承 setConfig.imagePreview.showPrintButton |  |  | 显示打印按钮 |
-| show-download-button | boolean | 默认 false，继承 setConfig.imagePreview.showDownloadButton |  |  | 显示下载按钮 |
-| before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  |  | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |
-| download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  |  | 自定义图片下载，用于重写默认的下载方法 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | number |  |  |  | v-model 绑定值 |  |
+| url-list | string[] |  |  |  | 链接列表 |  |
+| url-field | string |  |  |  | 路径取值字段 |  |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| mask-closable | boolean | 默认 false，继承 setConfig.imagePreview.maskClosable |  |  | 是否允许点击遮罩层关闭预览 |  |
+| esc-closable | boolean | 默认 false，继承 setConfig.imagePreview.escClosable |  |  | 是否允许按 Esc 键关闭预览 |  |
+| margin-size | number | 默认 16，继承 setConfig.imagePreview.marginSize |  |  | 用于设置图片可拖动界限范围 |  |
+| show-print-button | boolean | 默认 true，继承 setConfig.imagePreview.showPrintButton |  |  | 显示打印按钮 |  |
+| show-download-button | boolean | 默认 false，继承 setConfig.imagePreview.showDownloadButton |  |  | 显示下载按钮 |  |
+| before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  |  | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |  |
+| download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  |  | 自定义图片下载，用于重写默认的下载方法 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 
 ### vxe-image-preview Events
 

@@ -30,9 +30,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `title` 设置标题、`content` 设置内容，未设置图标时显示默认图标：
+**基础**：通过 `title` 设置标题、`content` 设置内容，未设置图标时显示默认图标
 
 ```vue
 <template>
@@ -42,26 +42,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求
 </template>
 ```
 
-### 2. 自定义操作按钮
+### 2. 自定义图标
 
-通过 `#extra` 插槽自定义操作按钮区域，配合 `image-url` 设置结果图片，示例中放置了返回与刷新页面按钮：
-
-```vue
-<template>
-  <div>
-    <vxe-result title="404" content="找不到页面了！" image-url="https://vxeui.com/resource/img/empty.png">
-      <template #extra>
-        <vxe-button>返回</vxe-button>
-        <vxe-button status="primary">刷新页面</vxe-button>
-      </template>
-    </vxe-result>
-  </div>
-</template>
-```
-
-### 3. 自定义图标
-
-通过 `icon` 属性设置自定义图标类名，示例中使用错误圆形图标：
+**自定义图标**：通过 `icon` 设置自定义图标类名，示例中使用错误圆形图标
 
 ```vue
 <template>
@@ -71,39 +54,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求
 </template>
 ```
 
-### 4. 自定义图片
+### 3. 内置类型
 
-通过 `image-url` 设置结果图片，设置后替代默认图标；通过 `image-style` 设置图片样式，示例中设置高度为 200px：
-
-```vue
-<template>
-  <div>
-    <vxe-result title="404" content="请刷新后重试！" image-url="https://vxeui.com/resource/img/empty.png"></vxe-result>
-    <vxe-result title="404" content="请刷新后重试！" image-url="https://vxeui.com/resource/img/empty.png" :image-style="{ height: '200px' }"></vxe-result>
-  </div>
-</template>
-```
-
-### 5. 状态颜色
-
-通过 `status` 属性设置状态颜色，可选 `primary`、`success`、`info`、`warning`、`error`，影响图标颜色：
-
-```vue
-<template>
-  <div>
-    <vxe-result title="404" content="找不到页面了！" icon="vxe-icon-error-circle"></vxe-result>
-    <vxe-result title="404" content="找不到页面了！" status="primary" icon="vxe-icon-error-circle"></vxe-result>
-    <vxe-result title="404" content="找不到页面了！" status="success" icon="vxe-icon-error-circle"></vxe-result>
-    <vxe-result title="404" content="找不到页面了！" status="info" icon="vxe-icon-error-circle"></vxe-result>
-    <vxe-result title="404" content="找不到页面了！" status="warning" icon="vxe-icon-error-circle"></vxe-result>
-    <vxe-result title="404" content="找不到页面了！" status="error" icon="vxe-icon-error-circle"></vxe-result>
-  </div>
-</template>
-```
-
-### 6. 内置类型
-
-通过 `type` 属性设置内置类型，可选 `success`、`error`、`info`、`warning`、`question`、`loading`，自动渲染对应图标与主题色：
+**内置类型**：通过 `type` 设置内置类型，可选 success、error、info、warning、question、loading，自动渲染对应图标与主题色
 
 ```vue
 <template>
@@ -118,9 +71,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求
 </template>
 ```
 
-### 7. 类型优先级
-
-`type` 与 `status` 同时设置时以 `status` 为准，示例中 `type` 为 `success`、`status` 为 `error` 时显示 `error` 主题：
+**类型优先级**：`type` 与 `status` 同时设置时以 `status` 为准，示例中 type 为 success、status 为 error 时显示 error 主题
 
 ```vue
 <template>
@@ -131,19 +82,75 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求
 </template>
 ```
 
+### 4. 状态颜色
+
+**状态颜色**：通过 `status` 设置状态颜色，可选 primary、success、info、warning、error，影响图标颜色
+
+```vue
+<template>
+  <div>
+    <vxe-result title="404" content="找不到页面了！" icon="vxe-icon-error-circle"></vxe-result>
+    <vxe-result title="404" content="找不到页面了！" status="primary" icon="vxe-icon-error-circle"></vxe-result>
+    <vxe-result title="404" content="找不到页面了！" status="success" icon="vxe-icon-error-circle"></vxe-result>
+    <vxe-result title="404" content="找不到页面了！" status="info" icon="vxe-icon-error-circle"></vxe-result>
+    <vxe-result title="404" content="找不到页面了！" status="warning" icon="vxe-icon-error-circle"></vxe-result>
+    <vxe-result title="404" content="找不到页面了！" status="error" icon="vxe-icon-error-circle"></vxe-result>
+  </div>
+</template>
+```
+
+### 5. 自定义图片
+
+**自定义图片**：通过 `image-url` 设置结果图片，设置后替代默认图标
+
+```vue
+<template>
+  <div>
+    <vxe-result title="404" content="请刷新后重试！" image-url="https://vxeui.com/resource/img/empty.png"></vxe-result>
+  </div>
+</template>
+```
+
+**设置图片大小**：通过 `image-style` 设置图片样式，示例中设置高度为 200px
+
+```vue
+<template>
+  <div>
+    <vxe-result title="404" content="请刷新后重试！" image-url="https://vxeui.com/resource/img/empty.png" :image-style="{ height: '200px' }"></vxe-result>
+  </div>
+</template>
+```
+
+### 6. 自定义操作按钮
+
+**自定义操作按钮**：通过 extra 插槽自定义操作按钮区域，配合 `image-url` 设置结果图片，示例中放置了返回与刷新页面按钮
+
+```vue
+<template>
+  <div>
+    <vxe-result title="404" content="找不到页面了！" image-url="https://vxeui.com/resource/img/empty.png">
+      <template #extra>
+        <vxe-button>返回</vxe-button>
+        <vxe-button status="primary">刷新页面</vxe-button>
+      </template>
+    </vxe-result>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-result Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| image-url | VxeResultPropTypes.ImageUrl |  |  |  | 图片链接 |
-| image-style | VxeResultPropTypes.ImageStyle |  |  |  | 图片样式 |
-| icon | VxeResultPropTypes.Icon |  |  |  | 图标 |
-| type | VxeResultPropTypes.Type |  |  |  | 类型 |
-| status | VxeResultPropTypes.Status |  |  |  | 状态颜色 |
-| title | VxeResultPropTypes.Title |  |  |  | 标题 |
-| content | VxeResultPropTypes.Content |  |  |  | 内容 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| image-url | VxeResultPropTypes.ImageUrl |  |  |  | 图片链接 |  |
+| image-style | VxeResultPropTypes.ImageStyle |  |  |  | 图片样式 |  |
+| icon | VxeResultPropTypes.Icon |  |  |  | 图标 |  |
+| type | VxeResultPropTypes.Type |  |  |  | 类型 |  |
+| status | VxeResultPropTypes.Status |  |  |  | 状态颜色 |  |
+| title | VxeResultPropTypes.Title |  |  |  | 标题 |  |
+| content | VxeResultPropTypes.Content |  |  |  | 内容 |  |
 
 ### vxe-result Slots
 

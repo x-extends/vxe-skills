@@ -26,10 +26,8 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）的分段器代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
+<script>
+export default {
   data () {
     return {
       val1: '1',
@@ -40,79 +38,125 @@ export default Vue.extend({
       ]
     }
   }
-})
+}
 </script>
 ```
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 尺寸大小
 
-通过 `v-model` 绑定选中值，`options` 配置选项列表：
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
   <div>
-    <vxe-segmented v-model="val1" :options="optList"></vxe-segmented>
+    <p>
+      <vxe-segmented v-model="val1" :options="optList"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val2" :options="optList" size="medium"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val3" :options="optList" size="small"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val4" :options="optList" size="mini"></vxe-segmented>
+    </p>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const val2 = '2'
+    const val3 = '3'
+    const val4 = '4'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
     return {
-      val1: '1',
-      optList: [
-        { label: '选项1', value: '1' },
-        { label: '选项2', value: '2' },
-        { label: '选项3', value: '3' },
-        { label: '选项4', value: '4' },
-        { label: '选项5', value: '5' },
-        { label: '选项6', value: '6' },
-        { label: '选项7', value: '7' }
-      ]
+      val1,
+      val2,
+      val3,
+      val4,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
-### 2. 类型样式
+### 2. 状态颜色
 
-通过 `type` 设置渲染类型，`round` 为圆角样式、`inside` 为内边距样式：
+**状态颜色**：演示 `segmented` 的状态颜色
 
 ```vue
 <template>
   <div>
-    <vxe-segmented v-model="val1" :options="optList" type="round"></vxe-segmented>
-    <vxe-segmented v-model="val2" :options="optList" type="inside"></vxe-segmented>
+    <p>
+      <vxe-segmented v-model="val1" :options="optList"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val2" :options="optList" status="primary"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val3" :options="optList" status="success"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val4" :options="optList" status="info"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val5" :options="optList" status="warning"></vxe-segmented>
+    </p>
+    <p>
+      <vxe-segmented v-model="val6" :options="optList" status="error"></vxe-segmented>
+    </p>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const val2 = '2'
+    const val3 = '3'
+    const val4 = '4'
+    const val5 = '5'
+    const val6 = '6'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
     return {
-      val1: '1',
-      val2: '2',
-      optList: [
-        { label: '选项1', value: '1' },
-        { label: '选项2', value: '2' },
-        { label: '选项3', value: '3' }
-      ]
+      val1,
+      val2,
+      val3,
+      val4,
+      val5,
+      val6,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
 ### 3. 图标
 
-通过 `options[].icon` 设置每一项的图标，类名带 `vxe-icon-*` 前缀：
+**图标**：通过设置 `options`.`icon` 设置每一项的图标
 
 ```vue
 <template>
@@ -121,73 +165,31 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1', icon: 'vxe-icon-home' },
+      { label: '选项2', value: '2', icon: 'vxe-icon-bell-fill' },
+      { label: '选项3', value: '3', icon: 'vxe-icon-chat-fill' },
+      { label: '选项4', value: '4', icon: 'vxe-icon-cloud-upload' },
+      { label: '选项5', value: '5', icon: 'vxe-icon-envelope-fill' },
+      { label: '选项6', value: '6', icon: 'vxe-icon-flag-fill' },
+      { label: '选项7', value: '7', icon: 'vxe-icon-location-fill' }
+    ]
     return {
-      val1: '1',
-      optList: [
-        { label: '选项1', value: '1', icon: 'vxe-icon-home' },
-        { label: '选项2', value: '2', icon: 'vxe-icon-bell' },
-        { label: '选项3', value: '3', icon: 'vxe-icon-chat' },
-        { label: '选项4', value: '4', icon: 'vxe-icon-setting' },
-        { label: '选项5', value: '5', icon: 'vxe-icon-location' }
-      ]
+      val1,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
-### 4. 宽度
+### 4. 禁用
 
-通过 `options[].width` 设置每一项的宽度，或通过 `width="100%"` 占满一行（各项平均宽度或每项自定义宽度）：
-
-```vue
-<template>
-  <div>
-    <vxe-segmented v-model="val1" :options="optList1" width="100%"></vxe-segmented>
-    <vxe-segmented v-model="val2" :options="optList2" width="100%"></vxe-segmented>
-  </div>
-</template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      val1: '1',
-      val2: '1',
-      optList1: [
-        { label: '选项1', value: '1' },
-        { label: '选项2', value: '2' },
-        { label: '选项3', value: '3' },
-        { label: '选项4', value: '4' },
-        { label: '选项5', value: '5' },
-        { label: '选项6', value: '6' },
-        { label: '选项7', value: '7' }
-      ],
-      optList2: [
-        { label: '选项1', value: '1', width: '30%' },
-        { label: '选项2', value: '2', width: '5%' },
-        { label: '选项3', value: '3', width: '10%' },
-        { label: '选项4', value: '4', width: '15%' },
-        { label: '选项5', value: '5', width: '30%' },
-        { label: '选项6', value: '6', width: '5%' },
-        { label: '选项7', value: '7', width: '5%' }
-      ]
-    }
-  }
-})
-</script>
-```
-
-### 5. 禁用状态
-
-通过 `disabled` 禁用整个分段器：
+**禁用状态**：通过 `disabled` 开启禁用状态
 
 ```vue
 <template>
@@ -196,81 +198,230 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
     return {
-      val1: '1',
-      optList: [
-        { label: '选项1', value: '1' },
-        { label: '选项2', value: '2' },
-        { label: '选项3', value: '3' },
-        { label: '选项4', value: '4' },
-        { label: '选项5', value: '5' },
-        { label: '选项6', value: '6' },
-        { label: '选项7', value: '7' }
-      ]
+      val1,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
-### 6. 状态颜色
+### 5. 类型样式
 
-通过 `status` 设置状态颜色，可选 `primary`、`success`、`info`、`warning`、`error`：
+**类型样式**：演示 `segmented` 的类型样式
 
 ```vue
 <template>
   <div>
     <vxe-segmented v-model="val1" :options="optList"></vxe-segmented>
-    <vxe-segmented v-model="val2" :options="optList" status="primary"></vxe-segmented>
-    <vxe-segmented v-model="val3" :options="optList" status="success"></vxe-segmented>
-    <vxe-segmented v-model="val4" :options="optList" status="info"></vxe-segmented>
-    <vxe-segmented v-model="val5" :options="optList" status="warning"></vxe-segmented>
-    <vxe-segmented v-model="val6" :options="optList" status="error"></vxe-segmented>
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
     return {
-      val1: '1',
-      val2: '2',
-      val3: '3',
-      val4: '4',
-      val5: '5',
-      val6: '6',
-      optList: [
-        { label: '选项1', value: '1' },
-        { label: '选项2', value: '2' },
-        { label: '选项3', value: '3' },
-        { label: '选项4', value: '4' },
-        { label: '选项5', value: '5' },
-        { label: '选项6', value: '6' },
-        { label: '选项7', value: '7' }
-      ]
+      val1,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
-### 7. 自定义内容插槽
+**圆角样式**：通过 `type` 设置类型
 
-通过默认插槽自定义每项内容，作用域含 `option` 对象（`option.label`、`option.iconName` 等）：
+```vue
+<template>
+  <div>
+    <vxe-segmented v-model="val1" :options="optList" type="round"></vxe-segmented>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
+    return {
+      val1,
+      optList
+    }
+  }
+}
+</script>
+```
+
+**内边距样式**：通过 `type` 设置类型
+
+```vue
+<template>
+  <div>
+    <vxe-segmented v-model="val1" :options="optList" type="inside"></vxe-segmented>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
+    return {
+      val1,
+      optList
+    }
+  }
+}
+</script>
+```
+
+### 6. 宽度
+
+**宽度**：通过设置 `options`.`width` 设置每一项的宽度，也可以通过 `option-config`.`width` 设置默认项宽度
+
+```vue
+<template>
+  <div>
+    <vxe-segmented v-model="val1" :options="optList"></vxe-segmented>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1', width: 100 },
+      { label: '选项2', value: '2', width: '150px' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
+    return {
+      val1,
+      optList
+    }
+  }
+}
+</script>
+```
+
+**平均宽度**：通过设置 `width`=100% 占满一行，每一项平均宽度
+
+```vue
+<template>
+  <div>
+    <vxe-segmented v-model="val1" :options="optList" width="100%"></vxe-segmented>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' },
+      { label: '选项4', value: '4' },
+      { label: '选项5', value: '5' },
+      { label: '选项6', value: '6' },
+      { label: '选项7', value: '7' }
+    ]
+    return {
+      val1,
+      optList
+    }
+  }
+}
+</script>
+```
+
+**自定义宽度**：占满一行，每一项自定义宽度
+
+```vue
+<template>
+  <div>
+    <vxe-segmented v-model="val1" :options="optList" width="100%"></vxe-segmented>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1', width: '30%' },
+      { label: '选项2', value: '2', width: '5%' },
+      { label: '选项3', value: '3', width: '10%' },
+      { label: '选项4', value: '4', width: '15%' },
+      { label: '选项5', value: '5', width: '30%' },
+      { label: '选项6', value: '6', width: '5%' },
+      { label: '选项7', value: '7', width: '5%' }
+    ]
+    return {
+      val1,
+      optList
+    }
+  }
+}
+</script>
+```
+
+### 7. 自定义插槽模板
+
+#### 自定义内容模板
+
+**自定义内容模板**：通过自定义插槽实现内容模板，可按需替换默认渲染内容
 
 ```vue
 <template>
   <div>
     <vxe-segmented v-model="val1" :options="optList">
       <template #default="{ option }">
-        <div style="padding: 8px;">
+        <div style="padding: 8px">
           <div>
             <vxe-icon :name="option.iconName"></vxe-icon>
           </div>
@@ -281,23 +432,25 @@ export default Vue.extend({
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const optList = [
+      { label: '选项1', value: '1', iconName: 'home' },
+      { label: '选项2', value: '2', iconName: 'bell-fill' },
+      { label: '选项3', value: '3', iconName: 'company' },
+      { label: '选项4', value: '4', iconName: 'goods-fill' },
+      { label: '选项5', value: '5', iconName: 'location-fill' },
+      { label: '选项6', value: '6', iconName: 'platform' },
+      { label: '选项7', value: '7', iconName: 'user-fill' }
+    ]
     return {
-      val1: '1',
-      optList: [
-        { label: '选项1', value: '1', iconName: 'home' },
-        { label: '选项2', value: '2', iconName: 'bell-fill' },
-        { label: '选项3', value: '3', iconName: 'company' },
-        { label: '选项4', value: '4', iconName: 'goods-fill' },
-        { label: '选项5', value: '5', iconName: 'location-fill' }
-      ]
+      val1,
+      optList
     }
   }
-})
+}
 </script>
 ```
 
@@ -305,23 +458,23 @@ export default Vue.extend({
 
 ### vxe-segmented Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string \| number |  |  |  | v-model 绑定值 |
-| width | string \| number |  |  |  | 宽度 |
-| height | string \| number |  |  |  | 高度 |
-| status | string |  | primary, success, info, warning, error |  | 状态颜色 |
-| name | string |  |  |  | 原生 name 属性 |
-| type | string | default | default.round,inside |  | 渲染类型 |
-| disabled | boolean | false |  |  | 是否禁用 |
-| options | array |  |  |  | 配置列表 |
-| options[].value | string \| number |  |  |  | 选项值 |
-| options[].label | string |  |  |  | 显示内容 |
-| options[].disabled | boolean | false |  |  | 是否禁用 |
-| options[].width | string \| number |  |  |  | 宽度 |
-| options[].icon | string |  |  | 3.11.30 | 图标 |
-| option-config | object |  |  |  | 选项配置 |
-| option-config.width | string \| number |  |  |  | 所有选项的默认宽度 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string \| number |  |  |  | v-model 绑定值 |  |
+| width | string \| number |  |  |  | 宽度 |  |
+| height | string \| number |  |  |  | 高度 |  |
+| status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| name | string |  |  |  | 原生 name 属性 |  |
+| type | string | default | default.round,inside |  | 渲染类型 |  |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| options | array |  |  |  | 配置列表 |  |
+| options[].value | string \| number |  |  |  | 选项值 |  |
+| options[].label | string |  |  |  | 显示内容 |  |
+| options[].disabled | boolean | false |  |  | 是否禁用 |  |
+| options[].width | string \| number |  |  |  | 宽度 |  |
+| options[].icon | string |  |  | 3.11.30 | 图标 |  |
+| option-config | object |  |  |  | 选项配置 |  |
+| option-config.width | string \| number |  |  |  | 所有选项的默认宽度 |  |
 
 ### vxe-segmented Slots
 

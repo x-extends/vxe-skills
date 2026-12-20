@@ -24,37 +24,28 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写文字链接代码。当用户
 
 ## 关键用法模式
 
-### 1. 超链接
+### 1. 尺寸大小
 
-通过 `href` 设置链接地址，`target` 设置打开方式（`_blank`、`_self`、`_parent`、`_top`）；`title` 设置鼠标悬停提示：
+**尺寸大小**：通过 `size` 设置尺寸大小
 
 ```vue
 <template>
   <div>
-    <p>
-      <vxe-link href="https://vxeui.com">当前页面跳转</vxe-link>
-      <vxe-link href="https://vxeui.com" target="_blank">弹出页面跳转</vxe-link>
-    </p>
-    <p>
-      <vxe-link href="https://vxeui.com" title="鼠标悬停显示提示">内容111</vxe-link>
-    </p>
+    <vxe-link href="https://vxeui.com">默认尺寸</vxe-link>
+    <vxe-link href="https://vxeui.com" size="medium">中等尺寸</vxe-link>
+    <vxe-link href="https://vxeui.com" size="small">小型尺寸</vxe-link>
+    <vxe-link href="https://vxeui.com" size="mini">超小尺寸</vxe-link>
   </div>
 </template>
 ```
 
-### 2. 尺寸与状态颜色
+### 2. 状态颜色
 
-`size` 值域 `xlarge/large/default/medium/small/mini`（默认）；`status` 设置状态颜色：
+**状态**：通过 `status` 设置状态颜色
 
 ```vue
 <template>
   <div>
-    <p>
-      <vxe-link href="https://vxeui.com">默认尺寸</vxe-link>
-      <vxe-link href="https://vxeui.com" size="medium">中等尺寸</vxe-link>
-      <vxe-link href="https://vxeui.com" size="small">小型尺寸</vxe-link>
-      <vxe-link href="https://vxeui.com" size="mini">超小尺寸</vxe-link>
-    </p>
     <p>
       <vxe-link href="https://vxeui.com" content="默认颜色"></vxe-link>
       <vxe-link href="https://vxeui.com" status="primary" content="主要颜色"></vxe-link>
@@ -67,32 +58,135 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写文字链接代码。当用户
 </template>
 ```
 
-### 3. 图标与下划线
+### 3. 图标
 
-`icon` 参数自定义图标；`#icon` 插槽可放置自定义图标组件；`underline` 控制是否显示下划线（默认 `true`）：
+**图标**：通过 `icon` 自定义图标
+
+```vue
+<template>
+  <div>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file">链接</vxe-link>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="primary">链接</vxe-link>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="success">链接</vxe-link>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="info">链接</vxe-link>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="warning">链接</vxe-link>
+    <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="error">链接</vxe-link>
+  </div>
+</template>
+```
+
+### 4. 下划线
+
+**下划线**：通过 `underline` 设置是否显示下划线
 
 ```vue
 <template>
   <div>
     <p>
-      <vxe-link href="https://vxeui.com" icon="vxe-icon-file">链接</vxe-link>
-      <vxe-link href="https://vxeui.com" icon="vxe-icon-file" status="primary">链接</vxe-link>
+      <vxe-link href="https://vxeui.com">有下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="primary">有下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="success">有下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="info">有下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="warning">有下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="error">有下划线</vxe-link>
     </p>
     <p>
-      <vxe-link href="https://vxeui.com" content="内容111">
-        <template #icon>
-          <vxe-icon name="file"></vxe-icon>
-        </template>
-      </vxe-link>
+      <vxe-link href="https://vxeui.com" :underline="false">无下划线</vxe-link>
       <vxe-link href="https://vxeui.com" status="primary" :underline="false">无下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="success" :underline="false">无下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="info" :underline="false">无下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="warning" :underline="false">无下划线</vxe-link>
+      <vxe-link href="https://vxeui.com" status="error" :underline="false">无下划线</vxe-link>
     </p>
   </div>
 </template>
 ```
 
-### 4. 禁用与点击事件
+### 5. 禁用
 
-`disabled` 禁用后不可点击；点击链接触发 `click` 事件，禁用后不会触发：
+**禁用**：通过 `disabled` 禁用链接，禁用后不可点击
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-link href="https://vxeui.com" content="默认颜色" disabled></vxe-link>
+      <vxe-link href="https://vxeui.com" status="primary" content="主要颜色" disabled></vxe-link>
+      <vxe-link href="https://vxeui.com" status="success" content="成功颜色" disabled></vxe-link>
+      <vxe-link href="https://vxeui.com" status="info" content="信息颜色" disabled></vxe-link>
+      <vxe-link href="https://vxeui.com" status="warning" content="警告颜色" disabled></vxe-link>
+      <vxe-link href="https://vxeui.com" status="error" content="错误颜色" disabled></vxe-link>
+    </p>
+  </div>
+</template>
+```
+
+### 6. 超链接
+
+**超链接**：通过 `href` 设置链接地址，通过 `target` 设置打开方式
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-link href="https://vxeui.com">当前页面跳转</vxe-link>
+    </p>
+    <p>
+      <vxe-link href="https://vxeui.com" target="_blank">弹出页面跳转</vxe-link>
+    </p>
+  </div>
+</template>
+```
+
+**悬停提示**：通过 `title` 设置鼠标悬停提示
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-link href="https://vxeui.com" title="鼠标悬停显示提示">内容111</vxe-link>
+    </p>
+    <p>
+      <vxe-link href="https://vxeui.com" status="primary" title="鼠标悬停显示提示">内容222</vxe-link>
+    </p>
+  </div>
+</template>
+```
+
+### 7. 路由模式
+
+**路由模式**：通过 `router-link` 设置路由参数进行跳转
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-link :router-link="{ name: 'StartUIInstall' }">点击跳转</vxe-link>
+    </p>
+    <p>
+      <vxe-link :router-link="{ name: 'StartUIInstall' }" icon="vxe-icon-file" status="primary">点击跳转</vxe-link>
+    </p>
+  </div>
+</template>
+```
+
+### 8. 权限码
+
+**权限码**：通过 `permission-code` 设置权限码，会根据权限自动隐藏
+
+**权限控制**：查看全局权限控制
+
+```vue
+<template>
+  <div>
+    <vxe-link href="https://vxeui.com" target="_blank" permission-code="xxx">链接</vxe-link>
+  </div>
+</template>
+```
+
+### 9. 事件监听
+
+**事件监听**：点击链接会触发 `click` 事件，示例中点击后弹出提示信息，禁用后不会触发点击事件
 
 ```vue
 <template>
@@ -102,41 +196,21 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写文字链接代码。当用户
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { VxeUI, VxeLinkEvents } from 'vxe-pc-ui'
-
-export default Vue.extend({
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
   methods: {
-    clickEvent () {
+    clickEvent() {
       VxeUI.modal.message({ content: '点击了链接', status: 'info' })
     }
   }
-})
+}
 </script>
 ```
 
-### 5. 路由与权限码
+### 10. 自定义插槽模板
 
-`router-link` 设置路由参数进行跳转；`permission-code` 设置权限码，会根据全局权限控制自动隐藏：
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-link :router-link="{ name: 'StartUIInstall' }">点击跳转</vxe-link>
-      <vxe-link :router-link="{ name: 'StartUIInstall' }" icon="vxe-icon-file" status="primary">点击跳转</vxe-link>
-    </p>
-    <p>
-      <vxe-link href="https://vxeui.com" target="_blank" permission-code="xxx">链接</vxe-link>
-    </p>
-  </div>
-</template>
-```
-
-### 6. 自定义内容
-
-通过 `#default` 插槽自定义链接内容：
+**默认插槽**：通过默认插槽自定义链接内容
 
 ```vue
 <template>
@@ -155,23 +229,42 @@ export default Vue.extend({
 </template>
 ```
 
+**图标插槽**：通过 icon 插槽自定义链接图标
+
+```vue
+<template>
+  <div>
+    <vxe-link href="https://vxeui.com" content="内容111">
+      <template #icon>
+        <vxe-icon name="file"></vxe-icon>
+      </template>
+    </vxe-link>
+    <vxe-link href="https://vxeui.com" status="primary" content="内容222">
+      <template #icon>
+        <vxe-icon name="file"></vxe-icon>
+      </template>
+    </vxe-link>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-link Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| href | string |  |  |  | 链接 |
-| target | string |  | _blank,_self,_parent,_top |  | 打开方式 |
-| status | string |  | primary, success, info, warning, error |  | 状态颜色 |
-| disabled | boolean | false |  | 3.7.15 | 是否禁用 |
-| title | string |  |  |  | 标题 |
-| icon | string |  |  |  | 图标 |
-| router-link | {name,query,params} |  |  |  | 对应 vue-router 路由配置 |
-| underline | boolean | true |  |  | 下划线 |
-| content | string |  |  |  | 内容 |
-| permission-code | string |  |  |  | 权限码 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| href | string |  |  |  | 链接 |  |
+| target | string |  | _blank,_self,_parent,_top |  | 打开方式 |  |
+| status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| disabled | boolean | false |  | 3.7.15 | 是否禁用 |  |
+| title | string |  |  |  | 标题 |  |
+| icon | string |  |  |  | 图标 |  |
+| router-link | {name,query,params} |  |  |  | 对应 vue-router 路由配置 |  |
+| underline | boolean | true |  |  | 下划线 |  |
+| content | string |  |  |  | 内容 |  |
+| permission-code | string |  |  |  | 权限码 |  |
 
 ### vxe-link Slots
 

@@ -42,9 +42,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 基础
 
-通过 `title` 设置卡片标题，默认插槽放置内容：
+**卡片**：演示 `card` 的卡片
 
 ```vue
 <template>
@@ -70,67 +70,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求
 </style>
 ```
 
-### 2. 边框
+### 2. 宽度
 
-`border` 默认显示边框，通过 `:border="false"` 不显示边框：
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-card title="标题" border>
-        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="300"></vxe-image>
-      </vxe-card>
-    </p>
-    <p>
-      <vxe-card title="标题" :border="false">
-        <vxe-image src="https://vxeui.com/resource/img/fj124.jpeg" width="300"></vxe-image>
-      </vxe-card>
-    </p>
-  </div>
-</template>
-```
-
-### 3. 阴影
-
-通过 `shadow` 显示边框阴影：
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-card title="标题" shadow>
-        <vxe-image src="https://vxeui.com/resource/img/fj573.jpeg" width="300"></vxe-image>
-      </vxe-card>
-    </p>
-  </div>
-</template>
-```
-
-### 4. 边距
-
-`padding` 默认显示边距，可通过 `:padding="false"` 不显示边距，或同时关闭边距和边框：
-
-```vue
-<template>
-  <div>
-    <p>
-      <vxe-card title="标题" :padding="false">
-        <vxe-image src="https://vxeui.com/resource/img/fj567.jpeg" width="300"></vxe-image>
-      </vxe-card>
-    </p>
-    <p>
-      <vxe-card title="标题" :padding="false" :border="false">
-        <vxe-image src="https://vxeui.com/resource/img/fj187.jpg" width="300"></vxe-image>
-      </vxe-card>
-    </p>
-  </div>
-</template>
-```
-
-### 5. 宽度与高度
-
-通过 `:width`、`:height` 固定卡片的宽度、高度：
+**宽度**：通过 `width` 设置宽度
 
 ```vue
 <template>
@@ -141,6 +83,28 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求
         <div class="demo-item">内容2</div>
       </vxe-card>
     </p>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.demo-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background-color: #dfedfb;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+</style>
+```
+
+### 3. 高度
+
+**固定高度**：通过 `height` 设置高度
+
+```vue
+<template>
+  <div>
     <p>
       <vxe-card title="标题" :height="200" :width="300">
         <div class="demo-item">内容1</div>
@@ -170,9 +134,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求
 </style>
 ```
 
-### 6. 加载中
+### 4. 加载中
 
-通过 `:loading` 显示加载中状态：
+**加载中**：通过 `loading` 开启加载状态
 
 ```vue
 <template>
@@ -183,124 +147,116 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求
   </div>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
+<script>
+export default {
+  data() {
     return {
       loading: false
     }
   },
-  created () {
+  created() {
     this.loading = true
     setTimeout(() => {
       this.loading = false
     }, 3000)
   }
-})
+}
 </script>
 ```
 
-### 7. 可刷新
+### 5. 显示/隐藏边框
 
-结合 `#extra` 插槽中的刷新按钮与 `:loading` 实现可刷新卡片，点击刷新按钮重新加载：
+**边框**：通过 border 属性设置
 
 ```vue
 <template>
   <div>
     <p>
-      <vxe-card title="标题" :loading="loading" :height="200" :width="300">
-        <template #extra>
-          <vxe-button mode="text" icon="vxe-icon-refresh" :loading="loading" @click="loadList()"></vxe-button>
-        </template>
-
-        <template #default>
-          <div class="demo-item">内容1</div>
-          <div class="demo-item">内容2</div>
-          <div class="demo-item">内容3</div>
-        </template>
+      <vxe-card title="标题" border>
+        <vxe-image src="https://vxeui.com/resource/img/fj843.jpg" width="300"></vxe-image>
       </vxe-card>
     </p>
   </div>
 </template>
-
-<script lang="ts">
-import Vue from 'vue'
-
-export default Vue.extend({
-  data () {
-    return {
-      loading: false
-    }
-  },
-  created () {
-    this.loadList()
-  },
-  methods: {
-    loadList () {
-      this.loading = true
-      setTimeout(() => {
-        this.loading = false
-      }, 500)
-    }
-  }
-})
-</script>
-
-<style lang="scss" scoped>
-.demo-item {
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  background-color: #dfedfb;
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-</style>
 ```
 
-### 8. 虚拟滚动条
-
-默认使用原生滚动条，通过 `use-scrollbar` 使用虚拟滚动条：
+**不显示边框**：通过 `border` 开启边框显示
 
 ```vue
 <template>
   <div>
     <p>
-      <vxe-card title="标题" :height="200" :width="300" use-scrollbar>
-        <div style="width: 600px;" class="demo-item">内容1</div>
-        <div class="demo-item">内容2</div>
-        <div class="demo-item">内容3</div>
-        <div class="demo-item">内容4</div>
-        <div class="demo-item">内容5</div>
-        <div class="demo-item">内容6</div>
-        <div class="demo-item">内容7</div>
-        <div class="demo-item">内容8</div>
-        <div class="demo-item">内容9</div>
-        <div class="demo-item">内容10</div>
-        <div class="demo-item">内容11</div>
-        <div class="demo-item">内容12</div>
+      <vxe-card title="标题" :border="false">
+        <vxe-image src="https://vxeui.com/resource/img/fj124.jpeg" width="300"></vxe-image>
       </vxe-card>
     </p>
   </div>
 </template>
-
-<style lang="scss" scoped>
-.demo-item {
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  background-color: #dfedfb;
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-</style>
 ```
 
-### 9. 插槽模板
+### 6. 显示/隐藏边距
 
-通过 `title`、`extra`、`left`、`default`、`right`、`footer` 插槽自定义各区域内容：
+**边距**：默认是显示边距的，可以通过 padding 属性设置间距
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题">
+        <vxe-image src="https://vxeui.com/resource/img/fj124.jpeg" width="300"></vxe-image>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+```
+
+**不显示边距**：通过 `padding` 设置内边距
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :padding="false">
+        <vxe-image src="https://vxeui.com/resource/img/fj567.jpeg" width="300"></vxe-image>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+```
+
+**不显示边距和边框**：通过 `padding` 设置内边距
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :padding="false" :border="false">
+        <vxe-image src="https://vxeui.com/resource/img/fj187.jpg" width="300"></vxe-image>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+```
+
+### 7. 边框阴影
+
+**边框阴影**：通过 `shadow` 设置边框阴影
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" shadow>
+        <vxe-image src="https://vxeui.com/resource/img/fj573.jpeg" width="300"></vxe-image>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+```
+
+### 8. 自定义模板
+
+**自定义插槽模板**：通过自定义插槽实现内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -349,8 +305,16 @@ export default Vue.extend({
 </template>
 
 <style lang="scss" scoped>
+.page-wrapper {
+  position: relative;
+  height: 100px;
+  margin: 20px 0;
+}
 .bg1 {
   background-color: #a6c9ed;
+}
+.bg2 {
+  background-color: #c0dcf7;
 }
 .bg3 {
   background-color: #dfedfb;
@@ -361,42 +325,249 @@ export default Vue.extend({
 </style>
 ```
 
+**不显示边距**：演示 `card` 的不显示边距
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :padding="false" :height="150">
+        <template #title>
+          <div class="bg1">标题</div>
+        </template>
+        <template #extra>
+          <div class="bg3">右上角</div>
+        </template>
+        <template #left>
+          <div class="bg3">内容左侧区1</div>
+          <div class="bg3">内容左侧区2</div>
+          <div class="bg3">内容左侧区3</div>
+          <div class="bg3">内容左侧区4</div>
+          <div class="bg3">内容左侧区5</div>
+          <div class="bg3">内容左侧区6</div>
+        </template>
+        <template #default>
+          <div class="bg3">内容区1</div>
+          <div class="bg3">内容区2</div>
+          <div class="bg3">内容区3</div>
+          <div class="bg3">内容区4</div>
+          <div class="bg3">内容区5</div>
+          <div class="bg3">内容区6</div>
+          <div class="bg3">内容区7</div>
+        </template>
+        <template #right>
+          <div class="bg3">内容右侧区1</div>
+          <div class="bg3">内容右侧区2</div>
+          <div class="bg3">内容右侧区3</div>
+          <div class="bg3">内容右侧区4</div>
+          <div class="bg3">内容右侧区5</div>
+          <div class="bg3">内容右侧区6</div>
+          <div class="bg3">内容右侧区7</div>
+          <div class="bg3">内容右侧区8</div>
+        </template>
+        <template #footer>
+          <div class="bg4">底部区</div>
+        </template>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.page-wrapper {
+  position: relative;
+  height: 100px;
+  margin: 20px 0;
+}
+.bg1 {
+  background-color: #a6c9ed;
+}
+.bg2 {
+  background-color: #c0dcf7;
+}
+.bg3 {
+  background-color: #dfedfb;
+}
+.bg4 {
+  background-color: #a6c9ed;
+}
+</style>
+```
+
+### 9. 实现可刷新
+
+**实现可刷新**：演示 `card` 的可刷新
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :loading="loading" :height="200" :width="300">
+        <template #extra>
+          <vxe-button mode="text" icon="vxe-icon-refresh" :loading="loading" @click="loadList()"></vxe-button>
+        </template>
+
+        <template #default>
+          <div class="demo-item">内容1</div>
+          <div class="demo-item">内容2</div>
+          <div class="demo-item">内容3</div>
+        </template>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      loading: false
+    }
+  },
+  created() {
+    this.loadList()
+  },
+  methods: {
+    loadList() {
+      this.loading = true
+      setTimeout(() => {
+        this.loading = false
+      }, 500)
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.demo-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background-color: #dfedfb;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+</style>
+```
+
+### 10. 滚动条
+
+#### 原生滚动条
+
+##### 使用滚动条
+
+**原生滚动条**：演示 `card` 的原生滚动条
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :height="200" :width="300" :use-scrollbar="false">
+        <div style="width: 600px" class="demo-item">内容1</div>
+        <div class="demo-item">内容2</div>
+        <div class="demo-item">内容3</div>
+        <div class="demo-item">内容4</div>
+        <div class="demo-item">内容5</div>
+        <div class="demo-item">内容6</div>
+        <div class="demo-item">内容7</div>
+        <div class="demo-item">内容8</div>
+        <div class="demo-item">内容9</div>
+        <div class="demo-item">内容10</div>
+        <div class="demo-item">内容11</div>
+        <div class="demo-item">内容12</div>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.demo-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background-color: #dfedfb;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+</style>
+```
+
+#### 虚拟滚动条
+
+##### 使用滚动条
+
+**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题" :height="200" :width="300" use-scrollbar>
+        <div style="width: 600px" class="demo-item">内容1</div>
+        <div class="demo-item">内容2</div>
+        <div class="demo-item">内容3</div>
+        <div class="demo-item">内容4</div>
+        <div class="demo-item">内容5</div>
+        <div class="demo-item">内容6</div>
+        <div class="demo-item">内容7</div>
+        <div class="demo-item">内容8</div>
+        <div class="demo-item">内容9</div>
+        <div class="demo-item">内容10</div>
+        <div class="demo-item">内容11</div>
+        <div class="demo-item">内容12</div>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.demo-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background-color: #dfedfb;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+</style>
+```
+
 ## API
 
 ### vxe-card Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| title | string |  |  |  | 标题 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 3.9.20 | 尺寸大小 |
-| show-title-overflow | boolean |  |  |  | 标题是否溢出隐藏 |
-| width | number \| string |  |  |  | 宽度 |
-| height | number \| string |  |  |  | 高度 |
-| border | boolean | true |  |  | 显示边框 |
-| shadow | boolean |  |  |  | 显示阴影 |
-| padding | boolean | true |  |  | 显示边距 |
-| use-scrollbar | boolean | false |  | 3.19.8 | 是否使用虚拟滚动条 |
-| scrollbar-config | VxeCardPropTypes.ScrollbarConfig |  |  | 3.19.8 | 滚动条配置项 |
-| scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |
-| scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |
-| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |
-| scrollbar-config.xConfig |  |  |  |  |  |
-| scrollbar-config.xConfig.height | number |  |  |  |  |
-| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.xConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |
-| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |
-| scrollbar-config.yConfig |  |  |  |  |  |
-| scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |
-| scrollbar-config.viewClassName | string |  |  |  |  |
-| scrollbar-config.viewInnerClassName | string |  |  |  |  |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| title | string |  |  |  | 标题 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 3.9.20 | 尺寸大小 |  |
+| show-title-overflow | boolean |  |  |  | 标题是否溢出隐藏 |  |
+| width | number \| string |  |  |  | 宽度 |  |
+| height | number \| string |  |  |  | 高度 |  |
+| border | boolean | true |  |  | 显示边框 |  |
+| shadow | boolean |  |  |  | 显示阴影 |  |
+| padding | boolean | true |  |  | 显示边距 |  |
+| use-scrollbar | boolean | false |  | 3.19.8 | 是否使用虚拟滚动条 |  |
+| scrollbar-config | VxeCardPropTypes.ScrollbarConfig |  |  | 3.19.8 | 滚动条配置项 |  |
+| scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |  |
+| scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |  |
+| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |  |
+| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |  |
+| scrollbar-config.xConfig |  |  |  |  |  |  |
+| scrollbar-config.xConfig.height | number |  |  |  |  |  |
+| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.xConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |  |
+| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |  |
+| scrollbar-config.yConfig |  |  |  |  |  |  |
+| scrollbar-config.yConfig.width | number |  |  |  |  |  |
+| scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.className | string |  |  |  |  |  |
+| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
+| scrollbar-config.viewClassName | string |  |  |  |  |  |
+| scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
 
 ### vxe-card Slots
 

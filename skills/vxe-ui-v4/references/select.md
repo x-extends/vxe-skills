@@ -36,9 +36,61 @@ const val1 = ref()
 
 ## 关键用法模式
 
-### 1. 单选与多选
+### 1. 基础
 
-`clearable` 有值时显示清除按钮；`multiple` 多选（绑定数组）；`max` 限制可选数量；`multi-char-overflow` 超出字符数显示省略号（`-1` 关闭）；`empty-value` 自定义清空时的值（默认 `null`）：
+#### 尺寸大小
+
+**尺寸大小**：通过 `size` 设置尺寸
+
+**注意事项**：需要注意，value 值不能包含逗号，逗号属于分割值
+
+            | Tab | 切换到上一个 |
+            | Shift Tab | 切换到下一个 |
+            | Arrow Up ↑ | 展开下拉面板、如果已展开则移动到上一个选项 |
+            | Arrow Down ↓ | 展开下拉面板、如果已展开则移动到下一个选项 |
+            | Enter | 如果未选择值，则展开下拉面板；如果已展开下拉面板，则选中选项 |
+            | Esc | 关闭下拉面板 |
+          
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="特大尺寸" size="xlarge">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val2" placeholder="大型尺寸" size="large">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val3" placeholder="默认尺寸">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val4" placeholder="中等尺寸" size="medium">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val5" placeholder="小型尺寸" size="small">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val6" placeholder="超小尺寸" size="mini">
+      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+const val2 = ref()
+const val3 = ref()
+const val4 = ref()
+const val5 = ref()
+const val6 = ref()
+</script>
+```
+
+#### 可清除
+
+**可清除**：通过 `clearable` 开启可清除状态
 
 ```vue
 <template>
@@ -46,14 +98,28 @@ const val1 = ref()
     <vxe-select v-model="val1" placeholder="可清除" clearable>
       <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
     </vxe-select>
-    <vxe-select v-model="val2" placeholder="多选" clearable multiple>
-      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val3" placeholder="限制数量" max="3" clearable multiple>
-      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val4" placeholder="多选" multi-char-overflow="2" clearable multiple>
-      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+#### 禁用
+
+**禁用下拉框**：通过 `disabled` 开启禁用状态
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="禁用状态" disabled>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
     </vxe-select>
   </div>
 </template>
@@ -62,15 +128,56 @@ const val1 = ref()
 import { ref } from 'vue'
 
 const val1 = ref()
-const val2 = ref([])
-const val3 = ref([])
-const val4 = ref([])
 </script>
 ```
 
-### 2. 选项内显示单选框/复选框
+**禁用指定选项**：通过 `disabled` 开启禁用状态
 
-`show-radio`、`show-checkbox` 在选项前显示单选框/复选框（配合 `multiple`）；`radio-config`、`checkbox-config` 的 `trigger` 取值 `option`（点击选项）/`icon`（点击图标），`showIcon` 控制是否显示图标：
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="禁用状态">
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2" disabled></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+#### 自定义图标
+
+**自定义前缀图标**：通过自定义插槽实现前缀图标，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="前缀图标" prefix-icon="vxe-icon-user-fill" clearable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+#### 单选框
+
+**单选框**：通过 `show-checkbox`显示单选框
 
 ```vue
 <template>
@@ -78,8 +185,28 @@ const val4 = ref([])
     <vxe-select v-model="val1" placeholder="可清除" clearable show-radio>
       <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
     </vxe-select>
-    <vxe-select v-model="val2" placeholder="可清除" clearable multiple show-checkbox>
-      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+#### 加载中
+
+**加载中**：当下拉框数据异步获取时，可以设置为加载中状态
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="加载中" :loading="loading">
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
     </vxe-select>
   </div>
 </template>
@@ -88,13 +215,134 @@ const val4 = ref([])
 import { ref } from 'vue'
 
 const val1 = ref()
-const val2 = ref([])
+const loading = ref(false)
+
+loading.value = true
+setTimeout(() => {
+  loading.value = false
+}, 1000)
 </script>
 ```
 
-### 3. 分组与数据式选项
+#### 本地搜索
 
-`vxe-optgroup` 按 `label` 分组；数据式用 `options` 数组（`option-props` 默认 `{ value, label }`），分组用 `option-groups`（`option-group-props` 默认 `{ options, label }`）；`lazy-options` 用于远程数据回显：
+**本地搜索**：通过 `filterable` 开启本地搜索功能
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="本地搜索" clearable filterable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+**自定义搜索**：通过 `filter-config`.`filterMethod` 自定义搜索方法的处理逻辑
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="本地搜索" :filter-config="filterConfig" clearable filterable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+
+const filterConfig = reactive<VxeSelectPropTypes.FilterConfig>({
+  filterMethod ({ searchValue, option }) {
+    return option.label && option.label.indexOf(searchValue) > -1
+  }
+})
+</script>
+```
+
+#### 远程搜索
+
+**远程搜索**：启用 `remote` 和 `filterable` 配合 `remote-config`.`queryMethod` 自定义调用后端接口处理方法
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="可搜索" :remote-config="remoteConfig" clearable filterable remote>
+      <vxe-option v-for="item in opts1" :key="item.value" :value="item.value" :label="item.label"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+// 模拟后端接口
+const getApiList = (quert: any) => {
+  const allList = [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+
+  return new Promise<{
+    value: number
+    label: string
+  }[]>(resolve => {
+    setTimeout(() => {
+      const list = allList.filter(item => item.label.toLowerCase().indexOf(`${quert.searchValue}`.toLowerCase()) > -1)
+      resolve(list)
+    }, 200)
+  })
+}
+
+const val1 = ref()
+const opts1 = ref<VxeSelectPropTypes.Options>([])
+
+const remoteConfig: VxeSelectPropTypes.RemoteConfig = {
+  async queryMethod ({ searchValue }) {
+    const list = await getApiList({ searchValue })
+    opts1.value = list
+  }
+}
+</script>
+```
+
+#### 分组
+
+**分组**：演示 `select` 的分组
 
 ```vue
 <template>
@@ -110,125 +358,51 @@ const val2 = ref([])
         <vxe-option value="3-2" label="选项3-2"></vxe-option>
       </vxe-optgroup>
     </vxe-select>
-    <vxe-select v-model="val2" placeholder="数据式" :options="opts1" clearable></vxe-select>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { VxeSelectPropTypes } from 'vxe-pc-ui'
 
 const val1 = ref()
-const val2 = ref()
-
-const opts1 = ref<VxeSelectPropTypes.Options>([
-  { value: 1001, label: 'table' },
-  { value: 1002, label: 'grid' },
-  { value: 1003, label: 'button' }
-])
 </script>
 ```
 
-### 4. 自定义选项模板
+#### 空值
 
-`vxe-option` 的 `#default` 插槽自定义单行内容（参数 `{ option }`）；`vxe-select` 的 `#header`、`#footer` 插槽自定义面板头/尾，`#option` 插槽统一自定义所有选项行；`prefix-icon` 设置前缀图标（或 `#prefix` 插槽）：
+**空值**：默认是 null，当需要特定值时，可以通过 `empty-value` 来设置空值
 
 ```vue
 <template>
   <div>
-    <vxe-select v-model="val1" placeholder="自定义某一行模板" clearable>
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="3" label="选项3">
-        <template #default="{ option }">
-          <span style="color: red">
-            <i class="vxe-icon-question-circle-fill"></i>
-            <span>{{ option.label }}</span>
-          </span>
-        </template>
-      </vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val2" placeholder="自定义头部和底部" multiple clearable>
-      <template #default>
-        <vxe-option value="1" label="选项1"></vxe-option>
-        <vxe-option value="2" label="选项2"></vxe-option>
-      </template>
-      <template #header>
-        <vxe-button mode="text" status="primary">按钮1</vxe-button>
-      </template>
-      <template #footer>
-        <span>已选 {{ val2.length }} 条</span>
-      </template>
-    </vxe-select>
+    <div>
+      <vxe-select v-model="val1" placeholder="默认 null" clearable>
+        <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+      </vxe-select>
+      <span>{{ '' + val1 }}</span>
+    </div>
+    <div>
+      <vxe-select v-model="val2" placeholder="自定义 ''" empty-value="" clearable>
+        <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+      </vxe-select>
+      <span>{{ '' + val2 }}</span>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const val1 = ref()
-const val2 = ref([])
+const val1 = ref(null)
+const val2 = ref('')
 </script>
 ```
 
-### 5. 本地搜索与远程搜索
+#### 默认值
 
-`filterable` 启用本地过滤；`filter-config.filterMethod` 自定义查找方法（参数 `{ searchValue, option, group, value }`）；远程搜索设置 `remote` + `remote-config.queryMethod`（异步方法内更新选项列表，`autoLoad` 控制列表为空时是否自动调用）；`allow-create` 允许手动新增选项：
+**默认值**：通过 `default-config`.`selectMode` 可以提前设置默认值，会在初始化的时候触发一次默认值行为
 
-```vue
-<template>
-  <div>
-    <vxe-select v-model="val1" placeholder="本地搜索" clearable filterable>
-      <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val2" placeholder="可搜索" :remote-config="remoteConfig" clearable filterable remote>
-      <vxe-option v-for="item in opts1" :key="item.value" :value="item.value" :label="item.label"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val3" placeholder="可新增" clearable filterable allow-create>
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2"></vxe-option>
-    </vxe-select>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeSelectPropTypes } from 'vxe-pc-ui'
-
-const val1 = ref()
-const val2 = ref()
-const val3 = ref()
-const opts1 = ref<VxeSelectPropTypes.Options>([])
-
-// 模拟后端接口
-const getApiList = (quert: any) => {
-  const allList = [
-    { value: 1001, label: 'table' },
-    { value: 1002, label: 'grid' },
-    { value: 1003, label: 'button' }
-  ]
-  return new Promise<{
-    value: number
-    label: string
-  }[]>(resolve => {
-    setTimeout(() => {
-      const list = allList.filter(item => item.label.toLowerCase().indexOf(`${quert.searchValue}`.toLowerCase()) > -1)
-      resolve(list)
-    }, 200)
-  })
-}
-
-const remoteConfig: VxeSelectPropTypes.RemoteConfig = {
-  async queryMethod ({ searchValue }) {
-    const list = await getApiList({ searchValue })
-    opts1.value = list
-  }
-}
-</script>
-```
-
-### 6. 默认选中与空值
-
-`default-config.selectMode` 取值 `all`（默认全选）/`first`（默认第一条）/`last`（默认最后一条），只在值为 null/undefined 且首次初始化时触发一次，触发时派发 `default-change` 事件；`empty-value` 自定义清空时的值：
+**注意事项**：当绑定值为 null 或 undefined 且首次初始化时自动触发默认值行为
 
 ```vue
 <template>
@@ -236,10 +410,118 @@ const remoteConfig: VxeSelectPropTypes.RemoteConfig = {
     <vxe-select v-model="val1" placeholder="默认第一条" :default-config="{selectMode: 'first'}">
       <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
     </vxe-select>
-    <vxe-select v-model="val2" placeholder="默认 null" clearable>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+**默认行为**：异步加载，会在首次加载完成后触发默认行为
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="默认最后一条" :loading="loading" :default-config="{selectMode: 'last'}">
       <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
     </vxe-select>
-    <vxe-select v-model="val3" placeholder="自定义 ''" empty-value="" clearable>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+const loading = ref(false)
+const opts1 = ref<VxeSelectPropTypes.Options>([])
+
+loading.value = true
+setTimeout(() => {
+  loading.value = false
+  opts1.value = [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}, 500)
+</script>
+```
+
+#### 多选
+
+**多选**：演示 `select` 的多选
+
+**注意事项**：需要注意，value 值不能包含逗号，逗号属于分割值
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="多选" clearable multiple>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+</script>
+```
+
+**最大显示数量**：当已选很多时，可以设置最多显示多少个已选
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="多选" multi-char-overflow="2" clearable multiple>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+</script>
+```
+
+#### 复选框
+
+**复选框**：通过 `show-checkbox`显示复选框
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="可清除" clearable multiple show-checkbox>
       <vxe-option v-for="num in 15" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
     </vxe-select>
   </div>
@@ -248,15 +530,225 @@ const remoteConfig: VxeSelectPropTypes.RemoteConfig = {
 <script lang="ts" setup>
 import { ref } from 'vue'
 
-const val1 = ref()
-const val2 = ref(null)
-const val3 = ref('')
+const val1 = ref([])
 </script>
 ```
 
-### 7. 下拉面板配置 popup-config
+#### 限制最大数量
 
-`popup-config.trigger` 取值 `default`/`icon`/`manual`（manual 时用实例方法 `togglePanel()/showPanel()/hidePanel()` 控制面板）；`width`、`height` 自定义面板尺寸；`placement`/`defaultPlacement` 控制方向；`transfer` 挂载到 body（嵌入表格/弹窗防遮挡）：
+**限制多选的最大选择数量**：通过 `max` 设置最大值
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="限制数量" max="3" clearable multiple>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+</script>
+```
+
+#### 自定义宽高
+
+**设置容器宽高**：通过指定 `popup-config` 自定义容器宽高
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" :popup-config="popupConfig" clearable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+      <vxe-option value="10" label="选项10"></vxe-option>
+      <vxe-option value="11" label="选项11"></vxe-option>
+      <vxe-option value="12" label="选项12"></vxe-option>
+      <vxe-option value="13" label="选项13"></vxe-option>
+      <vxe-option value="14" label="选项14"></vxe-option>
+      <vxe-option value="15" label="选项15"></vxe-option>
+      <vxe-option value="16" label="选项16"></vxe-option>
+      <vxe-option value="17" label="选项17"></vxe-option>
+      <vxe-option value="18" label="选项18"></vxe-option>
+      <vxe-option value="19" label="选项19"></vxe-option>
+      <vxe-option value="20" label="选项20"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+
+const popupConfig = reactive<VxeSelectPropTypes.PopupConfig>({
+  width: 400,
+  height: 500
+})
+</script>
+```
+
+#### 可新增
+
+**可新增**：通过 `allow-create` 启用可新增功能，当搜索后选项不存在时，可以手动新增选项；当输入的值不在 `options` 选项中时，可以通过 `lazy-options` 来自定义。
+
+**注意事项**：由于新增的数据是以输入值作为 value 的，应该避免输入值与选项列表中的值冲突，否则将会影响部分功能出问题
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="可新增" clearable filterable allow-create>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+#### 操作按钮
+
+**操作按钮**：通过 `show-checked-button` 启用全选按钮、`show-clear-button` 清除按钮、`show-close-button` 关闭按钮等
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="显示操作按钮" multiple clearable show-total-button show-checked-button show-clear-button show-close-button>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+</script>
+```
+
+**自动关闭**：通过 `checked-closable`, `clear-closable` 设置点击操作按钮后自动关闭
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="显示操作按钮" multiple clearable show-total-button show-checked-button show-clear-button checked-closable clear-closable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+</script>
+```
+
+#### 触发方式
+
+**触发方式**：通过 `popup-config`.`trigger` 来设置下拉面板的触发方式
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" :popup-config="popupConfig" clearable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+
+const popupConfig = reactive<VxeSelectPropTypes.PopupConfig>({
+  trigger: 'default'
+})
+</script>
+```
+
+**设置为点击图标触发**：演示 `select` 的设置为点击图标触发
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" :popup-config="popupConfig" clearable>
+      <vxe-option value="1" label="选项1"></vxe-option>
+      <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+
+const popupConfig = reactive<VxeSelectPropTypes.PopupConfig>({
+  trigger: 'icon'
+})
+</script>
+```
+
+**设置为手动触发**：演示 `select` 的设置为手动触发
 
 ```vue
 <template>
@@ -264,6 +756,12 @@ const val3 = ref('')
     <vxe-select ref="selectRef" v-model="val1" :popup-config="popupConfig" clearable>
       <vxe-option value="1" label="选项1"></vxe-option>
       <vxe-option value="2" label="选项2"></vxe-option>
+      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="4" label="选项4"></vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
+      <vxe-option value="6" label="选项6"></vxe-option>
+      <vxe-option value="7" label="选项7"></vxe-option>
+      <vxe-option value="8" label="选项8"></vxe-option>
     </vxe-select>
 
     <vxe-button @click="toggleEvent">切换</vxe-button>
@@ -307,22 +805,75 @@ const hideEvent = () => {
 </script>
 ```
 
-### 8. 操作按钮
+#### 自定义插槽模板
 
-多选场景可显示操作按钮：`show-total-button`（已选数量）、`show-checked-button`（全选）、`show-clear-button`（清除）、`show-close-button`（关闭）；`checked-closable`、`clear-closable` 控制点击后是否自动关闭面板：
+**自定义选项模板**：自定义选项样式/自定义模板
 
 ```vue
 <template>
   <div>
-    <vxe-select v-model="val1" placeholder="显示操作按钮" multiple clearable show-total-button show-checked-button show-clear-button show-close-button>
+    <vxe-select v-model="val1" placeholder="自定义某一行模板" clearable>
       <vxe-option value="1" label="选项1"></vxe-option>
       <vxe-option value="2" label="选项2"></vxe-option>
-      <vxe-option value="3" label="选项3"></vxe-option>
+      <vxe-option value="3" label="选项3">
+        <template #default="{ option }">
+          <span style="color: red">
+            <i class="vxe-icon-question-circle-fill"></i>
+            <span>{{ option.label }}</span>
+          </span>
+        </template>
+      </vxe-option>
+      <vxe-option value="4" label="选项4">
+        <template #default>
+          <span style="color: green">
+            <i class="vxe-icon-question-circle-fill"></i>
+            <span>选项4</span>
+          </span>
+        </template>
+      </vxe-option>
+      <vxe-option value="5" label="选项5"></vxe-option>
     </vxe-select>
-    <vxe-select v-model="val2" placeholder="显示操作按钮" multiple clearable show-total-button show-checked-button show-clear-button checked-closable clear-closable>
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2"></vxe-option>
-      <vxe-option value="3" label="选项3"></vxe-option>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+</script>
+```
+
+**自定义顶部和底部**：通过自定义插槽实现顶部和底部，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="自定义头部和底部" multiple clearable>
+      <template #default>
+        <vxe-option value="1" label="选项1"></vxe-option>
+        <vxe-option value="2" label="选项2"></vxe-option>
+        <vxe-option value="3" label="选项3"></vxe-option>
+        <vxe-option value="4" label="选项4"></vxe-option>
+        <vxe-option value="5" label="选项5"></vxe-option>
+        <vxe-option value="6" label="选项6"></vxe-option>
+        <vxe-option value="7" label="选项7"></vxe-option>
+        <vxe-option value="8" label="选项8"></vxe-option>
+      </template>
+
+      <template #header>
+        <vxe-button mode="text" status="primary">按钮1</vxe-button>
+        <vxe-button mode="text" status="error">按钮2</vxe-button>
+      </template>
+
+      <template #option="{ option }">
+        <div>-- {{ option.label }} --</div>
+      </template>
+
+      <template #footer>
+        <vxe-button mode="text" status="primary">新增</vxe-button>
+        <vxe-button mode="text" status="error">更多</vxe-button>
+        <span>已选 {{ val1.length }} 条</span>
+      </template>
     </vxe-select>
   </div>
 </template>
@@ -331,28 +882,25 @@ const hideEvent = () => {
 import { ref } from 'vue'
 
 const val1 = ref([])
-const val2 = ref([])
 </script>
 ```
 
-### 9. 尺寸、图标、加载与禁用
+#### 虚拟滚动（大量数据选项）
 
-`size` 值域 `xlarge/large/default/medium/small/mini`；`prefix-icon` 前缀图标；`loading` 加载状态；`disabled` 禁用整个选择器，`vxe-option` 的 `disabled` 禁用单个选项：
+**虚拟滚动**：默认情况下，当数据量过大时会自动启用，启用规则由 `virtual-y-config` 决定
+
+**注意事项**：注：大数据量需请使用 `options` 配置数据源
 
 ```vue
 <template>
   <div>
-    <vxe-select v-model="val1" placeholder="小型尺寸" size="small">
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val2" placeholder="前缀图标" prefix-icon="vxe-icon-user-fill" clearable>
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2"></vxe-option>
-    </vxe-select>
-    <vxe-select v-model="val3" placeholder="禁用状态" disabled>
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2" disabled></vxe-option>
+    <p>
+      <vxe-button @click="loadList(100)">加载100条</vxe-button>
+      <vxe-button @click="loadList(500)">加载500条</vxe-button>
+      <vxe-button @click="loadList(1000)">加载1k条</vxe-button>
+    </p>
+    <vxe-select v-model="val1" :options="opts1" :loading="loading" clearable filterable>
+      <vxe-option v-for="item in opts1" :key="item.value" :value="item.value" :label="item.label"></vxe-option>
     </vxe-select>
   </div>
 </template>
@@ -360,43 +908,1555 @@ const val2 = ref([])
 <script lang="ts" setup>
 import { ref } from 'vue'
 
+interface OptVO {
+  value: string
+  label: string
+}
+
 const val1 = ref()
-const val2 = ref()
-const val3 = ref()
+const loading = ref(false)
+const opts1 = ref<OptVO[]>([])
+
+const loadList = (size: number) => {
+  const list: OptVO[] = []
+  loading.value = true
+  for (let i = 0; i < size; i++) {
+    list.push({
+      value: `${i}`,
+      label: `选项 ${i}`
+    })
+  }
+  setTimeout(() => {
+    opts1.value = list
+    loading.value = false
+  }, 300)
+}
+
+loadList(50)
 </script>
 ```
 
-### 10. 事件与实例方法
+### 2. 配置式
 
-事件：`@change`（值改变，参数 `{ value, option, $event }`）、`@clear`（点击清除按钮）、`@focus`/`@blur`、`@visible-change`（面板显示/隐藏）、`@default-change`（默认值触发）、`@all-change`（点击全选）。实例方法：`togglePanel()/showPanel()/hidePanel()`、`isPanelVisible()`、`focus()/blur()`、`refreshOption()`、`loadData(data)/reloadData(data)`：
+#### 可清除
+
+**可清除**：演示 `select` 的可清除
 
 ```vue
 <template>
   <div>
-    <vxe-select v-model="val1" @change="changeEvent" @clear="clearEvent" @visible-change="visibleChangeEvent">
-      <vxe-option value="1" label="选项1"></vxe-option>
-      <vxe-option value="2" label="选项2"></vxe-option>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  filterable: true,
+  placeholder: '可搜索',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 禁用
+
+**禁用下拉框**：通过 `disabled` 开启禁用状态
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="禁用选项" :options="opts1" disabled></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(null)
+const opts1 = ref([
+  { label: '1111', value: '1' },
+  { label: '2222', value: '2' },
+  { label: '3333', value: '3' },
+  { label: '4444', value: '4' },
+  { label: '5555', value: '5' },
+  { label: '6666', value: '6' },
+  { label: '7777', value: '7' },
+  { label: '8888', value: '8' },
+  { label: '9999', value: '9' },
+  { label: '1010', value: '10' },
+  { label: '1111', value: '11' }
+])
+</script>
+```
+
+**禁用指定选项**：演示 `select` 的禁用指定选项
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="禁用选项" :options="opts1"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(null)
+const opts1 = ref([
+  { label: '1111', value: '1', disabled: true },
+  { label: '2222', value: '2', disabled: false },
+  { label: '3333', value: '3', disabled: false },
+  { label: '4444', value: '4', disabled: false },
+  { label: '5555', value: '5', disabled: true },
+  { label: '6666', value: '6', disabled: true },
+  { label: '7777', value: '7', disabled: false },
+  { label: '8888', value: '8', disabled: false },
+  { label: '9999', value: '9', disabled: false },
+  { label: '1010', value: '10', disabled: false },
+  { label: '1111', value: '11', disabled: false }
+])
+</script>
+```
+
+#### 宽度
+
+**宽度**：通过 `width` 设置宽度
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions1"></vxe-select>
+    <vxe-select v-model="val2" v-bind="selectOptions2"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions1 = reactive<VxeSelectProps>({
+  width: 300,
+  placeholder: '固定宽度 300px',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+
+const val2 = ref(null)
+const selectOptions2 = reactive<VxeSelectProps>({
+  width: '80%',
+  placeholder: '百分比宽度 80%',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 单选框
+
+**单选框**：通过 `show-checkbox`显示单选框
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  showRadio: true,
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 加载中
+
+**加载中**：当下拉框数据异步获取时，可以设置为加载中状态
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  loading: true,
+  options: []
+}
+
+selectOptions.loading = true
+setTimeout(() => {
+  selectOptions.options = [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+  selectOptions.loading = false
+}, 1000)
+</script>
+```
+
+#### 显示徽标
+
+**显示徽标**：通过 `show-badge` 和 `badge-config`.`count` 显示徽标数值
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  showBadge: true,
+  badgeConfig: {
+    count: 36
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+**显示文本**：通过 `badge-config`.`text` 显示文本
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  showBadge: true,
+  badgeConfig: {
+    text: 'New'
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+**显示小圆点**：通过 `badge-config`.`dot` 显示小圆点
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  showBadge: true,
+  badgeConfig: {
+    dot: true
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 本地搜索
+
+**本地搜索**：通过 `filterable` 开启本地搜索功能
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  filterable: true,
+  clearable: true,
+  placeholder: '本地搜索',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+**自定义搜索**：通过 `filter-config`.`filterMethod` 自定义搜索方法的处理逻辑
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  filterable: true,
+  clearable: true,
+  placeholder: '本地搜索',
+  filterMethod ({ searchValue, option }) {
+    return option.label && option.label.indexOf(searchValue) > -1
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+#### 远程搜索
+
+**远程搜索**：启用 `remote` 和 `filterable` 配合 `remote-config`.`queryMethod` 自定义调用后端接口处理方法
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+// 模拟后端接口
+const getApiList = (quert: any) => {
+  const allList = [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+
+  return new Promise<{
+    value: number
+    label: string
+  }[]>(resolve => {
+    setTimeout(() => {
+      const list = allList.filter(item => item.label.toLowerCase().indexOf(`${quert.searchValue}`.toLowerCase()) > -1)
+      resolve(list)
+    }, 200)
+  })
+}
+
+const val1 = ref()
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  filterable: true,
+  remote: true,
+  placeholder: '远程搜索',
+  options: [],
+  remoteConfig: {
+    async queryMethod ({ searchValue }) {
+      const list = await getApiList({ searchValue })
+      selectOptions.options = list
+    }
+  }
+})
+</script>
+```
+
+#### 分组
+
+**分组**：演示 `select` 的分组
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="分组配置式" :option-groups="opts1"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(null)
+const opts1 = ref([
+  {
+    label: '组1',
+    options: [
+      { label: '1-1', value: '11' },
+      { label: '1-2', value: '10' }
+    ]
+  },
+  {
+    label: '组2',
+    options: [
+      { label: '2-1', value: '21' },
+      { label: '2-2', value: '22' }
+    ]
+  }
+])
+</script>
+```
+
+#### 空值
+
+**空值**：默认是 null，当需要特定值时，可以通过 `empty-value` 来设置空值
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-select v-model="val1" v-bind="selectOptions1"></vxe-select>
+      <span>{{ '' + val1 }}</span>
+    </div>
+    <div>
+      <vxe-select v-model="val2" v-bind="selectOptions2"></vxe-select>
+      <span>{{ '' + val2 }}</span>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions1 = reactive<VxeSelectProps>({
+  clearable: true,
+  filterable: true,
+  placeholder: '默认 null',
+  options: [
+    { value: '1001', label: 'table' },
+    { value: '1002', label: 'grid' },
+    { value: '1003', label: 'button' },
+    { value: '1004', label: 'toolbar' },
+    { value: '1005', label: 'tooltip' },
+    { value: '1006', label: 'pager' },
+    { value: '1007', label: 'print' },
+    { value: '1008', label: 'export' },
+    { value: '1009', label: 'import' },
+    { value: '1010', label: 'select' },
+    { value: '1012', label: 'checkbox' },
+    { value: '1013', label: 'group' }
+  ]
+})
+
+const val2 = ref('')
+const selectOptions2 = reactive<VxeSelectProps>({
+  clearable: true,
+  filterable: true,
+  placeholder: "自定义 ''",
+  emptyValue: '',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 默认值
+
+**默认值**：通过 `default-config`.`selectMode` 可以提前设置默认值，会在初始化的时候触发一次默认值行为
+
+**注意事项**：当绑定值为 null 或 undefined 且首次初始化时自动触发默认值行为
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  placeholder: '默认第一条',
+  defaultConfig: {
+    selectMode: 'first'
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+**默认行为**：异步加载，会在首次加载完成后触发默认行为
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  loading: false,
+  placeholder: '默认最后一条',
+  defaultConfig: {
+    selectMode: 'last'
+  },
+  options: []
+})
+
+selectOptions.loading = true
+setTimeout(() => {
+  selectOptions.loading = false
+  selectOptions.options = [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}, 500)
+</script>
+```
+
+#### 多选
+
+**多选**：演示 `select` 的多选
+
+**注意事项**：需要注意，value 值不能包含逗号，逗号属于分割值
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  multiple: true,
+  clearable: true,
+  placeholder: '多选',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+**最大显示数量**：当已选很多时，可以设置最多显示多少个已选
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  multiple: true,
+  clearable: true,
+  placeholder: '多选',
+  multiCharOverflow: 2,
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+#### 复选框
+
+**复选框**：通过 `show-checkbox`显示复选框
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  multiple: true,
+  showCheckbox: true,
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 限制最大数量
+
+**限制多选的最大选择数量**：演示 `select` 的限制多选的最大选择数量
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  multiple: true,
+  clearable: true,
+  max: 3,
+  placeholder: '限制数量',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+#### 自定义宽高
+
+**设置容器宽高**：通过指定 `popup-config` 自定义容器宽高
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  clearable: true,
+  popupConfig: {
+    width: 400,
+    height: 500
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' },
+    { value: 1014, label: 'switch' },
+    { value: 1015, label: 'tag' },
+    { value: 1016, label: 'slider' },
+    { value: 1017, label: 'tabs' },
+    { value: 1018, label: 'text-ellipsis' },
+    { value: 1019, label: 'input' },
+    { value: 10120, label: 'menu' }
+  ]
+}
+</script>
+```
+
+#### 可新增
+
+**可新增**：通过 `allow-create` 启用可新增功能，当搜索后选项不存在时，可以手动新增选项；当输入的值不在 `options` 选项中时，可以通过 `lazy-options` 来自定义。
+
+**注意事项**：由于新增的数据是以输入值作为 value 的，应该避免输入值与选项列表中的值冲突，否则将会影响部分功能出问题
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="可新增" :options="opts1" clearable filterable allow-create></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(null)
+const opts1 = ref([
+  { value: 1001, label: 'table' },
+  { value: 1002, label: 'grid' },
+  { value: 1003, label: 'button' },
+  { value: 1004, label: 'toolbar' },
+  { value: 1005, label: 'tooltip' },
+  { value: 1006, label: 'pager' },
+  { value: 1007, label: 'print' },
+  { value: 1008, label: 'export' },
+  { value: 1009, label: 'import' },
+  { value: 1010, label: 'select' },
+  { value: 1012, label: 'checkbox' },
+  { value: 1013, label: 'group' }
+])
+</script>
+```
+
+#### 操作按钮
+
+**操作按钮**：通过 `show-checked-button` 启用全选按钮、`show-clear-button` 清除按钮、`show-close-button` 关闭按钮等
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  multiple: true,
+  clearable: true,
+  showTotalButton: true,
+  showCheckedButton: true,
+  showClearButton: true,
+  showCloseButton: true,
+  placeholder: '显示操作按钮',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+**自动关闭**：通过 `checked-closable`, `clear-closable` 设置点击操作按钮后自动关闭
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref([])
+const selectOptions: VxeSelectProps = {
+  multiple: true,
+  clearable: true,
+  showTotalButton: true,
+  showCheckedButton: true,
+  showClearButton: true,
+  checkedClosable: true,
+  clearClosable: true,
+  placeholder: '显示操作按钮',
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+}
+</script>
+```
+
+#### 触发方式
+
+**触发方式**：通过 `popup-config`.`trigger` 来设置下拉面板的触发方式
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  popupConfig: {
+    trigger: 'default'
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+**设置为点击图标触发**：演示 `select` 的设置为点击图标触发
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  popupConfig: {
+    trigger: 'icon'
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+**设置为手动触发**：演示 `select` 的设置为手动触发
+
+```vue
+<template>
+  <div>
+    <vxe-select ref="selectRef" v-model="val1" v-bind="selectOptions"></vxe-select>
+
+    <vxe-button @click="toggleEvent">切换</vxe-button>
+    <vxe-button @click="showEvent">打开</vxe-button>
+    <vxe-button @click="hideEvent">关闭</vxe-button>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectInstance, VxeSelectProps } from 'vxe-pc-ui'
+
+const selectRef = ref<VxeSelectInstance>()
+
+const val1 = ref(null)
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  popupConfig: {
+    trigger: 'manual'
+  },
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+
+const toggleEvent = () => {
+  const $select = selectRef.value
+  if ($select) {
+    $select.togglePanel()
+  }
+}
+
+const showEvent = () => {
+  const $select = selectRef.value
+  if ($select) {
+    $select.showPanel()
+  }
+}
+
+const hideEvent = () => {
+  const $select = selectRef.value
+  if ($select) {
+    $select.hidePanel()
+  }
+}
+</script>
+```
+
+#### 自定义插槽模板
+
+**自定义插槽模板**：通过自定义插槽实现内容，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="自定义某一行模板" :options="opts1" clearable>
+      <template #opt3="{ option }">
+        <span style="color: red">
+          <i class="vxe-icon-question-circle-fill"></i>
+          <span>{{ option.label }}</span>
+        </span>
+      </template>
+
+      <template #opt4="{ option }">
+        <span style="color: green">
+          <i class="vxe-icon-question-circle-fill"></i>
+          <span>{{ option.label }}</span>
+        </span>
+      </template>
     </vxe-select>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { VxeUI, VxeSelectEvents } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+const opts1 = ref([
+  { label: '1111', value: '1' },
+  { label: '2222', value: '2' },
+  { label: '3333', value: '3', slots: { default: 'opt3' } },
+  { label: '4444', value: '4', slots: { default: 'opt4' } },
+  { label: '5555', value: '5' },
+  { label: '6666', value: '6' }
+])
+</script>
+```
+
+**自定义顶部和底部**：通过自定义插槽实现顶部和底部，可按需替换默认渲染内容
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="自定义插槽模板" :options="opts1" multiple clearable>
+      <template #header>
+        <vxe-button mode="text" status="primary">按钮1</vxe-button>
+        <vxe-button mode="text" status="error">按钮2</vxe-button>
+      </template>
+
+      <template #option="{ option }">
+        <div>-- {{ option.label }} --</div>
+      </template>
+
+      <template #footer>
+        <vxe-button mode="text" status="primary">新增</vxe-button>
+        <vxe-button mode="text" status="error">更多</vxe-button>
+        <span>已选 {{ val1.length }} 条</span>
+      </template>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref([])
+const opts1 = ref([
+  { label: '1111', value: '1' },
+  { label: '2222', value: '2' },
+  { label: '3333', value: '3' },
+  { label: '4444', value: '4' },
+  { label: '5555', value: '5' },
+  { label: '6666', value: '6' },
+  { label: '7777', value: '7' },
+  { label: '8888', value: '8' }
+])
+</script>
+```
+
+#### 虚拟滚动（大量数据选项）
+
+**虚拟滚动**：默认情况下，当数据量过大时会自动启用，启用规则由 `virtual-y-config` 决定
+
+**理论上限**：理论上限：最大可以支持 80w 行。
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="loadList(1000)">加载1k条</vxe-button>
+      <vxe-button @click="loadList(10000)">加载1w条</vxe-button>
+      <vxe-button @click="loadList(100000)">加载10w条</vxe-button>
+      <vxe-button @click="loadList(300000)">加载30w条</vxe-button>
+    </p>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive, nextTick } from 'vue'
+import { VxeUI, VxeSelectProps } from 'vxe-pc-ui'
+
+interface OptVO {
+  value: string
+  label: string
+}
 
 const val1 = ref()
 
-const changeEvent: VxeSelectEvents.Change = ({ value }) => {
-  VxeUI.modal.message({ content: `值变为 ${value}` })
+const selectOptions = reactive<VxeSelectProps>({
+  loading: false,
+  clearable: true,
+  filterable: true,
+  options: []
+})
+
+const loadList = (size: number) => {
+  const list: OptVO[] = []
+  selectOptions.loading = true
+  for (let i = 0; i < size; i++) {
+    list.push({
+      value: `${i}`,
+      label: `选项 ${i}`
+    })
+  }
+  setTimeout(() => {
+    const startTime = Date.now()
+    selectOptions.options = list
+    selectOptions.loading = false
+    nextTick(() => {
+      VxeUI.modal.message({
+        content: `加载时间 ${Date.now() - startTime} 毫秒`,
+        status: 'success'
+      })
+    })
+  }, 300)
 }
 
-const clearEvent: VxeSelectEvents.Clear = () => {
-  VxeUI.modal.message({ content: '清除值' })
+loadList(50)
+</script>
+```
+
+**性能优化**：也可以通过方法 `loadData` 或 `reloadData` 来加载数据，阻断数据双向绑定，渲染性能可再提升 5 ~ 20 倍。
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="loadList(1000)">加载1k条</vxe-button>
+      <vxe-button @click="loadList(10000)">加载1w条</vxe-button>
+      <vxe-button @click="loadList(100000)">加载10w条</vxe-button>
+      <vxe-button @click="loadList(300000)">加载30w条</vxe-button>
+      <vxe-button @click="loadList(500000)">加载50w条</vxe-button>
+    </p>
+    <vxe-select ref="selectRef" v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeSelectProps, VxeSelectInstance } from 'vxe-pc-ui'
+
+interface OptVO {
+  value: string
+  label: string
 }
 
-const visibleChangeEvent: VxeSelectEvents.VisibleChange = ({ visible }) => {
-  console.log('面板可见:', visible)
+const selectRef = ref<VxeSelectInstance>()
+const val1 = ref(null)
+
+const selectOptions = reactive<VxeSelectProps>({
+  loading: false,
+  clearable: true,
+  filterable: true
+})
+
+const loadList = (size: number) => {
+  const list: OptVO[] = []
+  selectOptions.loading = true
+  for (let i = 0; i < size; i++) {
+    list.push({
+      value: `${i}`,
+      label: `选项 ${i}`
+    })
+  }
+  setTimeout(() => {
+    const $select = selectRef.value
+    if ($select) {
+      const startTime = Date.now()
+      $select.reloadData(list).then(() => {
+        VxeUI.modal.message({
+          content: `加载时间 ${Date.now() - startTime} 毫秒`,
+          status: 'success'
+        })
+      })
+    }
+    selectOptions.loading = false
+  }, 300)
 }
+
+loadList(50)
+</script>
+```
+
+#### 实现人员选择
+
+**实现人员选择**：演示 `select` 的实现人员选择
+
+**注意事项**：每一行都必须存在高度，当内容超出默认高度时，可以通过 `option-config`.`height` 来自定义选项高度
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions">
+      <template #option="{ option }">
+        <div class="user-select-item">
+          <img :src="option.url" class="user-select-img" />
+          <span class="user-select-name">
+            <span>{{ option.label }}</span>
+            <span v-if="option.status" :class="['user-select-status', option.status]">{{ getUserStatus(option.status) }}</span>
+          </span>
+        </div>
+      </template>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+
+const selectOptions = reactive<VxeSelectProps>({
+  multiple: true,
+  filterable: true,
+  clearable: true,
+  showCheckbox: true,
+  showCloseButton: true,
+  placeholder: '人员选择',
+  optionConfig: {
+    height: 40
+  },
+  popupConfig: {
+    width: 300,
+    height: 420
+  },
+  options: [
+    { label: '张三', value: '1', status: 'dimission', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' },
+    { label: '小明', value: '2', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar2.jpeg' },
+    { label: '老刘', value: '3', status: 'trial', url: 'https://vxeui.com/resource/avatarImg/avatar3.jpeg' },
+    { label: '李四', value: '4', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar4.jpeg' },
+    { label: '老六', value: '5', status: 'trial', url: 'https://vxeui.com/resource/avatarImg/avatar5.jpeg' },
+    { label: '王五', value: '6', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar6.jpeg' },
+    { label: '小陈', value: '7', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar7.jpeg' },
+    { label: '老徐', value: '8', status: 'dimission', url: 'https://vxeui.com/resource/avatarImg/avatar8.jpeg' },
+    { label: '小瑞', value: '9', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar9.jpeg' },
+    { label: '小马', value: '10', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar10.jpeg' },
+    { label: '小徐', value: '11', status: 'trial', url: 'https://vxeui.com/resource/avatarImg/avatar11.jpeg' },
+    { label: '小三', value: '12', status: 'dimission', url: 'https://vxeui.com/resource/avatarImg/avatar12.jpeg' },
+    { label: '老李', value: '13', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar13.jpeg' },
+    { label: '小四', value: '14', status: '', url: 'https://vxeui.com/resource/avatarImg/avatar14.jpeg' },
+    { label: '小李', value: '15', status: 'trial', url: 'https://vxeui.com/resource/avatarImg/avatar15.jpeg' }
+  ]
+})
+
+const getUserStatus = (status: string) => {
+  switch (status) {
+    case 'dimission': return '离职'
+    case 'trial': return '试用期'
+  }
+  return ''
+}
+</script>
+
+<style lang="scss" scoped>
+.user-select-item {
+  position: relative;
+  height: 40px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.user-select-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.user-select-name {
+  padding-left: 5px;
+}
+.user-select-status {
+  font-size: 12px;
+  position: absolute;
+  top: 0;
+  padding-left: 5px;
+  &.dimission {
+    color: red;
+  }
+  &.trial {
+    color: orange;
+  }
+}
+</style>
+```
+
+### 3. 滚动条
+
+#### 原生滚动条
+
+##### 使用滚动条
+
+**原生滚动条**：演示 `select` 的原生滚动条
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  useScrollbar: false,
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
+</script>
+```
+
+#### 虚拟滚动条
+
+##### 使用滚动条
+
+**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" v-bind="selectOptions"></vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps } from 'vxe-pc-ui'
+
+const val1 = ref(null)
+
+const selectOptions = reactive<VxeSelectProps>({
+  clearable: true,
+  useScrollbar: true,
+  options: [
+    { value: 1001, label: 'table' },
+    { value: 1002, label: 'grid' },
+    { value: 1003, label: 'button' },
+    { value: 1004, label: 'toolbar' },
+    { value: 1005, label: 'tooltip' },
+    { value: 1006, label: 'pager' },
+    { value: 1007, label: 'print' },
+    { value: 1008, label: 'export' },
+    { value: 1009, label: 'import' },
+    { value: 1010, label: 'select' },
+    { value: 1012, label: 'checkbox' },
+    { value: 1013, label: 'group' }
+  ]
+})
 </script>
 ```
 
@@ -404,110 +2464,110 @@ const visibleChangeEvent: VxeSelectEvents.VisibleChange = ({ visible }) => {
 
 ### vxe-select Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| model-value | string \| number \| string[] \| number[] |  |  |  | v-model 绑定值 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
-| empty-value | VxeSelectPropTypes.EmptyValue | 默认 null，继承 setConfig.emptyValue | ""\|null\|undefined | 4.16.24 | 当清空时的值，默认为 null，可以自定义设置 |
-| max | string \| number |  |  |  | 限制最大可选数量，默认无限制 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| multiple | boolean |  | false |  | 是否多选 |
-| multi-char-overflow | number, string | 默认 8，继承 setConfig.select.multiCharOverflow |  |  | 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭 |
-| clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |
-| placeholder | string | 请选择 |  |  | 空值显示的占位符 |
-| show-radio | boolean | false |  | 4.14.18 | 是否显示单选框 |
-| radio-config | VxeSelectPropTypes.RadioConfig |  |  | 4.14.18 | 单选框配置项 |
-| radio-config.showIcon |  | true |  |  | 显示图标 |
-| radio-config.trigger | string | option | icon,option |  | 触发方式 |
-| show-checkbox | boolean | false |  | 4.14.18 | 是否显示复选框 |
-| checkbox-config | VxeSelectPropTypes.CheckboxConfig |  |  | 4.14.18 | 复选框配置项 |
-| checkbox-config.showIcon |  | true |  |  | 显示图标 |
-| checkbox-config.trigger | string | option | icon,option |  | 触发方式 |
-| class-name | string \| (({}) => string) |  |  |  | 给选择器附加 className |
-| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className |
-| disabled | boolean | false |  |  | 是否禁用 |
-| prefix-icon | string |  |  |  | 头部图标 |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |
-| default-config | VxeSelectPropTypes.DefaultConfig |  |  | 4.10.0 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
-| default-config.selectMode | string |  | all,first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |
-| lazy-options | any[] |  |  | 4.9.32 | 当使用远程加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据 |
-| options | any[] |  |  |  | 下拉选项列表 |
-| option-props | any | { value, label } |  |  | 下拉选项属性参数配置 |
-| option-groups | any[] |  |  |  | 下拉分组选项列表 |
-| option-group-props | any | { options, label } |  |  | 下拉分组选项属性参数配置 |
-| option-config | any | 继承 setConfig.select.optionConfig |  |  | 选项配置信息 |
-| option-config.useKey | boolean | false |  |  | 是否需要为每一选项的 VNode 设置 key 属性 |
-| option-config.keyField | string | _X_OPTION_KEY |  |  | 自定义选项数据唯一主键的字段名（默认自动生成） |
-| option-config.height | number |  |  | 4.10.0 | 自定义选项高度 |
-| option-id | string | 默认 _X_OPTION_KEY，继承 setConfig.select.optionId |  |  | 已废弃，被 option-config.keyField 替换 |
-| option-key | boolean | false |  |  | 已废弃，被 option-config.useKey 替换 |
-| filterable | boolean | false |  |  | 是否启用下拉过滤功能 |
-| filter-method | ({ searchValue, option, group, value }) => boolean |  |  |  | 已废弃，被 filter-config.filterMethod 替换 |
-| filter-config | any |  |  | 4.12.0 | 筛选配置项 |
-| filter-config.clearOnClose | boolean | false |  |  | 是否在关闭下拉面板时自动清空筛选条件 |
-| filter-config.filterMethod | ({ searchValue, option, group, value }) => boolean |  |  |  | 自定义查找方法 |
-| remote | boolean | false |  | 4.2.0 | 是否启用远程搜索 |
-| remote-method | ({ searchValue }) => Promise<void> |  |  | 4.2.0 | 已废弃，被 remote-config.queryMethod 替换 |
-| remote-config | any |  |  | 4.4.12 | 远程配置项 |
-| remote-config.enabled | boolean | true |  |  | 是否启用 |
-| remote-config.autoLoad | boolean | true |  |  | 当列表为空时，是否默认自动调用远程方法 |
-| remote-config.clearOnClose | boolean | false |  | 4.12.0 | 是否在关闭下拉面板时自动清空筛选条件 |
-| remote-config.queryMethod | ({ searchValue, value }) => Promise<void> |  |  |  | 远程方法 |
-| allow-create | boolean | false |  | 4.4.2 | 是否允许手动新增选项 |
-| show-total-button | boolean | false |  | 4.7.6 | 是否显示已选数量按钮 |
-| show-checked-button | boolean | false |  | 4.7.6 | 是否显示全选按钮 |
-| show-clear-button | boolean | false |  | 4.7.6 | 是否显示清除按钮 |
-| show-close-button | boolean | false |  | 4.14.18 | 是否显示关闭按钮 |
-| checked-closable | boolean | false |  | 4.14.18 | 点击全选按钮是否自动关闭下拉面板 |
-| clear-closable | boolean | false |  | 4.14.18 | 点击清除按钮是否自动关闭下拉面板 |
-| transfer | boolean | 默认 false，继承 setConfig.select.transfer |  |  | 请使用 popup-config.transfer |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |
-| popup-config | any |  |  | 4.11.0 | 下拉面板配置项 |
-| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |
-| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
-| popup-config.width | number, string |  |  |  | 宽度 |
-| popup-config.height | number, string |  |  |  | 高度 |
-| popup-config.zIndex | number, string |  |  | 4.11.45 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
-| popup-config.transfer | boolean |  |  | 4.12.0 | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |
-| popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |
-| scroll-y | any |  |  | 4.2.19 | 已废弃，请使用 virtual-y-config |
-| scroll-y.enabled | boolean | true |  |  | 已废弃，被 virtual-y-config 替换 |
-| scroll-y.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） |
-| scroll-y.oSize | number | 2 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数） |
-| virtual-y-config | any |  |  | 4.4.12 | 纵向滚动配置 |
-| virtual-y-config.enabled | boolean | true |  |  | 纵向滚动配置 |
-| virtual-y-config.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） |
-| virtual-y-config.oSize | number | 2 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久 |
-| show-badge | boolean | false |  | 4.20.16 | 显示徽标 |
-| badge-config | VxeSelectPropTypes.BadgeConfig |  |  | 4.20.16 | 徽标配置项 |
-| badge-config.content | string \| number |  |  |  |  |
-| badge-config.count | number |  |  |  |  |
-| badge-config.dot | boolean | false |  |  |  |
-| badge-config.max | number | 99 |  |  |  |
-| scrollbar-config | VxeSelectPropTypes.ScrollbarConfig |  |  | 4.20.11 | 滚动条配置项 |
-| scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |
-| scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |
-| scrollbar-config.padding | boolean | false |  | 4.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 4.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 4.20.12 |  |
-| scrollbar-config.xConfig |  |  |  |  |  |
-| scrollbar-config.xConfig.height | number |  |  |  |  |
-| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.xConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.xConfig.position | top,bottom | bottom |  | 4.19.5 |  |
-| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |
-| scrollbar-config.yConfig |  |  |  |  |  |
-| scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
-| scrollbar-config.yConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.threshold | number | 1 |  |  |  |
-| scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |
-| scrollbar-config.viewClassName | string |  |  |  |  |
-| scrollbar-config.viewInnerClassName | string |  |  |  |  |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| model-value | string \| number \| string[] \| number[] |  |  |  | v-model 绑定值 |  |
+| width | string \| number |  |  | 4.18.4 | 宽度 |  |
+| empty-value | VxeSelectPropTypes.EmptyValue | 默认 null，继承 setConfig.emptyValue | ""\|null\|undefined | 4.16.24 | 当清空时的值，默认为 null，可以自定义设置 |  |
+| max | string \| number |  |  |  | 限制最大可选数量，默认无限制 |  |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| multiple | boolean |  | false |  | 是否多选 |  |
+| multi-char-overflow | number, string | 默认 8，继承 setConfig.select.multiCharOverflow |  |  | 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭 |  |
+| clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
+| placeholder | string | 请选择 |  |  | 空值显示的占位符 |  |
+| show-radio | boolean | false |  | 4.14.18 | 是否显示单选框 |  |
+| radio-config | VxeSelectPropTypes.RadioConfig |  |  | 4.14.18 | 单选框配置项 |  |
+| radio-config.showIcon |  | true |  |  | 显示图标 |  |
+| radio-config.trigger | string | option | icon,option |  | 触发方式 |  |
+| show-checkbox | boolean | false |  | 4.14.18 | 是否显示复选框 |  |
+| checkbox-config | VxeSelectPropTypes.CheckboxConfig |  |  | 4.14.18 | 复选框配置项 |  |
+| checkbox-config.showIcon |  | true |  |  | 显示图标 |  |
+| checkbox-config.trigger | string | option | icon,option |  | 触发方式 |  |
+| class-name | string \| (({}) => string) |  |  |  | 给选择器附加 className |  |
+| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className | ⚠️不建议使用 |
+| disabled | boolean | false |  |  | 是否禁用 |  |
+| prefix-icon | string |  |  |  | 头部图标 |  |
+| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement | ⚠️不建议使用 |
+| default-config | VxeSelectPropTypes.DefaultConfig |  |  | 4.10.0 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |  |
+| default-config.selectMode | string |  | all,first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |  |
+| lazy-options | any[] |  |  | 4.9.32 | 当使用远程加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据 |  |
+| options | any[] |  |  |  | 下拉选项列表 |  |
+| option-props | any | { value, label } |  |  | 下拉选项属性参数配置 |  |
+| option-groups | any[] |  |  |  | 下拉分组选项列表 |  |
+| option-group-props | any | { options, label } |  |  | 下拉分组选项属性参数配置 |  |
+| option-config | any | 继承 setConfig.select.optionConfig |  |  | 选项配置信息 |  |
+| option-config.useKey | boolean | false |  |  | 是否需要为每一选项的 VNode 设置 key 属性 |  |
+| option-config.keyField | string | _X_OPTION_KEY |  |  | 自定义选项数据唯一主键的字段名（默认自动生成） |  |
+| option-config.height | number |  |  | 4.10.0 | 自定义选项高度 |  |
+| option-id | string | 默认 _X_OPTION_KEY，继承 setConfig.select.optionId |  |  | 已废弃，被 option-config.keyField 替换 | ❌ 已废弃 |
+| option-key | boolean | false |  |  | 已废弃，被 option-config.useKey 替换 | ❌ 已废弃 |
+| filterable | boolean | false |  |  | 是否启用下拉过滤功能 |  |
+| filter-method | ({ searchValue, option, group, value }) => boolean |  |  |  | 已废弃，被 filter-config.filterMethod 替换 | ❌ 已废弃 |
+| filter-config | any |  |  | 4.12.0 | 筛选配置项 |  |
+| filter-config.clearOnClose | boolean | false |  |  | 是否在关闭下拉面板时自动清空筛选条件 |  |
+| filter-config.filterMethod | ({ searchValue, option, group, value }) => boolean |  |  |  | 自定义查找方法 |  |
+| remote | boolean | false |  | 4.2.0 | 是否启用远程搜索 |  |
+| remote-method | ({ searchValue }) => Promise<void> |  |  | 4.2.0 | 已废弃，被 remote-config.queryMethod 替换 | ❌ 已废弃 |
+| remote-config | any |  |  | 4.4.12 | 远程配置项 |  |
+| remote-config.enabled | boolean | true |  |  | 是否启用 |  |
+| remote-config.autoLoad | boolean | true |  |  | 当列表为空时，是否默认自动调用远程方法 |  |
+| remote-config.clearOnClose | boolean | false |  | 4.12.0 | 是否在关闭下拉面板时自动清空筛选条件 |  |
+| remote-config.queryMethod | ({ searchValue, value }) => Promise<void> |  |  |  | 远程方法 |  |
+| allow-create | boolean | false |  | 4.4.2 | 是否允许手动新增选项 |  |
+| show-total-button | boolean | false |  | 4.7.6 | 是否显示已选数量按钮 |  |
+| show-checked-button | boolean | false |  | 4.7.6 | 是否显示全选按钮 |  |
+| show-clear-button | boolean | false |  | 4.7.6 | 是否显示清除按钮 |  |
+| show-close-button | boolean | false |  | 4.14.18 | 是否显示关闭按钮 |  |
+| checked-closable | boolean | false |  | 4.14.18 | 点击全选按钮是否自动关闭下拉面板 |  |
+| clear-closable | boolean | false |  | 4.14.18 | 点击清除按钮是否自动关闭下拉面板 |  |
+| transfer | boolean | 默认 false，继承 setConfig.select.transfer |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| popup-config | any |  |  | 4.11.0 | 下拉面板配置项 |  |
+| popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
+| popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |  |
+| popup-config.width | number, string |  |  |  | 宽度 |  |
+| popup-config.height | number, string |  |  |  | 高度 |  |
+| popup-config.zIndex | number, string |  |  | 4.11.45 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
+| popup-config.transfer | boolean |  |  | 4.12.0 | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
+| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
+| popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |  |
+| scroll-y | any |  |  | 4.2.19 | 已废弃，请使用 virtual-y-config | ❌ 已废弃 |
+| scroll-y.enabled | boolean | true |  |  | 已废弃，被 virtual-y-config 替换 | ❌ 已废弃 |
+| scroll-y.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） | ❌ 已废弃 |
+| scroll-y.oSize | number | 2 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数） | ❌ 已废弃 |
+| virtual-y-config | any |  |  | 4.4.12 | 纵向滚动配置 |  |
+| virtual-y-config.enabled | boolean | true |  |  | 纵向滚动配置 |  |
+| virtual-y-config.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） |  |
+| virtual-y-config.oSize | number | 2 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久 |  |
+| show-badge | boolean | false |  | 4.20.16 | 显示徽标 |  |
+| badge-config | VxeSelectPropTypes.BadgeConfig |  |  | 4.20.16 | 徽标配置项 |  |
+| badge-config.content | string \| number |  |  |  |  |  |
+| badge-config.count | number |  |  |  |  |  |
+| badge-config.dot | boolean | false |  |  |  |  |
+| badge-config.max | number | 99 |  |  |  |  |
+| scrollbar-config | VxeSelectPropTypes.ScrollbarConfig |  |  | 4.20.11 | 滚动条配置项 |  |
+| scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |  |
+| scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |  |
+| scrollbar-config.padding | boolean | false |  | 4.19.5 |  |  |
+| scrollbar-config.autoHide | boolean | false |  | 4.20.1 |  |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 4.20.12 |  |  |
+| scrollbar-config.xConfig |  |  |  |  |  |  |
+| scrollbar-config.xConfig.height | number |  |  |  |  |  |
+| scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.xConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.xConfig.position | top,bottom | bottom |  | 4.19.5 |  |  |
+| scrollbar-config.xConfig.threshold | number | 1 |  |  |  |  |
+| scrollbar-config.yConfig |  |  |  |  |  |  |
+| scrollbar-config.yConfig.width | number |  |  |  |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
+| scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.threshold | number | 1 |  |  |  |  |
+| scrollbar-config.className | string |  |  |  |  |  |
+| scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |  |
+| scrollbar-config.viewClassName | string |  |  |  |  |  |
+| scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
 
 ### vxe-select Slots
 
@@ -547,13 +2607,13 @@ const visibleChangeEvent: VxeSelectEvents.VisibleChange = ({ visible }) => {
 
 ### vxe-option Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| value | string \| number |  |  |  | v-model 绑定值 |
-| label | string \| number \| boolean |  |  |  | 显示内容 |
-| visible | boolean | true |  |  | 是否显示 |
-| class-name | string \| ((params: { option }) => string) |  |  |  | 附加 className |
-| disabled | boolean |  |  |  | 是否禁用 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| value | string \| number |  |  |  | v-model 绑定值 |  |
+| label | string \| number \| boolean |  |  |  | 显示内容 |  |
+| visible | boolean | true |  |  | 是否显示 |  |
+| class-name | string \| ((params: { option }) => string) |  |  |  | 附加 className |  |
+| disabled | boolean |  |  |  | 是否禁用 |  |
 
 ### vxe-option Slots
 
@@ -563,12 +2623,12 @@ const visibleChangeEvent: VxeSelectEvents.VisibleChange = ({ visible }) => {
 
 ### vxe-optgroup Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| label | string \| number |  |  |  | 显示内容 |
-| visible | boolean | true |  |  | 是否显示 |
-| class-name | string \| ((params: { option }) => string) |  |  |  | 附加 className |
-| disabled | boolean |  |  |  | 是否禁用 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| label | string \| number |  |  |  | 显示内容 |  |
+| visible | boolean | true |  |  | 是否显示 |  |
+| class-name | string \| ((params: { option }) => string) |  |  |  | 附加 className |  |
+| disabled | boolean |  |  |  | 是否禁用 |  |
 
 ### vxe-optgroup Slots
 

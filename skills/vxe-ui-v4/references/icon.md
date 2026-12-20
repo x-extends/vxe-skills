@@ -25,9 +25,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 ## 关键用法模式
 
-### 1. 基础用法
+### 1. 图标列表
 
-支持通过组件方式渲染，也支持直接使用 class 方式：
+**字体图标**：支持通过组件方式渲染，也支持直接使用 class 方式
 
 ```vue
 <template>
@@ -40,7 +40,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 ### 2. 尺寸大小
 
-`size` 值域 `xlarge/large/default/medium/small/mini`，未设置时使用默认尺寸：
+**尺寸大小**：通过 `size` 来设置尺寸大小
 
 ```vue
 <template>
@@ -57,9 +57,21 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 </template>
 ```
 
-### 3. 状态颜色
+### 3. 效果
 
-`status` 设置状态颜色，值域 `primary/success/info/warning/error`：
+**效果**：演示 `icon` 的效果
+
+```vue
+<template>
+  <div>
+    <vxe-icon name="refresh" status="success" roll></vxe-icon>
+  </div>
+</template>
+```
+
+### 4. 状态颜色
+
+**状态颜色**：演示 `icon` 的状态颜色
 
 ```vue
 <template>
@@ -74,28 +86,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 </template>
 ```
 
-### 4. 旋转动画
-
-`roll` 设置旋转动画效果，可与 `status` 组合：
-
-```vue
-<template>
-  <div>
-    <vxe-icon name="refresh" status="success" roll></vxe-icon>
-  </div>
-</template>
-```
-
 ## API
 
 ### vxe-icon Props
 
-| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
-| --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
-| name | string |  |  |  | 图标名称 |
-| status | string |  | primary, success, info, warning, error |  | 状态颜色 |
-| roll | boolean | false |  |  | 旋转动画 |
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
+| --- | --- | --- | --- | --- | --- | --- |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |  |
+| name | string |  |  |  | 图标名称 |  |
+| status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| roll | boolean | false |  |  | 旋转动画 |  |
 
 ## 已知差异
 
