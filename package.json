@@ -1,7 +1,6 @@
 {
-  "name": "@vxe-ui/skill-v4",
-  "version": "0.4.0",
-  "private": true,
+  "name": "vxe-ui-skills",
+  "version": "0.0.1",
   "type": "module",
   "files": [
     "skills"

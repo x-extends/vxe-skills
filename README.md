@@ -13,10 +13,17 @@
 
 ## 安装
 
+NPM 方式
+
+```
+npm install vxe-ui-skills -D
+```
+
+NPX 方式
+
 ```
 npx skills https://github.com/x-extends/vxe-skills
 ```
-
 
 ## 许可证
 
