@@ -1,6 +1,6 @@
 # Vxe UI Skills Library
 
-一个 Vxe UI 技能库，专为 AI 智能体理解和运用 Vxe UI 组件而设计。
+一个 Vxe UI 4.x 技能库，专为 AI 智能体理解和运用 Vxe UI 组件而设计。
 
 简体中文 | [繁體中文](README.zh-TW.md) | [English](README.en.md) 
 
@@ -12,6 +12,10 @@
 👉 [可视化](https://design.vxeui.com)  
 
 ## 安装
+
+```
+npx skills https://github.com/x-extends/vxe-skills
+```
 
 
 ## 许可证
