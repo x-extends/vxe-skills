@@ -1,6 +1,6 @@
 ---
 name: vxe-icon
-description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使用 vxe-icon 显示字体图标，设置图标名称（name）、尺寸、状态颜色、旋转动画（roll），或直接使用 vxe-icon-* class 方式渲染图标时使用。不适用于需要自定义 SVG 或扩展图标库的场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写图标代码。当用户要求使用 vxe-icon 显示字体图标，设置图标名称（name）、尺寸、状态颜色、旋转动画（roll），或直接使用 vxe-icon-* class 方式渲染图标时使用。不适用于需要自定义 SVG 或扩展图标库的场景。
 ---
 
 # vxe-icon 图标
@@ -92,7 +92,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | name | string |  |  |  | 图标名称 |
 | status | string |  | primary, success, info, warning, error |  | 状态颜色 |
 | roll | boolean | false |  |  | 旋转动画 |

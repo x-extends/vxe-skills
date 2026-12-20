@@ -1,6 +1,6 @@
 ---
 name: vxe-image-preview
-description: 基于 vxe-pc-ui 的 Vue 3 图片预览代码。当用户要求使用 vxe-image-preview 或 VxeUI.previewImage 打开图片预览时使用，支持 url-list 图片链接列表、url-field 链接取值字段、遮罩关闭（mask-closable、esc-closable）、打印/下载按钮（show-print-button、show-download-button）及 change/rotate 事件。不适用于图片缩略图的列表展示（使用 vxe-image-group）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）图片预览代码。当用户要求使用 vxe-image-preview 或 VxeUI.previewImage 打开图片预览时使用，支持 url-list 图片链接列表、url-field 链接取值字段、遮罩关闭（mask-closable、esc-closable）、打印/下载按钮（show-print-button、show-download-button）及 change/rotate 事件。不适用于图片缩略图的列表展示（使用 vxe-image-group）。
 ---
 
 # vxe-image-preview 图片预览
@@ -27,18 +27,23 @@ description: 基于 vxe-pc-ui 的 Vue 3 图片预览代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const clickEvent = () => {
-  VxeUI.previewImage({
-    urlList: [
-      'https://vxeui.com/resource/img/fj573.jpeg',
-      'https://vxeui.com/resource/img/fj562.png',
-      'https://vxeui.com/resource/img/fj187.jpg'
-    ]
-  })
-}
+export default Vue.extend({
+  methods: {
+    clickEvent () {
+      VxeUI.previewImage({
+        urlList: [
+          'https://vxeui.com/resource/img/fj573.jpeg',
+          'https://vxeui.com/resource/img/fj562.png',
+          'https://vxeui.com/resource/img/fj187.jpg'
+        ]
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -55,27 +60,32 @@ const clickEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const clickEvent = () => {
-  VxeUI.previewImage({
-    activeIndex: 1,
-    urlList: [
-      'https://vxeui.com/resource/img/fj573.jpeg',
-      'https://vxeui.com/resource/img/fj562.png',
-      'https://vxeui.com/resource/img/fj187.jpg'
-    ],
-    events: {
-      change ({ url }) {
-        console.log(`切换事件 url=${url}`)
-      },
-      rotate ({ url, rotateValue }) {
-        console.log(`旋转事件 ${rotateValue}度 url=${url}`)
-      }
+export default Vue.extend({
+  methods: {
+    clickEvent () {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: [
+          'https://vxeui.com/resource/img/fj573.jpeg',
+          'https://vxeui.com/resource/img/fj562.png',
+          'https://vxeui.com/resource/img/fj187.jpg'
+        ],
+        events: {
+          change ({ url }) {
+            console.log(`切换事件 url=${url}`)
+          },
+          rotate ({ url, rotateValue }) {
+            console.log(`旋转事件 ${rotateValue}度 url=${url}`)
+          }
+        }
+      })
     }
-  })
-}
+  }
+})
 </script>
 ```
 
@@ -90,20 +100,25 @@ const clickEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const clickEvent = () => {
-  VxeUI.previewImage({
-    activeIndex: 1,
-    urlList: [
-      { src: 'https://vxeui.com/resource/img/fj573.jpeg' },
-      { src: 'https://vxeui.com/resource/img/fj562.png' },
-      { src: 'https://vxeui.com/resource/img/fj187.jpg' }
-    ],
-    urlField: 'src'
-  })
-}
+export default Vue.extend({
+  methods: {
+    clickEvent () {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: [
+          { src: 'https://vxeui.com/resource/img/fj573.jpeg' },
+          { src: 'https://vxeui.com/resource/img/fj562.png' },
+          { src: 'https://vxeui.com/resource/img/fj187.jpg' }
+        ],
+        urlField: 'src'
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -119,31 +134,40 @@ const clickEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const urlList = [
-  'https://vxeui.com/resource/img/fj573.jpeg',
-  'https://vxeui.com/resource/img/fj562.png',
-  'https://vxeui.com/resource/img/fj187.jpg'
-]
+export default Vue.extend({
+  data () {
+    const urlList = [
+      'https://vxeui.com/resource/img/fj573.jpeg',
+      'https://vxeui.com/resource/img/fj562.png',
+      'https://vxeui.com/resource/img/fj187.jpg'
+    ]
 
-const clickEvent = () => {
-  VxeUI.previewImage({
-    activeIndex: 1,
-    urlList,
-    maskClosable: false
-  })
-}
-
-const toolbarEvent = () => {
-  VxeUI.previewImage({
-    activeIndex: 1,
-    urlList,
-    showPrintButton: false,
-    showDownloadButton: true
-  })
-}
+    return {
+      urlList
+    }
+  },
+  methods: {
+    clickEvent () {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: this.urlList,
+        maskClosable: false
+      })
+    },
+    toolbarEvent () {
+      VxeUI.previewImage({
+        activeIndex: 1,
+        urlList: this.urlList,
+        showPrintButton: false,
+        showDownloadButton: true
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -156,22 +180,22 @@ const toolbarEvent = () => {
 | model-value | number |  |  |  | v-model 绑定值 |
 | url-list | string[] |  |  |  | 链接列表 |
 | url-field | string |  |  |  | 路径取值字段 |
-| z-index | number |  |  | 4.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | mask-closable | boolean | 默认 false，继承 setConfig.imagePreview.maskClosable |  |  | 是否允许点击遮罩层关闭预览 |
 | esc-closable | boolean | 默认 false，继承 setConfig.imagePreview.escClosable |  |  | 是否允许按 Esc 键关闭预览 |
 | margin-size | number | 默认 16，继承 setConfig.imagePreview.marginSize |  |  | 用于设置图片可拖动界限范围 |
 | show-print-button | boolean | 默认 true，继承 setConfig.imagePreview.showPrintButton |  |  | 显示打印按钮 |
 | show-download-button | boolean | 默认 false，继承 setConfig.imagePreview.showDownloadButton |  |  | 显示下载按钮 |
-| before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  | 4.1.9 | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |
-| download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  | 4.1.0 | 自定义图片下载，用于重写默认的下载方法 |
+| before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  |  | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |
+| download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  |  | 自定义图片下载，用于重写默认的下载方法 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 
 ### vxe-image-preview Events
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| change |  | { url, activeIndex, $event } |  | 4.7.9 | 当有多种图片在切换图片时会触发该事件 |
-| rotate |  | { url, rotateValue, $event } |  | 4.7.9 | 在图片旋转是会触发该事件 |
+| change |  | { url, activeIndex, $event } |  | 3.7.9 | 当有多种图片在切换图片时会触发该事件 |
+| rotate |  | { url, rotateValue, $event } |  | 3.7.9 | 在图片旋转是会触发该事件 |
 
 ## 已知差异
 

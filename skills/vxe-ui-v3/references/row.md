@@ -1,6 +1,6 @@
 ---
 name: vxe-row
-description: 基于 vxe-pc-ui 的 Vue 3 编写行列布局代码。当用户要求使用 vxe-row / vxe-col 进行行列布局，设置间距（gutter）、24 栅格占比（span）、对齐方式（align）、固定列宽（width）、铺满剩余宽度（fill）、超出隐藏（ellipsis）、自动换行（wrap）、Grid 布局（grid-layout）或垂直布局（vertical）时使用。不适用于页面级骨架布局场景（使用 vxe-layout）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写行列布局代码。当用户要求使用 vxe-row / vxe-col 进行行列布局，设置间距（gutter）、24 栅格占比（span）、对齐方式（align）、固定列宽（width）、铺满剩余宽度（fill）、超出隐藏（ellipsis）、自动换行（wrap）、Grid 布局（grid-layout）或垂直布局（vertical）时使用。不适用于页面级骨架布局场景（使用 vxe-layout）。
 ---
 
 # vxe-row 行列布局（含 vxe-col）
@@ -9,7 +9,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写行列布局代码。当用户要�
 
 - `vxe-row` 与 `vxe-col` 用于行列布局，支持 24 栅格：`span` 对应 24 栅格的值（如 `span="8"` 占三分之一）。
 - `gutter` 设置间距；官方示例还使用数组形式 `:gutter="[10, 10]"` 设置上下间距（配合 `wrap` 使用）。
-- `wrap` 使内容超出时自动换行；`vertical` 为垂直布局；`grid-layout` 使用 Grid 样式布局（4.19.7 及以上），可解决边距突出问题，但 Grid 布局下 `wrap` 仅支持自动换行、不支持自定义列宽，仅支持 `span`。
+- `wrap` 使内容超出时自动换行；`vertical` 为垂直布局；`grid-layout` 使用 Grid 样式布局（3.19.7 及以上），可解决边距突出问题，但 Grid 布局下 `wrap` 仅支持自动换行、不支持自定义列宽，仅支持 `span`。
 - `vxe-col` 的 `align` 设置对齐方式（`left/center/right`），`width` 指定宽度，`fill` 自适应剩余宽度，`ellipsis` 超出隐藏。
 - 官方示例通常用 `.row-wrapper` 容器包裹 row，并用 `.mybg` 类名设置列内容样式。
 
@@ -428,7 +428,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写行列布局代码。当用户要�
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | gutter | number \| string |  |  |  | 间距 |
-| grid-layout | boolean | false |  | 4.19.7 | 使用 Grid 样式布局 |
+| grid-layout | boolean | false |  | 3.19.7 | 使用 Grid 样式布局 |
 | wrap | boolean | false |  |  | 是否自动换行 |
 | vertical | boolean | false |  |  | 垂直布局 |
 

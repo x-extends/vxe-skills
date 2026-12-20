@@ -1,6 +1,6 @@
 ---
 name: vxe-tip
-description: 基于 vxe-pc-ui 的 Vue 3 编写提示代码。当用户要求使用 vxe-tip 在页面中显示提示条、说明文字或小贴士，或调整 status、icon、title、size、content、permission-code 等属性时使用。不适用于鼠标悬停触发的弹出提示（使用 vxe-tooltip）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写提示代码。当用户要求使用 vxe-tip 在页面中显示提示条、说明文字或小贴士，或调整 status、icon、title、size、content、permission-code 等属性时使用。不适用于鼠标悬停触发的弹出提示（使用 vxe-tooltip）。
 ---
 
 # vxe-tip 提示
@@ -77,9 +77,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写提示代码。当用户要求使�
 ```vue
 <template>
   <div>
-    <vxe-tip size="small" content="小型尺寸提示" />
-    <vxe-tip size="mini" content="超小尺寸提示" />
-    <vxe-tip permission-code="UserManagePage" content="权限提示" />
+    <vxe-tip size="small" content="小型尺寸提示"></vxe-tip>
+    <vxe-tip size="mini" content="超小尺寸提示"></vxe-tip>
+    <vxe-tip permission-code="UserManagePage" content="权限提示"></vxe-tip>
   </div>
 </template>
 ```
@@ -91,11 +91,11 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写提示代码。当用户要求使�
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | title | string | 继承全局 tips.title |  |  | 标题 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸大小 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
 | content | string |  |  |  | 内容 |
 | status | string |  | primary, success, info, warning, error |  | 状态颜色 |
 | icon | string |  |  |  | 图标 |
-| permission-code | string |  |  | 4.0.87 | 权限码 |
+| permission-code | string |  |  |  | 权限码 |
 
 ### vxe-tip Slots
 

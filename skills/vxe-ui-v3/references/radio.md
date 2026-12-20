@@ -1,6 +1,6 @@
 ---
 name: vxe-radio
-description: 基于 vxe-pc-ui 的 Vue 3 编写单选框代码。当用户要求使用 vxe-radio / vxe-radio-group / vxe-radio-button 创建单选框、单选组、单选按钮，或调整 checked-value、strict、options、default-config 等属性时使用。多选场景使用 vxe-checkbox。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写单选框代码。当用户要求使用 vxe-radio / vxe-radio-group / vxe-radio-button 创建单选框、单选组、单选按钮，或调整 checked-value、strict、options、default-config 等属性时使用。多选场景使用 vxe-checkbox。
 ---
 
 # vxe-radio 单选框（含 vxe-radio-group、vxe-radio-button）
@@ -22,10 +22,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写单选框代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('1')
+export default Vue.extend({
+  data () {
+    return {
+      val: '1'
+    }
+  }
+})
 </script>
 ```
 
@@ -50,11 +56,17 @@ const val = ref('1')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref()
-const val2 = ref()
+export default Vue.extend({
+  data () {
+    return {
+      val1: undefined,
+      val2: undefined
+    }
+  }
+})
 </script>
 ```
 
@@ -79,11 +91,17 @@ const val2 = ref()
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('2')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      val2: '2'
+    }
+  }
+})
 </script>
 ```
 
@@ -98,17 +116,23 @@ const val2 = ref('2')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref()
-
-const btnOptions = [
-  { value: '1', label: '按钮1' },
-  { value: '2', label: '按钮2' },
-  { value: '3', label: '按钮3' },
-  { value: '4', label: '按钮4' }
-]
+export default Vue.extend({
+  data () {
+    const btnOptions = [
+      { value: '1', label: '按钮1' },
+      { value: '2', label: '按钮2' },
+      { value: '3', label: '按钮3' },
+      { value: '4', label: '按钮4' }
+    ]
+    return {
+      val: undefined,
+      btnOptions
+    }
+  }
+})
 </script>
 ```
 
@@ -127,10 +151,16 @@ const btnOptions = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref()
+export default Vue.extend({
+  data () {
+    return {
+      val: undefined
+    }
+  }
+})
 </script>
 ```
 
@@ -150,11 +180,17 @@ const val = ref()
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('1')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      val2: '1'
+    }
+  }
+})
 </script>
 ```
 
@@ -169,21 +205,31 @@ const val2 = ref('1')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeRadioGroupPropTypes } from 'vxe-pc-ui'
 
-const val = ref<string | null>(null)
+export default Vue.extend({
+  data () {
+    const val1 = null
 
-const defaultConfig = reactive<VxeRadioGroupPropTypes.DefaultConfig>({
-  selectMode: 'first'
+    const defaultConfig: VxeRadioGroupPropTypes.DefaultConfig = {
+      selectMode: 'first'
+    }
+
+    const btnOptions = [
+      { value: '1', label: '按钮1' },
+      { value: '2', label: '按钮2' },
+      { value: '3', label: '按钮3' }
+    ]
+
+    return {
+      val1,
+      btnOptions,
+      defaultConfig
+    }
+  }
 })
-
-const btnOptions = [
-  { value: '1', label: '按钮1' },
-  { value: '2', label: '按钮2' },
-  { value: '3', label: '按钮3' }
-]
 </script>
 ```
 
@@ -194,7 +240,7 @@ const btnOptions = [
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | any |  |  |  | v-model 绑定值 |
-| checked-value | string \| number |  |  | 4.9.14 | 值 |
+| checked-value | string \| number |  |  | 3.9.14 | 值 |
 | label | string |  |  |  | 已废弃，被 checked-value 替换 |
 | content | string |  |  |  | 内容（支持开启国际化） |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
@@ -220,36 +266,36 @@ const btnOptions = [
 | --- | --- | --- | --- | --- | --- |
 | model-value | any[] |  |  |  | v-model 绑定值 |
 | type | string |  | default,button |  | 按钮类型 |
-| vertical | boolean | false |  | 4.21.12 | 使用垂直布局 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| status | string | 继承 radio-group.status | primary, success, info, warning, error | 4.15.13 | 状态颜色 |
+| vertical | boolean | false |  | 3.21.12 | 使用垂直布局 |
+| status | string | 继承 radio-group.status | primary, success, info, warning, error | 3.15.13 | 状态颜色 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
+| readonly | boolean | false |  |  | 是否只读 |
 | strict | boolean | true |  |  | 严格模式，选中后不能取消 |
 | options | { value, label, disabled }[] |  |  |  | 选项列表 |
 | option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |
-| default-config | VxeRadioGroupPropTypes.DefaultConfig |  |  | 4.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
+| default-config | VxeRadioGroupPropTypes.DefaultConfig |  |  | 3.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
 | default-config.selectMode | string |  | first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |
 
 ### vxe-radio-group Slots
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| option |  | { option, options } |  | 4.21.13 | 自定义每一项的内容模板 |
+| option |  | { option, options } |  | 3.21.13 | 自定义每一项的内容模板 |
 
 ### vxe-radio-group Events
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, checkedValue, checkedLabel, $event } |  |  | 在值发生改变时触发该事件 |
-| default-change |  | { value, $event } |  | 4.10.41 | 用于 default-config，当触发默认值改变时会触发该事件 |
+| default-change |  | { value, $event } |  | 3.10.41 | 用于 default-config，当触发默认值改变时会触发该事件 |
 
 ### vxe-radio-button Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | any |  |  |  | v-model 绑定值 |
-| checked-value | string \| number |  |  | 4.9.14 | 值 |
+| checked-value | string \| number |  |  | 3.9.14 | 值 |
 | label | string \| number |  |  |  | 已废弃，被 checked-value 替换 |
 | content | string \| number |  |  |  | 显示内容 |
 | disabled | boolean |  |  |  | 是否禁用 |

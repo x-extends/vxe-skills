@@ -1,6 +1,6 @@
 ---
 name: vxe-date-picker
-description: 基于 vxe-pc-ui 的 Vue 3 编写日期选择代码。当用户要求使用 vxe-date-picker / vxe-date-range-picker / vxe-date-panel 选择日期、日期范围、时间，或调整 value-format、label-format、type、multiple、start-date/end-date、shortcut-config、popup-config 等属性时使用。周/月/季/年类型同样使用 vxe-date-picker 的 type 属性切换。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写日期选择代码。当用户要求使用 vxe-date-picker / vxe-date-range-picker / vxe-date-panel 选择日期、日期范围、时间，或调整 value-format、label-format、type、multiple、start-date/end-date、shortcut-config、popup-config 等属性时使用。周/月/季/年类型同样使用 vxe-date-picker 的 type 属性切换。
 ---
 
 # vxe-date-picker 日期选择（含 vxe-date-range-picker、vxe-date-panel）
@@ -22,10 +22,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写日期选择代码。当用户要�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -47,12 +53,18 @@ const val = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(new Date())
-const val2 = ref(Date.now())
-const val3 = ref('01/01/2025')
+export default Vue.extend({
+  data () {
+    return {
+      val1: new Date(),
+      val2: Date.now(),
+      val3: '01/01/2025'
+    }
+  }
+})
 </script>
 ```
 
@@ -72,12 +84,18 @@ const val3 = ref('01/01/2025')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('2025-10-10,2025-12-01')
-const startDate = ref('2025-10-10')
-const endDate = ref('2025-12-01')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '2025-10-10,2025-12-01',
+      startDate: '2025-10-10',
+      endDate: '2025-12-01'
+    }
+  }
+})
 </script>
 ```
 
@@ -95,11 +113,17 @@ const endDate = ref('2025-12-01')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const startVal = ref('')
-const endVal = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      startVal: '',
+      endVal: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -112,19 +136,28 @@ const endVal = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('2020-04-15')
+export default Vue.extend({
+  data () {
+    const val1 = '2020-04-15'
 
-const disabledDateMethod: VxeDatePickerPropTypes.DisabledMethod = (params) => {
-  const { date } = params
-  const minDate = new Date(2020, 3, 10)
-  const maxDate = new Date(2020, 4, 5)
-  // 限制只允许选择 2020-04-10 ~ 2020-05-05 之间
-  return date < minDate || date > maxDate
-}
+    const disabledDateMethod: VxeDatePickerPropTypes.DisabledMethod = (params) => {
+      const { date } = params
+      const minDate = new Date(2020, 3, 10)
+      const maxDate = new Date(2020, 4, 5)
+      // 限制只允许选择 2020-04-10 ~ 2020-05-05 之间
+      return date < minDate || date > maxDate
+    }
+
+    return {
+      val1,
+      disabledDateMethod
+    }
+  }
+})
 </script>
 ```
 
@@ -140,11 +173,17 @@ const disabledDateMethod: VxeDatePickerPropTypes.DisabledMethod = (params) => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -159,37 +198,46 @@ const val2 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
-const val1 = ref('')
-
-const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
-  options: [
-    {
-      name: '1',
-      content: '今天',
-      clickMethod () {
-        val1.value = XEUtils.toDateString(new Date(), 'yyyy-MM-dd')
-      }
-    },
-    {
-      name: '2',
-      content: '昨天',
-      clickMethod () {
-        val1.value = XEUtils.toDateString(XEUtils.getWhatDay(new Date(), -1), 'yyyy-MM-dd')
-      }
-    },
-    {
-      name: '3',
-      content: '明天',
-      clickMethod () {
-        val1.value = XEUtils.toDateString(XEUtils.getWhatDay(new Date(), 1), 'yyyy-MM-dd')
-      }
+export default Vue.extend({
+  data () {
+    const shortcutConfig: VxeDatePickerPropTypes.ShortcutConfig = {
+      options: []
     }
-  ]
+    return {
+      val1: '',
+      shortcutConfig
+    }
+  },
+  created () {
+    this.shortcutConfig.options = [
+      {
+        name: '1',
+        content: '今天',
+        clickMethod: () => {
+          this.val1 = XEUtils.toDateString(new Date(), 'yyyy-MM-dd')
+        }
+      },
+      {
+        name: '2',
+        content: '昨天',
+        clickMethod: () => {
+          this.val1 = XEUtils.toDateString(XEUtils.getWhatDay(new Date(), -1), 'yyyy-MM-dd')
+        }
+      },
+      {
+        name: '3',
+        content: '明天',
+        clickMethod: () => {
+          this.val1 = XEUtils.toDateString(XEUtils.getWhatDay(new Date(), 1), 'yyyy-MM-dd')
+        }
+      }
+    ]
+  }
 })
 </script>
 ```
@@ -207,22 +255,27 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerInstance } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
-const datePickerRef = ref<VxeDatePickerInstance>()
-
-const val1 = ref('')
-
-const selectTodayEvent = () => {
-  const $datePicker = datePickerRef.value
-  if ($datePicker) {
-    $datePicker.hidePanel()
+export default Vue.extend({
+  data () {
+    return {
+      val1: ''
+    }
+  },
+  methods: {
+    selectTodayEvent () {
+      const $datePicker = this.$refs.datePickerRef as VxeDatePickerInstance
+      if ($datePicker) {
+        $datePicker.hidePanel()
+      }
+      this.val1 = XEUtils.toDateString(new Date(), 'yyyy-MM-dd')
+    }
   }
-  val1.value = XEUtils.toDateString(new Date(), 'yyyy-MM-dd')
-}
+})
 </script>
 ```
 
@@ -237,33 +290,42 @@ const selectTodayEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes, VxeDatePickerDefines } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
-const val1 = ref('2020-10-01')
+export default Vue.extend({
+  data () {
+    const val1 = '2020-10-01'
 
-const noticeMaps: Record<string, VxeDatePickerDefines.DateFestivalInfo> = {
-  20200910: {
-    notice: true, // 显示小圆点事件通知
-    important: true, // 是否标记为重要节日
-    label: '活动'
-  },
-  20201015: {
-    notice: true,
-    important: true,
-    label: '聚餐'
-  }
-}
+    const noticeMaps: Record<string, VxeDatePickerDefines.DateFestivalInfo> = {
+      20200910: {
+        notice: true, // 显示小圆点事件通知
+        important: true, // 是否标记为重要节日
+        label: '活动'
+      },
+      20201015: {
+        notice: true,
+        important: true,
+        label: '聚餐'
+      }
+    }
 
-const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => {
-  const { date, viewType } = params
-  if (viewType === 'date' || viewType === 'day') {
-    const ymd = XEUtils.toDateString(date, 'yyyyMMdd')
-    return noticeMaps[ymd] || { label: '无' }
+    const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => {
+      const { date, viewType } = params
+      if (viewType === 'date' || viewType === 'day') {
+        const ymd = XEUtils.toDateString(date, 'yyyyMMdd')
+        return noticeMaps[ymd] || { label: '无' }
+      }
+    }
+
+    return {
+      val1,
+      festivalNoticeMethod
+    }
   }
-}
+})
 </script>
 ```
 
@@ -280,12 +342,18 @@ const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => 
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('2025-10-01')
-const val3 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '2025-10-01',
+      val3: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -300,14 +368,19 @@ const val3 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive, ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('2025-10-01')
-
-const popupConfig = reactive<VxeDatePickerPropTypes.PopupConfig>({
-  trigger: 'default'
+export default Vue.extend({
+  data () {
+    return {
+      val1: '2025-10-01',
+      popupConfig: {
+        trigger: 'default'
+      } as VxeDatePickerPropTypes.PopupConfig
+    }
+  }
 })
 </script>
 ```
@@ -323,14 +396,19 @@ const popupConfig = reactive<VxeDatePickerPropTypes.PopupConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive, ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('')
-
-const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
-  isMasked: true
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      maskedConfig: {
+        isMasked: true
+      } as VxeDatePickerPropTypes.MaskedConfig
+    }
+  }
 })
 </script>
 ```
@@ -346,16 +424,21 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive, ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('')
-
-const timeConfig = reactive<VxeDatePickerPropTypes.TimeConfig>({
-  hours: [9, 10, 11, 14, 15, 16],
-  minuteDisabledMethod ({ minute }) {
-    return minute % 10 !== 0
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      timeConfig: {
+        hours: [9, 10, 11, 14, 15, 16],
+        minuteDisabledMethod ({ minute }) {
+          return minute % 10 !== 0
+        }
+      } as VxeDatePickerPropTypes.TimeConfig
+    }
   }
 })
 </script>
@@ -378,21 +461,27 @@ const timeConfig = reactive<VxeDatePickerPropTypes.TimeConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUI, VxeDatePickerEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-
-const changeEvent: VxeDatePickerEvents.Change = ({ value }) => {
-  VxeUI.modal.message({ content: `值变为 ${value}` })
-}
-
-const clearEvent: VxeDatePickerEvents.Clear = () => {
-  VxeUI.modal.message({ content: '清除值' })
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: ''
+    }
+  },
+  methods: {
+    changeEvent ({ value }) {
+      VxeUI.modal.message({ content: `值变为 ${value}` })
+    },
+    clearEvent () {
+      VxeUI.modal.message({ content: '清除值' })
+    }
+  }
+})
 </script>
 ```
 
@@ -407,10 +496,16 @@ const clearEvent: VxeDatePickerEvents.Clear = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('2025-06-06')
+export default Vue.extend({
+  data () {
+    return {
+      val: '2025-06-06'
+    }
+  }
+})
 </script>
 ```
 
@@ -425,36 +520,36 @@ const val = ref('2025-06-06')
 | clearable | boolean |  |  |  | 当有值时，是否在右侧显示清除按钮 |
 | placeholder | string |  |  |  | 当值为空时，显示的占位符 |
 | multiple | boolean |  |  |  | 是否多选 |
-| limit-count | number |  |  | 4.3.95 | 限制选择数量 |
+| limit-count | number |  |  | 3.3.99 | 限制选择数量 |
 | disabled | boolean | false |  |  | 是否禁用 |
 | editable | boolean | true |  |  | 是否允许输入 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
+| readonly | boolean | false |  |  | 是否只读 |
 | label-format | string |  |  |  | 自定义显示的日期格式 |
 | value-format | string |  |  |  | 自定义绑定值的返回格式 |
-| time-format | string |  |  | 4.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
-| default-date | Date \| string |  |  | 4.6.3 | 设置日期面板的默认日期 |
-| default-time | Date \| string |  |  | 4.10.22 | 设置日期面板的默认时间 |
-| parse-input-method | (params: {inputValue, type}) => Date \| null |  |  | 4.18.13 | 自定义解析 |
+| time-format | string |  |  | 3.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
+| default-date | Date \| string |  |  | 3.6.3 | 设置日期面板的默认日期 |
+| default-time | Date \| string |  |  | 3.10.22 | 设置日期面板的默认时间 |
+| parse-input-method | (params: {inputValue, type}) => Date \| null |  |  | 3.18.13 | 自定义解析 |
 | start-date | Date \| string |  |  |  | 限制起始日期 |
 | end-date | Date \| string |  |  |  | 限制结束日期 |
 | min-date | Date \| string | new Date(1900, 0, 1) |  |  | 设置日期面板的最小可选日期 |
 | max-date | Date \| string | new Date(2100, 0, 1) |  |  | 设置日期面板的最大可选日期 |
-| show-clear-button | boolean | false |  | 4.6.0 | 是否显示重置按钮 |
-| show-confirm-button | boolean |  |  | 4.6.0 | 是否显示取消按钮 |
-| time-config | VxeDatePickerPropTypes.TimeConfig |  |  | 4.12.18 |  |
+| show-clear-button | boolean | false |  | 3.6.0 | 是否显示重置按钮 |
+| show-confirm-button | boolean |  |  | 3.6.0 | 是否显示取消按钮 |
+| time-config | VxeDatePickerPropTypes.TimeConfig |  |  | 3.12.18 |  |
 | time-config.hours | number[] \| {label, value, disabled}[] |  |  |  |  |
 | time-config.minutes | number[] \| {label, value, disabled}[] |  |  |  |  |
 | time-config.seconds | number[] \| {label, value, disabled}[] |  |  |  |  |
 | time-config.hourDisabledMethod |  | ({ hour }) => boolean |  |  |  |
 | time-config.minuteDisabledMethod |  | ({ minute }) => boolean |  |  |  |
 | time-config.secondDisabledMethod |  | ({ second }) => boolean |  |  |  |
-| masked-config | VxeDatePickerPropTypes.MaskedConfig |  |  | 4.15.3 | 掩码输入配置项 |
+| masked-config | VxeDatePickerPropTypes.MaskedConfig |  |  | 3.15.3 | 掩码输入配置项 |
 | masked-config.enabled | boolean | false |  |  | 是否启用 |
 | masked-config.isArrow | boolean | false |  |  | 是否启用方向键操作 |
 | masked-config.isMasked | boolean | false |  |  | 是否启用输入掩码 |
 | masked-config.maskPlaceholder | string | * |  |  | 掩码占位符 |
-| masked-config.align | string | left | left,right | 4.15.6 | 对齐方式 |
-| shortcut-config | VxeDatePickerPropTypes.ShortcutConfig |  |  | 4.3.65 | 快捷按钮配置项 |
+| masked-config.align | string | left | left,right | 3.15.6 | 对齐方式 |
+| shortcut-config | VxeDatePickerPropTypes.ShortcutConfig |  |  | 3.3.70 | 快捷按钮配置项 |
 | shortcut-config.enabled |  |  |  |  | 是否启用 |
 | shortcut-config.position | string | left | top,bottom,left,right,header,footer |  | 显示位置 |
 | shortcut-config.align |  |  |  |  | 按钮对齐方式 |
@@ -509,27 +604,27 @@ const val = ref('2025-06-06')
 | shortcut-config.options[].popupConfig.placement | string | bottom | top, bottom |  |  |
 | shortcut-config.options[].popupConfig.zIndex | number, string |  |  |  |  |
 | shortcut-config.options[].popupConfig.transfer | boolean |  |  |  |  |
-| shortcut-config.options[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |
+| shortcut-config.options[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 |  |
 | shortcut-config.options[].popupConfig.className | string \| (({}) => string) |  |  |  |  |
 | shortcut-config.options[].showDropdownIcon | boolean | true |  |  |  |
 | shortcut-config.options[].dropdownOpenIcon | string |  |  |  |  |
 | shortcut-config.options[].dropdownCloseIcon | string |  |  |  |  |
 | shortcut-config.options[].clickMethod |  | { option } |  |  | 自定义按钮被点击时的方法 |
-| shortcut-config.options[].code | string |  | now,prev,next,minus,plus | 4.6.0 | 按钮编码，支持全局指令 |
+| shortcut-config.options[].code | string |  | now,prev,next,minus,plus | 3.6.0 | 按钮编码，支持全局指令 |
 | shortcut-config.clickMethod |  | { option } |  |  | 所有按钮点击的处理方法 |
 | shortcut-config.autoClose |  |  |  |  | 快捷按钮选择后是否关闭日期面板 |
-| disabled-method | ({ date, viewType }) => boolean |  |  | 4.7.17 | 禁用指定日期，该方法的返回值用来决定该日期是否允许选中 |
+| disabled-method | ({ date, viewType }) => boolean |  |  | 3.7.17 | 禁用指定日期，该方法的返回值用来决定该日期是否允许选中 |
 | festival-method | ({ date, viewType }) => any |  |  |  | 节假日渲染，该方法用于返回对应日期显示的节日 |
-| popup-config | VxeDatePickerPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |
-| popup-config.enabled | boolean | true |  | 4.15.2 | 是否启用 |
+| popup-config | VxeDatePickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |
+| popup-config.enabled | boolean | true |  | 3.15.2 | 是否启用 |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |
 | popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
 | popup-config.width | number, string |  |  |  | 宽度 |
 | popup-config.height | number, string |  |  |  | 高度 |
 | popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |
+| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |
 | transfer | boolean | false |  |  | 请使用 popup-config.transfer |
 
@@ -539,12 +634,12 @@ const val = ref('2025-06-06')
 | --- | --- | --- | --- | --- | --- |
 | prefix |  | {} |  |  | 自定义前缀图标插槽模板 |
 | suffix |  | {} |  |  | 自定义后缀图标插槽模板 |
-| header |  | {} |  | 4.10.1 | 自定义自定义头部插槽模板 |
-| footer |  | {} |  | 4.3.62 | 自定义自定义尾部插槽模板 |
-| top |  | {} |  | 4.3.62 | 自定义顶部插槽模板 |
-| bottom |  | {} |  | 4.3.62 | 自定义底部插槽模板 |
-| left |  | {} |  | 4.3.62 | 自定义左侧插槽模板 |
-| right |  | {} |  | 4.3.62 | 自定义右侧插槽模板 |
+| header |  | {} |  | 3.3.65 | 自定义自定义头部插槽模板 |
+| footer |  | {} |  | 3.3.65 | 自定义自定义尾部插槽模板 |
+| top |  | {} |  | 3.3.65 | 自定义顶部插槽模板 |
+| bottom |  | {} |  | 3.3.65 | 自定义底部插槽模板 |
+| left |  | {} |  | 3.3.65 | 自定义左侧插槽模板 |
+| right |  | {} |  | 3.3.65 | 自定义右侧插槽模板 |
 
 ### vxe-date-picker Events
 
@@ -552,7 +647,7 @@ const val = ref('2025-06-06')
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
 | clear |  | { value, $event } |  |  | 在点击清除按钮时触发该事件 |
-| confirm |  | { value, $event } |  | 4.10.5 | 点击确定按钮时会触发该事件 |
+| confirm |  | { value, $event } |  | 3.10.5 | 点击确定按钮时会触发该事件 |
 
 ### vxe-date-picker Methods
 
@@ -562,8 +657,8 @@ const val = ref('2025-06-06')
 | blur() | Promise |  |  |  | 失去焦点 |
 | showPanel() | Promise |  |  |  | 显示下拉面板 |
 | hidePanel() | Promise |  |  |  | 隐藏下拉面板 |
-| setModelValue(value) | void | value: string \| Date |  | 4.6.0 |  |
-| setModelValueByEvent(event, value) | void | event: Event, value: string \| Date |  | 4.6.0 |  |
+| setModelValue(value) | void | value: string \| Date |  | 3.6.0 |  |
+| setModelValueByEvent(event, value) | void | event: Event, value: string \| Date |  | 3.6.0 |  |
 
 ### vxe-date-panel Props
 
@@ -577,19 +672,19 @@ const val = ref('2025-06-06')
 | limit-count | number |  |  | 4.3.95 | 限制选择数量 |
 | disabled | boolean | false |  |  | 是否禁用 |
 | readonly | boolean | false |  | 4.0.50 | 是否只读 |
-| cell-class-name | string \| ({ data, viewType, type }) => string |  |  | 4.14.28 | 给日期面板的单元格附加 className |
+| cell-class-name | string \| ({ data, viewType, type }) => string |  |  | 3.14.28 | 给日期面板的单元格附加 className |
 | label-format | string |  |  |  | 自定义显示的日期格式 |
 | value-format | string |  |  |  | 自定义绑定值的返回格式 |
-| time-format | string |  |  | 4.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
-| value-sort | boolean | false |  | 4.15.24 | 用于 multiple 模式，自动将按小到大进行排序 |
-| default-mode | string | first | first,last | 4.15.24 | 用于 multiple 模式，当选中值时，视图的显示默认，默认以第一个值来展示视图，可以指定 first 或 last |
+| time-format | string |  |  | 3.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
+| value-sort | boolean | false |  | 3.15.24 | 用于 multiple 模式，自动将按小到大进行排序 |
+| default-mode | string | first | first,last | 3.15.24 | 用于 multiple 模式，当选中值时，视图的显示默认，默认以第一个值来展示视图，可以指定 first 或 last |
 | default-date | Date \| string |  |  |  | 设置日期面板的默认日期 |
-| default-time | Date \| string |  |  | 4.10.22 | 设置日期面板的默认时间 |
+| default-time | Date \| string |  |  | 3.10.22 | 设置日期面板的默认时间 |
 | start-date | Date \| string |  |  |  | 限制起始日期 |
 | end-date | Date \| string |  |  |  | 限制结束日期 |
 | min-date | Date \| string | new Date(1900, 0, 1) |  |  | 设置日期面板的最小可选日期 |
 | max-date | Date \| string | new Date(2100, 0, 1) |  |  | 设置日期面板的最大可选日期 |
-| time-config | VxeDatePanelPropTypes.TimeConfig |  |  | 4.12.18 | 时间配置项 |
+| time-config | VxeDatePanelPropTypes.TimeConfig |  |  | 3.12.18 | 时间配置项 |
 | time-config.hours | number[] \| {label, value, disabled}[] |  |  |  | 自定义小时选项列表 |
 | time-config.minutes | number[] \| {label, value, disabled}[] |  |  |  | 自定义分钟选项列表 |
 | time-config.seconds | number[] \| {label, value, disabled}[] |  |  |  | 自定义秒选项列表 |
@@ -621,15 +716,15 @@ const val = ref('2025-06-06')
 | readonly | boolean | false |  |  | 是否只读 |
 | label-format | string |  |  |  | 自定义显示的日期格式 |
 | value-format | string |  |  |  | 自定义绑定值的返回格式 |
-| time-format | string |  |  | 4.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
+| time-format | string |  |  | 3.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |
 | value-type | string | auto | auto,array,string | 4.9.25 | 绑定值类型，支持字符串和数组，默认自动识别 |
 | auto-close | boolean | true |  |  | 是否在选择完成后自动关闭日期面板 |
-| default-date | Date \| string \| Date[] \| string[] |  |  | 4.10.22 | 设置日期面板的默认日期 |
-| default-time | Date \| string \| Date[] \| string[] |  |  | 4.10.22 | 设置日期面板的默认时间 |
+| default-date | Date \| string \| Date[] \| string[] |  |  | 3.10.22 | 设置日期面板的默认日期 |
+| default-time | Date \| string \| Date[] \| string[] |  |  | 3.10.22 | 设置日期面板的默认时间 |
 | show-clear-button | boolean | true |  |  | 是否显示重置按钮 |
 | show-confirm-button | boolean |  |  |  | 是否显示取消按钮 |
-| linked-panels | boolean | false |  | 4.14.29 | 是否在两个日期面板之间的联动 |
-| time-config | VxeDateRangePickerPropTypes.TimeConfig |  |  | 4.12.18 |  |
+| linked-panels | boolean | false |  | 3.14.29 | 是否在两个日期面板之间的联动 |
+| time-config | VxeDateRangePickerPropTypes.TimeConfig |  |  | 3.12.18 |  |
 | time-config.hours | number[] \| {label, value, disabled}[] |  |  |  |  |
 | time-config.minutes | number[] \| {label, value, disabled}[] |  |  |  |  |
 | time-config.seconds | number[] \| {label, value, disabled}[] |  |  |  |  |
@@ -691,27 +786,27 @@ const val = ref('2025-06-06')
 | shortcut-config.options[].popupConfig.placement | string | bottom | top, bottom |  |  |
 | shortcut-config.options[].popupConfig.zIndex | number, string |  |  |  |  |
 | shortcut-config.options[].popupConfig.transfer | boolean |  |  |  |  |
-| shortcut-config.options[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 |  |
+| shortcut-config.options[].popupConfig.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 |  |
 | shortcut-config.options[].popupConfig.className | string \| (({}) => string) |  |  |  |  |
 | shortcut-config.options[].showDropdownIcon | boolean | true |  |  |  |
 | shortcut-config.options[].dropdownOpenIcon | string |  |  |  |  |
 | shortcut-config.options[].dropdownCloseIcon | string |  |  |  |  |
 | shortcut-config.options[].clickMethod |  | { option } |  |  | 自定义按钮被点击时的方法 |
-| shortcut-config.options[].code | string |  | last1,last3,last7,last30,last60,last90,last180 | 4.6.0 | 按钮编码，支持全局指令 |
+| shortcut-config.options[].code | string |  | last1,last3,last7,last30,last60,last90,last180 |  | 按钮编码，支持全局指令 |
 | shortcut-config.clickMethod |  | { option } |  |  | 所有按钮点击的处理方法 |
 | shortcut-config.autoClose |  |  |  |  | 快捷按钮选择后是否关闭日期面板 |
-| disabled-method | ({ date, viewType }) => boolean |  |  | 4.7.17 | 禁用指定日期，该方法的返回值用来决定该日期是否允许选中 |
+| disabled-method | ({ date, viewType }) => boolean |  |  | 3.7.17 | 禁用指定日期，该方法的返回值用来决定该日期是否允许选中 |
 | festival-method | ({ date, viewType }) => any |  |  |  | 节假日渲染，该方法用于返回对应日期显示的节日 |
-| popup-config | VxeDateRangePickerPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |
-| popup-config.enabled | boolean | true |  | 4.15.2 | 是否启用 |
+| popup-config | VxeDateRangePickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |
+| popup-config.enabled | boolean | true |  | 3.15.2 | 是否启用 |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |
 | popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |
 | popup-config.width | number, string |  |  |  | 宽度 |
 | popup-config.height | number, string |  |  |  | 高度 |
 | popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |
+| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |
 | transfer | boolean | false |  |  | 请使用 popup-config.transfer |
 
@@ -733,9 +828,9 @@ const val = ref('2025-06-06')
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, isFinish, startValue, endValue, $event } |  |  | 在值发生改变时触发该事件 |
-| partial-change |  | { value, isFinish, startValue, endValue, $event } |  | 4.21.18 | 在日期范围中任意一端发生改变时触发该事件 |
+| partial-change |  | { value, isFinish, startValue, endValue, $event } |  | 3.21.18 | 在日期范围中任意一端发生改变时触发该事件 |
 | clear |  | { value, startValue, endValue, $event } |  |  | 在点击清除按钮时触发该事件 |
-| confirm |  | { value, startValue, endValue, $event } |  | 4.10.5 | 点击确定按钮时会触发该事件 |
+| confirm |  | { value, startValue, endValue, $event } |  | 3.10.5 | 点击确定按钮时会触发该事件 |
 
 ### vxe-date-range-picker Methods
 

@@ -1,6 +1,6 @@
 ---
 name: guide-icon
-description: vxe-pc-ui 4.x 全局图标设置。通过 VxeUI.setIcon 全局替换组件内置图标（loading、button、menu、select、pager、table、toolbar、gantt 等全部组件的图标映射表）。当用户要求更换组件图标、自定义内置图标时使用。
+description: vxe-pc-ui 3.x 全局图标设置。通过 VxeUI.setIcon 全局替换组件内置图标（loading、button、menu、select、pager、table、toolbar、gantt 等全部组件的图标映射表）。当用户要求更换组件图标、自定义内置图标时使用。
 ---
 
 # vxe 全局图标设置（VxeUI.setIcon）

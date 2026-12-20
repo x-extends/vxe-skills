@@ -1,6 +1,6 @@
 ---
 name: vxe-button
-description: 基于 vxe-pc-ui 的 Vue 3 编写按钮代码。当用户要求使用 vxe-button / vxe-button-group 创建按钮、按钮组、下拉按钮、带图标/加载/禁用/权限码状态的按钮，或调整 mode、status、size、trigger、router-link 等属性时使用。不适用于表格单元格内的操作按钮列配置。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求使用 vxe-button / vxe-button-group 创建按钮、按钮组、下拉按钮、带图标/加载/禁用/权限码状态的按钮，或调整 mode、status、size、trigger、router-link 等属性时使用。不适用于表格单元格内的操作按钮列配置。
 ---
 
 # vxe-button 按钮（含 vxe-button-group）
@@ -68,12 +68,22 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写按钮代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const inputVal = ref('')
-const submitEvent = () => { /* 提交逻辑 */ }
-const resetEvent = () => { inputVal.value = '' }
+export default Vue.extend({
+  data () {
+    return {
+      inputVal: ''
+    }
+  },
+  methods: {
+    submitEvent () { /* 提交逻辑 */ },
+    resetEvent () {
+      this.inputVal = ''
+    }
+  }
+})
 </script>
 ```
 
@@ -141,19 +151,27 @@ const resetEvent = () => { inputVal.value = '' }
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUI, VxeButtonPropTypes, VxeButtonEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeButtonPropTypes } from 'vxe-pc-ui'
 
-const downBtns = ref<VxeButtonPropTypes.Options>([
-  { name: '1', content: '下拉按钮1' },
-  { name: '2', content: '下拉按钮2' },
-  { name: '3', content: '下拉按钮3' }
-])
-
-const dropdownClickEvent: VxeButtonEvents.DropdownClick = (params) => {
-  VxeUI.modal.message({ content: `点击了 ${params.name}` })
-}
+export default Vue.extend({
+  data () {
+    const downBtns: VxeButtonPropTypes.Options = [
+      { name: '1', content: '下拉按钮1' },
+      { name: '2', content: '下拉按钮2' },
+      { name: '3', content: '下拉按钮3' }
+    ]
+    return {
+      downBtns
+    }
+  },
+  methods: {
+    dropdownClickEvent (params) {
+      VxeUI.modal.message({ content: `点击了 ${params.name}` })
+    }
+  }
+})
 </script>
 ```
 
@@ -163,10 +181,32 @@ const dropdownClickEvent: VxeButtonEvents.DropdownClick = (params) => {
 <template>
   <div>
     <vxe-button ref="buttonRef" trigger="manual" :options="downBtns">手动模式</vxe-button>
-    <vxe-button @click="buttonRef && buttonRef.openPanel()">打开</vxe-button>
-    <vxe-button @click="buttonRef && buttonRef.closePanel()">关闭</vxe-button>
+    <vxe-button status="primary" content="打开" @click="openEvent"></vxe-button>
+    <vxe-button status="warning" content="关闭" @click="closeEvent"></vxe-button>
   </div>
 </template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeButtonInstance } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  methods: {
+    openEvent () {
+      const $button = this.$refs.buttonRef as VxeButtonInstance
+      if ($button) {
+        $button.openPanel()
+      }
+    },
+    closeEvent () {
+      const $button = this.$refs.buttonRef as VxeButtonInstance
+      if ($button) {
+        $button.closePanel()
+      }
+    }
+  }
+})
+</script>
 ```
 
 不用 `options` 时，也可以用 `#dropdowns` 插槽自定义下拉内容，插槽内放置普通 `vxe-button`，点击同样触发 `dropdown-click`：
@@ -219,15 +259,22 @@ const dropdownClickEvent: VxeButtonEvents.DropdownClick = (params) => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeButtonGroupPropTypes } from 'vxe-pc-ui'
 
-const btnList = ref<VxeButtonGroupPropTypes.Options>([
-  { content: '按钮1', status: 'warning', name: 1 },
-  { content: '按钮2', status: 'success', name: 2 },
-  { content: '按钮3', status: 'error', name: 3 }
-])
+export default Vue.extend({
+  data () {
+    const btnList: VxeButtonGroupPropTypes.Options = [
+      { content: '按钮1', status: 'warning', name: 1 },
+      { content: '按钮2', status: 'success', name: 2 },
+      { content: '按钮3', status: 'error', name: 3 }
+    ]
+    return {
+      btnList
+    }
+  }
+})
 </script>
 ```
 
@@ -244,14 +291,21 @@ const btnList = ref<VxeButtonGroupPropTypes.Options>([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeButtonGroupPropTypes } from 'vxe-pc-ui'
 
-const btnList = ref<VxeButtonGroupPropTypes.Options>([
-  { content: '按钮1', status: 'warning', name: 1, permissionCode: 'HomePage' },
-  { content: '按钮2（无权限显示）', status: 'success', name: 2, permissionCode: 'UserDownloadPage' }
-])
+export default Vue.extend({
+  data () {
+    const btnList: VxeButtonGroupPropTypes.Options = [
+      { content: '按钮1', status: 'warning', name: 1, permissionCode: 'HomePage' },
+      { content: '按钮2（无权限显示）', status: 'success', name: 2, permissionCode: 'UserDownloadPage' }
+    ]
+    return {
+      btnList
+    }
+  }
+})
 </script>
 ```
 
@@ -264,16 +318,31 @@ const btnList = ref<VxeButtonGroupPropTypes.Options>([
   <div>
     <vxe-button title="这是原生标题提示" content="title 参数"></vxe-button>
     <vxe-button ref="buttonRef" content="焦点按钮"></vxe-button>
-    <vxe-button status="primary" content="聚焦" @click="buttonRef && buttonRef.focus()"></vxe-button>
-    <vxe-button status="warning" content="失焦" @click="buttonRef && buttonRef.blur()"></vxe-button>
+    <vxe-button status="primary" content="聚焦" @click="focusEvent"></vxe-button>
+    <vxe-button status="warning" content="失焦" @click="blurEvent"></vxe-button>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeButtonInstance } from 'vxe-pc-ui'
 
-const buttonRef = ref<VxeButtonInstance>()
+export default Vue.extend({
+  methods: {
+    focusEvent () {
+      const $button = this.$refs.buttonRef as VxeButtonInstance
+      if ($button) {
+        $button.focus()
+      }
+    },
+    blurEvent () {
+      const $button = this.$refs.buttonRef as VxeButtonInstance
+      if ($button) {
+        $button.blur()
+      }
+    }
+  }
+})
 </script>
 ```
 
@@ -290,28 +359,28 @@ const buttonRef = ref<VxeButtonInstance>()
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | name | string \| number |  |  |  | 用来标识这一项 |
 | icon | string |  |  |  | 前缀图标，参数 prefix-icon 的简写 |
-| icon-render | VxeButtonPropTypes.IconRender |  |  | 4.7.4 | 前缀图标，参数 prefix-render 的简写 |
+| icon-render | VxeButtonPropTypes.IconRender |  |  | 3.7.4 | 前缀图标，参数 prefix-render 的简写 |
 | icon-render.name | string |  |  |  | 渲染器名称 |
 | icon-render.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |
 | icon-render.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |
-| prefix-icon | string |  |  | 4.6.42 | 前缀图标 |
-| prefix-render | VxeButtonPropTypes.PrefixRender |  |  | 4.7.4 | 前缀图标渲染器配置项 |
+| prefix-icon | string |  |  | 3.6.42 | 前缀图标 |
+| prefix-render | VxeButtonPropTypes.PrefixRender |  |  | 3.7.4 | 前缀图标渲染器配置项 |
 | prefix-render.name | string |  |  |  | 渲染器名称 |
 | prefix-render.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |
 | prefix-render.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |
-| prefix-tooltip | VxeButtonPropTypes.PrefixTooltip |  |  | 4.9.16 | 前缀提示 |
+| prefix-tooltip | VxeButtonPropTypes.PrefixTooltip |  |  | 3.9.16 | 前缀提示 |
 | prefix-tooltip.icon | string |  |  |  | 图标 |
 | prefix-tooltip.iconStatus | string |  | primary, success, info, warning, error |  | 图标状态 |
 | prefix-tooltip.content | string |  |  |  | 提示内容 |
 | prefix-tooltip.theme | string | dark | light,dark |  | 主题颜色 |
 | prefix-tooltip.enterable | boolean | false |  |  | 鼠标是否可进入到 tooltip 中 |
 | prefix-tooltip.useHTML | boolean | false |  |  | 是否显示为HTML标签（动态渲染任意 HTML 是非常危险的，很容易导致 XSS 攻击，请确保内容是可信的） |
-| suffix-icon | string |  |  | 4.6.42 | 后缀图标 |
-| suffix-render | VxeButtonPropTypes.SuffixRender |  |  | 4.7.4 | 前缀图标渲染器配置项 |
+| suffix-icon | string |  |  | 3.6.42 | 后缀图标 |
+| suffix-render | VxeButtonPropTypes.SuffixRender |  |  | 3.7.4 | 前缀图标渲染器配置项 |
 | suffix-render.name | string |  |  |  | 渲染器名称 |
 | suffix-render.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |
 | suffix-render.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |
-| suffix-tooltip | VxeButtonPropTypes.SuffixTooltip |  |  | 4.9.16 | 后缀提示 |
+| suffix-tooltip | VxeButtonPropTypes.SuffixTooltip |  |  | 3.9.16 | 后缀提示 |
 | suffix-tooltip.icon | string |  |  |  | 图标 |
 | suffix-tooltip.iconStatus | string |  | primary, success, info, warning, error |  | 图标状态 |
 | suffix-tooltip.content | string |  |  |  | 提示内容 |
@@ -322,26 +391,26 @@ const buttonRef = ref<VxeButtonInstance>()
 | circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |
 | status | string | 继承 button-group.status | primary, success, info, warning, error |  | 按钮的图标 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| permission-code | string |  |  | 4.0.40 | 权限码 |
-| router-link | {name,query,params} |  |  | 4.0.89 | 对应 vue-router 路由配置 |
+| permission-code | string |  |  |  | 权限码 |
+| router-link | {name,query,params} |  |  |  | 对应 vue-router 路由配置 |
 | class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |
 | popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className |
 | loading | boolean | false |  |  | 是否加载中 |
 | placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |
 | destroy-on-close | boolean | false |  |  | 在下拉容器关闭时销毁内容 |
-| trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement |
-| popup-config | VxeButtonPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |
+| trigger | string | hover | manual,hover,click |  | 触发方式 |
+| z-index | number |  |  | 3.9.21 | 请使用 popup-config.placement |
+| popup-config | VxeButtonPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |
 | popup-config.placement | string | bottom | top, bottom |  | 固定显示下拉面板的方向 |
 | popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |
+| popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |
-| show-dropdown-icon | boolean | true |  | 4.11.31 | 是否显示下拉按钮的图标 |
-| dropdown-open-icon | string |  |  | 4.18.3 | 自定义下拉按钮打开时的图标 |
-| dropdown-close-icon | string |  |  | 4.18.3 | 自定义下拉按钮关闭时的图标 |
+| show-dropdown-icon | boolean | true |  | 3.11.31 | 是否显示下拉按钮的图标 |
+| dropdown-open-icon | string |  |  | 3.18.3 | 自定义下拉按钮打开时的图标 |
+| dropdown-close-icon | string |  |  | 3.18.3 | 自定义下拉按钮关闭时的图标 |
 | transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  | 请使用 popup-config.transfer |
-| options | array |  |  | 4.6.6 | 下拉按钮列表 |
+| options | array |  |  | 3.6.6 | 下拉按钮列表 |
 | options[].content | string |  |  |  | 内容（支持开启国际化） |
 | options[].mode | string |  | text,button |  | 按钮模式,支持文本和按钮 |
 | options[].title | string |  |  |  | 标题 |
@@ -363,8 +432,8 @@ const buttonRef = ref<VxeButtonInstance>()
 | --- | --- | --- | --- | --- | --- |
 | default |  | {} |  |  | 按钮内容 |
 | icon |  | {} |  |  | 被 prefix 替换 |
-| prefix |  | {} |  | 4.6.42 | 自定义前缀模板 |
-| suffix |  | {} |  | 4.6.42 | 自定义后缀模板 |
+| prefix | string | {} |  | 3.6.42 | 自定义前缀模板 |
+| suffix | string | {} |  | 3.6.42 | 自定义后缀模板 |
 | dropdowns |  | {} |  |  | 下拉按钮 |
 
 ### vxe-button Events
@@ -390,9 +459,9 @@ const buttonRef = ref<VxeButtonInstance>()
 | status | string |  | primary, success, info, warning, error |  | 按钮的状态 |
 | round | boolean | false |  |  | 圆角边框 |
 | circle | boolean | false |  |  | 圆角按钮 |
-| vertical | boolean | false |  | 4.3.62 | 使用垂直布局 |
+| vertical | boolean | false |  | 3.3.66 | 使用垂直布局 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| permission-code | string |  |  | 4.0.40 | 权限码 |
+| permission-code | string |  |  |  | 权限码 |
 | class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |
 | options | array |  |  |  | 按钮列表 |
 | options[].content | string |  |  |  |  |

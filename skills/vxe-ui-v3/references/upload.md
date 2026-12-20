@@ -1,6 +1,6 @@
 ---
 name: vxe-upload
-description: 基于 vxe-pc-ui 的 Vue 3 上传代码。当用户要求使用 vxe-upload 选择并上传文件时使用，支持文件/图片两种模式（mode）、多选（multiple）、单选（single-mode）、自定义上传方法（upload-method）、数量与大小限制（limit-count/limit-size）、拖拽与粘贴上传、手动提交（auto-submit）及上传进度。不适用于单纯的图片预览（使用 vxe-image）。
+description: 基于 vxe-pc-ui 的 Vue 2 上传代码。当用户要求使用 vxe-upload 选择并上传文件时使用，支持文件/图片两种模式（mode）、多选（multiple）、单选（single-mode）、自定义上传方法（upload-method）、数量与大小限制（limit-count/limit-size）、拖拽与粘贴上传、手动提交（auto-submit）及上传进度。不适用于单纯的图片预览（使用 vxe-image）。
 ---
 
 # vxe-upload 上传
@@ -12,10 +12,12 @@ description: 基于 vxe-pc-ui 的 Vue 3 上传代码。当用户要求使用 vxe
 - 通过 `v-model` 绑定文件列表（数组，项含 `name`/`url`；单选模式 `single-mode` 时为单个对象）。
 - `mode="image"` 切换为图片上传模式，配合 `image-config` 配置图片宽高与圆形（`circle`）；API Props 表未列出 `mode`，差异见文末说明。
 - `upload-method` 自定义上传逻辑（参数含 `file`、`updateProgress`，返回 Promise）；`multiple` 开启多选（默认 `false`），`show-progress` 显示进度（默认 `false`）。
-- `limit-count`/`limit-size` 限制数量与大小（MB），`show-tip` 显示提示文字（默认 `false`）。
+- `limit-count`/`limit-size` 限制数量与大小（单位 M），`show-tip` 显示提示文字（默认 `false`）。
 - `single-mode` 单选模式，新文件替换原文件；`auto-submit` 自动上传（默认 `true`），设为 `false` 时用实例方法 `submit()` 手动触发。
 - `drag-to-upload` 开启拖拽上传，`paste-to-upload` 开启粘贴上传。
-- 实例方法：`choose()` 打开文件选择框、`clear()` 清空列表、`getPendingFiles()` 获取未上传文件列表。
+- 实例方法：`choose()` 打开文件选择框、`clear()` 清空列表、`getPendingFiles()` 获取未上传文件列表、`remove(urlOrItem)` 删除指定文件。
+- 全局函数：`VxeUI.readFile({})` 读取本地文件，`VxeUI.saveFile({})` 保存文件到本地。
+- `url-args`（URL 模式自动拼接参数）、`drag-sort`（拖拽调整顺序）、`show-submit-button`（显示提交按钮）在示例中使用但 API Props 表未列出，差异见文末说明。
 - 上传用 `vxe-upload`，图片预览用 `vxe-image`，二者不要混淆。
 
 ## 最小示例
@@ -23,16 +25,37 @@ description: 基于 vxe-pc-ui 的 Vue 3 上传代码。当用户要求使用 vxe
 ```vue
 <template>
   <div>
-    <vxe-upload v-model="fileList"></vxe-upload>
+    <p>
+      <vxe-upload v-model="fileList1"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList2">
+        <template #default>
+          <vxe-button>自定义插槽的按钮</vxe-button>
+        </template>
+      </vxe-upload>
+    </p>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const fileList = ref([
-  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
-])
+export default Vue.extend({
+  data () {
+    const fileList1 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+
+    const fileList2 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+    return {
+      fileList1,
+      fileList2
+    }
+  }
+})
 </script>
 ```
 
@@ -40,233 +63,2270 @@ const fileList = ref([
 
 ### 1. 基础用法
 
-通过 `v-model` 绑定文件列表；用 `#default` 插槽自定义上传按钮：
+通过 `v-model` 绑定文件列表，默认单选模式下新选择的文件将会替换旧的文件，可用 `#default` 插槽自定义上传按钮。建议将上传方法配置成全局的，这样就可以实现全配置：
 
 ```vue
 <template>
   <div>
-    <vxe-upload v-model="fileList1"></vxe-upload>
-    <vxe-upload v-model="fileList2">
-      <template #default>
-        <vxe-button>自定义插槽的按钮</vxe-button>
-      </template>
+    <p>
+      <vxe-upload v-model="fileList1"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList2">
+        <template #default>
+          <vxe-button>自定义插槽的按钮</vxe-button>
+        </template>
+      </vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList1 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+
+    const fileList2 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+    return {
+      fileList1,
+      fileList2
+    }
+  }
+})
+</script>
+```
+
+
+### 2. 多选与尺寸
+
+`multiple` 允许上传多个文件；`size` 设置尺寸（xlarge、large、default、medium、small、mini）：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList2" size="medium"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList3" size="small"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList4" size="mini"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList1 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const fileList2 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const fileList3 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const fileList4 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    return {
+      fileList1,
+      fileList2,
+      fileList3,
+      fileList4
+    }
+  }
+})
+</script>
+```
+
+
+### 3. 上传方法与进度
+
+通过 `upload-method` 自定义上传逻辑（参数含 `file`、`updateProgress`，返回 Promise）；`show-progress` 显示上传进度：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      // 模拟后台接口
+      return new Promise(resolve => {
+        setTimeout(() => {
+          // 接收 { url: '' }
+          resolve({
+            name: file.name,
+            url: `${file.name}`
+          })
+        }, 500)
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple show-progress :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 4. 限制数量与大小
+
+`limit-count` 支持限制上传文件的最大数量，`limit-size` 支持限制上传文件的大小（单位 M），配合 `show-tip` 显示超出时的提示语：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :limit-count="6" show-progress :upload-method="uploadMethod" show-tip></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :limit-count="6" :limit-size="5" show-progress :upload-method="uploadMethod" show-tip></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 5. 唯一值模式
+
+默认情况下绑定的值是数组，可以通过设置 `single-mode` 设置唯一值模式，新选择的文件替换原文件（绑定值为单个对象）；第二个示例配合 `auto-hidden-button` 自动隐藏上传按钮：
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="selectFile" single-mode show-progress :upload-method="uploadMethod"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const selectFile = {
+      name: 'fj577.jpg',
+      url: 'https://vxeui.com/resource/img/fj577.jpg'
+    }
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // { url: '' }
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      selectFile,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="selectFile" single-mode auto-hidden-button show-progress :upload-method="uploadMethod"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const selectFile = {
+      name: 'fj577.jpg',
+      url: 'https://vxeui.com/resource/img/fj577.jpg'
+    }
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // { url: '' }
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      selectFile,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 6. URL 模式
+
+默认情况下绑定的值是对象数组，可以通过设置 `url-mode` 设置 URL 模式（绑定值转为字符串数组或单个字符串）；URL 模式下 name 是以路径末端或者参数形式读取的，可以通过参数 `url-args` 设置自动拼接（API Props 表未列出该属性，差异见文末说明）：
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1" url-mode url-args show-progress :upload-method="uploadMethod"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList1 = [
+      'https://vxeui.com/resource/img/fj577.jpg'
+    ]
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // { url: 'https://xxx' } 当设置 url-args 后会自动拼接 https://xxx?name=ooo ，也可以自行拼接
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList1,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1" url-mode multiple show-progress :upload-method="uploadMethod"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList1 = [
+      'https://vxeui.com/resource/img/fj577.jpg?name=图片1.jpg'
+    ]
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // { url: '' }
+        return {
+          ...res.data
+        }
+      })
+    }
+    return {
+      fileList1,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1" url-mode single-mode show-progress :upload-method="uploadMethod"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList1 = 'https://vxeui.com/resource/img/fj577.jpg?name=图片1.jpg'
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // { url: '' }
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList1,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 7. 拖拽与粘贴上传、拖拽排序
+
+通过参数 `drag-to-upload` 开启拖拽上传功能、`paste-to-upload` 开启粘贴上传功能（第二个示例配合 `more-config` 显示更多）；通过 `drag-sort` 开启拖拽调整顺序（API Props 表未列出该属性，差异见文末说明）：
+
+```vue
+<template>
+  <div>
+    <span>是否启用：</span>
+    <vxe-switch v-model="dragToUpload"></vxe-switch>
+    <vxe-upload
+      multiple
+      v-model="fileList"
+      :drag-to-upload="dragToUpload"
+      :upload-method="uploadMethod">
     </vxe-upload>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
 
-const fileList1 = ref([
-  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
-])
-const fileList2 = ref([
-  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
-])
-</script>
-```
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    const dragToUpload = true
 
-### 2. 图片上传
-
-通过 `mode="image"` 切换为图片上传，`image-config` 配置图片宽高与圆形（`circle`）：
-
-```vue
-<template>
-  <div>
-    <vxe-upload v-model="imgList1" mode="image" :image-config="{ width: 200, height: 200 }"></vxe-upload>
-    <vxe-upload v-model="imgList2" mode="image" :show-button-text="false" :image-config="{ width: 60, height: 60, circle: true }"></vxe-upload>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const imgList1 = ref([
-  { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
-])
-const imgList2 = ref([])
-</script>
-```
-
-### 3. 自定义上传方法
-
-通过 `upload-method` 自定义上传逻辑（参数含 `file`、`updateProgress`，返回 Promise），`multiple` 开启多选，`show-progress` 显示进度：
-
-```vue
-<template>
-  <div>
-    <vxe-upload
-      v-model="fileList"
-      multiple
-      show-progress
-      :upload-method="uploadMethod"
-    ></vxe-upload>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUploadPropTypes } from 'vxe-pc-ui'
-
-const fileList = ref([])
-
-const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  // 示例：替换为真实上传接口地址
-  return fetch('/publicapi/api/pub/upload/single', {
-    method: 'POST',
-    body: formData
-  }).then(res => res.json())
-}
-</script>
-```
-
-### 4. 限制数量与大小
-
-通过 `limit-count` 限制数量、`limit-size` 限制大小（MB），`show-tip` 显示提示文字：
-
-```vue
-<template>
-  <div>
-    <vxe-upload
-      v-model="fileList"
-      multiple
-      :limit-count="6"
-      :limit-size="50"
-      show-progress
-      show-tip
-      :upload-method="uploadMethod"
-    ></vxe-upload>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUploadPropTypes } from 'vxe-pc-ui'
-
-const fileList = ref([])
-
-const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return fetch('/publicapi/api/pub/upload/single', {
-    method: 'POST',
-    body: formData
-  }).then(res => res.json())
-}
-</script>
-```
-
-### 5. 单选模式
-
-通过 `single-mode` 开启单选模式，新选择的文件替换原文件（`v-model` 为单个对象）：
-
-```vue
-<template>
-  <div>
-    <vxe-upload v-model="selectFile" single-mode show-progress :upload-method="uploadMethod"></vxe-upload>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUploadPropTypes } from 'vxe-pc-ui'
-
-const selectFile = ref({
-  name: 'fj577.jpg',
-  url: 'https://vxeui.com/resource/img/fj577.jpg'
+    return {
+      fileList,
+      dragToUpload
+    }
+  },
+  methods: {
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
 })
-
-const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return fetch('/publicapi/api/pub/upload/single', {
-    method: 'POST',
-    body: formData
-  }).then(res => res.json())
-}
 </script>
 ```
 
-### 6. 手动上传
+```vue
+<template>
+  <div>
+    <span>是否启用：</span>
+    <vxe-switch v-model="pasteToUpload"></vxe-switch>
+    <vxe-upload
+      multiple
+      v-model="fileList"
+      :paste-to-upload="pasteToUpload"
+      :upload-method="uploadMethod">
+    </vxe-upload>
+  </div>
+</template>
 
-通过 `:auto-submit="false"` 关闭自动上传，用实例方法 `submit()` 手动触发、`getPendingFiles()` 获取未上传列表：
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    const pasteToUpload = true
+
+    return {
+      fileList,
+      pasteToUpload
+    }
+  },
+  methods: {
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      multiple
+      paste-to-upload
+      v-model="fileList"
+      :more-config="moreConfig"
+      :upload-method="uploadMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+
+    const moreConfig: VxeUploadPropTypes.MoreConfig = {
+      maxCount: 1
+    }
+
+    return {
+      fileList,
+      moreConfig
+    }
+  },
+  methods: {
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple drag-sort></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+      { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { name: 'fj579.png', url: 'https://vxeui.com/resource/img/fj579.png' },
+      { name: 'fj586.png', url: 'https://vxeui.com/resource/img/fj586.png' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+
+### 8. 手动上传
+
+当需要手动批量提交上传时，可以通过 `:auto-submit="false"` 关闭自动提交，然后手动调用 `submit()` 方法提交，并用 `getPendingFiles()` 获取未上传文件列表；还可以通过 `show-submit-button` 显示提交按钮（API Props 表未列出该属性，差异见文末说明），单个提交或者手动提交单个；如果上传失败也可以通过 `show-error-status` 显示重新上传按钮，`submit(true)` 会把未上传和上传失败的一并重新提交：
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="submitEvent">手动上传</vxe-button>
+    <vxe-button status="success" @click="getFileEvent">获取未上传文件列表</vxe-button>
+
+    <vxe-upload
+      multiple
+      show-progress
+      v-model="fileList"
+      ref="refUpload"
+      button-text="选择文件或拖拽到此"
+      :auto-submit="false"
+      :limit-count="9"
+      :limit-size="50"
+      :upload-method="uploadMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes, VxeUploadInstance } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData, {
+        onUploadProgress (progressEvent) {
+          const percentCompleted = Math.round((progressEvent.loaded * 100) / (progressEvent.total || 0))
+          updateProgress(percentCompleted)
+        }
+      }).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  },
+  methods: {
+    getFileEvent () {
+      const $upload = this.$refs.refUpload as VxeUploadInstance
+      if ($upload) {
+        const files = $upload.getPendingFiles()
+        console.log(files)
+      }
+    },
+    submitEvent () {
+      const $upload = this.$refs.refUpload as VxeUploadInstance
+      if ($upload) {
+        $upload.submit()
+      }
+    }
+  }
+})
+</script>
+```
 
 ```vue
 <template>
   <div>
     <vxe-button status="primary" @click="submitEvent">点击手动上传</vxe-button>
+
     <vxe-upload
-      ref="refUpload"
-      v-model="fileList"
       multiple
       show-progress
+      show-submit-button
+      show-error-status
+      v-model="fileList"
+      ref="refUpload"
+      button-text="选择文件或拖拽到此"
       :auto-submit="false"
       :limit-count="9"
-      :upload-method="uploadMethod"
-    ></vxe-upload>
+      :limit-size="50"
+      :upload-method="uploadMethod">
+    </vxe-upload>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
 import { VxeUploadPropTypes, VxeUploadInstance } from 'vxe-pc-ui'
 
-const refUpload = ref<VxeUploadInstance>()
+export default Vue.extend({
+  data () {
+    const fileList = []
 
-const fileList = ref([])
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single?randomError=1', formData, {
+        onUploadProgress (progressEvent) {
+          const percentCompleted = Math.round((progressEvent.loaded * 100) / (progressEvent.total || 0))
+          updateProgress(percentCompleted)
+        }
+      }).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
 
-const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return fetch('/publicapi/api/pub/upload/single', {
-    method: 'POST',
-    body: formData
-  }).then(res => res.json())
-}
-
-const submitEvent = () => {
-  const $upload = refUpload.value
-  if ($upload) {
-    $upload.submit()
+    return {
+      fileList,
+      uploadMethod
+    }
+  },
+  methods: {
+    submitEvent () {
+      const $upload = this.$refs.refUpload as VxeUploadInstance
+      if ($upload) {
+        $upload.submit(true)
+      }
+    }
   }
-}
+})
 </script>
 ```
 
-### 7. 拖拽上传
 
-通过 `drag-to-upload` 开启拖拽上传，可拖拽文件到组件区域：
+### 9. 按钮显隐与状态
+
+`auto-hidden-button` 在达到最大数量时自动隐藏上传按钮；`show-upload-button` 隐藏上传按钮（配合 `choose()` 方法选择文件）；`show-list` 设置是否显示已上传的文件列表；`disabled`/`readonly` 设置禁用与只读状态（只读状态不显示操作按钮）；`show-error-status` 在上传失败时显示重新上传按钮：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :limit-count="6" :limit-size="5" show-progress auto-hidden-button :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button type="primary" @click="selectEvent">点击上传</vxe-button>
+    <vxe-upload
+      multiple
+      show-progress
+      ref="uploadRef"
+      v-model="fileList"
+      :showUploadButton="false"
+      :upload-method="uploadMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadInstance, VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+    return {
+      fileList,
+      uploadMethod
+    }
+  },
+  methods: {
+    selectEvent  () {
+      const $upload = this.$refs.uploadRef as VxeUploadInstance
+      if ($upload) {
+        $upload.choose()
+      }
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="showList"></vxe-switch>
+
+    <vxe-upload v-model="fileList" :show-list="showList" multiple></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    const showList = true
+
+    return {
+      fileList,
+      showList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" disabled></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" readonly></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :limit-count="6" :limit-size="50" show-progress show-error-status auto-hidden-button :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single?randomError=1', formData, {
+        onUploadProgress (progressEvent) {
+          const percentCompleted = Math.round((progressEvent.loaded * 100) / (progressEvent.total || 0))
+          updateProgress(percentCompleted)
+        }
+      }).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 10. 下载与预览
+
+`show-download-button` 显示下载按钮，配合 `download-method` 自定义实现下载方法；`before-download-method` 决定文件是否可以被下载（返回 false 阻止，触发 download-fail 事件）；`preview-method` 自定义预览方法（默认也可以通过 `show-preview` 启用或关闭预览）：
 
 ```vue
 <template>
   <div>
     <vxe-upload
+      show-download-button
+      readonly
       v-model="fileList"
-      multiple
-      drag-to-upload
-      :upload-method="uploadMethod"
-    ></vxe-upload>
+      :download-method="downloadMethod">
+    </vxe-upload>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const downloadMethod: VxeUploadPropTypes.DownloadMethod = async ({ option }) => {
+      try {
+        const blob = await fetch(option.url).then(response => response.blob())
+        await VxeUI.saveFile({
+          filename: option.name,
+          content: blob
+        })
+        VxeUI.modal.message({
+          content: '下载成功',
+          status: 'success'
+        })
+      } catch (e) {
+        VxeUI.modal.message({
+          content: '下载失败',
+          status: 'error'
+        })
+        console.error(e)
+      }
+    }
+    return {
+      fileList,
+      downloadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      show-download-button
+      readonly
+      v-model="fileList"
+      :download-method="downloadMethod"
+      :before-download-method="beforeDownloadMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const downloadMethod: VxeUploadPropTypes.DownloadMethod = async ({ option }) => {
+      try {
+        const blob = await fetch(option.url).then(response => response.blob())
+        await VxeUI.saveFile({
+          filename: option.name,
+          content: blob
+        })
+        VxeUI.modal.message({
+          content: '下载成功',
+          status: 'success'
+        })
+      } catch (e) {
+        VxeUI.modal.message({
+          content: '下载失败',
+          status: 'error'
+        })
+        console.error(e)
+      }
+    }
+
+    const beforeDownloadMethod: VxeUploadPropTypes.BeforeDownloadMethod = ({ option }) => {
+      if (option.type === 'jpeg') {
+        VxeUI.modal.message({
+          content: '不支持下载',
+          status: 'error'
+        })
+        return false
+      }
+      return true
+    }
+
+    return {
+      fileList,
+      downloadMethod,
+      beforeDownloadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" :preview-method="previewMethod"></vxe-upload>
+
+    <vxe-modal v-model="showPopup" title="预览" width="400" height="440" resize>
+      <template #default>
+        <img v-if="selectImg" :src="selectImg" style="width: 100%;height: 100%;" />
+      </template>
+    </vxe-modal>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
+    ]
+    const showPopup = false
+    const selectImg = ''
+
+    return {
+      fileList,
+      showPopup,
+      selectImg
+    }
+  },
+  methods: {
+    previewMethod ({ option }) {
+      return new Promise<void>((resolve) => {
+        this.showPopup = true
+        this.selectImg = option.url
+        resolve()
+      })
+    }
+  }
+})
+</script>
+```
+
+
+### 11. 删除与阻止方法
+
+`remove-method` 自定义删除方法（本地删除的同时服务端也一起删除）；`before-remove-method` 决定文件是否可以被删除（返回 false 阻止，触发 remove-fail 事件）；`before-select-method` 在选择文件之前决定文件是否可以被添加到文件列表：
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      show-progress
+      multiple
+      v-model="fileList"
+      :limit-count="6"
+      :limit-size="5"
+      :upload-method="uploadMethod"
+      :remove-method="removeMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
 import { VxeUploadPropTypes } from 'vxe-pc-ui'
 
-const fileList = ref([
-  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
-])
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj562.png', url: 'https://vxeui.com/resource/img/fj562.png' },
+      { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+    ]
 
-const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return fetch('/publicapi/api/pub/upload/single', {
-    method: 'POST',
-    body: formData
-  }).then(res => res.json())
-}
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    const removeMethod: VxeUploadPropTypes.RemoveMethod = async ({ option }) => {
+      if (option.id) {
+        // 本地删除的同时，服务端也一起删除
+        await axios.delete(`/publicapi/api/pub/delete/${option.id}`)
+      }
+    }
+
+    return {
+      fileList,
+      uploadMethod,
+      removeMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      show-progress
+      multiple
+      v-model="fileList"
+      :limit-count="6"
+      :limit-size="5"
+      :upload-method="uploadMethod"
+      :remove-method="removeMethod"
+      :before-remove-method="beforeRemoveMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUI, VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    const removeMethod: VxeUploadPropTypes.RemoveMethod = async ({ option }) => {
+      if (option.id) {
+        // 本地删除的同时，服务端也一起删除
+        await axios.delete(`/publicapi/api/pub/delete/${option.id}`)
+      }
+    }
+
+    const beforeRemoveMethod: VxeUploadPropTypes.BeforeRemoveMethod = ({ option }) => {
+      if (option.type === 'jpeg') {
+        VxeUI.modal.message({
+          content: '不允许删除',
+          status: 'error'
+        })
+        return false
+      }
+      return true
+    }
+
+    return {
+      fileList,
+      uploadMethod,
+      removeMethod,
+      beforeRemoveMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      show-progress
+      multiple
+      v-model="fileList"
+      :limit-count="6"
+      :limit-size="5"
+      :upload-method="uploadMethod"
+      :before-select-method="beforeSelectMethod">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUI, VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    const beforeSelectMethod: VxeUploadPropTypes.BeforeSelectMethod = ({ file }) => {
+      if (!file.name) {
+        VxeUI.modal.message({
+          content: '文件名为空',
+          status: 'error'
+        })
+        return false
+      }
+      if (!/png|jpg|jpeg/.test(file.name)) {
+        VxeUI.modal.message({
+          content: '仅支持 png,jpeg 格式',
+          status: 'error'
+        })
+        return false
+      }
+      return true
+    }
+
+    return {
+      fileList,
+      uploadMethod,
+      beforeSelectMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 12. 缩略模式，显示更多
+
+对于某些场景中，可能不需要全部展示出来，可以通过 `more-config.maxCount` 指定显示数量，通过更多按钮来显示全部；还可以设置只读模式、横向布局（`layout: 'horizontal'`）与精简模式（`maxCount: 0`）：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" :more-config="moreConfig" multiple></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const moreConfig: VxeUploadPropTypes.MoreConfig = {
+      maxCount: 1
+    }
+
+    return {
+      fileList,
+      moreConfig
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" :more-config="moreConfig" readonly></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const moreConfig: VxeUploadPropTypes.MoreConfig = {
+      maxCount: 1
+    }
+
+    return {
+      fileList,
+      moreConfig
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" :more-config="moreConfig" readonly></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const moreConfig: VxeUploadPropTypes.MoreConfig = {
+      maxCount: 1,
+      layout: 'horizontal'
+    }
+
+    return {
+      fileList,
+      moreConfig
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" :more-config="moreConfig" multiple></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const moreConfig: VxeUploadPropTypes.MoreConfig = {
+      maxCount: 0,
+      layout: 'horizontal'
+    }
+
+    return {
+      fileList,
+      moreConfig
+    }
+  }
+})
+</script>
+```
+
+
+### 13. 提示语与文件格式
+
+`show-tip` 显示上传按钮提示语，`tip-text` 自定义提示语，也可以通过 `#tip` 插槽自定义提示内容；`file-types` 指定文件的类型列表：
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="showTip" status="primary"></vxe-switch>
+
+    <vxe-upload v-model="fileList" multiple tip-text="自定义提示语" :show-tip="showTip"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const showTip = false
+    const fileList = [
+      { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { name: 'fj562.png', url: 'https://vxeui.com/resource/img/fj562.png' },
+      { name: 'fj187.jpg', url: 'https://vxeui.com/resource/img/fj187.jpg' }
+    ]
+
+    return {
+      showTip,
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple show-tip>
+      <template #tip>
+        <span>自定义插槽提示语</span>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { name: 'fj562.png', url: 'https://vxeui.com/resource/img/fj562.png' },
+      { name: 'fj187.jpg', url: 'https://vxeui.com/resource/img/fj187.jpg' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple :file-types="['pdf', 'xlsx']" :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+
+### 14. 插槽模板
+
+通过 `#default` 插槽自定义上传按钮、`#tip` 自定义提示语、`#name` 自定义文件名称、`#option` 整行自定义文件项、`#corner` 自定义额外的操作按钮、`#action` 自定义右侧操作按钮：
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList">
+      <template #default>
+        <vxe-button status="error">自定义插槽的按钮</vxe-button>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple show-tip>
+      <template #tip>
+        <span style="color: red;">自定义插槽提示语</span>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { name: 'fj562.png', url: 'https://vxeui.com/resource/img/fj562.png' },
+      { name: 'fj187.jpg', url: 'https://vxeui.com/resource/img/fj187.jpg' }
+    ]
+
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList">
+      <template #name="{ option }">
+        <span style="color: red;">{{ option.name }}</span>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList">
+      <template #option="{ option }">
+        <span style="color: red;">整行自定义：{{ option.name }}</span>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      multiple
+      show-progress
+      v-model="fileList">
+      <template #corner>
+        <vxe-button mode="text" icon="vxe-icon-edit" status="primary"></vxe-button>
+        <vxe-button mode="text" icon="vxe-icon-question-circle" status="error"></vxe-button>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      multiple
+      show-progress
+      v-model="fileList"
+      :upload-method="uploadMethod">
+      <template #action>
+        <vxe-button mode="text" icon="vxe-icon-edit" status="primary"></vxe-button>
+        <vxe-button mode="text" icon="vxe-icon-question-circle" status="error"></vxe-button>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      fileList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      multiple
+      show-progress
+      v-model="fileList">
+      <template #action>
+        <vxe-button mode="text" icon="vxe-icon-edit" status="primary"></vxe-button>
+        <vxe-button mode="text" icon="vxe-icon-question-circle" status="error"></vxe-button>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    return {
+      fileList
+    }
+  }
+})
+</script>
+```
+
+
+### 15. 事件与手动操作方法
+
+常用上传事件为 `upload-success`、`upload-error`、`upload-end`、`upload-queue-end`、`change` 等；也可通过实例方法手动操作：`clear()` 清除所有文件（也可以直接将绑定值设为空数组），`remove(option)` 删除指定文件（也可以自行过滤绑定值）：
+
+```vue
+<template>
+  <div>
+    <vxe-upload
+      multiple
+      show-progress
+      show-error-status
+      v-model="fileList"
+      :upload-method="uploadMethod"
+      @change="changeEvent"
+      @upload-success="uploadSuccessEvent"
+      @upload-error="uploadErrorEvent"
+      @upload-queue-end="uploadQueueEndEvent">
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single?randomError=1', formData, {
+        onUploadProgress (progressEvent) {
+          const percentCompleted = Math.round((progressEvent.loaded * 100) / (progressEvent.total || 0))
+          updateProgress(percentCompleted)
+        }
+      }).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+    return {
+      fileList,
+      uploadMethod
+    }
+  },
+  methods: {
+    changeEvent () {
+      console.log('change')
+    },
+    uploadSuccessEvent () {
+      console.log('upload-success')
+    },
+    uploadErrorEvent () {
+      console.log('upload-error')
+    },
+    uploadQueueEndEvent () {
+      console.log('upload-queue-end')
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="clearEvent1">清除所有1</vxe-button>
+    <vxe-button status="success" @click="clearEvent2">清除所有2</vxe-button>
+
+    <vxe-upload ref="uploadRef" v-model="fileList" multiple>
+      <template #option="{ option }">
+        <span>文件：{{ option.name }}</span>
+        <vxe-button status="error" mode="text" @click="removeEvent1(option)">删除1</vxe-button>
+        <vxe-button status="error" mode="text" @click="removeEvent2(option)">删除2</vxe-button>
+      </template>
+    </vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadInstance, VxeUploadDefines } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const fileList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+    ]
+
+    return {
+      fileList
+    }
+  },
+  methods: {
+    clearEvent1 () {
+      const $upload = this.$refs.uploadRef as VxeUploadInstance
+      if ($upload) {
+        $upload.clear()
+      }
+    },
+    clearEvent2 () {
+      this.fileList = []
+    },
+    removeEvent1 (option: VxeUploadDefines.FileObjItem) {
+      const $upload = this.$refs.uploadRef as VxeUploadInstance
+      if ($upload) {
+        $upload.remove(option)
+      }
+    },
+    removeEvent2 (option: VxeUploadDefines.FileObjItem) {
+      this.fileList = this.fileList.filter(item => item.url !== option.url)
+    }
+  }
+})
+</script>
+```
+
+
+### 16. 全局函数
+
+通过全局函数 `VxeUI.readFile({ multiple?: boolean, types?: string[] })` 读取本地文件；通过 `VxeUI.saveFile({ filename: string, type?: string, content: string | Blob })` 保存并下载文件：
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="readFile1Event">读取文件</vxe-button>
+    </p>
+    <p>
+      <vxe-button @click="readFile21Event">读取多文件</vxe-button>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  methods: {
+    readFile1Event () {
+      VxeUI.readFile().then(({ file }) => {
+        console.log(file)
+      })
+    },
+    readFile21Event () {
+      VxeUI.readFile({
+        multiple: true
+      }).then(({ files }) => {
+        console.log(files)
+      })
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="saveFile1Event">保存并下载</vxe-button>
+      <vxe-button @click="saveFile2Event">下载文件流</vxe-button>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  methods: {
+    saveFile1Event () {
+      VxeUI.saveFile({
+        filename: '文件名',
+        type: 'html',
+        content: '<div style="color:red;">内容</div>'
+      })
+    },
+    saveFile2Event  () {
+      fetch('https://vxeui.com/resource/avatarImg/avatar1.jpeg')
+        .then(response => response.blob())
+        .then(blob => {
+          VxeUI.saveFile({
+            filename: 'avatar1.jpeg',
+            content: blob
+          })
+        })
+    }
+  }
+})
+</script>
+```
+
+
+### 17. 图片模式特有写法
+
+通过 `mode="image"` 切换为图片上传模式，其余示例与文件组目录结构相同、用法基本一致，本节列出图片特有的示例：`image-config` 自定义图片宽高，`circle` 设置圆形图片，尺寸过小时可通过 `show-button-text` 隐藏按钮文字；`get-thumbnail-url-method` 自定义缩略图链接优化加载；`image-types` 自定义图片格式（默认支持 jpg、jpeg、png、gif）；`preview-method` 自定义预览（第一个示例调用 `VxeUI.previewImage`，第二个示例自定义预览弹窗）：
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList2" mode="image">
+        <template #default>
+          <vxe-button>自定义插槽的按钮</vxe-button>
+        </template>
+      </vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const imgList1 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+    const imgList2 = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    return {
+      imgList1,
+      imgList2
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" :image-config="{width: 200, height: 200}"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" :show-button-text="false" :image-config="{width: 60, height: 60}"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" size="mini" :show-button-text="false" :image-config="{width: 30, height: 30}"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const imgList1 = [
+      { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
+    ]
+
+    return {
+      imgList1
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" :image-config="{width: 200, height: 200, circle: true}"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" :show-button-text="false" :image-config="{width: 60, height: 60, circle: true}"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList1" mode="image" size="mini" :show-button-text="false" :image-config="{width: 30, height: 30, circle: true}"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const imgList1 = [
+      { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
+    ]
+
+    return {
+      imgList1
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="imgList" mode="image" :get-thumbnail-url-method="getThumbnailUrlMethod" readonly></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const imgList = [
+      { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+    ]
+
+    const getThumbnailUrlMethod: VxeUploadPropTypes.GetThumbnailUrlMethod = ({ option }) => {
+      // 返回自定义缩略图地址
+      return `${option.url}?w=100&h=100`
+    }
+
+    return {
+      imgList,
+      getThumbnailUrlMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="imgList" mode="image" :image-types="['png']" multiple :upload-method="uploadMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import axios from 'axios'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const imgList = []
+
+    const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file, updateProgress }) => {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData, {
+        onUploadProgress (progressEvent) {
+          const percentCompleted = Math.round((progressEvent.loaded * 100) / (progressEvent.total || 0))
+          updateProgress(percentCompleted)
+        }
+      }).then((res) => {
+        return {
+          ...res.data
+        }
+      })
+    }
+
+    return {
+      imgList,
+      uploadMethod
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="imgList" mode="image" :preview-method="previewMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+
+export default Vue.extend({
+  data () {
+    const imgList = [
+      { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
+    ]
+
+    return {
+      imgList
+    }
+  },
+  methods: {
+    previewMethod ({ option }) {
+      return VxeUI.previewImage({
+        urlList: [option.url]
+      })
+    }
+  }
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="imgList" mode="image" :preview-method="previewMethod"></vxe-upload>
+
+    <vxe-modal v-model="showPopup" title="预览" width="400" height="440" resize>
+      <template #default>
+        <img v-if="selectImg" :src="selectImg" style="width: 100%;height: 100%;" />
+      </template>
+    </vxe-modal>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const imgList = [
+      { name: 'avatar1.jpg', url: 'https://vxeui.com/resource/avatarImg/avatar1.jpeg' }
+    ]
+    const showPopup = false
+    const selectImg = ''
+
+    return {
+      imgList,
+      showPopup,
+      selectImg
+    }
+  },
+  methods: {
+    previewMethod ({ option }) {
+      return new Promise<void>((resolve) => {
+        this.showPopup = true
+        this.selectImg = option.url
+        resolve()
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -277,47 +2337,41 @@ const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | any[] |  |  |  | v-model 绑定值 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.78 | 尺寸 |
-| key-field | string | 默认 _X_KEY，继承 setConfig.upload.keyField |  | 4.1.15 | 主键字段名 |
-| show-list | boolean | true |  | 4.0.24 | 显示已上传的文件列表 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
+| key-field | string | 默认 _X_KEY，继承 setConfig.upload.keyField |  |  | 主键字段名 |
+| show-list | boolean | true |  |  | 显示已上传的文件列表 |
 | readonly | boolean | false |  |  | 是否只读 |
 | disabled | boolean | false |  |  | 是否禁用 |
 | drag-placeholder | string |  |  | 3.10.31 | 自定义拖拽时显示的提示语 |
-| drag-to-upload | boolean | true，继承 setConfig.upload.dragToUpload |  | 4.3.1 | 启用拖拽上传功能 |
-| paste-to-upload | boolean | true，继承 setConfig.upload.pasteToUpload |  | 4.3.1 | 启用粘贴上传功能 |
+| drag-to-upload | boolean | true，继承 setConfig.upload.dragToUpload |  | 3.3.1 | 启用拖拽上传功能 |
+| paste-to-upload | boolean | true，继承 setConfig.upload.pasteToUpload |  | 3.3.1 | 启用粘贴上传功能 |
 | image-types | string[] | ['jpg', 'jpeg', 'png', 'gif'] |  |  | 用于 mode=image，指定图片的类型列表 |
-| image-style | object |  |  | 4.0.78 | 已废弃，请使用 image-config |
+| image-style | object |  |  |  | 已废弃，请使用 image-config |
 | image-style.width | number, string |  |  |  | 图片宽度 |
 | image-style.height | number, string |  |  |  | 图片高度 |
-| image-config | object |  |  | 4.3.32 | 只对 mode=image 有效，图片配置项 |
+| image-config | object |  |  | 3.3.35 | 只对 mode=image 有效，图片配置项 |
 | image-config.circle | boolean | false |  |  | 是否显示圆角图片 |
 | image-config.width | number, string |  |  |  | 图片宽度 |
 | image-config.height | number, string |  |  |  | 图片高度 |
-| preview-image-config | object |  |  | 4.12.36 | 预览图片配置项 |
-| preview-image-config.zIndex | number |  |  | 4.9.21 |  |
-| preview-image-config.maskClosable | boolean | 默认 false，继承 setConfig.imagePreview.maskClosable |  |  |  |
-| preview-image-config.escClosable | boolean | 默认 false，继承 setConfig.imagePreview.escClosable |  |  |  |
-| preview-image-config.marginSize | number | 默认 16，继承 setConfig.imagePreview.marginSize |  |  |  |
-| preview-image-config.showPrintButton | boolean | 默认 true，继承 setConfig.imagePreview.showPrintButton |  |  |  |
-| preview-image-config.showDownloadButton | boolean | 默认 false，继承 setConfig.imagePreview.showDownloadButton |  |  |  |
-| preview-image-config.beforeDownloadMethod | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  | 4.1.9 |  |
-| preview-image-config.downloadMethod | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  | 4.1.0 |  |
-| preview-image-config.size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |
-| more-config | VxeUploadPropTypes.MoreConfig |  |  | 4.1.0 | 显示更多的配置项，当文件超过指定数量时，自动收起，显示更多按钮，点击后可以显示全部 |
+| preview-image-config | object |  |  | 3.12.36 | 预览图片配置项 |
+| preview-image-config.modelValue | number |  |  |  |  |
+| preview-image-config.urlList | string[] |  |  |  |  |
+| preview-image-config.urlField | string |  |  |  |  |
+| more-config | VxeUploadPropTypes.MoreConfig |  |  |  | 显示更多的配置项，当文件超过指定数量时，自动收起，显示更多按钮，点击后可以显示全部 |
 | more-config.maxCount | number |  |  |  | 最大显示数量 |
 | more-config.showMoreButton | boolean | true |  |  | 是否显示更多按钮 |
-| more-config.moreButtonText | string |  |  | 4.12.15 | 自动显示“更多”，“文件”，“图片” |
+| more-config.moreButtonText | string |  |  | 3.12.15 | 自动显示“更多”，“文件”，“图片” |
 | more-config.layout | string |  | vertical,horizontal |  | 排版方式，支持横向和纵向 |
 | file-types | string[] |  |  |  | 用于 mode=all，指定文件的类型列表 |
 | multiple | boolean | false |  |  | 是否多选 |
-| single-mode | boolean | false |  | 4.0.78 | 用于 multiple=false，设置为单一模式后，绑定值由原先对象数组转为单个对象 |
-| url-mode | boolean | false |  | 4.0.78 | 设置绑定值为字符串模式，直接将值由原先对象数组转为字符数组 |
+| single-mode | boolean | false |  |  | 用于 multiple=false，设置为单一模式后，绑定值由原先对象数组转为单个对象 |
+| url-mode | boolean | false |  |  | 设置绑定值为字符串模式，直接将值由原先对象数组转为字符数组 |
 | limit-size | number |  |  |  | 限制上传文件大小 |
-| show-limit-size | boolean | true |  | 4.5.24 | 是否显示超出文件大小提示语 |
-| limit-size-text | string \| ({ maxSize }) => string) |  |  | 4.5.24 | 自定义超出文件大小时的提示语 |
+| show-limit-size | boolean | true |  | 3.5.24 | 是否显示超出文件大小提示语 |
+| limit-size-text | string \| ({ maxSize }) => string) |  |  | 3.5.24 | 自定义超出文件大小时的提示语 |
 | limit-count | number |  |  |  | 限制上传文件数量 |
-| show-limit-count | boolean | true |  | 4.5.24 | 是否显示超出文件数量提示语 |
-| limit-count-text | string \| ({ maxCount }) => string) |  |  | 4.5.24 | 自定义超出文件数量时的提示语 |
+| show-limit-count | boolean | true |  | 3.5.24 | 是否显示超出文件数量提示语 |
+| limit-count-text | string \| ({ maxCount }) => string) |  |  | 3.5.24 | 自定义超出文件数量时的提示语 |
 | name-field | string |  |  |  | 文件字段名 |
 | type-field | string |  |  |  | 类型的字段名 |
 | url-field | string |  |  |  | 路径的字段名 |
@@ -326,76 +2380,79 @@ const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
 | auto-hidden-button | boolean | false |  |  | 当上传数量超过指定数量时，是否自动隐藏上传按钮 |
 | show-upload-button | boolean | true |  |  | 显示上传按钮 |
 | button-text | string \| ({}) => string) | 点击或拖拽上传 |  |  | 自定义上传按钮文字 |
-| button-icon | string |  |  | 4.0.78 | 自定义上传按钮图标 |
-| show-button-text | boolean | true |  | 4.0.78 | 显示上传按钮的文字 |
-| show-button-icon | boolean | true |  | 4.0.78 | 显示上传按钮的图标 |
-| show-remove-button | boolean | true |  | 4.0.78 | 显示删除按钮 |
-| show-download-button | boolean | false |  | 4.1.0 | 显示下载按钮 |
-| show-preview | boolean | true |  | 4.1.0 | 是否允许预览 |
-| show-progress | boolean | false |  | 4.1.0 | 是否显示上传进度，配合 upload-method 中调用更新进度值来实现 |
-| progress-text | string \| ({}) => string) | 上传中 {percent}% |  | 4.1.14 | 上传进度中显示的内容 |
-| show-tip | boolean | false |  | 4.5.14 | 是否显示上传按钮提示语 |
-| tip-text | string \| ({}) => string) |  |  | 4.0.3 | 自定义上传按钮提示语 |
-| auto-submit | boolean | true |  | 4.6.47 | 是否自动上传，关闭后可以配合 submit 方法实现手动上传 |
-| max-simultaneous-uploads | number | 5 |  | 4.6.47 | 用于 multiple，最大同时上传数量 |
-| before-select-method | (params: { file }): boolean> |  |  | 4.12.23 | 选择文件之前的方法，该方法的返回值用来决定文件是否可以被添加到文件列表 |
+| button-icon | string |  |  |  | 自定义上传按钮图标 |
+| show-button-text | boolean | true |  |  | 显示上传按钮的文字 |
+| show-button-icon | boolean | true |  |  | 显示上传按钮的图标 |
+| show-remove-button | boolean | true |  |  | 显示删除按钮 |
+| show-download-button | boolean | false |  |  | 显示下载按钮 |
+| show-preview | boolean | true |  |  | 是否允许预览 |
+| show-progress | boolean | false |  |  | 是否显示上传进度，配合 upload-method 中调用更新进度值来实现 |
+| progress-text | string \| ({}) => string) | 上传中 {percent}% |  |  | 上传进度中显示的内容 |
+| show-tip | boolean | false |  | 3.5.14 | 是否显示上传按钮提示语 |
+| tip-text | string \| ({}) => string) |  |  |  | 自定义上传按钮提示语 |
+| auto-submit | boolean | true |  | 3.6.47 | 是否自动上传，关闭后可以配合 submit 方法实现手动上传 |
+| max-simultaneous-uploads | number | 5 |  | 3.6.47 | 用于 multiple，最大同时上传数量 |
+| before-select-method | (params: { file }): boolean> |  |  | 3.12.23 | 选择文件之前的方法，该方法的返回值用来决定文件是否可以被添加到文件列表 |
 | upload-method | (params: { file, option, updateProgress }): Promise<any> |  |  |  | 文件上传方法 |
-| before-remove-method | (params: { file, option }): boolean \| Promise<boolean> |  |  | 4.1.9 | 用于 remove-method ，文件删除之前方法，该方法的返回值用来决定文件是否可以被删除 |
+| before-remove-method | (params: { file, option }): boolean \| Promise<boolean> |  |  |  | 用于 remove-method ，文件删除之前方法，该方法的返回值用来决定文件是否可以被删除 |
 | remove-method | (params: { file, option }): Promise<any> |  |  |  | 文件删除方法 |
-| before-download-method | (params: { file, option }): boolean \| Promise<boolean> |  |  | 4.1.9 | 用于 download-method ，文件下载之前方法，该方法的返回值用来决定文件是否可以被下载 |
-| download-method | (params: { file, option }): Promise<any> |  |  | 4.1.0 | 自定义文件下载，用于重写默认的下载方法 |
+| before-download-method | (params: { file, option }): boolean \| Promise<boolean> |  |  |  | 用于 download-method ，文件下载之前方法，该方法的返回值用来决定文件是否可以被下载 |
+| download-method | (params: { file, option }): Promise<any> |  |  |  | 自定义文件下载，用于重写默认的下载方法 |
 | preview-method | (params: { file, option }): Promise<any> |  |  |  | 自定义文件预览，用于重写默认的预览方法 |
 | get-url-method | (params: { option }): string |  |  |  | 自定义获取文件路径的方法，默认取值 url-field 字段名 |
-| get-thumbnail-url-method | (params: { option }): string |  |  | 4.0.83 | 用于 mode=image，自定义获取图片缩略图路径的方法，默认取值 url-field 字段名 |
+| get-thumbnail-url-method | (params: { option }): string |  |  |  | 用于 mode=image，自定义获取图片缩略图路径的方法，默认取值 url-field 字段名 |
 
 ### vxe-upload Slots
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| default |  | { isMoreView, options } |  |  | 自定义上传按钮模板 |
-| tip |  | { isMoreView, options } |  | 4.0.3 | 自定义上传按钮提示语模板 |
-| corner |  | { option, options, isMoreView, readonly } |  | 4.1.3 | 自定义额外的操作按钮模板 |
-| action |  | { option, options, isMoreView, readonly } |  | 4.10.25 | 自定义操作按钮模板 |
-| name |  | { option, options, isMoreView } |  | 4.10.24 | 自定义文件名称模板 |
-| option |  | { option, options, isMoreView } |  | 4.10.24 | 自定义文件项模板 |
-| more-button |  | { options } |  | 4.10.24 | 自定义更多按钮模板 |
-| more-content |  | { options } |  | 4.10.24 | 自动更多弹窗模版 |
+| default |  | {} |  |  | 自定义上传按钮模板 |
+| tip |  | {} |  |  | 自定义上传按钮提示语模板 |
+| corner |  | { option, options, isMoreView, readonly } |  |  | 自定义额外的操作按钮模板 |
+| action |  | { option, options, isMoreView, readonly } |  | 3.10.25 | 自定义操作按钮模板 |
+| name |  | { option, options, isMoreView } |  | 3.10.24 | 自定义文件名称模板 |
+| option |  | { option, options, isMoreView } |  | 3.10.24 | 自定义文件项模板 |
+| more-button |  | { options } |  | 3.10.24 | 自定义更多按钮模板 |
+| more-content |  | { options } |  | 3.10.24 | 自动更多弹窗模版 |
 
 ### vxe-upload Events
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| change |  | { value, $event } |  | 4.15.20 | 在值发生改变时触发该事件 |
+| change |  | { value, $event } |  | 3.15.20 | 在值发生改变时触发该事件 |
 | add |  | { option, $event } |  |  | 当点击上传按钮，文件被添加到列表时会触发该事件 |
 | remove |  | { option, $event } |  |  | 当点击删除，按钮文件从列表删除时会触发该事件 |
-| remove-fail |  | { option, $event } |  | 4.1.9 | 用于 before-remove-method ，当阻止删除时会触发该事件 |
-| upload-queue-start |  | { files, $event } |  | 4.15.3 | 当选择附件后，队列的附件上传开始时会触发该事件 |
-| upload-queue-end |  | { value, files, results, options, $event } |  | 4.15.3 | 当选择附件后，队列的附件上传结束时（不区分成功或失败）会触发该事件 |
-| upload-start |  | { option, $event } |  | 4.15.3 | 当 upload-method 方法上传单个文件开始时会触发该事件 |
+| remove-fail |  | { option, $event } |  |  | 用于 before-remove-method ，当阻止删除时会触发该事件 |
+| upload-queue-start |  | { files, $event } |  | 3.15.3 | 当选择附件后，队列的附件上传开始时会触发该事件 |
+| upload-queue-end |  | { value, files, results, options, $event } |  | 3.15.3 | 当选择附件后，队列的附件上传结束时（不区分成功或失败）会触发该事件 |
+| upload-start |  | { option, $event } |  | 3.15.3 | 当 upload-method 方法上传单个文件开始时会触发该事件 |
 | upload-success |  | { option, data, $event } |  |  | 当 upload-method 方法上传单个文件成功时会触发该事件 |
 | upload-error |  | { option, data, $event } |  |  | 当 upload-method 方法上传单个文件失败时会触发该事件 |
-| upload-end |  | { option, result, $event } |  | 4.15.3 | 当 upload-method 方法上传单个文件结束时（不区分成功或失败）会触发该事件 |
+| upload-end |  | { option, result, $event } |  | 3.15.3 | 当 upload-method 方法上传单个文件结束时（不区分成功或失败）会触发该事件 |
 | download |  | { option, $event } |  |  | 当文件被点击下载时会触发该事件 |
-| download-fail |  | { option, $event } |  | 4.1.9 | 用于 before-download-method ，当阻止下载时会触发该事件 |
-| sort-dragend |  | { option, $event } |  | 4.10.0 | 当对文件进行排序结束时会触发该事件 |
-| more-visible |  | { visible, $event } |  | 4.10.24 | 当点击打开更多弹窗或关闭弹窗时会触发该事件 |
+| download-fail |  | { option, $event } |  |  | 用于 before-download-method ，当阻止下载时会触发该事件 |
+| sort-dragend |  | { option, $event } |  | 3.10.0 | 当对文件进行排序结束时会触发该事件 |
+| more-visible |  | { visible, $event } |  | 3.10.24 | 当点击打开更多弹窗或关闭弹窗时会触发该事件 |
 
 ### vxe-upload Methods
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| choose() | Promise<{ status, files, file }> |  |  | 4.1.12 | 手动调用选择文件 |
-| getPendingFiles() | File[] |  |  | 4.13.6 | 获取未上传的文件对象 |
-| clear() | Promise<{ url, status }[]> |  |  | 4.14.28 | 清空所有文件 |
-| clearByEvent(event) | Promise<{ url, status }[]> | event: Event |  | 4.14.28 |  |
-| submit(isFull) | Promise<any> | isFull?: boolean |  | 4.6.47 |  |
-| getMoreVisible() | boolean |  |  | 4.10.24 | 获取更多弹窗的可视状态 |
-| openMore() | Promise |  |  | 4.10.24 | 打开更多弹窗 |
-| openMoreByEvent(event) | Promise | event: Event |  | 4.10.24 |  |
-| closeMore() | Promise |  |  | 4.10.24 | 关闭更多弹窗 |
-| remove(urlOrItem) | Promise<{ url, status }[]> | urlOrItem: string \| VxeUploadDefines.FileObjItem \| string[] \| VxeUploadDefines.FileObjItem[] |  | 4.14.28 |  |
-| removeByEvent(event, urlOrItem) | Promise<{ url, status }[]> | event: Event, urlOrItem: string \| VxeUploadDefines.FileObjItem \| string[] \| VxeUploadDefines.FileObjItem[] |  | 4.14.28 |  |
+| choose() | Promise<{ status, files, file }> |  |  |  | 手动调用选择文件 |
+| getPendingFiles() | File[] |  |  | 3.13.6 | 获取未上传的文件对象 |
+| clear() | Promise<{ url, status }[]> |  |  | 3.14.28 | 清空所有文件 |
+| clearByEvent(event) | Promise<{ url, status }[]> | event: Event |  | 3.14.28 |  |
+| submit(isFull) | Promise<void> | isFull?: boolean |  | 3.6.47 |  |
+| getMoreVisible() | boolean |  |  | 3.10.24 | 获取更多弹窗的可视状态 |
+| openMore() | Promise |  |  | 3.10.24 | 打开更多弹窗 |
+| openMoreByEvent(event) | Promise | event: Event |  | 3.10.24 |  |
+| closeMore() | Promise |  |  | 3.10.24 | 关闭更多弹窗 |
+| remove(urlOrItem) | Promise<{ url, status }[]> | urlOrItem: string \| VxeUploadDefines.FileObjItem \| string[] \| VxeUploadDefines.FileObjItem[] |  | 3.14.28 |  |
+| removeByEvent(event, urlOrItem) | Promise<{ url, status }[]> | event: Event, urlOrItem: string \| VxeUploadDefines.FileObjItem \| string[] \| VxeUploadDefines.FileObjItem[] |  | 3.14.28 |  |
 
 ## 已知差异
 
-- 官方示例使用 `mode` 属性切换文件/图片上传模式（见 upload/image 示例，`mode="image"` 为图片模式），API Props 表未列出该属性；库类型 `VxeUploadPropTypes` 中存在 `mode?: VxeUploadPropTypes.Mode`（`Mode = null | '' | 'all' | 'image'`），以示例为准。
+- `mode`（文件/图片模式，组件 TS 类型 `VxeUploadPropTypes.Mode = null | '' | 'all' | 'image'`）、`url-args`（URL 模式自动拼接参数）、`drag-sort`（拖拽调整顺序）、`show-submit-button`（显示提交按钮）在官方示例中大量使用（如 upload/image/base、upload/file/urlMode/Demo1、upload/file/dragSort、upload/file/manualSubmit/Demo2），但 API Props 表未列出这四个属性；组件 TS 类型中存在对应的 `mode?`、`urlArgs?`、`dragSort?`、`showSubmitButton?`，以示例为准。
+- API 表 `file-types` 的说明为「用于 mode=all，指定文件的类型列表」，但官方示例（upload/file/types/Demo1）未设置 mode 而直接使用 `file-types` 限制 pdf、xlsx 格式，以示例为准。
+- 官方 manualSubmit 的 tip 文案写作「[aotu-submit]=false」为笔误，实际属性为 `auto-submit`，以示例为准。
+- image 组示例与 file 组目录结构相同（action、autoHidden、base、beforeXxx、customReview、disabled、downloadMethod、dragSort、dragToUpload、events、limitCount、limitSize、manualSubmit、moreBtn、multiple、operFn、pasteToUpload、progress、readonly、removeMethod、showError、showList、showUploadButton、singleMode、size、template/*、tip、types、uploadMethod、urlMode），除正文列出的特有示例外，其余用法与文件模式基本一致，仅增加 `mode="image"`。

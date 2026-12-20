@@ -1,6 +1,6 @@
 ---
 name: vxe-form
-description: 基于 vxe-pc-ui 的 Vue 3 编写表单代码。当用户要求使用 vxe-form / vxe-form-item / vxe-form-group 创建表单布局（模板式或配置式）、表单项分组/分行分列/折叠、校验规则与手动校验，或调整 span、title-width、rules、item-render 等属性时使用。简单单控件布局不需要表单组件时使用对应控件。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写表单代码。当用户要求使用 vxe-form / vxe-form-item / vxe-form-group 创建表单布局（模板式或配置式）、表单项分组/分行分列/折叠、校验规则与手动校验，或调整 span、title-width、rules、item-render 等属性时使用。简单单控件布局不需要表单组件时使用对应控件。
 ---
 
 # vxe-form 表单（含 vxe-form-item、vxe-form-group）
@@ -33,21 +33,29 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写表单代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUI, VxeFormEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
 }
 
-const formData = ref<FormDataVO>({
-  name: 'test1'
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1'
+    }
+    return {
+      formData
+    }
+  },
+  methods: {
+    submitEvent () {
+      VxeUI.modal.message({ content: '保存成功', status: 'success' })
+    }
+  }
 })
-
-const submitEvent: VxeFormEvents.Submit = () => {
-  VxeUI.modal.message({ content: '保存成功', status: 'success' })
-}
 </script>
 ```
 
@@ -84,8 +92,8 @@ const submitEvent: VxeFormEvents.Submit = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
 interface FormDataVO {
   name: string
@@ -93,11 +101,19 @@ interface FormDataVO {
   age: string
 }
 
-const vertical = ref(true)
-const formData = ref<FormDataVO>({
-  name: 'test1',
-  sex: '',
-  age: ''
+export default Vue.extend({
+  data () {
+    const vertical = true
+    const formData: FormDataVO = {
+      name: 'test1',
+      sex: '',
+      age: ''
+    }
+    return {
+      vertical,
+      formData
+    }
+  }
 })
 </script>
 ```
@@ -138,8 +154,8 @@ const formData = ref<FormDataVO>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
 interface FormDataVO {
   name: string
@@ -148,11 +164,18 @@ interface FormDataVO {
   age: number
 }
 
-const formData = ref<FormDataVO>({
-  name: '',
-  nickname: '',
-  sex: '0',
-  age: 22
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: '',
+      nickname: '',
+      sex: '0',
+      age: 22
+    }
+    return {
+      formData
+    }
+  }
 })
 </script>
 ```
@@ -187,17 +210,24 @@ const formData = ref<FormDataVO>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
 interface FormDataVO {
   name: string
   sex: string
 }
 
-const formData = ref<FormDataVO>({
-  name: 'test1',
-  sex: ''
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1',
+      sex: ''
+    }
+    return {
+      formData
+    }
+  }
 })
 </script>
 ```
@@ -230,8 +260,8 @@ const formData = ref<FormDataVO>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeFormInstance, VxeFormPropTypes } from 'vxe-pc-ui'
 
 interface FormDataVO {
@@ -239,46 +269,52 @@ interface FormDataVO {
   role: string
 }
 
-const formRef = ref<VxeFormInstance<FormDataVO>>()
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: '',
+      role: ''
+    }
 
-const formData = ref<FormDataVO>({
-  name: '',
-  role: ''
-})
+    const formRules: VxeFormPropTypes.Rules<FormDataVO> = {
+      name: [
+        { required: true, message: '必须填写' }
+      ],
+      role: [
+        { required: true, message: '必须填写' }
+      ]
+    }
 
-const formRules = ref<VxeFormPropTypes.Rules<FormDataVO>>({
-  name: [
-    { required: true, message: '必须填写' }
-  ],
-  role: [
-    { required: true, message: '必须填写' }
-  ]
-})
-
-const changeEvent = (params: any) => {
-  const $form = formRef.value
-  if ($form) {
-    $form.updateStatus(params)
-  }
-}
-
-const submitEvent = async () => {
-  const $form = formRef.value
-  if ($form) {
-    const errMaps = await $form.validate()
-    if (!errMaps) {
-      VxeUI.modal.message({ content: '验证成功', status: 'success' })
+    return {
+      formData,
+      formRules
+    }
+  },
+  methods: {
+    changeEvent (params: any) {
+      const $form = this.$refs.formRef as VxeFormInstance
+      if ($form) {
+        $form.updateStatus(params)
+      }
+    },
+    async submitEvent () {
+      const $form = this.$refs.formRef as VxeFormInstance
+      if ($form) {
+        const errMaps = await $form.validate()
+        if (!errMaps) {
+          VxeUI.modal.message({ content: '验证成功', status: 'success' })
+        }
+      }
+    },
+    resetEvent () {
+      const $form = this.$refs.formRef as VxeFormInstance
+      if ($form) {
+        $form.reset()
+        VxeUI.modal.message({ content: '重置事件', status: 'info' })
+      }
     }
   }
-}
-
-const resetEvent = () => {
-  const $form = formRef.value
-  if ($form) {
-    $form.reset()
-    VxeUI.modal.message({ content: '重置事件', status: 'info' })
-  }
-}
+})
 </script>
 ```
 
@@ -297,34 +333,43 @@ const resetEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeFormPropTypes } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
 }
 
-const formData = ref<FormDataVO>({
-  name: ''
-})
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: ''
+    }
 
-const formRules = ref<VxeFormPropTypes.Rules<FormDataVO>>({
-  name: [
-    { required: true, pattern: '^[a-zA-Z]\\w{5,7}$', message: '字母开头5~10位数' }
-  ]
-})
+    const formRules: VxeFormPropTypes.Rules<FormDataVO> = {
+      name: [
+        { required: true, pattern: '^[a-zA-Z]\\w{5,7}$', message: '字母开头5~10位数' }
+      ]
+    }
 
-const changeEvent = (params: any) => {
-  // 调用 updateStatus 同步校验状态
-}
+    return {
+      formData,
+      formRules
+    }
+  },
+  methods: {
+    changeEvent (params: any) {
+      // 调用 updateStatus 同步校验状态
+    }
+  }
+})
 </script>
 ```
 
 自定义校验（`validator`）支持同步/异步，返回 `Error` 或 `Promise<new Error('提示消息')>`；`changeToSubmit` 让下拉类控件在 change 时自动触发提交：
 
-```vue
-<script lang="ts" setup>
+```ts
 import { VxeFormPropTypes } from 'vxe-pc-ui'
 
 interface FormDataVO {
@@ -344,25 +389,24 @@ const formRules: VxeFormPropTypes.Rules<FormDataVO> = {
     }
   ]
 }
-</script>
 ```
 
 校验提示样式由 `valid-config` 控制：`theme='bright'` 高亮样式、`showErrorMessage` 显示提示、`showErrorIcon`/`errorIcon` 显示错误图标、`showErrorBackground` 显示错误项背景色、`autoPos` 自动定位到校验不通过的项。
 
 ### 5. 配置式表单（items + itemRender）
 
-适合低代码平台纯 JSON 生成表单：`items` 数组每项配置 `field`、`title`、`span` 与 `itemRender`（`name` 为渲染器名称，如 `VxeInput`、`VxeTextarea`、`VxeSelect`、`VxeDatePicker`、`VxeButtonGroup`）；`itemRender.options` 提供下拉选项，`itemRender.props` 传组件属性，`itemRender.events` 传组件事件；`v-bind` + `v-on` 绑定配置与事件：
+适合低代码平台纯 JSON 生成表单：`items` 数组每项配置 `field`、`title`、`span` 与 `itemRender`（`name` 为渲染器名称，如 `VxeInput`、`VxeTextarea`、`VxeSelect`、`VxeDatePicker`、`VxeButtonGroup`）；`itemRender.options` 提供下拉选项，`itemRender.props` 传组件属性，`itemRender.events` 传组件事件；`v-bind` 绑定配置，事件用 `@submit`、`@reset` 绑定：
 
 ```vue
 <template>
   <div>
-    <vxe-form v-bind="formOptions" v-on="formEvents"></vxe-form>
+    <vxe-form v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxeUI, VxeFormProps, VxeFormListeners } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeFormProps } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
@@ -371,48 +415,52 @@ interface FormDataVO {
   address: string
 }
 
-const formOptions = reactive<VxeFormProps<FormDataVO>>({
-  data: {
-    name: 'test1',
-    sex: '',
-    age: '',
-    address: ''
-  },
-  items: [
-    { field: 'name', title: '名称', span: 24, itemRender: { name: 'VxeInput' } },
-    { field: 'sex', title: '性别', span: 12, itemRender: { name: 'VxeInput' } },
-    { field: 'age', title: '年龄', span: 12, itemRender: { name: 'VxeInput' } },
-    { field: 'address', title: '地址', span: 24, itemRender: { name: 'VxeTextarea' } },
-    {
-      align: 'center',
-      span: 24,
-      itemRender: {
-        name: 'VxeButtonGroup',
-        options: [
-          { type: 'submit', content: '提交', status: 'primary' },
-          { type: 'reset', content: '重置' }
-        ]
-      }
+export default Vue.extend({
+  data () {
+    const formOptions: VxeFormProps<FormDataVO> = {
+      data: {
+        name: 'test1',
+        sex: '',
+        age: '',
+        address: ''
+      },
+      items: [
+        { field: 'name', title: '名称', span: 24, itemRender: { name: 'VxeInput' } },
+        { field: 'sex', title: '性别', span: 12, itemRender: { name: 'VxeInput' } },
+        { field: 'age', title: '年龄', span: 12, itemRender: { name: 'VxeInput' } },
+        { field: 'address', title: '地址', span: 24, itemRender: { name: 'VxeTextarea' } },
+        {
+          align: 'center',
+          span: 24,
+          itemRender: {
+            name: 'VxeButtonGroup',
+            options: [
+              { type: 'submit', content: '提交', status: 'primary' },
+              { type: 'reset', content: '重置' }
+            ]
+          }
+        }
+      ]
     }
-  ]
-})
-
-const formEvents: VxeFormListeners<FormDataVO> = {
-  submit () {
-    VxeUI.modal.message({ content: '保存成功', status: 'success' })
+    return {
+      formOptions
+    }
   },
-  reset () {
-    VxeUI.modal.message({ content: '重置事件', status: 'info' })
+  methods: {
+    submitEvent () {
+      VxeUI.modal.message({ content: '保存成功', status: 'success' })
+    },
+    resetEvent () {
+      VxeUI.modal.message({ content: '重置事件', status: 'info' })
+    }
   }
-}
+})
 </script>
 ```
 
 配置式的多字段校验：给规则指定 `field`，同组规则校验多个字段（如日期范围控件绑定 `startDate`/`endDate` 两个字段）：
 
-```vue
-<script lang="ts" setup>
-import { reactive } from 'vue'
+```ts
 import { VxeFormProps } from 'vxe-pc-ui'
 
 interface FormDataVO {
@@ -420,7 +468,7 @@ interface FormDataVO {
   endDate: string
 }
 
-const formOptions = reactive<VxeFormProps<FormDataVO>>({
+const formOptions: VxeFormProps<FormDataVO> = {
   data: {
     startDate: '',
     endDate: ''
@@ -434,16 +482,14 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
   items: [
     { field: '_startAndEnd', title: '2个字段格式', span: 24, itemRender: { name: 'VxeDateRangePicker', startField: 'startDate', endField: 'endDate' } }
   ]
-})
-</script>
+}
 ```
 
 ### 6. 联动禁用
 
 `itemRender.events.change` 中通过 `data` 修改其他项 `itemRender.props` 实现联动；`props.disabledMethod` 按日期值禁用选择（配合 `XEUtils.toStringDate` 比较）：
 
-```vue
-<script lang="ts" setup>
+```ts
 import { reactive } from 'vue'
 import { VxeFormItemPropTypes, VxeSelectProps, VxeDatePickerProps } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
@@ -486,7 +532,6 @@ const startTimeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
     }
   }
 })
-</script>
 ```
 
 ### 7. 折叠表单
@@ -522,8 +567,8 @@ const startTimeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
 interface FormDataVO {
   name: string
@@ -531,10 +576,17 @@ interface FormDataVO {
   sex: string
 }
 
-const formData = ref<FormDataVO>({
-  name: 'test1',
-  role: '',
-  sex: ''
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1',
+      role: '',
+      sex: ''
+    }
+    return {
+      formData
+    }
+  }
 })
 </script>
 ```
@@ -558,8 +610,8 @@ const formData = ref<FormDataVO>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeFormItemPropTypes } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
@@ -569,25 +621,36 @@ interface FormDataVO {
   date: string
 }
 
-const formData = ref<FormDataVO>({
-  name: 'test1',
-  sex: '1',
-  date: '2022-10-24T08:14:18.000Z'
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1',
+      sex: '1',
+      date: '2022-10-24T08:14:18.000Z'
+    }
+
+    const sexList = [
+      { label: '女', value: '0' },
+      { label: '男', value: '1' }
+    ]
+
+    const formatSex: VxeFormItemPropTypes.Formatter<FormDataVO> = ({ itemValue }) => {
+      const item = sexList.find(item => item.value === itemValue)
+      return item ? item.label : itemValue
+    }
+
+    const formatDate: VxeFormItemPropTypes.Formatter<FormDataVO> = ({ itemValue }) => {
+      return XEUtils.toDateString(itemValue, 'yyyy-MM-dd')
+    }
+
+    return {
+      formData,
+      sexList,
+      formatSex,
+      formatDate
+    }
+  }
 })
-
-const sexList = [
-  { label: '女', value: '0' },
-  { label: '男', value: '1' }
-]
-
-const formatSex: VxeFormItemPropTypes.Formatter<FormDataVO> = ({ itemValue }) => {
-  const item = sexList.find(item => item.value === itemValue)
-  return item ? item.label : itemValue
-}
-
-const formatDate: VxeFormItemPropTypes.Formatter<FormDataVO> = ({ itemValue }) => {
-  return XEUtils.toDateString(itemValue, 'yyyy-MM-dd')
-}
 </script>
 ```
 
@@ -632,24 +695,31 @@ VxeUI.formats.add('formatDate', {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
 interface FormDataVO {
   name: string
   name2: string
 }
 
-const formData = ref<FormDataVO>({
-  name: 'test1',
-  name2: ''
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1',
+      name2: ''
+    }
+    return {
+      formData
+    }
+  }
 })
 </script>
 ```
 
 ### 10. 提交/重置事件与表单状态
 
-`submit`、`reset` 事件在 `vxe-form` 上监听（配置式用 `VxeFormListeners` 对象绑定）；`prevent-submit` 禁用默认回车提交；表单级 `disabled`、`readonly`、`loading` 统一控制；`@submit-invalid` 在校验不通过时触发；`updateStatus(slotParams)` 在自定义渲染中同步项状态；`clearValidate` 手动清除校验状态；`getFlatItems()`/`getItemByField()` 获取表单项：
+`submit`、`reset` 事件在 `vxe-form` 上监听；`prevent-submit` 禁用默认回车提交；表单级 `disabled`、`readonly`、`loading` 统一控制；`@submit-invalid` 在校验不通过时触发；`updateStatus(slotParams)` 在自定义渲染中同步项状态；`clearValidate` 手动清除校验状态；`getFlatItems()`/`getItemByField()` 获取表单项：
 
 ```vue
 <template>
@@ -675,34 +745,38 @@ const formData = ref<FormDataVO>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeUI, VxeFormInstance, VxeFormEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeFormInstance } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
 }
 
-const formRef = ref<VxeFormInstance<FormDataVO>>()
-
-const formData = ref<FormDataVO>({
-  name: 'test1'
-})
-
-const changeEvent = (params: any) => {
-  const $form = formRef.value
-  if ($form) {
-    $form.updateStatus(params)
+export default Vue.extend({
+  data () {
+    const formData: FormDataVO = {
+      name: 'test1'
+    }
+    return {
+      formData
+    }
+  },
+  methods: {
+    changeEvent (params: any) {
+      const $form = this.$refs.formRef as VxeFormInstance
+      if ($form) {
+        $form.updateStatus(params)
+      }
+    },
+    submitEvent () {
+      VxeUI.modal.message({ content: '保存成功', status: 'success' })
+    },
+    resetEvent () {
+      VxeUI.modal.message({ content: '重置事件', status: 'info' })
+    }
   }
-}
-
-const submitEvent: VxeFormEvents.Submit = () => {
-  VxeUI.modal.message({ content: '保存成功', status: 'success' })
-}
-
-const resetEvent: VxeFormEvents.Reset = () => {
-  VxeUI.modal.message({ content: '重置事件', status: 'info' })
-}
+})
 </script>
 ```
 
@@ -716,37 +790,37 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | loading | boolean | false |  |  | 是否加载中 |
 | span | string \| number |  |  |  | 所有项的栅格占据的列数（共 24 分栏） |
 | align | string |  |  |  | 所有项的内容对齐方式 |
-| vertical-align | string |  | center | 4.2.0 | 所有项垂直的对齐方式 |
-| border | boolean | false |  | 4.2.0 | 显示边框 |
+| vertical-align | string |  | center | 3.1.0 | 所有项垂直的对齐方式 |
+| border | boolean | false |  | 3.1.0 | 显示边框 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| title-background | boolean | false |  | 4.2.0 | 所有项显示标题背景 |
+| title-background | boolean | false |  | 3.1.0 | 所有项显示标题背景 |
 | title-align | string |  |  |  | 所有项的标题对齐方式 |
 | title-width | string \| number |  | auto,px,% |  | 所有项的标题宽度 |
 | title-colon | boolean | 默认 false，继承 setConfig.form.titleColon |  |  | 是否显示标题冒号 |
 | title-asterisk | boolean | 默认 true，继承 setConfig.form.titleAsterisk |  |  | 是否显示必填字段的红色星号 |
-| title-overflow | string \| boolean |  | ellipsis（只显示省略号）, title（并且显示为原生 title）, tooltip（并且显示为 tooltip 提示） | 4.0.4 | 所有设置标题内容过长时显示为省略号 |
-| padding | boolean | 默认 true，继承 setConfig.form.padding |  | 4.1.0 | 显示边距 |
-| vertical | boolean | false |  | 4.5.10 | 所有项使用垂直布局 |
-| class-name | string, ({ data }) => string |  |  | 4.0.9 | 给表单附加 className |
-| readonly | boolean | false |  | 4.0.51 | 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能是无效的 |
-| disabled | boolean | false |  | 4.0.51 | 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的 |
-| collapse-status | boolean | true |  | 4.0.29 | v-model 绑定值，折叠状态 |
-| custom-layout | boolean | 默认 false，继承 setConfig.form.customLayout |  | 4.0.29 | 是否使用自定义布局 |
+| title-overflow | string \| boolean |  | ellipsis（只显示省略号）, title（并且显示为原生 title）, tooltip（并且显示为 tooltip 提示） |  | 所有设置标题内容过长时显示为省略号 |
+| padding | boolean | 默认 true，继承 setConfig.form.padding |  |  | 显示边距 |
+| vertical | boolean | false |  |  | 所有项使用垂直布局 |
+| class-name | string, ({ data }) => string |  |  |  | 给表单附加 className |
+| readonly | boolean | false |  |  | 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能是无效的 |
+| disabled | boolean | false |  |  | 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的 |
+| collapse-status | boolean | true |  |  | v-model 绑定值，折叠状态 |
+| custom-layout | boolean | 默认 false，继承 setConfig.form.customLayout |  |  | 是否使用自定义布局 |
 | items | any[] |  |  |  | 项列表 |
 | items[].field | string |  |  |  |  |
 | items[].title | string |  |  |  |  |
-| items[].permissionCode | string |  |  | 4.21.20 |  |
+| items[].permissionCode | string |  |  | 3.21.20 |  |
 | items[].span | string \| number |  |  |  |  |
 | items[].align | string |  |  |  |  |
-| items[].verticalAlign | string |  | center | 4.2.0 |  |
-| items[].titleBackground | boolean | false |  | 4.2.0 |  |
+| items[].verticalAlign | string |  | center | 3.1.0 |  |
+| items[].titleBackground | boolean | false |  | 3.1.0 |  |
 | items[].titleAlign | string |  |  |  |  |
 | items[].titleWidth | string \| number |  | auto,px,% |  |  |
 | items[].titleColon | boolean | 继承 form.titleColon |  |  | 是否显示标题冒号 |
 | items[].titleAsterisk | boolean | 继承 form.titleAsterisk |  |  | 是否显示必填字段的红色星号 |
 | items[].titleOverflow | string \| boolean | 继承 form.title-overflow | ellipsis（只显示省略号）, title（并且显示为原生 title）, tooltip（并且显示为 tooltip 提示） |  |  |
 | items[].showTitle | boolean | true |  |  | 是否显示标题 |
-| items[].padding | boolean | 继承 form.padding |  | 4.1.0 |  |
+| items[].padding | boolean | 继承 form.padding |  |  |  |
 | items[].vertical | boolean | 继承 form.vertical |  |  | 使用垂直布局 |
 | items[].className | string, ({ field, data }) => string |  |  |  | 给表单项附加 className |
 | items[].contentClassName | string, ({ field, data }) => string |  |  |  | 给表单项内容附加 className |
@@ -769,8 +843,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | items[].titleSuffix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |
 | items[].titleSuffix.icon | string |  |  |  | 自定义图标 |
 | items[].titleSuffix.iconStatus | string |  | info, success, warning, error |  | 自定义图标状态 |
-| items[].resetValue | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 4.3.8 |  |
-| items[].formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 4.6.2 |  |
+| items[].resetValue | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 3.3.11 |  |
+| items[].formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 3.6.2 |  |
 | items[].itemRender | any |  |  |  |  |
 | items[].itemRender.name | string |  | input, textarea, select, VxeInput, VxeTextarea, VxeSelect, VxeButton, VxeButtonGroup, VxeRadio, VxeRadioGroup, VxeCheckbox, VxeCheckboxGroup, VxeSwitch, VxeDatePicker, VxeDateRangePicker |  | 渲染器名称 |
 | items[].itemRender.enabled | boolean | true |  |  | 是否启用 |
@@ -782,8 +856,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | items[].itemRender.events | any | {data, field}, ...[自定义的 arguments] |  |  | 渲染组件的事件（请查看自定义的 Events） |
 | items[].itemRender.content | string |  |  |  | 渲染组件的内容（仅用于特殊组件） |
 | items[].itemRender.defaultValue | any \| ({ item }) => any | null |  |  | 项默认值 |
-| items[].itemRender.changeToSubmit | boolean | false |  | 4.11.27 | 是否在 change 时触发提交 |
-| items[].rules | array |  |  | 4.14.22 |  |
+| items[].itemRender.changeToSubmit | boolean | false |  | 3.11.27 | 是否在 change 时触发提交 |
+| items[].rules | array |  |  | 3.14.22 |  |
 | items[].rules[].field | string |  |  |  |  |
 | items[].rules[].required | boolean | false |  |  | 是否必填 |
 | items[].rules[].min | number |  |  |  | 校验值最小长度（如果 type=number 则比较值大小） |
@@ -794,16 +868,16 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | items[].rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |
 | items[].rules[].trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） |
 | items[].rules[].maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |
-| items[].params | any |  |  | 4.6.45 |  |
-| items[].children | any[] |  |  | 4.0.7 | 项集合 |
+| items[].params | any |  |  | 3.6.45 |  |
+| items[].children | any[] |  |  |  | 项集合 |
 | items[].slots |  |  |  |  | 插槽 |
 | items[].slots.default | string, ((params) => JSX) | { data, field } |  |  | 自定义表单项 |
 | items[].slots.title | string, ((params) => JSX) | { data, field } |  |  | 自定义标题 |
-| items[].slots.prefix | string, ((params) => JSX) | { data, field } |  | 4.7.19 | 自定义标题前缀模板 |
-| items[].slots.suffix | string, ((params) => JSX) | { data, field } |  | 4.7.19 | 自定义标题后缀模板 |
+| items[].slots.prefix | string, ((params) => JSX) | { data, field } |  | 3.7.19 | 自定义标题前缀模板 |
+| items[].slots.suffix | string, ((params) => JSX) | { data, field } |  | 3.7.19 | 自定义标题后缀模板 |
 | items[].slots.extra | string, ((params) => JSX) | { data, field } |  |  | 已废弃，被 suffix 替换 |
 | rules | { [field: string]: VxeFormDefines.FormRule[] } |  |  |  | 校验规则配置项 |
-| rules.field | string |  |  | 4.12.15 | 指定字段，但需要进行多字段复杂校验时可能会用到 |
+| rules.field | string |  |  | 3.12.15 | 指定字段，但需要进行多字段复杂校验时可能会用到 |
 | rules.required | boolean | false |  |  | 是否必填 |
 | rules.min | number |  |  |  | 校验值最小长度（如果 type=number 则比较值大小） |
 | rules.max | number |  |  |  | 校验值最大长度（如果 type=number 则比较值大小） |
@@ -815,19 +889,19 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | rules.maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |
 | prevent-submit | boolean | false |  |  | 是否禁用默认的回车提交方式，禁用后配合 validate() 方法可以更加自由的控制提交逻辑 |
 | valid-config | any |  |  |  | 检验配置项 |
-| valid-config.autoPos | boolean | true |  |  | 是否自动定位到校验不通过的项 |
-| valid-config.theme | string | bright | simple（简化样式），bright（高亮样式） | 4.3.4 | 主题色，支持普通样式和高亮样式 |
+| valid-config.autoPos | bolean | true |  |  | 是否自动定位到校验不通过的项 |
+| valid-config.theme | string | bright | simple（简化样式），bright（高亮样式） | 3.3.5 | 主题色，支持普通样式和高亮样式 |
 | valid-config.showMessage | boolean | true |  |  | 已废弃，被 showErrorMessage 替换 |
-| valid-config.showErrorMessage | boolean | true |  | 4.9.28 | 当校验不通过时在对应项显示错误提示 |
-| valid-config.showErrorBackground | bolean | false |  | 4.11.28 | 当校验不通过时在对应项显示错误项背景色 |
-| valid-config.showErrorIcon | boolean | false |  | 4.9.28 | 当校验不通过时在对应项显示错误图标 |
-| valid-config.errorIcon | string |  |  | 4.9.28 | 自定义错误图标 |
-| collapse-config | any |  |  | 4.2.26 | 可折叠配置项 |
+| valid-config.showErrorMessage | boolean | true |  | 3.9.28 | 当校验不通过时在对应项显示错误提示 |
+| valid-config.showErrorBackground | bolean | false |  | 3.11.28 | 当校验不通过时在对应项显示错误项背景色 |
+| valid-config.showErrorIcon | boolean | false |  | 3.9.28 | 当校验不通过时在对应项显示错误图标 |
+| valid-config.errorIcon | string |  |  | 3.9.28 | 自定义错误图标 |
+| collapse-config | any |  |  | 3.1.33 | 可折叠配置项 |
 | collapse-config.foldIcon | string |  |  |  | 展开图标 |
 | collapse-config.unfoldIcon | string |  |  |  | 收起图标 |
 | collapse-config.foldButtonText | string |  |  |  | 展开文字 |
 | collapse-config.unfoldButtonText | string |  |  |  | 收起文字 |
-| params | any |  |  | 4.6.45 | 额外的参数（可以用来存放一些私有参数） |
+| params | any |  |  | 3.6.45 | 额外的参数（可以用来存放一些私有参数） |
 
 ### vxe-form Events
 
@@ -837,26 +911,26 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | submit-invalid |  | { data, errMap, $event } |  |  | 只对 prevent-submit=false 有效，表单提交时如果校验不通过会触发该事件 |
 | reset |  | { data, $event } |  |  | 表单重置时会触发该事件 |
 | toggle-collapse |  | { status, data, $event } |  |  | 即将废弃，请使用 collapse |
-| collapse |  | { status, data, $event } |  | 4.0.29 | 当折叠按钮被手动点击时会触发该事件 |
+| collapse |  | { status, data, $event } |  |  | 当折叠按钮被手动点击时会触发该事件 |
 
 ### vxe-form Methods
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | reset() | Promise<any> |  |  |  | 重置表单 |
-| loadItems(items) | Promise<any> | items: VxeFormPropTypes.Items |  | 4.14.27 |  |
-| showItem(fieldOrItems) | any[] | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  | 4.14.27 |  |
-| hideItem(fieldOrItems) | any[] | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  | 4.14.27 |  |
+| loadItems(items) | Promise<any> | items: VxeFormPropTypes.Items |  | 3.14.27 |  |
+| showItem(fieldOrItems) | any[] | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  | 3.14.27 |  |
+| hideItem(fieldOrItems) | any[] | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  | 3.14.27 |  |
 | validate() | Promise<ErrMap> |  |  |  | 对表单进行校验 |
-| validateField(fieldOrItems) | Promise<ErrMap> | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  | 4.0.28 | 对表单指定项进行校验，支持同时校验多个字段 |
+| validateField(fieldOrItems) | Promise<ErrMap> | fieldOrItems?: string \| string[] \| ItemInfo \| ItemInfo[] |  |  | 对表单指定项进行校验，支持同时校验多个字段 |
 | clearValidate(fieldOrItem) | Promise | fieldOrItem?: string \| ItemInfo |  |  | 手动清除校验状态，如果指定 field 则清除指定的项，否则清除整个表单 |
 | updateStatus(slotParams) | Promise | slotParams: { field } |  |  | 更新项状态（当使用自定义渲染时可能会用到） |
 | toggleCollapse() | Promise |  |  |  | 只对 collapse-node 有效，手动切换折叠状态 |
 | getItems() | any[] |  |  |  | 已废弃，被 getFlatItems 替换 |
-| getFlatItems() | any[] |  |  | 4.18.10 | 获取扁平化的项列表 |
-| getNestedItems() | any[] |  |  | 4.18.10 | 获取配置项，与 items 一致 |
-| getItemByField() | any[] |  |  | 4.14.0 | 根据列的字段名获取表单项 |
-| closeTooltip() | any[] |  |  | 4.14.0 | 手动关闭 tooltip 提示 |
+| getFlatItems() | any[] |  |  | 3.18.10 | 获取扁平化的项列表 |
+| getNestedItems() | any[] |  |  | 3.18.10 | 获取配置项，与 items 一致 |
+| getItemByField() | any[] |  |  | 3.14.0 | 根据列的字段名获取表单项 |
+| closeTooltip() | any[] |  |  | 3.14.0 | 手动关闭 tooltip 提示 |
 
 ### vxe-form-item Props
 
@@ -864,18 +938,18 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | --- | --- | --- | --- | --- | --- |
 | field | string |  |  |  | 字段名 |
 | title | string |  |  |  | 标题（支持开启国际化） |
-| permission-code | string |  |  | 4.21.20 | 权限码 |
+| permission-code | string |  |  | 3.21.20 | 权限码 |
 | span | string \| number |  |  |  | 栅格占据的列数（共 24 分栏） |
 | align | string |  |  |  | 内容对齐方式 |
-| vertical-align | string |  | center | 4.2.0 | 项垂直的对齐方式 |
-| title-background | boolean | false |  | 4.2.0 | 显示标题背景 |
+| vertical-align | string |  | center | 3.1.0 | 项垂直的对齐方式 |
+| title-background | boolean | false |  | 3.1.0 | 显示标题背景 |
 | title-align | string |  |  |  | 标题对齐方式 |
 | title-width | string \| number |  | auto,px,% |  | 标题宽度 |
 | title-colon | boolean | 继承 form.titleColon |  |  | 是否显示标题冒号 |
 | title-asterisk | boolean | 继承 form.titleAsterisk |  |  | 是否显示必填字段的红色星号 |
 | title-overflow | string \| boolean | 继承 form.title-overflow | ellipsis（只显示省略号）, title（并且显示为原生 title）, tooltip（并且显示为 tooltip 提示） |  | 标题内容过长时显示为省略号 |
 | show-title | boolean | true |  |  | 是否显示标题 |
-| padding | boolean | 继承 form.padding |  | 4.1.0 | 显示边距 |
+| padding | boolean | 继承 form.padding |  |  | 显示边距 |
 | vertical | boolean | 继承 form.vertical |  |  | 使用垂直布局 |
 | class-name | string, ({ field, data }) => string |  |  |  | 给表单项附加 className |
 | content-class-name | string, ({ field, data }) => string |  |  |  | 给表单项内容附加 className |
@@ -898,8 +972,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | title-suffix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |
 | title-suffix.icon | string |  |  |  | 自定义图标 |
 | title-suffix.iconStatus | string |  | info, success, warning, error |  | 图标状态颜色 |
-| reset-value | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 4.3.8 | 重置时的默认值 |
-| formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 4.6.2 | 格式化显示内容 |
+| reset-value | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 3.3.11 | 重置时的默认值 |
+| formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 3.6.2 | 格式化显示内容 |
 | item-render | any |  |  |  | 项渲染器配置项 |
 | item-render.name | string |  | input, textarea, select, VxeInput, VxeTextarea, VxeSelect, VxeButton, VxeButtonGroup, VxeRadio, VxeRadioGroup, VxeCheckbox, VxeCheckboxGroup, VxeSwitch, VxeDatePicker, VxeDateRangePicker |  | 渲染器名称 |
 | item-render.enabled | boolean | true |  |  | 是否启用 |
@@ -911,8 +985,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | item-render.events | any | {data, field}, ...[自定义的 arguments] |  |  | 渲染组件的事件（请查看对应组件的 Events） |
 | item-render.content | string |  |  |  | 渲染组件的内容（仅用于特殊组件） |
 | item-render.defaultValue | any \| ({ item }) => any | null |  |  | 项默认值（如果是对象类型，一个通过方法来返回值） |
-| item-render.changeToSubmit | boolean | false |  | 4.11.27 | 是否在 change 时自动触发提交 |
-| rules | array |  |  | 4.14.22 | 项的校验规则 |
+| item-render.changeToSubmit | boolean | false |  | 3.11.27 | 是否在 change 时自动触发提交 |
+| rules | array |  |  | 3.14.22 | 项的校验规则 |
 | rules[].field | string |  |  |  | 指定字段，但需要进行多字段复杂校验时可能会用到 |
 | rules[].required | boolean | false |  |  | 是否必填 |
 | rules[].min | number |  |  |  | 校验值最小长度（如果 type=number 则比较值大小） |
@@ -923,7 +997,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |
 | rules[].trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） |
 | rules[].maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |
-| params | any |  |  | 4.6.45 | 额外的参数（可以用来存放一些私有参数） |
+| params | any |  |  | 3.6.45 | 额外的参数（可以用来存放一些私有参数） |
 
 ### vxe-form-item Slots
 
@@ -931,8 +1005,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | --- | --- | --- | --- | --- | --- |
 | default |  | { data, field } |  |  | 自定义表单项 |
 | title |  | { data, field } |  |  | 自定义标题 |
-| prefix |  | { data, field } |  | 4.7.19 | 自定义标题前缀模板 |
-| suffix |  | { data, field } |  | 4.7.19 | 自定义标题后缀模板 |
+| prefix |  | { data, field } |  | 3.7.19 | 自定义标题前缀模板 |
+| suffix |  | { data, field } |  | 3.7.19 | 自定义标题后缀模板 |
 | extra |  | { data, field } |  |  | 已废弃，被 suffix 替换 |
 
 ### vxe-form-group Props
@@ -941,18 +1015,18 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | --- | --- | --- | --- | --- | --- |
 | field | string |  |  |  | 字段名 |
 | title | string |  |  |  | 标题（支持开启国际化） |
-| permission-code | string |  |  | 4.21.20 | 权限码 |
+| permission-code | string |  |  | 3.21.20 | 权限码 |
 | span | string \| number |  |  |  | 栅格占据的列数（共 24 分栏） |
 | align | string |  |  |  | 内容对齐方式 |
-| vertical-align | string |  | center | 4.2.0 | 项垂直的对齐方式 |
-| title-background | boolean | false |  | 4.2.0 | 显示标题背景 |
+| vertical-align | string |  | center | 3.1.0 | 项垂直的对齐方式 |
+| title-background | boolean | false |  | 3.1.0 | 显示标题背景 |
 | title-align | string |  |  |  | 标题对齐方式 |
 | title-width | string \| number |  | auto,px,% |  | 标题宽度 |
 | title-colon | boolean | 继承 form.titleColon |  |  | 是否显示标题冒号 |
 | title-asterisk | boolean | 继承 form.titleAsterisk |  |  | 是否显示必填字段的红色星号 |
 | title-overflow | string \| boolean | 继承 form.title-overflow | ellipsis（只显示省略号）, title（并且显示为原生 title）, tooltip（并且显示为 tooltip 提示） |  | 标题内容过长时显示为省略号 |
 | show-title | boolean | true |  |  | 是否显示标题 |
-| padding | boolean | 继承 form.padding |  | 4.1.0 | 显示边距 |
+| padding | boolean | 继承 form.padding |  |  | 显示边距 |
 | vertical | boolean | 继承 form.vertical |  |  | 使用垂直布局 |
 | class-name | string, ({ field, data }) => string |  |  |  | 给表单项附加 className |
 | content-class-name | string, ({ field, data }) => string |  |  |  | 给表单项内容附加 className |
@@ -975,8 +1049,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | title-suffix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |
 | title-suffix.icon | string |  |  |  | 自定义图标 |
 | title-suffix.iconStatus | string |  | info, success, warning, error |  | 图标状态颜色 |
-| reset-value | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 4.3.8 | 重置时的默认值 |
-| formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 4.6.2 | 格式化显示内容 |
+| reset-value | any \| ((params: { item, field, data, currentField, currentValue }) => any) | undefined |  | 3.3.11 | 重置时的默认值 |
+| formatter | string \| ((params: { itemValue, item, field, data }) => string) |  |  | 3.6.2 | 格式化显示内容 |
 | item-render | any |  |  |  | 项渲染器配置项 |
 | item-render.name | string |  | input, textarea, select, VxeInput, VxeTextarea, VxeSelect, VxeButton, VxeButtonGroup, VxeRadio, VxeRadioGroup, VxeCheckbox, VxeCheckboxGroup, VxeSwitch, VxeDatePicker, VxeDateRangePicker |  | 渲染器名称 |
 | item-render.enabled | boolean | true |  |  | 是否启用 |
@@ -988,8 +1062,8 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | item-render.events | any | {data, field}, ...[自定义的 arguments] |  |  | 渲染组件的事件（请查看对应组件的 Events） |
 | item-render.content | string |  |  |  | 渲染组件的内容（仅用于特殊组件） |
 | item-render.defaultValue | any \| ({ item }) => any | null |  |  | 项默认值（如果是对象类型，一个通过方法来返回值） |
-| item-render.changeToSubmit | boolean | false |  | 4.11.27 | 是否在 change 时自动触发提交 |
-| rules | array |  |  | 4.14.22 | 项的校验规则 |
+| item-render.changeToSubmit | boolean | false |  | 3.11.27 | 是否在 change 时自动触发提交 |
+| rules | array |  |  | 3.14.22 | 项的校验规则 |
 | rules[].field | string |  |  |  | 指定字段，但需要进行多字段复杂校验时可能会用到 |
 | rules[].required | boolean | false |  |  | 是否必填 |
 | rules[].min | number |  |  |  | 校验值最小长度（如果 type=number 则比较值大小） |
@@ -1000,13 +1074,13 @@ const resetEvent: VxeFormEvents.Reset = () => {
 | rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |
 | rules[].trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） |
 | rules[].maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |
-| params | any |  |  | 4.6.45 | 额外的参数（可以用来存放一些私有参数） |
+| params | any |  |  | 3.6.45 | 额外的参数（可以用来存放一些私有参数） |
 
 ### vxe-form-group Slots
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | title |  | { data, field } |  |  | 自定义标题 |
-| prefix |  | { data, field } |  | 4.7.19 | 自定义标题前缀模板 |
-| suffix |  | { data, field } |  | 4.7.19 | 自定义标题后缀模板 |
+| prefix |  | { data, field } |  | 3.7.19 | 自定义标题前缀模板 |
+| suffix |  | { data, field } |  | 3.7.19 | 自定义标题后缀模板 |
 | extra |  | { data, field } |  |  | 已废弃，被 suffix 替换 |

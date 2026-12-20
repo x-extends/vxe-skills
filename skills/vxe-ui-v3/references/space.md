@@ -1,6 +1,6 @@
 ---
 name: vxe-space
-description: 基于 vxe-pc-ui 的 Vue 3 编写布局代码。当用户要求使用 vxe-space 排列子元素，设置间距（gap）、对齐方式（align）、垂直布局（vertical）、自动换行（wrap）、宽度（width）、项宽度（item-width、item-min-width、item-max-width）、分隔符（separator 或 #separator 插槽）、填充铺满（fill）或尺寸时使用。不适用于需要行列划分的复杂表格布局场景（使用 vxe-table / vxe-grid）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写布局代码。当用户要求使用 vxe-space 排列子元素，设置间距（gap）、对齐方式（align）、垂直布局（vertical）、自动换行（wrap）、宽度（width）、项宽度（item-width、item-min-width、item-max-width）、分隔符（separator 或 #separator 插槽）、填充铺满（fill）或尺寸时使用。不适用于需要行列划分的复杂表格布局场景（使用 vxe-table / vxe-grid）。
 ---
 
 # vxe-space 布局
@@ -154,10 +154,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写布局代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const customGap = ref(12)
+export default Vue.extend({
+  data () {
+    return {
+      customGap: 12
+    }
+  }
+})
 </script>
 ```
 
@@ -206,11 +212,18 @@ const customGap = ref(12)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import type { VxeSpacePropTypes } from 'vxe-pc-ui'
 
-const customAlign = ref<VxeSpacePropTypes.Align>('center')
+export default Vue.extend({
+  data () {
+    const customAlign: VxeSpacePropTypes.Align = 'center'
+    return {
+      customAlign
+    }
+  }
+})
 </script>
 ```
 
@@ -243,10 +256,16 @@ const customAlign = ref<VxeSpacePropTypes.Align>('center')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const customWidth = ref(25)
+export default Vue.extend({
+  data () {
+    return {
+      customWidth: 25
+    }
+  }
+})
 </script>
 ```
 
@@ -273,10 +292,16 @@ const customWidth = ref(25)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isFill = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      isFill: true
+    }
+  }
+})
 </script>
 ```
 
@@ -309,10 +334,16 @@ const isFill = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isVertical = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      isVertical: false
+    }
+  }
+})
 </script>
 ```
 
@@ -342,11 +373,18 @@ const isVertical = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import type { VxeComponentSizeType } from 'vxe-pc-ui'
 
-const customSize = ref<VxeComponentSizeType>('')
+export default Vue.extend({
+  data () {
+    const customSize = '' as VxeComponentSizeType
+    return {
+      customSize
+    }
+  }
+})
 </script>
 ```
 
@@ -357,7 +395,7 @@ const customSize = ref<VxeComponentSizeType>('')
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
+| width | string \| number |  |  | 3.18.4 | 宽度 |
 | vertical | boolean | false |  |  | 是否垂直布局 |
 | gap | number \| string \| number[] \| object |  |  |  | 自定义间距 |
 | gap.rowGap | number \| string | 12 |  |  | 行边距 |
@@ -365,12 +403,12 @@ const customSize = ref<VxeComponentSizeType>('')
 | wrap | boolean | false |  |  | 是否自动换行 |
 | class-name | string |  |  |  | 附加 className |
 | item-class-name | string |  |  |  | 给子项附加 className |
-| separator | string |  |  | 4.17.21 | 分隔符 |
-| align | string |  | stretch,start,end,center,baseline | 4.17.21 | 对齐方式 |
-| item-width | string \| number |  |  | 4.17.30 | 每一项的宽度 |
-| item-min-width | string \| number |  |  | 4.17.30 | 每一项的最小宽度 |
-| item-max-width | string \| number |  |  | 4.17.30 | 每一项的最大宽度 |
-| separator-width | string \| number |  |  | 4.17.30 | 分隔符宽度 |
+| separator | string |  |  | 3.17.21 | 分隔符 |
+| align | string |  | stretch,start,end,center,baseline | 3.17.21 | 对齐方式 |
+| item-width | string \| number |  |  | 3.17.30 | 每一项的宽度 |
+| item-min-width | string \| number |  |  | 3.17.30 | 每一项的最小宽度 |
+| item-max-width | string \| number |  |  | 3.17.30 | 每一项的最大宽度 |
+| separator-width | string \| number |  |  | 3.17.30 | 分隔符宽度 |
 
 ### vxe-space Slots
 

@@ -1,6 +1,6 @@
 ---
 name: vxe-checkbox
-description: 基于 vxe-pc-ui 的 Vue 3 编写复选框代码。当用户要求使用 vxe-checkbox / vxe-checkbox-group / vxe-checkbox-button 创建复选框、复选组、复选按钮，或调整 checked-value、indeterminate、max、options、default-config 等属性时使用。单选场景使用 vxe-radio。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写复选框代码。当用户要求使用 vxe-checkbox / vxe-checkbox-group / vxe-checkbox-button 创建复选框、复选组、复选按钮，或调整 checked-value、indeterminate、max、options、default-config 等属性时使用。单选场景使用 vxe-radio。
 ---
 
 # vxe-checkbox 复选框（含 vxe-checkbox-group、vxe-checkbox-button）
@@ -21,10 +21,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写复选框代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val: false
+    }
+  }
+})
 </script>
 ```
 
@@ -49,11 +55,17 @@ const val = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const valGroup = ref<string[]>([])
-const valReadonly = ref<string[]>(['1', '3'])
+export default Vue.extend({
+  data () {
+    return {
+      valGroup: [],
+      valReadonly: ['1', '3']
+    }
+  }
+})
 </script>
 ```
 
@@ -71,13 +83,19 @@ const valReadonly = ref<string[]>(['1', '3'])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(0)
-const val2 = ref('N')
-const val3 = ref(false)
-const val4 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 0,
+      val2: 'N',
+      val3: false,
+      val4: false
+    }
+  }
+})
 </script>
 ```
 
@@ -106,12 +124,18 @@ const val4 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref<string[]>([])
-const val2 = ref<string[]>(['2'])
-const val3 = ref<string[]>([])
+export default Vue.extend({
+  data () {
+    return {
+      val1: [],
+      val2: ['2'],
+      val3: []
+    }
+  }
+})
 </script>
 ```
 
@@ -131,17 +155,23 @@ const val3 = ref<string[]>([])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const valGroup = ref<string[]>([])
-const valSlot = ref<string[]>([])
-const btnOptions = [
-  { value: '1', label: '按钮1' },
-  { value: '2', label: '按钮2' },
-  { value: '3', label: '按钮3' },
-  { value: '4', label: '按钮4' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      valGroup: [],
+      valSlot: [],
+      btnOptions: [
+        { value: '1', label: '按钮1' },
+        { value: '2', label: '按钮2' },
+        { value: '3', label: '按钮3' },
+        { value: '4', label: '按钮4' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -159,13 +189,19 @@ const btnOptions = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(false)
-const val2 = ref(false)
-const val3 = ref(false)
-const val4 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: false,
+      val2: false,
+      val3: false,
+      val4: false
+    }
+  }
+})
 </script>
 ```
 
@@ -184,10 +220,16 @@ const val4 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const valGroup = ref<string[]>([])
+export default Vue.extend({
+  data () {
+    return {
+      valGroup: []
+    }
+  }
+})
 </script>
 ```
 
@@ -202,21 +244,25 @@ const valGroup = ref<string[]>([])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCheckboxGroupPropTypes } from 'vxe-pc-ui'
 
-const val = ref<string[] | null>(null)
-
-const defaultConfig = reactive<VxeCheckboxGroupPropTypes.DefaultConfig>({
-  selectMode: 'first'
+export default Vue.extend({
+  data () {
+    return {
+      val: null as string[] | null,
+      defaultConfig: {
+        selectMode: 'first'
+      } as VxeCheckboxGroupPropTypes.DefaultConfig,
+      btnOptions: [
+        { value: '1', label: '按钮1' },
+        { value: '2', label: '按钮2' },
+        { value: '3', label: '按钮3' }
+      ]
+    }
+  }
 })
-
-const btnOptions = [
-  { value: '1', label: '按钮1' },
-  { value: '2', label: '按钮2' },
-  { value: '3', label: '按钮3' }
-]
 </script>
 ```
 
@@ -253,30 +299,30 @@ const btnOptions = [
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | any[] |  |  |  | v-model 绑定值 |
-| type | string |  | default,button | 4.16.9 | 渲染类型 |
+| type | string |  | default,button | 3.16.9 | 渲染类型 |
 | max | string, number |  |  |  | 限制最大可选数量，默认无限制 |
-| vertical | boolean | false |  | 4.21.12 | 使用垂直布局 |
+| vertical | boolean | false |  | 3.21.12 | 使用垂直布局 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| status | string | 继承 checkbox-group.status | primary, success, info, warning, error | 4.15.13 | 状态颜色 |
+| status | string | 继承 checkbox-group.status | primary, success, info, warning, error | 3.15.13 | 状态颜色 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
+| readonly | boolean | false |  |  | 是否只读 |
 | options | { value, label, disabled }[] |  |  |  | 选项列表 |
 | option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |
-| default-config | VxeCheckboxGroupPropTypes.DefaultConfig |  |  | 4.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
+| default-config | VxeCheckboxGroupPropTypes.DefaultConfig |  |  | 3.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |
 | default-config.selectMode | string |  | all,first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |
 
 ### vxe-checkbox-group Slots
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| option |  | { option, options } |  | 4.21.13 | 自定义每一项的内容模板 |
+| option |  | { option, options } |  | 3.21.13 | 自定义每一项的内容模板 |
 
 ### vxe-checkbox-group Events
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { checked, value, $event } |  |  | 在值发生改变时触发该事件 |
-| default-change |  | { value, $event } |  | 4.10.41 | 用于 default-config，当触发默认值改变时会触发该事件 |
+| default-change |  | { value, $event } |  | 3.10.41 | 用于 default-config，当触发默认值改变时会触发该事件 |
 
 ### vxe-checkbox-button Props
 
@@ -284,8 +330,8 @@ const btnOptions = [
 | --- | --- | --- | --- | --- | --- |
 | model-value | any |  |  |  | v-model 绑定值 |
 | label | string \| number |  |  |  | 绑定值 |
-| checked-value | string \| number |  |  | 4.15.0 | 选中时的值 |
-| unchecked-value | string \| number |  |  | 4.15.0 | 未选中时的值 |
+| checked-value | string \| number |  |  | 3.15.0 | 选中时的值 |
+| unchecked-value | string \| number |  |  | 3.15.0 | 未选中时的值 |
 | content | string \| number |  |  |  | 显示内容 |
 | disabled | boolean |  |  |  | 是否禁用 |
 
@@ -293,4 +339,4 @@ const btnOptions = [
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| change |  | { value, label, $event } |  |  | 在值发生改变时触发该事件 |
+| change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |

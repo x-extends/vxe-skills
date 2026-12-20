@@ -1,6 +1,6 @@
 ---
 name: vxe-calendar
-description: 基于 vxe-pc-ui 的 Vue 3 日历代码。当用户要求使用 vxe-calendar 创建日历面板时使用，支持日期类型（type：date/week/month/quarter/year）、多选（multiple）、宽高（height、width）、单元格样式（cell-style）、节日方法（festival-method）、右键菜单（menu-config）及 change/view-change 事件。不适用于日期选择输入框（使用 vxe-date-picker）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）日历代码。当用户要求使用 vxe-calendar 创建日历面板时使用，支持日期类型（type：date/week/month/quarter/year）、多选（multiple）、宽高（height、width）、单元格样式（cell-style）、节日方法（festival-method）、右键菜单（menu-config）及 change/view-change 事件。不适用于日期选择输入框（使用 vxe-date-picker）。
 ---
 
 # vxe-calendar 日历
@@ -26,10 +26,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 日历代码。当用户要求使用 vxe
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -46,10 +52,16 @@ const val = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -67,53 +79,94 @@ const val = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-const val4 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: '',
+      val4: ''
+    }
+  }
+})
 </script>
 ```
 
 ### 3. 宽高
 
-通过 `height`、`width` 设置日历宽高（`height` 默认 `540`）：
+通过 `height`、`width` 设置日历宽高（`height` 默认 `540`），官方示例通过单选按钮组切换宽高：
 
 ```vue
 <template>
   <div>
-    <vxe-calendar :height="400" :width="600"></vxe-calendar>
+    <div style="margin-bottom: 8px;">
+      width：
+      <vxe-radio-group v-model="width">
+        <vxe-radio-button :checked-value="400" content="400px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="600" content="600px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="800" content="800px"></vxe-radio-button>
+      </vxe-radio-group>
+      height：
+      <vxe-radio-group v-model="height">
+        <vxe-radio-button :checked-value="400" content="400px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="600" content="600px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="800" content="800px"></vxe-radio-button>
+      </vxe-radio-group>
+    </div>
+
+    <vxe-calendar :height="height" :width="width"></vxe-calendar>
   </div>
 </template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const width = 400
+    const height = 400
+
+    return {
+      width,
+      height
+    }
+  }
+})
+</script>
 ```
 
 ### 4. 事件监听
 
-通过 `v-on` 绑定 `VxeCalendarListeners` 监听 `change`（选中值改变）与 `view-change`（视图切换）事件：
+监听 `change`（选中值改变）与 `view-change`（视图切换）事件：
 
 ```vue
 <template>
   <div>
-    <vxe-calendar v-model="val" v-on="calendarEvents"></vxe-calendar>
+    <vxe-calendar v-model="val" @change="changeEvent" @view-change="viewChangeEvent"></vxe-calendar>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCalendarListeners } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
-
-const calendarEvents: VxeCalendarListeners = {
-  change ({ value }) {
-    console.log('change', value)
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
   },
-  viewChange ({ viewType }) {
-    console.log('view-change', viewType)
+  methods: {
+    changeEvent ({ value }) {
+      console.log('change', value)
+    },
+    viewChangeEvent ({ viewType }) {
+      console.log('view-change', viewType)
+    }
   }
-}
+})
 </script>
 ```
 
@@ -128,20 +181,33 @@ const calendarEvents: VxeCalendarListeners = {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCalendarPropTypes } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
-
-const cellStyle: VxeCalendarPropTypes.CellStyle = (params) => {
-  const { date, viewType } = params
-  if (viewType === 'date' || viewType === 'day') {
-    if (date.getDate() === 15) {
-      return { backgroundColor: '#cbf4d0' }
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  },
+  methods: {
+    cellStyle (params) {
+      const { date, viewType } = params
+      if (viewType === 'date' || viewType === 'day') {
+        if (date.getDate() === 15) {
+          return {
+            backgroundColor: '#cbf4d0'
+          }
+        }
+        if (date.getDate() === 20) {
+          return {
+            backgroundColor: '#f4cbf3'
+          }
+        }
+      }
     }
   }
-}
+})
 </script>
 ```
 
@@ -156,28 +222,83 @@ const cellStyle: VxeCalendarPropTypes.CellStyle = (params) => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeCalendarPropTypes } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 import XEUtils from 'xe-utils'
 
-const val = ref('2020-10-01')
+export default Vue.extend({
+  data () {
+    const calendarMaps = {
+      20200930: {
+        label: '十四' // 显示节日名称
+      },
+      20201001: {
+        label: '国庆节,中秋节', // 如果同一天拥有多个节日重叠，用逗号分开
+        important: true, // 是否标记为重要节日
+        extra: '休' // 右上角额外显示的名称
+      },
+      20201002: {
+        label: '十六',
+        extra: '休'
+      },
+      20201003: {
+        label: '十七',
+        extra: '休'
+      },
+      20201004: {
+        label: '十八',
+        extra: '休'
+      },
+      20201005: {
+        label: '十九',
+        extra: '休'
+      },
+      20201006: {
+        label: '二十',
+        extra: '休'
+      },
+      20201007: {
+        label: '廿一',
+        extra: '休'
+      },
+      20201008: {
+        label: '寒霜',
+        important: true,
+        extra: '休'
+      },
+      20201009: {
+        label: '廿三'
+      },
+      20201010: {
+        label: '廿四',
+        extra: {
+          label: '班',
+          important: true // 是否标记为重要节日
+        }
+      }
+    }
 
-const festivalCalendarMethod: VxeCalendarPropTypes.FestivalMethod = (params) => {
-  const { date, viewType } = params
-  if (viewType === 'date' || viewType === 'day') {
-    const ymd = XEUtils.toDateString(date, 'yyyyMMdd')
-    if (ymd === '20201001') {
-      return { label: '国庆节', important: true, extra: '休' }
+    return {
+      val: '2020-10-01',
+      calendarMaps
+    }
+  },
+  methods: {
+    festivalCalendarMethod (params) {
+      const { date, viewType } = params
+      if (viewType === 'date' || viewType === 'day') {
+        const ymd = XEUtils.toDateString(date, 'yyyyMMdd')
+        return this.calendarMaps[ymd] || { label: '无' }
+      }
     }
   }
-}
+})
 </script>
 ```
 
 ### 7. 右键菜单
 
-通过 `menu-config` 设置单元格右键菜单（`options` 为菜单项数组），点击菜单项触发 `menu-click` 事件：
+通过 `menu-config` 设置单元格右键菜单（`options` 为菜单项数组，支持 `children` 子菜单、`prefixIcon` 图标），点击菜单项触发 `menu-click` 事件：
 
 ```vue
 <template>
@@ -186,27 +307,57 @@ const festivalCalendarMethod: VxeCalendarPropTypes.FestivalMethod = (params) => 
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive, ref } from 'vue'
-import { VxeUI, VxeCalendarPropTypes, VxeCalendarEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
+import { VxeUI, VxeCalendarPropTypes } from 'vxe-pc-ui'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    const menuConfig: VxeCalendarPropTypes.MenuConfig = {
+      options: [
+        [
+          { code: '1', name: '新增' },
+          { code: '2', name: '删除' },
+          {
+            code: '3',
+            name: '审批',
+            children: [
+              { code: '4', name: '通过' },
+              { code: '5', name: '不通过' }
+            ]
+          },
+          { code: '6', name: '查看' }
+        ],
+        [
+          {
+            code: '11',
+            name: '更多操作',
+            children: [
+              { code: '13', name: '编辑' },
+              { code: '14', name: '取消' }
+            ]
+          },
+          { code: '10', name: '驳回' }
+        ]
+      ]
+    }
 
-const menuConfig = reactive<VxeCalendarPropTypes.MenuConfig>({
-  options: [
-    [
-      { code: '1', name: '新增' },
-      { code: '2', name: '删除' }
-    ]
-  ]
+    const val = ''
+
+    return {
+      val,
+      menuConfig
+    }
+  },
+  methods: {
+    menuClickEvent ({ menu }) {
+      VxeUI.modal.message({
+        content: `点击了 code=${menu.code}`,
+        status: 'success'
+      })
+    }
+  }
 })
-
-const menuClickEvent: VxeCalendarEvents.MenuClick = ({ menu }) => {
-  VxeUI.modal.message({
-    content: `点击了 code=${menu.code}`,
-    status: 'success'
-  })
-}
 </script>
 ```
 
@@ -221,15 +372,15 @@ const menuClickEvent: VxeCalendarEvents.MenuClick = ({ menu }) => {
 | width | string \| number |  |  |  | 宽度 |
 | type | string | date | date \|  week \|  month \|  quarter \|  year |  | 类型 |
 | class-name | string |  |  |  | 附加 className |
-| cell-style | ({ date, type, viewType }) => CSSStyleDeclaration |  |  | 4.10.48 | 给日历单元格附加样式 |
+| cell-style | ({ date, type, viewType }) => CSSStyleDeclaration |  |  | 3.10.48 | 给日历单元格附加样式 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | multiple | boolean | false |  |  | 是否多选 |
-| menu-config | VxeCalendarPropTypes.MenuConfig |  |  | 4.12.1 | 右键菜单配置项 |
+| menu-config | VxeCalendarPropTypes.MenuConfig |  |  | 3.12.1 | 右键菜单配置项 |
 | menu-config.enabled | boolean | false |  |  | 是否启用 |
 | menu-config.options |  |  |  |  |  |
 | menu-config.options.code | string |  |  |  |  |
 | menu-config.options.name | string |  |  |  |  |
-| menu-config.options.permissionCode | string |  |  | 4.21.26 |  |
+| menu-config.options.permissionCode | string |  |  | 3.21.26 |  |
 | menu-config.options.prefixConfig |  |  |  |  |  |
 | menu-config.options.prefixConfig.icon | string |  |  |  |  |
 | menu-config.options.prefixConfig.content | string |  |  |  |  |
@@ -247,7 +398,7 @@ const menuClickEvent: VxeCalendarEvents.MenuClick = ({ menu }) => {
 | menu-config.options.children | array |  |  |  |  |
 | menu-config.options.children[].code | string |  |  |  |  |
 | menu-config.options.children[].name | string |  |  |  |  |
-| menu-config.options.children[].permissionCode | string |  |  | 4.21.26 |  |
+| menu-config.options.children[].permissionCode | string |  |  | 3.21.26 |  |
 | menu-config.options.children[].prefixConfig |  |  |  |  |  |
 | menu-config.options.children[].prefixConfig.icon | string |  |  |  |  |
 | menu-config.options.children[].prefixConfig.content | string |  |  |  |  |
@@ -275,7 +426,7 @@ const menuClickEvent: VxeCalendarEvents.MenuClick = ({ menu }) => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
-| view-change |  | { viewType, viewDates, $event } |  | 4.3.44 | 在日历视图发生改变时触发该事件 |
+| view-change |  | { viewType, viewDates, $event } |  | 3.3.47 | 在日历视图发生改变时触发该事件 |
 | cell-menu |  | { date, viewType, viewDates, $event } |  | 4.12.1 | 只对 menu-config 配置时有效，日历单元格被鼠标右键时触发该事件 |
 | menu-click |  | { date, viewType, viewDates, menu, $event } |  | 4.12.1 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
 

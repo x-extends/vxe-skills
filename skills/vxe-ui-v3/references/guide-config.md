@@ -1,6 +1,6 @@
 ---
 name: guide-config
-description: vxe-pc-ui 4.x 全局参数与样式设置。覆盖 VxeUI.setConfig 全局默认参数（含各组件默认值）、全局公共参数（size/zIndex/version/useScrollbar）、主题切换（setTheme 与三种 CSS 变量修改方式）、虚拟滚动条（全局与局部）、z-index 层级设置（dom-zindex）。当用户要求调整全局参数、切换主题、配置滚动条或处理 z-index 遮挡时使用。
+description: vxe-pc-ui 3.x 全局参数与样式设置。覆盖 VxeUI.setConfig 全局默认参数（含各组件默认值）、全局公共参数（size/zIndex/version/useScrollbar）、主题切换（setTheme 与三种 CSS 变量修改方式）、虚拟滚动条（全局与局部）、z-index 层级设置（dom-zindex）。当用户要求调整全局参数、切换主题、配置滚动条或处理 z-index 遮挡时使用。
 ---
 
 # vxe 全局参数与样式设置（setConfig / 主题 / 滚动条 / z-index）
@@ -9,7 +9,7 @@ description: vxe-pc-ui 4.x 全局参数与样式设置。覆盖 VxeUI.setConfig 
 
 - `VxeUI.setConfig({...})` 给组件设置全局默认参数，组件自身属性优先于全局默认；setConfig 的键一律 camelCase（如组件名 `datePicker`、嵌套配置 `shortcutConfig`），与模板属性的 kebab-case 不同。
 - 全局公共参数：`size`（全局尺寸）、`zIndex`（全局 z-index 起始值）、`version`（全局版本号，用于重置数据缓存类功能）、`useScrollbar`（全局启用虚拟滚动条）。
-- z-index 有两套机制：`setConfig({ zIndex })` 设起始值；新版本更推荐用第三方 `dom-zindex` 库共享 z-index，多个组件库的弹窗/表格混用时用 `domZIndex.setCurrent(xxx)` 即可互相兼容。
+- z-index 有两套机制：`setConfig({ zIndex })` 设起始值；更推荐用第三方 `dom-zindex` 库共享 z-index，多个组件库的弹窗/表格混用时用 `domZIndex.setCurrent(xxx)` 即可互相兼容。
 - `VxeUI.setTheme('light'|'dark')` 只切换两种内置主题；改颜色需修改 CSS 变量（见下文三种方式）。
 
 ## 最小示例
@@ -31,20 +31,20 @@ VxeUI.setConfig({
 
 ### 1. 全局公共参数
 
-`size`、`zIndex`、`version`、`useScrollbar` 为全局级参数，直接放在 setConfig 顶层：
+`size`、`zIndex`、`version`、`useScrollbar` 为全局级参数，直接放在 setConfig 顶层（官方示例注释原文）：
 
 ```javascript
 VxeUI.setConfig({
   // size: null, // 全局尺寸
-  zIndex: 999, // 全局 zIndex 起始值，如果项目的 z-index 样式值过大时就需要跟随设置更大，避免被遮挡；新版本可以使用 dom-zindex 共享配置
+  // zIndex: 999, // 全局 zIndex 起始值，如果项目的的 z-index 样式值过大时就需要跟随设置更大，避免被遮挡；新版本可以使用 dom-zindex 共享配置
   // version: 1, // 全局版本号，对于某些带数据缓存的功能有用到，上升版本号可以用于重置数据
-  // useScrollbar: false, // 全局启用虚拟滚动条
+  // useScrollbar: false,  // 全局启用虚拟滚动条
 })
 ```
 
 ### 2. 各组件默认参数
 
-官方示例按组件列出全部配置键（多数为空对象，带值的是官方默认配置），键为 camelCase，按需取用改写：
+官方示例为单个 setConfig 块按组件列出全部配置键（多数为空对象，带值的是官方默认配置），键为 camelCase，按需取用改写：
 
 ```javascript
 import { VxeUI } from 'vxe-pc-ui'
@@ -1070,7 +1070,7 @@ html.my-theme {
 
 ### 4. 虚拟滚动条
 
-默认使用原生滚动条，可全局设置为虚拟滚动条（所有浏览器统一样式）：
+默认使用原生滚动条，可全局设置为虚拟滚动条：
 
 ```javascript
 import { VxeUI } from 'vxe-pc-ui'

@@ -1,6 +1,6 @@
 ---
 name: vxe-avatar
-description: 基于 vxe-pc-ui 的 Vue 3 编写头像代码。当用户要求使用 vxe-avatar 创建头像，设置图片（src）、文字（content）、图标（icon）头像，显示徽标数量（count，超过 99 显示 99+）或小圆点（dot），设置圆形（circle）、状态颜色、尺寸、宽高时使用。不适用于无头像的徽标计数展示场景（使用 vxe-badge）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写头像代码。当用户要求使用 vxe-avatar 创建头像，设置图片（src）、文字（content）、图标（icon）头像，显示徽标数量（count，超过 99 显示 99+）或小圆点（dot），设置圆形（circle）、状态颜色、尺寸、宽高时使用。不适用于无头像的徽标计数展示场景（使用 vxe-badge）。
 ---
 
 # vxe-avatar 头像

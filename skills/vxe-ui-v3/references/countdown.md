@@ -1,6 +1,6 @@
 ---
 name: vxe-countdown
-description: 基于 vxe-pc-ui 的 Vue 3 倒计时代码。当用户要求使用 vxe-countdown 展示倒计时时使用，支持指定毫秒数启动倒计时（v-model）、格式化显示（format）、尺寸（size）、开始/结束事件（@start、@end）、前缀后缀配置（prefix-config、suffix-config）及 default、prefix、suffix 插槽自定义模板。不适用于普通时间显示场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）倒计时代码。当用户要求使用 vxe-countdown 展示倒计时时使用，支持指定毫秒数启动倒计时（v-model）、格式化显示（format）、尺寸（size）、开始/结束事件（@start、@end）、前缀后缀配置（prefix-config、suffix-config）及 default、prefix、suffix 插槽自定义模板。不适用于普通时间显示场景。
 ---
 
 # vxe-countdown 倒计时
@@ -26,10 +26,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 倒计时代码。当用户要求使用 
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(40000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 40000
+    }
+  }
+})
 </script>
 ```
 
@@ -46,10 +52,16 @@ const val1 = ref(40000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(40000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 40000
+    }
+  }
+})
 </script>
 ```
 
@@ -73,14 +85,20 @@ const val1 = ref(40000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(1500000)
-const val2 = ref(45000000)
-const val3 = ref(600000000)
-const val4 = ref(6000000000)
-const val5 = ref(80000000000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 1500000,
+      val2: 45000000,
+      val3: 600000000,
+      val4: 6000000000,
+      val5: 80000000000
+    }
+  }
+})
 </script>
 ```
 
@@ -95,18 +113,25 @@ const val5 = ref(80000000000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref(10000)
-
-const startEvent = () => {
-  VxeUI.modal.message({ content: '倒计时开始', status: 'info' })
-}
-const endEvent = () => {
-  VxeUI.modal.message({ content: '倒计时结束', status: 'success' })
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: 10000
+    }
+  },
+  methods: {
+    startEvent () {
+      VxeUI.modal.message({ content: '倒计时开始', status: 'info' })
+    },
+    endEvent () {
+      VxeUI.modal.message({ content: '倒计时结束', status: 'success' })
+    }
+  }
+})
 </script>
 ```
 
@@ -124,21 +149,28 @@ const endEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const val1 = ref(5000)
-
-const startEvent = () => {
-  VxeUI.modal.message({ content: '倒计时开始', status: 'info' })
-}
-const endEvent = () => {
-  VxeUI.modal.message({ content: '倒计时结束', status: 'success' })
-}
-const resetCountdown = () => {
-  val1.value = 5000
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: 5000
+    }
+  },
+  methods: {
+    startEvent () {
+      VxeUI.modal.message({ content: '倒计时开始', status: 'info' })
+    },
+    endEvent () {
+      VxeUI.modal.message({ content: '倒计时结束', status: 'success' })
+    },
+    resetCountdown () {
+      this.val1 = 5000
+    }
+  }
+})
 </script>
 ```
 
@@ -154,11 +186,17 @@ const resetCountdown = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(400000)
-const val2 = ref(400000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 400000,
+      val2: 400000
+    }
+  }
+})
 </script>
 ```
 
@@ -175,12 +213,18 @@ const val2 = ref(400000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(40000)
-const val2 = ref(40000)
-const val3 = ref(40000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 40000,
+      val2: 40000,
+      val3: 40000
+    }
+  }
+})
 </script>
 ```
 
@@ -200,15 +244,21 @@ const val3 = ref(40000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(20000)
-const val2 = ref(30000)
-const val3 = ref(40000)
-const val4 = ref(50000)
-const val5 = ref(60000)
-const val6 = ref(70000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 20000,
+      val2: 30000,
+      val3: 40000,
+      val4: 50000,
+      val5: 60000,
+      val6: 70000
+    }
+  }
+})
 </script>
 ```
 
@@ -234,10 +284,16 @@ const val6 = ref(70000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(30000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 30000
+    }
+  }
+})
 </script>
 ```
 
@@ -260,10 +316,16 @@ const val1 = ref(30000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(50000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 50000
+    }
+  }
+})
 </script>
 ```
 

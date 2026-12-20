@@ -1,6 +1,6 @@
 ---
 name: vxe-backtop
-description: 基于 vxe-pc-ui 的 Vue 3 回到顶部代码。当用户要求使用 vxe-backtop 为滚动容器添加回到顶部按钮时使用，支持目标容器（target）、显示阈值（threshold）、定位（position、right、bottom）、圆形（circle）、图标与文字（icon、content）、top/bottom/default 插槽及 click 事件。不适用于页面内锚点导航（使用 vxe-anchor）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）回到顶部代码。当用户要求使用 vxe-backtop 为滚动容器添加回到顶部按钮时使用，支持目标容器（target）、显示阈值（threshold）、定位（position、right、bottom）、圆形（circle）、图标与文字（icon、content）、top/bottom/default 插槽及 click 事件。不适用于页面内锚点导航（使用 vxe-anchor）。
 ---
 
 # vxe-backtop 回到顶部
@@ -90,12 +90,17 @@ description: 基于 vxe-pc-ui 的 Vue 3 回到顶部代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const clickEvent = () => {
-  VxeUI.modal.message({ content: '已点击回到顶部按钮', status: 'info' })
-}
+export default Vue.extend({
+  methods: {
+    clickEvent () {
+      VxeUI.modal.message({ content: '已点击回到顶部按钮', status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -211,9 +216,9 @@ const clickEvent = () => {
 | show-icon | boolean | true |  |  | 是否显示图标 |
 | content | string \| number |  |  |  | 内容 |
 | show-content | boolean | true |  |  | 是否显示内容 |
-| show-top | boolean | true |  | 4.11.42 | 是否显示顶部 |
-| show-bottom | boolean | true |  | 4.11.42 | 是否显示底部 |
-| shadow | boolean | true |  | 4.11.42 | 显示阴影 |
+| show-top | boolean | true |  | 3.11.42 | 是否显示顶部 |
+| show-bottom | boolean | true |  | 3.11.42 | 是否显示底部 |
+| shadow | boolean | true |  | 3.11.42 | 显示阴影 |
 | z-index | number | 9 |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | threshold | number | 100 |  |  | 滚动高度达到该值后显示回到顶部按钮 |
 | position | string | absolute | absolute,fixed |  | 定位类型,如果是页面滚动条建议设置 fixed 模式,如果是页面内的滚动条可以设置 absolute 模式 |
@@ -223,8 +228,8 @@ const clickEvent = () => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | default |  | {} |  |  | 显示的内容 |
-| top |  | {} |  | 4.11.42 | 自定义顶部插槽模板 |
-| bottom |  | {} |  | 4.11.42 | 自定义底部插槽模板 |
+| top |  | {} |  | 3.11.42 | 自定义顶部插槽模板 |
+| bottom |  | {} |  | 3.11.42 | 自定义底部插槽模板 |
 
 ### vxe-backtop Events
 

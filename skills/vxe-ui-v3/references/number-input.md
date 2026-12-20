@@ -1,6 +1,6 @@
 ---
 name: vxe-number-input
-description: 基于 vxe-pc-ui 的 Vue 3 数字输入框代码。当用户要求使用 vxe-number-input 输入数值时使用，支持类型（type：number/integer/float/amount）、步长（step）、小数位数（digits）、舍入方式（rounding-mode）、最小最大值（min、max）、控制按钮（control-config、plus-icon、minus-icon）、对齐（align）、宽度（width）、浮动标签（float-content）、前后缀图标（prefix-icon、suffix-icon 及插槽）、货币符号（show-currency）、工具提示（show-tooltip）等。不适用于普通文本输入（使用 vxe-input）。
+description: 基于 vxe-pc-ui 的 Vue 2 数字输入框代码。当用户要求使用 vxe-number-input 输入数值时使用，支持类型（type：number/integer/float/amount）、步长（step）、小数位数（digits）、舍入方式（rounding-mode）、最小最大值（min、max）、控制按钮（control-config、plus-icon、minus-icon）、对齐（align）、宽度（width）、浮动标签（float-content）、前后缀图标（prefix-icon、suffix-icon 及插槽）、货币符号（show-currency）、工具提示（show-tooltip）等。不适用于普通文本输入（使用 vxe-input）。
 ---
 
 # vxe-number-input 数字输入框
@@ -14,12 +14,13 @@ description: 基于 vxe-pc-ui 的 Vue 3 数字输入框代码。当用户要求�
 - `rounding-mode` 设置小数位数处理时的舍入方式，可选 `default`（默认截取，不做精度处理）、`round`（四舍五入）、`ceil`（向上舍入）、`floor`（向下舍去）。
 - `min`、`max` 限制最小值与最大值；`negative` 设置是否允许输入负数（默认 `true`）。
 - `readonly` 只读查看模式；`editable` 禁止输入但仍可通过点击控制按钮调整数值；两者作用不同。
-- `control-config` 配置控制按钮：`enabled` 总开关、`showButton` 操作按钮、`layout` 布局（`right` 默认、`left`、`default` 左右）、`isWheel` 鼠标滚轮、`isArrow` 方向键。
+- `control-config` 配置控制按钮：`enabled` 总开关、`showButton` 操作按钮、`layout` 布局（`right` 默认、`left`、`default` 左右）、`isWheel` 鼠标滚轮、`isArrow` 方向键；`controls` 属性也可控制是否显示控制按钮。
 - `plus-icon`、`minus-icon` 自定义增减按钮图标；`#prefix`、`#suffix` 插槽自定义前后缀图标模板。
 - `prefix-icon`/`prefix-config.icon`、`suffix-icon`/`suffix-config.icon` 设置前后缀图标，类名用 `vxe-icon-*` 前缀。
-- `show-currency`、`currency-symbol` 只对 `type=amount` 有效；`float-content` 设置上方浮动标签。
+- `show-currency`、`currency-symbol` 只对 `type=amount` 有效；`float-content` 设置上方浮动标签（`float-align` 控制浮动标签对齐方式）。
 - `show-tooltip` 启用工具提示，`tooltip-config.contentMethod` 可重写提示内容。
-- `align` 对齐方式 `left`（默认）/`center`/`right`；`width` 支持固定宽度（如 `300`）与百分比（如 `80%`）；`size` 值域 `xlarge/large/default/medium/small/mini`。
+- `align` 对齐方式 `left`（默认）/`center`/`right`；`width` 支持固定宽度（如 `300`）与百分比（如 `80%`）；`size` 值域 `xlarge/large/default/medium/small/mini`（官方示例使用，API 表未列出，以示例为准）。
+- `exponential` 设置是否允许输入科学计数；`disabled` 设置是否禁用。
 
 ## 最小示例
 
@@ -30,10 +31,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 数字输入框代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null
+    }
+  }
+})
 </script>
 ```
 
@@ -53,13 +60,19 @@ const val1 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(123)
-const val3 = ref(123.67)
-const val4 = ref(100000000.88)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: 123,
+      val3: 123.67,
+      val4: 100000000.88
+    }
+  }
+})
 </script>
 ```
 
@@ -74,10 +87,16 @@ const val4 = ref(100000000.88)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null
+    }
+  }
+})
 </script>
 ```
 
@@ -99,34 +118,41 @@ const val1 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeNumberInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref(null)
-const val2 = ref(null)
-const val3 = ref(null)
-const val4 = ref(null)
+export default Vue.extend({
+  data () {
+    const controlConfig1: VxeNumberInputPropTypes.ControlConfig = {
+      showButton: false
+    }
+    const controlConfig2: VxeNumberInputPropTypes.ControlConfig = {
+      isWheel: true,
+      isArrow: false
+    }
+    const controlConfig3: VxeNumberInputPropTypes.ControlConfig = {
+      isWheel: false,
+      isArrow: true
+    }
+    const controlConfig4: VxeNumberInputPropTypes.ControlConfig = {
+      enabled: false,
+      showButton: false,
+      isWheel: false,
+      isArrow: false
+    }
 
-const controlConfig1 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  showButton: false
-})
-
-const controlConfig2 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  isWheel: true,
-  isArrow: false
-})
-
-const controlConfig3 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  isWheel: false,
-  isArrow: true
-})
-
-const controlConfig4 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  enabled: false,
-  showButton: false,
-  isWheel: false,
-  isArrow: false
+    return {
+      val1: null,
+      val2: null,
+      val3: null,
+      val4: null,
+      controlConfig1,
+      controlConfig2,
+      controlConfig3,
+      controlConfig4
+    }
+  }
 })
 </script>
 ```
@@ -144,31 +170,38 @@ const controlConfig4 = reactive<VxeNumberInputPropTypes.ControlConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeNumberInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref(null)
-const val2 = ref(null)
-const val3 = ref(null)
+export default Vue.extend({
+  data () {
+    const controlConfig1: VxeNumberInputPropTypes.ControlConfig = {
+      layout: 'default'
+    }
+    const controlConfig2: VxeNumberInputPropTypes.ControlConfig = {
+      layout: 'left'
+    }
+    const controlConfig3: VxeNumberInputPropTypes.ControlConfig = {
+      layout: 'right'
+    }
 
-const controlConfig1 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  layout: 'default'
-})
-
-const controlConfig2 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  layout: 'left'
-})
-
-const controlConfig3 = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  layout: 'right'
+    return {
+      val1: null,
+      val2: null,
+      val3: null,
+      controlConfig1,
+      controlConfig2,
+      controlConfig3
+    }
+  }
 })
 </script>
 ```
 
 ### 5. 自定义按钮图标
 
-通过 `plus-icon` 与 `minus-icon` 自定义增减按钮图标：
+通过 `plus-icon` 与 `minus-icon` 自定义增减按钮图标，第二个示例配合 `control-config.layout` 显示到右侧：
 
 ```vue
 <template>
@@ -178,15 +211,22 @@ const controlConfig3 = reactive<VxeNumberInputPropTypes.ControlConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeNumberInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    const controlConfig: VxeNumberInputPropTypes.ControlConfig = {
+      layout: 'right'
+    }
 
-const controlConfig = reactive<VxeNumberInputPropTypes.ControlConfig>({
-  layout: 'right'
+    return {
+      val1: null,
+      val2: null,
+      controlConfig
+    }
+  }
 })
 </script>
 ```
@@ -203,17 +243,23 @@ const controlConfig = reactive<VxeNumberInputPropTypes.ControlConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null
+    }
+  }
+})
 </script>
 ```
 
 ### 7. 舍入方式
 
-通过 `rounding-mode` 设置小数位数处理时的舍入方式：`default` 默认截取（不进行任何精度处理）、`round` 四舍五入（多数金融/数学教材采用此规则）、`ceil` 向上舍入、`floor` 向下舍去。官方示例使用 `3.154`、`3.155`、`3.156`、`-3.154`、`-3.155`、`-3.156` 六个值对比（`float` 类型的示例与 `amount` 相同）：
+通过 `rounding-mode` 设置小数位数处理时的舍入方式：`default` 默认截取（不进行任何精度处理）、`round` 四舍五入（多数金融/数学教材采用此规则）、`ceil` 向上舍入、`floor` 向下舍去。官方示例使用 `3.154`、`3.155`、`3.156`、`-3.154`、`-3.155`、`-3.156` 六个值对比（`float` 类型的示例与 `amount` 相同），并用开关切换只读状态：
 
 默认截取：
 
@@ -238,17 +284,24 @@ const val2 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isReadonly = ref(false)
+export default Vue.extend({
+  data () {
+    const isReadonly = false
 
-const val1 = ref(3.154)
-const val2 = ref(3.155)
-const val3 = ref(3.156)
-const val4 = ref(-3.154)
-const val5 = ref(-3.155)
-const val6 = ref(-3.156)
+    return {
+      isReadonly,
+      val1: 3.154,
+      val2: 3.155,
+      val3: 3.156,
+      val4: -3.154,
+      val5: -3.155,
+      val6: -3.156
+    }
+  }
+})
 </script>
 ```
 
@@ -275,17 +328,24 @@ const val6 = ref(-3.156)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    const isReadonly = false
 
-const val1 = ref(3.154)
-const val2 = ref(3.155)
-const val3 = ref(3.156)
-const val4 = ref(-3.154)
-const val5 = ref(-3.155)
-const val6 = ref(-3.156)
+    return {
+      isReadonly,
+      val1: 3.154,
+      val2: 3.155,
+      val3: 3.156,
+      val4: -3.154,
+      val5: -3.155,
+      val6: -3.156
+    }
+  }
+})
 </script>
 ```
 
@@ -312,17 +372,24 @@ const val6 = ref(-3.156)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    const isReadonly = false
 
-const val1 = ref(3.154)
-const val2 = ref(3.155)
-const val3 = ref(3.156)
-const val4 = ref(-3.154)
-const val5 = ref(-3.155)
-const val6 = ref(-3.156)
+    return {
+      isReadonly,
+      val1: 3.154,
+      val2: 3.155,
+      val3: 3.156,
+      val4: -3.154,
+      val5: -3.155,
+      val6: -3.156
+    }
+  }
+})
 </script>
 ```
 
@@ -349,17 +416,24 @@ const val6 = ref(-3.156)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    const isReadonly = false
 
-const val1 = ref(3.154)
-const val2 = ref(3.155)
-const val3 = ref(3.156)
-const val4 = ref(-3.154)
-const val5 = ref(-3.155)
-const val6 = ref(-3.156)
+    return {
+      isReadonly,
+      val1: 3.154,
+      val2: 3.155,
+      val3: 3.156,
+      val4: -3.154,
+      val5: -3.155,
+      val6: -3.156
+    }
+  }
+})
 </script>
 ```
 
@@ -375,11 +449,17 @@ const val6 = ref(-3.156)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null
+    }
+  }
+})
 </script>
 ```
 
@@ -396,12 +476,18 @@ const val2 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
-const val3 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null,
+      val3: null
+    }
+  }
+})
 </script>
 ```
 
@@ -417,11 +503,17 @@ const val3 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(123.67)
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 123.67,
+      isReadonly: true
+    }
+  }
+})
 </script>
 ```
 
@@ -432,11 +524,17 @@ const isReadonly = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(123.67)
-const isEdit = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 123.67,
+      isEdit: false
+    }
+  }
+})
 </script>
 ```
 
@@ -453,12 +551,18 @@ const isEdit = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(0)
-const val3 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: 0,
+      val3: null
+    }
+  }
+})
 </script>
 ```
 
@@ -473,10 +577,16 @@ const val3 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null
+    }
+  }
+})
 </script>
 ```
 
@@ -494,21 +604,28 @@ const val1 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeNumberInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref(null)
-const val2 = ref(null)
-const val3 = ref(null)
-const val4 = ref(null)
+export default Vue.extend({
+  data () {
+    const prefixConfig: VxeNumberInputPropTypes.PrefixConfig = {
+      icon: 'vxe-icon-usd'
+    }
+    const suffixConfig: VxeNumberInputPropTypes.SuffixConfig = {
+      icon: 'vxe-icon-rmb'
+    }
 
-const prefixConfig = reactive<VxeNumberInputPropTypes.PrefixConfig>({
-  icon: 'vxe-icon-usd'
-})
-
-const suffixConfig = reactive<VxeNumberInputPropTypes.SuffixConfig>({
-  icon: 'vxe-icon-rmb'
+    return {
+      val1: null,
+      val2: null,
+      val3: null,
+      val4: null,
+      prefixConfig,
+      suffixConfig
+    }
+  }
 })
 </script>
 ```
@@ -533,11 +650,17 @@ const suffixConfig = reactive<VxeNumberInputPropTypes.SuffixConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null
+    }
+  }
+})
 </script>
 ```
 
@@ -552,16 +675,22 @@ const val2 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(100000000)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 100000000
+    }
+  }
+})
 </script>
 ```
 
 ### 16. 工具提示
 
-通过 `show-tooltip` 启用工具提示；通过 `tooltip-config.contentMethod` 自定义提示内容，该方法根据输入值实时重写提示内容。金额类型的官方示例配合本地工具函数 `amountToChinese`（位于 `demo2.util.ts`，通过 `extra-imports` 声明）实时显示中文金额，数值类型示例如下：
+通过 `show-tooltip` 启用工具提示；通过 `tooltip-config.contentMethod` 自定义提示内容，该方法根据输入值实时重写提示内容。金额类型的官方示例还配合本地工具函数 `amountToChinese`（位于 `demo2.util.ts`，通过 `extra-imports` 声明）实时显示中文金额大写，数值类型示例如下：
 
 ```vue
 <template>
@@ -571,16 +700,23 @@ const val1 = ref(100000000)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import type { VxeNumberInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    const tooltipConfig: VxeNumberInputPropTypes.TooltipConfig = {
+      contentMethod ({ value }) {
+        return value ? `金额：${value}元` : ''
+      }
+    }
 
-const tooltipConfig = reactive<VxeNumberInputPropTypes.TooltipConfig>({
-  contentMethod ({ value }) {
-    return value ? `金额：${value}元` : ''
+    return {
+      val1: null,
+      val2: null,
+      tooltipConfig
+    }
   }
 })
 </script>
@@ -594,17 +730,23 @@ const tooltipConfig = reactive<VxeNumberInputPropTypes.TooltipConfig>({
 <template>
   <div>
     <vxe-number-input v-model="val1" placeholder="设置步数" step="5"></vxe-number-input>
-    <vxe-number-input v-model="val2" placeholder="整数步数 1" type="amount" step="4"></vxe-number-input>
-    <vxe-number-input v-model="val3" placeholder="小数步数 5.5" type="amount" step="3.5"></vxe-number-input>
+    <vxe-number-input v-model="val2" placeholder="整数步数 1" type="float" step="4"></vxe-number-input>
+    <vxe-number-input v-model="val3" placeholder="小数步数 5.5" type="float" step="3.5"></vxe-number-input>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
-const val3 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null,
+      val3: null
+    }
+  }
+})
 </script>
 ```
 
@@ -624,15 +766,21 @@ const val3 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(999)
-const val2 = ref(999)
-const val3 = ref(999)
-const val4 = ref(999)
-const val5 = ref(999)
-const val6 = ref(999)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 999,
+      val2: 999,
+      val3: 999,
+      val4: 999,
+      val5: 999,
+      val6: 999
+    }
+  }
+})
 </script>
 ```
 
@@ -648,11 +796,17 @@ const val6 = ref(999)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(null)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: null
+    }
+  }
+})
 </script>
 ```
 
@@ -675,11 +829,17 @@ const val2 = ref(null)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(123)
-const align = ref('left')
+export default Vue.extend({
+  data () {
+    return {
+      val1: 123,
+      align: 'left'
+    }
+  }
+})
 </script>
 ```
 
@@ -690,33 +850,33 @@ const align = ref('left')
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | number |  |  |  | v-model 绑定值 |
-| type | string | number | number,integer,float,amount | 4.3.23 | 类型 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
-| align | string | left | left,right,center | 4.3.23 | 对齐方式 |
+| type | string | number | number,integer,float,amount | 3.3.26 | 类型 |
+| width | string \| number |  |  | 3.18.4 | 宽度 |
+| align | string | left | left,right,center | 3.3.26 | 对齐方式 |
 | clearable | boolean | 默认 false，继承 setConfig.numberInput.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |
-| float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |
-| float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |
-| editable | boolean | true |  | 4.4.12 | 是否允许编辑，该模式下会保持输入框样式 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
+| float-content | string |  |  | 3.17.23 | 在上方显示浮动标签 |
+| float-align | string | center | left,right,center | 3.17.26 | 对齐方式 |
+| editable | boolean | true |  | 3.4.12 | 是否允许编辑，该模式下会保持输入框样式 |
+| readonly | boolean | false |  |  | 是否只读 |
 | disabled | boolean | false |  |  | 是否禁用 |
 | min | string \| number |  |  |  | 最小值 |
 | max | string \| number |  |  |  | 最大值 |
 | step | number \| string | 1 |  |  | 数字间隔 |
 | digits | number \| string | 默认 2，继承 setConfig.numberInput.digits |  |  | 小数位数 |
-| rounding-mode | string | 默认 default，继承 setConfig.numberInput.roundingMode | default,round,ceil,floor | 4.14.39 | 小数位数处理时的舍入方式 |
-| auto-fill | boolean | 默认 true，继承 setConfig.numberInput.autoFill |  | 4.3.43 | 只对 type=float,amount 有效，当输入的小数位数不足时，自动给小数后面补 0 |
-| negative | boolean | 默认 true，继承 setConfig.numberInput.negative |  | 4.17.17 | 是否允许输入负数 |
+| rounding-mode | string | 默认 default，继承 setConfig.numberInput.roundingMode | default,round,ceil,floor | 3.14.39 | 小数位数处理时的舍入方式 |
+| auto-fill | boolean | 默认 true，继承 setConfig.numberInput.autoFill |  | 3.3.46 | 只对 type=float,amount 有效，当输入的小数位数不足时，自动给小数后面补 0 |
+| negative | boolean | 默认 true，继承 setConfig.numberInput.negative |  | 3.17.17 | 是否允许输入负数 |
 | exponential | boolean | 默认 false，继承 setConfig.numberInput.exponential |  |  | 是否允许输入科学计数 |
 | controls | boolean |  |  |  | 是否显示控制按钮 |
-| control-config | VxeNumberInputPropTypes.ControlConfig |  |  | 4.5.33 | 控制按钮配置项 |
+| control-config | VxeNumberInputPropTypes.ControlConfig |  |  | 3.5.34 | 控制按钮配置项 |
 | control-config.enabled | boolean | true |  |  | 是否启用 |
 | control-config.showButton | boolean | true |  |  | 是否显示操作按钮 |
 | control-config.layout | string | right | left,right,default |  | 操作按钮布局方式 |
 | control-config.isWheel | boolean | true |  |  | 是否启用鼠标滚轮操作 |
-| control-config.isArrow | boolean | true |  | 4.8.10 | 是否启用方向键操作 |
-| show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |
-| tooltip-config | VxeNumberInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |
+| control-config.isArrow | boolean | true |  | 3.8.10 | 是否启用方向键操作 |
+| show-tooltip | boolean | false |  | 3.17.25 | 是否在输入时显示工具提示 |
+| tooltip-config | VxeNumberInputPropTypes.TooltipConfig |  |  | 3.17.25 | tooltip 配置项 |
 | tooltip-config.theme | string | dark | dark, light |  |  |
 | tooltip-config.contentMethod | (params: { type, value, label, inputValue }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |
 | tooltip-config.enterable | boolean | true |  |  |  |
@@ -724,17 +884,17 @@ const align = ref('left')
 | tooltip-config.useHtml | boolean | false |  |  |  |
 | tooltip-config.enterDelay | number | 0 |  |  |  |
 | tooltip-config.leaveDelay | number | 300 |  |  |  |
-| show-currency | boolean | 默认 false，继承 setConfig.numberInput.showCurrency |  | 4.3.36 | 只对 type=amount 有效，是否显示前缀货币符号 |
-| currency-symbol | string | 默认当前，继承 setConfig.numberInput.currencySymbol |  | 4.3.36 | 只对 type=amount 有效，自定义货币符号 |
-| plus-icon | string |  |  | 4.5.34 | 自定义增值法图标 |
-| minus-icon | string |  |  | 4.5.34 | 自定义减值图标 |
+| show-currency | boolean | 默认 false，继承 setConfig.numberInput.showCurrency |  | 3.3.39 | 只对 type=amount 有效，是否显示前缀货币符号 |
+| currency-symbol | string | 默认当前，继承 setConfig.numberInput.currencySymbol |  | 3.3.39 | 只对 type=amount 有效，自定义货币符号 |
+| plus-icon | string |  |  | 3.5.34 | 自定义增值法图标 |
+| minus-icon | string |  |  | 3.5.34 | 自定义减值图标 |
 | prefix-icon | string |  |  |  | 前缀图标 |
-| prefix-config | VxeNumberInputPropTypes.PrefixConfig |  |  | 4.12.33 | 前缀配置项 |
+| prefix-config | VxeNumberInputPropTypes.PrefixConfig |  |  | 3.12.33 | 前缀配置项 |
 | prefix-config.icon | string |  |  |  | 图标 |
 | prefix-config.content | string |  |  |  | 文本 |
 | prefix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |
 | suffix-icon | string |  |  |  | 后缀图标 |
-| suffix-config | VxeNumberInputPropTypes.SuffixConfig |  |  | 4.12.33 | 后缀配置项 |
+| suffix-config | VxeNumberInputPropTypes.SuffixConfig |  |  | 3.12.33 | 后缀配置项 |
 | suffix-config.icon | string |  |  |  | 图标 |
 | suffix-config.content | string |  |  |  | 文本 |
 | suffix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |
@@ -754,11 +914,12 @@ const align = ref('left')
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
 | lazy-change |  | { value, $event } |  |  | 与 change 的区别是不会实时触发,与原生输入框事件行为一致 |
 | wheel |  | { value, $event } |  |  | 鼠标滚轮滚动时会触发该事件 |
-| plus-number |  | { value, $event } |  | 4.5.33 | 在点击增值按钮时触发该事件 |
-| minus-number |  | { value, $event } |  | 4.5.33 | 在点击减值按钮时触发该事件 |
+| plus-number |  | { value, $event } |  | 3.5.34 | 在点击增值按钮时触发该事件 |
+| minus-number |  | { value, $event } |  | 3.5.34 | 在点击减值按钮时触发该事件 |
 | prefix-click |  | { value, $event } |  |  | 在点击前缀图标时触发该事件 |
 | suffix-click |  | { value, $event } |  |  | 在点击后缀图标时触发该事件 |
 
 ## 已知差异
 
 - 官方示例使用 `size` 属性设置尺寸（`xlarge/large/default/medium/small/mini`），API Props 表未列出该属性，以示例为准。
+- 官方示例中 `number-input\amount\controls\Demo3`、`number-input\number\controls\Demo4` 的 placeholder 文案「关闭鼠标滚轮」与其配置（`enabled: false` 全部关闭）不符，正文按实际配置写为「关闭全部控制」。

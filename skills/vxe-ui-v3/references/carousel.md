@@ -1,6 +1,6 @@
 ---
 name: vxe-carousel
-description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求使用 vxe-carousel / vxe-carousel-item 创建轮播图，通过子项（name/url）或配置式 options 设置图片列表，设置高度（height）、自动切换（auto-play/interval）、指示器（show-indicators）、纵向排版（vertical）、图片预览（show-preview）或双向绑定当前项（v-model）时使用。不适用于普通图片浏览或图片墙场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写轮播图代码。当用户要求使用 vxe-carousel / vxe-carousel-item 创建轮播图，通过子项（name/url）或配置式 options 设置图片列表，设置高度（height）、自动切换（auto-play/interval）、指示器（show-indicators）、纵向排版（vertical）、图片预览（show-preview）或双向绑定当前项（v-model）时使用。不适用于普通图片浏览或图片墙场景。
 ---
 
 # vxe-carousel 轮播图（含 vxe-carousel-item）
@@ -11,7 +11,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 - 配置式使用 `options` 设置图片列表，列表项为 `{ name, url, className }`，类型可用 `VxeCarouselPropTypes.Options`。
 - `height` 默认 `200`，`width` 设置宽度；`vertical` 启用纵向滚动，纵向排版时插槽内的图片通常需设置 `height: 100%`。
 - `auto-play` 启用自动切换，官方示例通过 `:interval` 指定切换时间间隔（毫秒）；`loop` 控制是否循环切换（默认 `true`）。
-- `show-indicators` 显示指示器（默认 `false`）；`show-preview`（默认 `true`）、`show-print-button`、`show-download-button` 控制图片预览与打印、下载按钮（4.21.9 及以上）。
+- `show-indicators` 显示指示器（默认 `false`）；`show-preview`（默认 `true`）、`show-print-button`、`show-download-button` 控制图片预览与打印、下载按钮（3.21.9 及以上）。
 - `v-model` 绑定当前显示项的 name；值改变时触发 `change` 事件（携带 `value`、`$event`）；实例方法 `prev()`、`next()` 手动切换上一张、下一张。
 
 ## 最小示例
@@ -152,7 +152,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
 
 ### 7. 图片预览
 
-通过 `show-preview` 启用点击图片预览功能（4.21.9 及以上）：
+通过 `show-preview` 启用点击图片预览功能（3.21.9 及以上）：
 
 ```vue
 <template>
@@ -161,17 +161,24 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写轮播图代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCarouselPropTypes } from 'vxe-pc-ui'
 
-const activeName = ref('2')
+export default Vue.extend({
+  data () {
+    const imgList: VxeCarouselPropTypes.Options = [
+      { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+      { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+    ]
 
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
+    return {
+      activeName: '2',
+      imgList
+    }
+  }
+})
 </script>
 ```
 
@@ -186,15 +193,23 @@ const imgList = ref<VxeCarouselPropTypes.Options>([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCarouselPropTypes } from 'vxe-pc-ui'
 
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
+export default Vue.extend({
+  data () {
+    const imgList: VxeCarouselPropTypes.Options = [
+      { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+      { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+    ]
+
+    return {
+      imgList
+    }
+  }
+})
 </script>
 ```
 
@@ -209,17 +224,24 @@ const imgList = ref<VxeCarouselPropTypes.Options>([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCarouselPropTypes } from 'vxe-pc-ui'
 
-const activeName = ref('2')
+export default Vue.extend({
+  data () {
+    const imgList: VxeCarouselPropTypes.Options = [
+      { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
+      { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+    ]
 
-const imgList = ref<VxeCarouselPropTypes.Options>([
-  { name: '1', url: 'https://vxeui.com/resource/img/fj577.jpg' },
-  { name: '2', url: 'https://vxeui.com/resource/img/fj581.jpeg' },
-  { name: '3', url: 'https://vxeui.com/resource/img/fj573.jpeg' }
-])
+    return {
+      activeName: '2',
+      imgList
+    }
+  }
+})
 </script>
 ```
 
@@ -240,9 +262,9 @@ const imgList = ref<VxeCarouselPropTypes.Options>([
 | auto-play | boolean | false |  |  | 是否自动切换 |
 | vertical | boolean | false |  |  | 纵向滚动 |
 | loop | boolean | true |  |  | 是否循环切换 |
-| show-preview | boolean | true |  | 4.21.9 | 是否图片预览 |
-| show-print-button | boolean | true |  | 4.21.9 | 是否打印按钮 |
-| show-download-button | boolean | true |  | 4.21.9 | 是否下载按钮 |
+| show-preview | boolean | true |  | 3.21.9 | 是否图片预览 |
+| show-print-button | boolean | true |  | 3.21.9 | 是否打印按钮 |
+| show-download-button | boolean | true |  | 3.21.9 | 是否下载按钮 |
 
 ### vxe-carousel Events
 
@@ -254,8 +276,8 @@ const imgList = ref<VxeCarouselPropTypes.Options>([
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| prev() |  |  |  | 4.1.2 | 手动切换上一张 |
-| next() |  |  |  | 4.1.2 | 手动切换下一张 |
+| prev() |  |  |  |  | 手动切换上一张 |
+| next() |  |  |  |  | 手动切换下一张 |
 
 ### vxe-carousel-item Props
 

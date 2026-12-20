@@ -1,6 +1,6 @@
 ---
 name: vxe-flow-design
-description: 基于 vxe-design 的 Vue 3 流程设计器代码。当用户要求使用 vxe-flow-design 创建可视化流程设计器时使用，配套渲染视图组件 vxe-flow-view。注意：本技能包收录时官方文档暂无该组件的示例与 API 数据，生成具体代码前务必以 vxe-design 官方最新文档为准，勿凭空编造属性与用法。
+description: 基于 vxe-design 的 Vue 2 流程设计器代码。当用户要求使用 vxe-flow-design 创建可视化流程设计器时使用，配套渲染视图组件 vxe-flow-view。注意：本技能包收录时官方文档暂无该组件的示例与 API 数据，生成具体代码前务必以 vxe-design 官方最新文档为准，勿凭空编造属性与用法。
 ---
 
 # vxe-flow-design 流程设计器
@@ -9,7 +9,7 @@ vxe-design 提供的流程设计器组件，用于可视化设计流程，配套
 
 命名约定与易混点：
 
-- 组件与类型来自独立包 `vxe-design`（不是 `vxe-pc-ui`），需 `import VxeUIDesign from 'vxe-design'` 并 `app.use(VxeUIDesign)`，样式引入 `vxe-design/lib/style.css`。
+- 组件与类型来自独立包 `vxe-design`（不是 `vxe-pc-ui`），需 `import VxeUIDesign from 'vxe-design'` 并 `Vue.use(VxeUIDesign)`，样式引入 `vxe-design/lib/style.css`。
 - 渲染视图组件为 `vxe-flow-view`，与 `vxe-flow-design` 配套使用。
 - 本组件暂无官方示例与 API 数据，以下章节为占位说明。
 

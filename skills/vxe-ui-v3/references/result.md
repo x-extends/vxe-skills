@@ -1,6 +1,6 @@
 ---
 name: vxe-result
-description: 基于 vxe-pc-ui 的 Vue 3 结果提示代码。当用户要求使用 vxe-result 展示操作结果页面（如 404、成功、失败、警告等提示）时使用，支持标题（title）、内容（content）、图标（icon、type）、状态颜色（status）、结果图片（image-url、image-style）及 extra 插槽自定义操作按钮。不适用于加载状态（使用 vxe-loading）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）结果提示代码。当用户要求使用 vxe-result 展示操作结果页面（如 404、成功、失败、警告等提示）时使用，支持标题（title）、内容（content）、图标（icon、type）、状态颜色（status）、结果图片（image-url、image-style）及 extra 插槽自定义操作按钮。不适用于加载状态（使用 vxe-loading）。
 ---
 
 # vxe-result 结果

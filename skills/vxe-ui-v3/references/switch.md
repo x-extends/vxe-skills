@@ -1,6 +1,6 @@
 ---
 name: vxe-switch
-description: 基于 vxe-pc-ui 的 Vue 3 编写开关代码。当用户要求使用 vxe-switch 创建开关，绑定开关值（v-model）、自定义打开/关闭文字（open-label、close-label）、值（open-value、close-value）、图标（open-icon、close-icon、open-active-icon、close-active-icon），设置只读（readonly）、禁用（disabled）、尺寸，或监听 change 事件时使用。不适用于复选框、单选框场景（使用 vxe-checkbox / vxe-radio-group）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写开关代码。当用户要求使用 vxe-switch 创建开关，绑定开关值（v-model）、自定义打开/关闭文字（open-label、close-label）、值（open-value、close-value）、图标（open-icon、close-icon、open-active-icon、close-active-icon），设置只读（readonly）、禁用（disabled）、尺寸，或监听 change 事件时使用。不适用于复选框、单选框场景（使用 vxe-checkbox / vxe-radio-group）。
 ---
 
 # vxe-switch 开关
@@ -22,10 +22,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写开关代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val: false
+    }
+  }
+})
 </script>
 ```
 
@@ -43,11 +49,17 @@ const val = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(true)
-const val2 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: true,
+      val2: false
+    }
+  }
+})
 </script>
 ```
 
@@ -62,10 +74,16 @@ const val2 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      val1: true
+    }
+  }
+})
 </script>
 ```
 
@@ -83,13 +101,19 @@ const val1 = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(true)
-const val2 = ref(false)
-const val3 = ref(true)
-const val4 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: true,
+      val2: false,
+      val3: true,
+      val4: false
+    }
+  }
+})
 </script>
 ```
 
@@ -107,13 +131,19 @@ const val4 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(false)
-const val2 = ref(false)
-const val3 = ref(true)
-const val4 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: false,
+      val2: false,
+      val3: true,
+      val4: false
+    }
+  }
+})
 </script>
 ```
 
@@ -134,16 +164,22 @@ const val4 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(false)
-const val2 = ref(false)
-const val3 = ref(true)
-const val4 = ref(false)
-const val5 = ref(false)
-const val6 = ref(true)
-const val7 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: false,
+      val2: false,
+      val3: true,
+      val4: false,
+      val5: false,
+      val6: true,
+      val7: false
+    }
+  }
+})
 </script>
 ```
 
@@ -161,13 +197,19 @@ const val7 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('Y')
-const val2 = ref('N')
-const val3 = ref('0')
-const val4 = ref('否')
+export default Vue.extend({
+  data () {
+    return {
+      val1: 'Y',
+      val2: 'N',
+      val3: '0',
+      val4: '否'
+    }
+  }
+})
 </script>
 ```
 
@@ -187,15 +229,21 @@ const val4 = ref('否')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(false)
-const val2 = ref(false)
-const val3 = ref(false)
-const val4 = ref(false)
-const val5 = ref(false)
-const val6 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: false,
+      val2: false,
+      val3: false,
+      val4: false,
+      val5: false,
+      val6: false
+    }
+  }
+})
 </script>
 ```
 
@@ -210,16 +258,23 @@ const val6 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 import type { VxeSwitchDefines } from 'vxe-pc-ui'
 
-const val1 = ref(true)
-
-const changeEvent = (params: VxeSwitchDefines.ChangeEventParams & { value: string | number | boolean }) => {
-  VxeUI.modal.message({ content: `开关状态：${params.value}`, status: 'info' })
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: true
+    }
+  },
+  methods: {
+    changeEvent (params: VxeSwitchDefines.ChangeEventParams & { value: string | number | boolean }) {
+      VxeUI.modal.message({ content: `开关状态：${params.value}`, status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -231,7 +286,7 @@ const changeEvent = (params: VxeSwitchDefines.ChangeEventParams & { value: strin
 | --- | --- | --- | --- | --- | --- |
 | model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
+| readonly | boolean | false |  |  | 是否只读 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | open-label | string |  |  |  | 打开时显示的文字 |
 | close-label | string |  |  |  | 关闭时显示的文字 |

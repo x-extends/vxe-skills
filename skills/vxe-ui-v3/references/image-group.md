@@ -1,6 +1,6 @@
 ---
 name: vxe-image-group
-description: 基于 vxe-pc-ui 的 Vue 3 图片组代码。当用户要求使用 vxe-image-group 显示一组图片时使用，支持 url-list 图片链接列表、image-style 图片样式、图片预览（show-preview）、显示下载按钮（show-download-button）。不适用于单张图片显示（使用 vxe-image）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）图片组代码。当用户要求使用 vxe-image-group 显示一组图片时使用，支持 url-list 图片链接列表、image-style 图片样式、图片预览（show-preview）、显示下载按钮（show-download-button）。不适用于单张图片显示（使用 vxe-image）。
 ---
 
 # vxe-image-group 图片组
@@ -25,14 +25,20 @@ description: 基于 vxe-pc-ui 的 Vue 3 图片组代码。当用户要求使用 
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const urlList = ref([
-  'https://vxeui.com/resource/img/fj573.jpeg',
-  'https://vxeui.com/resource/img/fj562.png',
-  'https://vxeui.com/resource/img/fj187.jpg'
-])
+export default Vue.extend({
+  data () {
+    return {
+      urlList: [
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png',
+        'https://vxeui.com/resource/img/fj187.jpg'
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -49,14 +55,20 @@ const urlList = ref([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const urlList = ref([
-  'https://vxeui.com/resource/img/fj573.jpeg',
-  'https://vxeui.com/resource/img/fj562.png',
-  'https://vxeui.com/resource/img/fj187.jpg'
-])
+export default Vue.extend({
+  data () {
+    return {
+      urlList: [
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png',
+        'https://vxeui.com/resource/img/fj187.jpg'
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -71,14 +83,20 @@ const urlList = ref([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const urlList = ref([
-  { url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-  { url: 'https://vxeui.com/resource/img/fj562.png' },
-  { url: 'https://vxeui.com/resource/img/fj187.jpg' }
-])
+export default Vue.extend({
+  data () {
+    return {
+      urlList: [
+        { url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { url: 'https://vxeui.com/resource/img/fj562.png' },
+        { url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -93,14 +111,20 @@ const urlList = ref([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const urlList = ref([
-  'https://vxeui.com/resource/img/fj573.jpeg',
-  'https://vxeui.com/resource/img/fj562.png',
-  'https://vxeui.com/resource/img/fj187.jpg'
-])
+export default Vue.extend({
+  data () {
+    return {
+      urlList: [
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png',
+        'https://vxeui.com/resource/img/fj187.jpg'
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -116,15 +140,21 @@ const urlList = ref([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPreview = ref(true)
-const urlList = ref([
-  'https://vxeui.com/resource/img/fj573.jpeg',
-  'https://vxeui.com/resource/img/fj562.png',
-  'https://vxeui.com/resource/img/fj187.jpg'
-])
+export default Vue.extend({
+  data () {
+    return {
+      showPreview: true,
+      urlList: [
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png',
+        'https://vxeui.com/resource/img/fj187.jpg'
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -140,7 +170,7 @@ const urlList = ref([
 | image-style.width | number \| string |  |  |  | 图片宽度 |
 | image-style.height | number \| string |  |  |  | 图片高度 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| z-index | number |  |  | 4.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | show-download-button | boolean | 默认 false，继承 setConfig.imageGroup.showDownloadButton |  |  | 显示下载按钮 |
 
 ### vxe-image-group Events
@@ -148,8 +178,8 @@ const urlList = ref([
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | click |  | { url, $event } |  |  | 在单击图片时触发该事件 |
-| change |  | { url, activeIndex, $event } |  | 4.7.9 | 当有多种图片在切换图片时会触发该事件 |
-| rotate |  | { url, rotateValue, $event } |  | 4.7.9 | 在图片旋转是会触发该事件 |
+| change |  | { url, activeIndex, $event } |  | 3.7.9 | 当有多种图片在切换图片时会触发该事件 |
+| rotate |  | { url, rotateValue, $event } |  | 3.7.9 | 在图片旋转是会触发该事件 |
 
 ## 已知差异
 

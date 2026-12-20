@@ -1,6 +1,6 @@
 ---
 name: vxe-divider
-description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求使用 vxe-divider 创建水平或垂直分割线分隔内容、在分割线上显示标题，或调整 title-content、title-align、size、vertical 等属性时使用。不适用于可拖拽调整的复杂布局分隔（使用 vxe-splitter）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写分割线代码。当用户要求使用 vxe-divider 创建水平或垂直分割线分隔内容、在分割线上显示标题，或调整 title-content、title-align、size、vertical 等属性时使用。不适用于可拖拽调整的复杂布局分隔（使用 vxe-splitter）。
 ---
 
 # vxe-divider 分割线
@@ -17,7 +17,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
 <template>
   <div>
     <span>上方内容</span>
-    <vxe-divider />
+    <vxe-divider></vxe-divider>
     <span>下方内容</span>
   </div>
 </template>
@@ -33,9 +33,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
 <template>
   <div>
     <span>这是一段内容</span>
-    <vxe-divider />
+    <vxe-divider></vxe-divider>
     <span>这是一段内容</span>
-    <vxe-divider />
+    <vxe-divider></vxe-divider>
     <span>这是一段内容</span>
   </div>
 </template>
@@ -49,11 +49,11 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
 <template>
   <div>
     <span>首页</span>
-    <vxe-divider vertical />
+    <vxe-divider vertical></vxe-divider>
     <span>用户中心</span>
-    <vxe-divider vertical />
+    <vxe-divider vertical></vxe-divider>
     <span>系统管理</span>
-    <vxe-divider vertical />
+    <vxe-divider vertical></vxe-divider>
     <span>配置中心</span>
   </div>
 </template>
@@ -66,12 +66,12 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
 ```vue
 <template>
   <div>
-    <vxe-divider size="xlarge" title-content="特大尺寸" />
-    <vxe-divider size="large" title-content="大型尺寸" />
-    <vxe-divider title-content="默认尺寸" />
-    <vxe-divider size="medium" title-content="中等尺寸" />
-    <vxe-divider size="small" title-content="小型尺寸" />
-    <vxe-divider size="mini" title-content="超小尺寸" />
+    <vxe-divider size="xlarge" title-content="特大尺寸"></vxe-divider>
+    <vxe-divider size="large" title-content="大型尺寸"></vxe-divider>
+    <vxe-divider title-content="默认尺寸"></vxe-divider>
+    <vxe-divider size="medium" title-content="中等尺寸"></vxe-divider>
+    <vxe-divider size="small" title-content="小型尺寸"></vxe-divider>
+    <vxe-divider size="mini" title-content="超小尺寸"></vxe-divider>
   </div>
 </template>
 ```
@@ -84,13 +84,13 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
 <template>
   <div>
     <span>这是一段内容</span>
-    <vxe-divider title-content="分类1" />
+    <vxe-divider title-content="分类1"></vxe-divider>
     <span>这是一段内容</span>
-    <vxe-divider title-content="分类2" title-align="left" />
+    <vxe-divider title-content="分类2" title-align="left"></vxe-divider>
     <span>这是一段内容</span>
-    <vxe-divider title-content="分类3" title-align="center" />
+    <vxe-divider title-content="分类3" title-align="center"></vxe-divider>
     <span>这是一段内容</span>
-    <vxe-divider title-content="分类4" title-align="right" />
+    <vxe-divider title-content="分类4" title-align="right"></vxe-divider>
   </div>
 </template>
 ```
@@ -112,7 +112,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写分割线代码。当用户要求�
     <vxe-divider title-content="分类2">
       <template #title>
         <span>
-          <vxe-icon name="star-fill" />
+          <vxe-icon name="star-fill"></vxe-icon>
           自定义图标标题
         </span>
       </template>

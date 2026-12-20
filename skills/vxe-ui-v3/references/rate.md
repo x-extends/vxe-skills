@@ -1,6 +1,6 @@
 ---
 name: vxe-rate
-description: 基于 vxe-pc-ui 的 Vue 3 编写评分代码。当用户要求使用 vxe-rate 创建星星评分组件，或调整 model-value、readonly、disabled、size、status 等属性，或监听 change 评分事件时使用。不适用于非星星类评分场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写评分代码。当用户要求使用 vxe-rate 创建星星评分组件，或调整 model-value、readonly、disabled、size、status 等属性，或监听 change 评分事件时使用。不适用于非星星类评分场景。
 ---
 
 # vxe-rate 评分
@@ -16,14 +16,20 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写评分代码。当用户要求使�
 ```vue
 <template>
   <div>
-    <vxe-rate v-model="val" />
+    <vxe-rate v-model="val"></vxe-rate>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref(2)
+export default Vue.extend({
+  data () {
+    return {
+      val: 2
+    }
+  }
+})
 </script>
 ```
 
@@ -36,20 +42,27 @@ const val = ref(2)
 ```vue
 <template>
   <div>
-    <vxe-rate v-model="val" @change="changeEvent" />
+    <vxe-rate v-model="val" @change="changeEvent"></vxe-rate>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 import type { VxeRateDefines } from 'vxe-pc-ui'
 
-const val = ref(2)
-
-const changeEvent = (params: VxeRateDefines.RateEventParams & { value: number }) => {
-  VxeUI.modal.message({ content: `当前评分：${params.value}`, status: 'info' })
-}
+export default Vue.extend({
+  data () {
+    return {
+      val: 2
+    }
+  },
+  methods: {
+    changeEvent (params: VxeRateDefines.RateEventParams & { value: number }) {
+      VxeUI.modal.message({ content: `当前评分：${params.value}`, status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -60,15 +73,21 @@ const changeEvent = (params: VxeRateDefines.RateEventParams & { value: number })
 ```vue
 <template>
   <div>
-    <vxe-rate v-model="val" readonly />
-    <vxe-rate v-model="val" disabled />
+    <vxe-rate v-model="val" readonly></vxe-rate>
+    <vxe-rate v-model="val" disabled></vxe-rate>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref(3)
+export default Vue.extend({
+  data () {
+    return {
+      val: 3
+    }
+  }
+})
 </script>
 ```
 
@@ -80,27 +99,33 @@ const val = ref(3)
 <template>
   <div>
     <div>
-      <vxe-rate v-model="val1" />
+      <vxe-rate v-model="val1"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val2" size="medium" />
+      <vxe-rate v-model="val2" size="medium"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val3" size="small" />
+      <vxe-rate v-model="val3" size="small"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val4" size="mini" />
+      <vxe-rate v-model="val4" size="mini"></vxe-rate>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(1)
-const val2 = ref(2)
-const val3 = ref(3)
-const val4 = ref(4)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 1,
+      val2: 2,
+      val3: 3,
+      val4: 4
+    }
+  }
+})
 </script>
 ```
 
@@ -112,35 +137,41 @@ const val4 = ref(4)
 <template>
   <div>
     <div>
-      <vxe-rate v-model="val1" />
+      <vxe-rate v-model="val1"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val2" status="primary" />
+      <vxe-rate v-model="val2" status="primary"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val3" status="success" />
+      <vxe-rate v-model="val3" status="success"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val4" status="info" />
+      <vxe-rate v-model="val4" status="info"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val5" status="warning" />
+      <vxe-rate v-model="val5" status="warning"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val6" status="error" />
+      <vxe-rate v-model="val6" status="error"></vxe-rate>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(null)
-const val2 = ref(1)
-const val3 = ref(2)
-const val4 = ref(3)
-const val5 = ref(4)
-const val6 = ref(5)
+export default Vue.extend({
+  data () {
+    return {
+      val1: null,
+      val2: 1,
+      val3: 2,
+      val4: 3,
+      val5: 4,
+      val6: 5
+    }
+  }
+})
 </script>
 ```
 

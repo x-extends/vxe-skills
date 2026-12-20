@@ -1,6 +1,6 @@
 ---
 name: vxe-anchor
-description: 基于 vxe-pc-ui 的 Vue 3 编写锚点导航代码。当用户要求使用 vxe-anchor / vxe-anchor-link 创建锚点导航、通过 href 定位滚动容器内内容、双向绑定当前激活项、配置式 options 及嵌套子级时使用。不适用于面包屑导航、菜单导航等其他导航组件。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写锚点导航代码。当用户要求使用 vxe-anchor / vxe-anchor-link 创建锚点导航、通过 href 定位滚动容器内内容、双向绑定当前激活项、配置式 options 及嵌套子级时使用。不适用于面包屑导航、菜单导航等其他导航组件。
 ---
 
 # vxe-anchor 锚点（含 vxe-anchor-link）
@@ -101,10 +101,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写锚点导航代码。当用户要�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const activeHref = ref('#xxx41')
+export default Vue.extend({
+  data () {
+    return {
+      activeHref: '#xxx41'
+    }
+  }
+})
 </script>
 ```
 
@@ -139,12 +145,17 @@ const activeHref = ref('#xxx41')
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const clickAnchor = (params: any) => {
-  VxeUI.modal.message({ content: `点击了链接 ${params.href}`, status: 'info' })
-}
+export default Vue.extend({
+  methods: {
+    clickAnchor (params: any) {
+      VxeUI.modal.message({ content: `点击了链接 ${params.href}`, status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -179,12 +190,17 @@ const clickAnchor = (params: any) => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const changeEvent = () => {
-  VxeUI.modal.message({ content: '触发了 change 事件', status: 'info' })
-}
+export default Vue.extend({
+  methods: {
+    changeEvent () {
+      VxeUI.modal.message({ content: '触发了 change 事件', status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -216,32 +232,42 @@ const changeEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-const options = [
-  {
-    href: '#yyy1',
-    content: '菜单1',
-    children: [
-      { href: '#yyy11', content: '菜单1-1' },
-      { href: '#yyy12', content: '菜单1-2' }
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    const options = [
+      {
+        href: '#yyy1',
+        content: '菜单1',
+        children: [
+          { href: '#yyy11', content: '菜单1-1' },
+          { href: '#yyy12', content: '菜单1-2' }
+        ]
+      },
+      {
+        href: '#yyy2',
+        content: '菜单2'
+      },
+      {
+        href: '#yyy3',
+        content: '菜单3',
+        children: [
+          { href: '#yyy31', content: '菜单3-1' }
+        ]
+      },
+      {
+        href: '#yyy4',
+        content: '菜单4'
+      }
     ]
-  },
-  {
-    href: '#yyy2',
-    content: '菜单2'
-  },
-  {
-    href: '#yyy3',
-    content: '菜单3',
-    children: [
-      { href: '#yyy31', content: '菜单3-1' }
-    ]
-  },
-  {
-    href: '#yyy4',
-    content: '菜单4'
+
+    return {
+      options
+    }
   }
-]
+})
 </script>
 ```
 
@@ -284,7 +310,7 @@ const options = [
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | string |  |  |  | v-model 绑定值 |
-| options | any[] |  |  |  | 配置列表 |
+| options | array |  |  |  | 配置列表 |
 | container | string \| Element \| ((params) => Element) |  |  |  | 指定容器 |
 | show-marker | boolean | true |  |  |  |
 

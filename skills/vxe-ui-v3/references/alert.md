@@ -1,6 +1,6 @@
 ---
 name: vxe-alert
-description: 基于 vxe-pc-ui 的 Vue 3 警告提示代码。当用户要求使用 vxe-alert 在页面中显示警示信息时使用，支持标题（title）、内容（content）、尺寸（size）、状态颜色（status）、显示图标（show-icon、icon）、显示关闭按钮（show-close）及 title/icon/default 插槽与 close 事件。不适用于长文本通知栏内容（使用 vxe-notice-bar）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）警告提示代码。当用户要求使用 vxe-alert 在页面中显示警示信息时使用，支持标题（title）、内容（content）、尺寸（size）、状态颜色（status）、显示图标（show-icon、icon）、显示关闭按钮（show-close）及 title/icon/default 插槽与 close 事件。不适用于长文本通知栏内容（使用 vxe-notice-bar）。
 ---
 
 # vxe-alert 警告提示
@@ -126,14 +126,21 @@ description: 基于 vxe-pc-ui 的 Vue 3 警告提示代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showAlert = ref(true)
-
-const closeAlert = () => {
-  showAlert.value = false
-}
+export default Vue.extend({
+  data () {
+    return {
+      showAlert: true
+    }
+  },
+  methods: {
+    closeAlert () {
+      this.showAlert = false
+    }
+  }
+})
 </script>
 ```
 

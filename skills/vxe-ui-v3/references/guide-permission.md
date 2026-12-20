@@ -1,6 +1,6 @@
 ---
 name: guide-permission
-description: vxe-pc-ui 4.x 组件权限码控制。通过 VxeUI.setConfig 的 permissionMethod 设置全局权限校验方法，组件加 permission-code 属性无权限时自动隐藏或禁用，JS 中用 VxeUI.permission.checkVisible/checkDisable/getCheckInfo 校验。当用户要求按钮权限控制、路由权限、操作权限码时使用。
+description: vxe-pc-ui 3.x 组件权限码控制。通过 VxeUI.setConfig 的 permissionMethod 设置全局权限校验方法，组件加 permission-code 属性无权限时自动隐藏或禁用，JS 中用 VxeUI.permission.checkVisible/checkDisable/getCheckInfo 校验。当用户要求按钮权限控制、路由权限、操作权限码时使用。
 ---
 
 # vxe 权限码（permission）
@@ -40,7 +40,7 @@ VxeUI.setConfig({
 
 ### 1. 全局权限码控制方法（permissionMethod）
 
-路由权限与操作权限分开校验的完整写法（路由权限返回可视、按钮权限返回禁用）：
+路由权限与操作权限分开校验的完整写法（路由权限返回可视、按钮权限返回禁用，官方示例原文）：
 
 ```javascript
 import { VxeUI } from 'vxe-pc-ui'
@@ -100,7 +100,7 @@ VxeUI.setConfig({
 
 ```html
 <vxe-button permission-code="UserManagePage|SystemManagePage">按钮</vxe-button>
-<vxe-link permission-code="HomePage|UserManagePage" href="#/home" >链接</vxe-link>
+<vxe-link permission-code="HomePage|UserManagePage" href="#/home">链接</vxe-link>
 ```
 
 ### 4. 在 js 中使用（VxeUI.permission）

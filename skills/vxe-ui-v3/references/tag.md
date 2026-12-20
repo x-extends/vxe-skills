@@ -1,6 +1,6 @@
 ---
 name: vxe-tag
-description: 基于 vxe-pc-ui 的 Vue 3 编写标签代码。当用户要求使用 vxe-tag 创建标签，设置状态颜色、边框、圆角、图标、可关闭、自定义颜色，或调整 visible、closable、close-icon、color 等属性，或监听 click、dblclick、close 事件时使用。不适用于徽标计数显示场景（使用 vxe-badge）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写标签代码。当用户要求使用 vxe-tag 创建标签，设置状态颜色、边框、圆角、图标、可关闭、自定义颜色，或调整 visible、closable、close-icon、color 等属性，或监听 click、dblclick、close 事件时使用。不适用于徽标计数显示场景（使用 vxe-badge）。
 ---
 
 # vxe-tag 标签
@@ -9,7 +9,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写标签代码。当用户要求使�
 
 - `content` 是标签文本（与 `#default` 插槽等价）；`icon` 设置图标（类名用 `vxe-icon-*` 前缀），也可用 `#icon` 插槽自定义图标。
 - `status` 是状态颜色，值域 `primary/success/info/warning/error`（危险语义用 `error` 不用 `danger`）；`color` 是预设自定义颜色名（`gray/orangered/orange/green/blue/purple/pinkpurple/magenta/chocolate/cyan`），两者是两套不同的取值。
-- `closable` 可关闭，`visible` 支持 `v-model:visible` 双向绑定；点击关闭按钮触发 `close` 事件，`close-icon` 自定义关闭图标（也可用 `#close-icon` 插槽）。
+- `closable` 可关闭，`visible` 支持 `:visible.sync` 双向绑定；点击关闭按钮触发 `close` 事件，`close-icon` 自定义关闭图标（也可用 `#close-icon` 插槽）。
 - `round` 圆角边框、`border` 显示边框；`loading` 加载中（官方示例使用，API Props 表未列出该属性，见已知差异）。
 - `size` 值域 `xlarge/large/default/medium/small/mini`；`title` 是鼠标悬停的原生提示。
 
@@ -118,12 +118,12 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写标签代码。当用户要求使�
 
 ### 6. 可关闭
 
-`closable` 可关闭，`visible` 支持 `v-model:visible` 双向绑定；`close-icon` 自定义关闭图标；点击关闭按钮触发 `close` 事件：
+`closable` 可关闭，`visible` 支持 `:visible.sync` 双向绑定；`close-icon` 自定义关闭图标；点击关闭按钮触发 `close` 事件：
 
 ```vue
 <template>
   <div>
-    <vxe-tag v-model:visible="val1" content="默认颜色" closable></vxe-tag>
+    <vxe-tag :visible.sync="val1" content="默认颜色" closable></vxe-tag>
     <vxe-tag content="自定义关闭图标" closable close-icon="vxe-icon-square-close"></vxe-tag>
     <div>
       <vxe-switch v-model="showTag"></vxe-switch>
@@ -132,15 +132,22 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写标签代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(true)
-const showTag = ref(true)
-
-const closeTag = () => {
-  showTag.value = false
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: true,
+      showTag: true
+    }
+  },
+  methods: {
+    closeTag () {
+      this.showTag = false
+    }
+  }
+})
 </script>
 ```
 
@@ -174,18 +181,24 @@ const closeTag = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const statusText = ref('')
-
-const clickEvent = () => {
-  statusText.value = '点击了标签'
-}
-
-const dblclickEvent = () => {
-  statusText.value = '双击了标签'
-}
+export default Vue.extend({
+  data () {
+    return {
+      statusText: ''
+    }
+  },
+  methods: {
+    clickEvent () {
+      this.statusText = '点击了标签'
+    },
+    dblclickEvent () {
+      this.statusText = '双击了标签'
+    }
+  }
+})
 </script>
 ```
 
@@ -235,17 +248,17 @@ const dblclickEvent = () => {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| visible | boolean | true |  | 4.9.41 | 是否可视，支持双向绑定 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
-| status | string |  | primary, success, info, warning, error |  | 状态颜色 |
+| visible | boolean | true |  | 3.9.41 | 是否可视，支持双向绑定 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
+| status | string |  |  |  | 状态颜色 |
 | title | string |  |  |  | 标题 |
 | icon | string |  |  |  | 图标 |
-| close-icon | string |  |  | 4.9.41 | 自定义关闭图标 |
-| closable | boolean | false |  | 4.9.41 | 可关闭 |
+| close-icon | string |  |  | 3.9.41 | 自定义关闭图标 |
+| closable | boolean | false |  | 3.9.41 | 可关闭 |
 | content | string |  |  |  | 内容 |
-| round | boolean | false |  | 4.8.23 | 圆角边框 |
-| border | boolean | false |  | 4.9.41 | 显示边框 |
-| color | string |  | gray,orangered,orange,green,blue,purple,pinkpurple,magenta,chocolate,cyan | 4.9.41 | 自定义颜色 |
+| round | boolean | false |  | 3.8.25 | 圆角边框 |
+| border | boolean | false |  | 3.9.41 | 显示边框 |
+| color | string |  | gray,orangered,orange,green,blue,purple,pinkpurple,magenta,chocolate,cyan | 3.9.41 | 自定义颜色 |
 
 ### vxe-tag Slots
 
@@ -253,7 +266,7 @@ const dblclickEvent = () => {
 | --- | --- | --- | --- | --- | --- |
 | default |  | {} |  |  | 自定义内容模板 |
 | icon |  | {} |  |  | 自定义图标模板 |
-| close-icon |  | {} |  | 4.9.41 | 自定义关闭图标模板 |
+| close-icon |  | {} |  | 3.9.41 | 自定义关闭图标模板 |
 
 ### vxe-tag Events
 
@@ -261,7 +274,7 @@ const dblclickEvent = () => {
 | --- | --- | --- | --- | --- | --- |
 | click |  | { $event } |  |  | 在单击内容时触发该事件 |
 | dblclick |  | { $event } |  |  | 在双击内容时触发该事件 |
-| close |  | { visible, $event } |  | 4.9.41 | 在点击关闭按钮时触发该事件 |
+| close |  | { visible, $event } |  | 3.9.41 | 在点击关闭按钮时触发该事件 |
 
 ## 已知差异
 

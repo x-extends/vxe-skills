@@ -1,40 +1,20 @@
 ---
 name: vxe-slider
-description: 基于 vxe-pc-ui 的 Vue 3 编写滑块代码。当用户要求使用 vxe-slider 创建滑动输入条，绑定数值或范围值（v-model、range、start-value/end-value），设置最小值、最大值（min、max）、实时更新（immediate）、提示显示（show-tooltip）、状态颜色，设置只读、禁用、尺寸时使用。不适用于需要手动输入数值的场景（使用 vxe-input）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写滑块代码。当用户要求使用 vxe-slider 创建滑动输入条，绑定数值或范围值（v-model、range、start-value/end-value），设置最小值、最大值（min、max）、实时更新（immediate）、提示显示（show-tooltip）、状态颜色，设置只读、禁用、尺寸时使用。不适用于需要手动输入数值的场景（使用 vxe-input）。
 ---
 
 # vxe-slider 滑块
 
 命名约定与易混点：
 
-- `model-value`（即 `v-model`）绑定值，类型为数值或数值数组；启用 `range` 范围拖动时绑定值为数组。
-- `start-value`、`end-value` 支持 `v-model:start-value`、`v-model:end-value` 双向绑定为两个字段值。
+- `value`（即 `v-model`）绑定值，类型为数值或数值数组；启用 `range` 范围拖动时绑定值为数组。
+- `start-value`、`end-value`（3.17.21）通过 `:start-value.sync`、`:end-value.sync`（Vue 2 的 `.sync` 修饰符）双向绑定为两个字段值。
 - `min`、`max` 设置最小值、最大值，默认 `0`、`100`。
-- `immediate` 实时更新绑定值；`show-tooltip` 在拖动时实时显示 tooltip 提示。
-- `status` 设置状态颜色，值域 `primary/success/info/warning/error`；`disabled` 禁用，`readonly` 只读。
+- `immediate`（3.17.20）实时更新绑定值；`show-tooltip`（3.17.30）在拖动时实时显示 tooltip 提示，可配合 `tooltip-config` 配置提示内容。
+- `status`（3.18.0）设置状态颜色，值域 `primary/success/info/warning/error`；`disabled` 禁用，`readonly` 只读；`vertical` 使用垂直布局。
 - `size` 值域 `xlarge/large/default/medium/small/mini`。
 
 ## 最小示例
-
-```vue
-<template>
-  <div>
-    <vxe-slider v-model="val"></vxe-slider>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { ref } from 'vue'
-
-const val = ref(40)
-</script>
-```
-
-## 关键用法模式
-
-### 1. 基础用法
-
-`model-value` 绑定值，拖动滑块切换数值：
 
 ```vue
 <template>
@@ -44,12 +24,46 @@ const val = ref(40)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref()
+export default Vue.extend({
+  data () {
+    return {
+      val1: null
+    }
+  }
+})
 </script>
 ```
+
+## 关键用法模式
+
+### 1. 基础用法
+
+`v-model` 绑定值，拖动滑块切换数值：
+
+```vue
+<template>
+  <div>
+    <div>{{ val1 }}</div>
+    <vxe-slider v-model="val1"></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    return {
+      val1: null
+    }
+  }
+})
+</script>
+```
+
 
 ### 2. 最小值与最大值
 
@@ -63,12 +77,19 @@ const val1 = ref()
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(15)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 15
+    }
+  }
+})
 </script>
 ```
+
 
 ### 3. 范围拖动
 
@@ -84,40 +105,75 @@ const val1 = ref(15)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref([])
-const val2 = ref([10, 60])
+export default Vue.extend({
+  data () {
+    return {
+      val1: [],
+      val2: [10, 60]
+    }
+  }
+})
 </script>
 ```
 
-### 4. 绑定为两个字段值
 
-`start-value`、`end-value` 通过 `v-model:start-value`、`v-model:end-value` 绑定为两个字段值：
+### 4. 绑定值
+
+绑定值为数组类型；也可通过 `start-value` 和 `end-value`（`:start-value.sync`、`:end-value.sync`）绑定为 2 个字段值：
 
 ```vue
 <template>
   <div>
-    <vxe-slider v-model:start-value="startNum1" v-model:end-value="endNum1" range></vxe-slider>
-    <vxe-slider v-model:start-value="startNum2" v-model:end-value="endNum2" range></vxe-slider>
+    <vxe-slider v-model="val1" range></vxe-slider>
+    <vxe-slider v-model="val2" range></vxe-slider>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const startNum1 = ref(0)
-const endNum1 = ref(0)
-
-const startNum2 = ref(30)
-const endNum2 = ref(70)
+export default Vue.extend({
+  data () {
+    return {
+      val1: [],
+      val2: [10, 30]
+    }
+  }
+})
 </script>
 ```
 
+```vue
+<template>
+  <div>
+    <vxe-slider :start-value.sync="startNum1" :end-value.sync="endNum1" range></vxe-slider>
+    <vxe-slider :start-value.sync="startNum2" :end-value.sync="endNum2" range></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    return {
+      startNum1: 0,
+      endNum1: 0,
+      startNum2: 30,
+      endNum2: 70
+    }
+  }
+})
+</script>
+```
+
+
 ### 5. 实时更新
 
-`immediate` 设置实时更新绑定值，可与 `range` 组合使用：
+通过 `immediate` 设置实时更新绑定值，可与 `range` 组合使用：
 
 ```vue
 <template>
@@ -129,17 +185,24 @@ const endNum2 = ref(70)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(40)
-const val2 = ref([10, 40])
+export default Vue.extend({
+  data () {
+    return {
+      val1: 40,
+      val2: [10, 40]
+    }
+  }
+})
 </script>
 ```
 
+
 ### 6. 显示提示
 
-`show-tooltip` 设置实时显示 tooltip 提示：
+通过 `show-tooltip` 设置实时显示 tooltip 提示：
 
 ```vue
 <template>
@@ -151,13 +214,20 @@ const val2 = ref([10, 40])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(40)
-const val2 = ref([10, 40])
+export default Vue.extend({
+  data () {
+    return {
+      val1: 40,
+      val2: [10, 40]
+    }
+  }
+})
 </script>
 ```
+
 
 ### 7. 状态颜色
 
@@ -174,20 +244,27 @@ const val2 = ref([10, 40])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(10)
-const val2 = ref(30)
-const val3 = ref(50)
-const val4 = ref(70)
-const val5 = ref(90)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 10,
+      val2: 30,
+      val3: 50,
+      val4: 70,
+      val5: 90
+    }
+  }
+})
 </script>
 ```
 
-### 8. 只读与禁用
 
-`readonly` 设置只读，`disabled` 设置禁用，均可与 `status` 组合使用：
+### 8. 只读
+
+`readonly` 设置只读，可与 `status` 组合使用：
 
 ```vue
 <template>
@@ -197,31 +274,61 @@ const val5 = ref(90)
     <vxe-slider v-model="val3" status="info" readonly></vxe-slider>
     <vxe-slider v-model="val4" status="warning" readonly></vxe-slider>
     <vxe-slider v-model="val5" status="error" readonly></vxe-slider>
-    <vxe-slider v-model="val6" status="primary" disabled></vxe-slider>
-    <vxe-slider v-model="val7" status="success" disabled></vxe-slider>
-    <vxe-slider v-model="val8" status="info" disabled></vxe-slider>
-    <vxe-slider v-model="val9" status="warning" disabled></vxe-slider>
-    <vxe-slider v-model="val10" status="error" disabled></vxe-slider>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(10)
-const val2 = ref(30)
-const val3 = ref(50)
-const val4 = ref(70)
-const val5 = ref(90)
-const val6 = ref(10)
-const val7 = ref(30)
-const val8 = ref(50)
-const val9 = ref(70)
-const val10 = ref(90)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 10,
+      val2: 30,
+      val3: 50,
+      val4: 70,
+      val5: 90
+    }
+  }
+})
 </script>
 ```
 
-### 9. 尺寸大小
+
+### 9. 禁用
+
+`disabled` 设置禁用，可与 `status` 组合使用：
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="val1" status="primary" disabled></vxe-slider>
+    <vxe-slider v-model="val2" status="success" disabled></vxe-slider>
+    <vxe-slider v-model="val3" status="info" disabled></vxe-slider>
+    <vxe-slider v-model="val4" status="warning" disabled></vxe-slider>
+    <vxe-slider v-model="val5" status="error" disabled></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+
+export default Vue.extend({
+  data () {
+    return {
+      val1: 10,
+      val2: 30,
+      val3: 50,
+      val4: 70,
+      val5: 90
+    }
+  }
+})
+</script>
+```
+
+
+### 10. 尺寸大小
 
 `size` 值域 `xlarge/large/default/medium/small/mini`，未设置时使用默认尺寸：
 
@@ -235,13 +342,19 @@ const val10 = ref(90)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref(10)
-const val2 = ref(30)
-const val3 = ref(50)
-const val4 = ref(70)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 10,
+      val2: 30,
+      val3: 50,
+      val4: 70
+    }
+  }
+})
 </script>
 ```
 
@@ -251,10 +364,10 @@ const val4 = ref(70)
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| model-value | number \| number[] |  |  |  | v-model 绑定值 |
-| status | string |  | primary, success, info, warning, error | 4.18.0 | 状态颜色 |
-| start-value | number |  |  | 4.17.21 | 双向绑定起始值 |
-| end-value | number |  |  | 4.17.21 | 双向绑定结束值 |
+| value | number \| number[] |  |  |  | v-model 绑定值 |
+| status | string |  | primary, success, info, warning, error | 3.18.0 | 状态颜色 |
+| start-value | number |  |  | 3.17.21 | 双向绑定起始值 |
+| end-value | number |  |  | 3.17.21 | 双向绑定结束值 |
 | range | boolean | false |  |  | 范围拖动 |
 | vertical | boolean | false |  |  | 使用垂直布局 |
 | min | number \| string | 0 |  |  | 最小值 |
@@ -262,9 +375,9 @@ const val4 = ref(70)
 | disabled | boolean | false |  |  | 是否禁用 |
 | readonly | boolean | false |  |  | 是否只读 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
-| immediate | boolean | false |  | 4.17.20 | 是否实时更新 |
-| show-tooltip | boolean |  |  | 4.17.30 | 是否在输入时显示工具提示 |
-| tooltip-config | VxeSliderPropTypes.TooltipConfig |  |  | 4.17.30 | tooltip 配置项 |
+| immediate | boolean | false |  | 3.17.20 | 是否实时更新 |
+| show-tooltip | boolean |  |  | 3.17.30 | 是否在输入时显示工具提示 |
+| tooltip-config | VxeSliderPropTypes.TooltipConfig |  |  | 3.17.30 | tooltip 配置项 |
 | tooltip-config.theme | string | dark | dark, light |  |  |
 | tooltip-config.contentMethod | (params: { value }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |
 | tooltip-config.enterable | boolean | true |  |  |  |
@@ -278,6 +391,6 @@ const val4 = ref(70)
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 值改变时触发该事件 |
-| track-dragstart |  | { currentValue, startValue, endValue, $event } |  | 4.9.15 | 在拖拽开始时会触发该事件 |
-| track-dragover |  | { currentValue, startValue, endValue, $event } |  | 4.9.15 | 在拖拽过程中时会触发该事件 |
-| track-dragend |  | { currentValue, startValue, endValue, $event } |  | 4.9.15 | 在拖拽结束时会触发该事件 |
+| track-dragstart |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽开始时会触发该事件 |
+| track-dragover |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽过程中时会触发该事件 |
+| track-dragend |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽结束时会触发该事件 |

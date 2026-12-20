@@ -1,6 +1,6 @@
 ---
 name: vxe-text
-description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要求使用 vxe-text 显示文本内容，设置前缀/后缀图标、加载状态、状态颜色，或点击复制内容（click-to-copy、copy-config），或调整 size、title、icon、prefix-icon、suffix-icon 等属性时使用。不适用于可编辑输入场景（使用 vxe-input / vxe-textarea）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写文本显示代码。当用户要求使用 vxe-text 显示文本内容，设置前缀/后缀图标、加载状态、状态颜色，或点击复制内容（click-to-copy、copy-config），或调整 size、title、icon、prefix-icon、suffix-icon 等属性时使用。不适用于可编辑输入场景（使用 vxe-input / vxe-textarea）。
 ---
 
 # vxe-text 文本
@@ -136,16 +136,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | loading | boolean |  |  |  | 加载中 |
 | status | string |  |  |  | 状态颜色 |
 | title | string |  |  |  | 标题 |
 | icon | string |  |  |  | 前缀图标 prefix-icon 的缩写 |
-| prefix-icon | string |  |  | 4.9.16 | 前缀图标 |
-| suffix-icon | string |  |  | 4.9.16 | 后缀图标 |
+| prefix-icon | string |  |  | 3.9.16 | 前缀图标 |
+| suffix-icon | string |  |  | 3.9.16 | 后缀图标 |
 | content | string |  |  |  | 内容 |
 | click-to-copy | boolean | false |  |  | 点击自动将内容复制到剪贴板 |
-| copy-config | object |  |  | 4.9.18 | 复制按钮配置项 |
+| copy-config | object |  |  | 3.9.18 | 复制按钮配置项 |
 | copy-config.icon | string |  |  |  | 自定义按钮图标 |
 | copy-config.showMessage | boolean |  |  |  | 是否显示复制提示 |
 | copy-config.layout | string | left | left,right |  | 按钮显示位置 |
@@ -162,11 +162,11 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | click |  | { $event } |  |  | 在单击内容时触发该事件 |
-| dblclick |  | { $event } |  | 4.9.18 | 在双击内容时触发该事件 |
-| prefix-click |  | { $event } |  | 4.9.16 | 在点击前缀图标时触发该事件 |
-| suffix-click |  | { $event } |  | 4.9.16 | 在点击后缀图标时触发该事件 |
-| copy-success |  | { $event } |  | 4.9.18 | 用于 click-to-copy，当复制识成功会触发该事件 |
-| copy-error |  | { $event } |  | 4.9.18 | 用于 click-to-copy，当复制失败时会触发该事件 |
+| dblclick |  | { $event } |  | 3.9.18 | 在双击内容时触发该事件 |
+| prefix-click |  | { $event } |  | 3.9.16 | 在点击前缀图标时触发该事件 |
+| suffix-click |  | { $event } |  | 3.9.16 | 在点击后缀图标时触发该事件 |
+| copy-success |  | { $event } |  | 3.9.18 | 用于 click-to-copy，当复制识成功会触发该事件 |
+| copy-error |  | { $event } |  | 3.9.18 | 用于 click-to-copy，当复制失败时会触发该事件 |
 
 ## 已知差异
 

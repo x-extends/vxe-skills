@@ -1,6 +1,6 @@
 ---
 name: vxe-segmented
-description: 基于 vxe-pc-ui 的 Vue 3 分段器代码。当用户要求使用 vxe-segmented 创建分段选择控件时使用，支持 v-model 绑定值、options 选项列表、渲染类型（type）、状态颜色（status）、禁用（disabled）及宽度（width）、自定义内容插槽。不适用于表单多选场景（使用 vxe-checkbox）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）的分段器代码。当用户要求使用 vxe-segmented 创建分段选择控件时使用，支持 v-model 绑定值、options 选项列表、渲染类型（type）、状态颜色（status）、禁用（disabled）及宽度（width）、自定义内容插槽。不适用于表单多选场景（使用 vxe-checkbox）。
 ---
 
 # vxe-segmented 分段器
@@ -26,15 +26,21 @@ description: 基于 vxe-pc-ui 的 Vue 3 分段器代码。当用户要求使用 
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const optList = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      optList: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -51,19 +57,25 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const optList = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' },
-  { label: '选项4', value: '4' },
-  { label: '选项5', value: '5' },
-  { label: '选项6', value: '6' },
-  { label: '选项7', value: '7' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      optList: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' },
+        { label: '选项4', value: '4' },
+        { label: '选项5', value: '5' },
+        { label: '选项6', value: '6' },
+        { label: '选项7', value: '7' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -79,16 +91,22 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('2')
-const optList = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      val2: '2',
+      optList: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -103,17 +121,23 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const optList = [
-  { label: '选项1', value: '1', icon: 'vxe-icon-home' },
-  { label: '选项2', value: '2', icon: 'vxe-icon-bell' },
-  { label: '选项3', value: '3', icon: 'vxe-icon-chat' },
-  { label: '选项4', value: '4', icon: 'vxe-icon-setting' },
-  { label: '选项5', value: '5', icon: 'vxe-icon-location' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      optList: [
+        { label: '选项1', value: '1', icon: 'vxe-icon-home' },
+        { label: '选项2', value: '2', icon: 'vxe-icon-bell' },
+        { label: '选项3', value: '3', icon: 'vxe-icon-chat' },
+        { label: '选项4', value: '4', icon: 'vxe-icon-setting' },
+        { label: '选项5', value: '5', icon: 'vxe-icon-location' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -129,29 +153,35 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('1')
-const optList1 = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' },
-  { label: '选项4', value: '4' },
-  { label: '选项5', value: '5' },
-  { label: '选项6', value: '6' },
-  { label: '选项7', value: '7' }
-]
-const optList2 = [
-  { label: '选项1', value: '1', width: '30%' },
-  { label: '选项2', value: '2', width: '5%' },
-  { label: '选项3', value: '3', width: '10%' },
-  { label: '选项4', value: '4', width: '15%' },
-  { label: '选项5', value: '5', width: '30%' },
-  { label: '选项6', value: '6', width: '5%' },
-  { label: '选项7', value: '7', width: '5%' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      val2: '1',
+      optList1: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' },
+        { label: '选项4', value: '4' },
+        { label: '选项5', value: '5' },
+        { label: '选项6', value: '6' },
+        { label: '选项7', value: '7' }
+      ],
+      optList2: [
+        { label: '选项1', value: '1', width: '30%' },
+        { label: '选项2', value: '2', width: '5%' },
+        { label: '选项3', value: '3', width: '10%' },
+        { label: '选项4', value: '4', width: '15%' },
+        { label: '选项5', value: '5', width: '30%' },
+        { label: '选项6', value: '6', width: '5%' },
+        { label: '选项7', value: '7', width: '5%' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -166,19 +196,25 @@ const optList2 = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const optList = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' },
-  { label: '选项4', value: '4' },
-  { label: '选项5', value: '5' },
-  { label: '选项6', value: '6' },
-  { label: '选项7', value: '7' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      optList: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' },
+        { label: '选项4', value: '4' },
+        { label: '选项5', value: '5' },
+        { label: '选项6', value: '6' },
+        { label: '选项7', value: '7' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -198,24 +234,30 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const val2 = ref('2')
-const val3 = ref('3')
-const val4 = ref('4')
-const val5 = ref('5')
-const val6 = ref('6')
-const optList = [
-  { label: '选项1', value: '1' },
-  { label: '选项2', value: '2' },
-  { label: '选项3', value: '3' },
-  { label: '选项4', value: '4' },
-  { label: '选项5', value: '5' },
-  { label: '选项6', value: '6' },
-  { label: '选项7', value: '7' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      val2: '2',
+      val3: '3',
+      val4: '4',
+      val5: '5',
+      val6: '6',
+      optList: [
+        { label: '选项1', value: '1' },
+        { label: '选项2', value: '2' },
+        { label: '选项3', value: '3' },
+        { label: '选项4', value: '4' },
+        { label: '选项5', value: '5' },
+        { label: '选项6', value: '6' },
+        { label: '选项7', value: '7' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -239,17 +281,23 @@ const optList = [
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('1')
-const optList = [
-  { label: '选项1', value: '1', iconName: 'home' },
-  { label: '选项2', value: '2', iconName: 'bell-fill' },
-  { label: '选项3', value: '3', iconName: 'company' },
-  { label: '选项4', value: '4', iconName: 'goods-fill' },
-  { label: '选项5', value: '5', iconName: 'location-fill' }
-]
+export default Vue.extend({
+  data () {
+    return {
+      val1: '1',
+      optList: [
+        { label: '选项1', value: '1', iconName: 'home' },
+        { label: '选项2', value: '2', iconName: 'bell-fill' },
+        { label: '选项3', value: '3', iconName: 'company' },
+        { label: '选项4', value: '4', iconName: 'goods-fill' },
+        { label: '选项5', value: '5', iconName: 'location-fill' }
+      ]
+    }
+  }
+})
 </script>
 ```
 
@@ -271,7 +319,7 @@ const optList = [
 | options[].label | string |  |  |  | 显示内容 |
 | options[].disabled | boolean | false |  |  | 是否禁用 |
 | options[].width | string \| number |  |  |  | 宽度 |
-| options[].icon | string |  |  | 4.11.30 | 图标 |
+| options[].icon | string |  |  | 3.11.30 | 图标 |
 | option-config | object |  |  |  | 选项配置 |
 | option-config.width | string \| number |  |  |  | 所有选项的默认宽度 |
 

@@ -1,6 +1,6 @@
 ---
 name: vxe-collapse
-description: 基于 vxe-pc-ui 的 Vue 3 编写折叠面板代码。当用户要求使用 vxe-collapse / vxe-collapse-pane 创建折叠面板，设置面板标题（title）与唯一 name、图标（icon）、预加载（preload）、展开项双向绑定（v-model）、边框（border）与边距（padding）、配置式 options 或自定义标题/内容模板时使用。不适用于树形导航等其他折叠展示场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写折叠面板代码。当用户要求使用 vxe-collapse / vxe-collapse-pane 创建折叠面板，设置面板标题（title）与唯一 name、图标（icon）、预加载（preload）、展开项双向绑定（v-model）、边框（border）与边距（padding）、配置式 options 或自定义标题/内容模板时使用。不适用于树形导航等其他折叠展示场景。
 ---
 
 # vxe-collapse 折叠面板（含 vxe-collapse-pane）
@@ -87,12 +87,20 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写折叠面板代码。当用户要�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCollapsePropTypes } from 'vxe-pc-ui'
 
-const expandConfig = reactive<VxeCollapsePropTypes.ExpandConfig>({
-  showIcon: false
+export default Vue.extend({
+  data () {
+    const expandConfig: VxeCollapsePropTypes.ExpandConfig = {
+      showIcon: false
+    }
+
+    return {
+      expandConfig
+    }
+  }
 })
 </script>
 ```
@@ -166,10 +174,16 @@ const expandConfig = reactive<VxeCollapsePropTypes.ExpandConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const vals = ref([])
+export default Vue.extend({
+  data () {
+    return {
+      vals: []
+    }
+  }
+})
 </script>
 ```
 
@@ -195,17 +209,20 @@ const vals = ref([])
   </div>
 </template>
 
-<script lang="ts" setup>
-import { computed } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const myCollapse1 = computed(() => {
-  console.log('加载面板1')
-  return '加载面板1'
-})
-
-const myCollapse3 = computed(() => {
-  console.log('加载面板3')
-  return '加载面板3'
+export default Vue.extend({
+  computed: {
+    myCollapse1 () {
+      console.log('加载面板1')
+      return '加载面板1'
+    },
+    myCollapse3 () {
+      console.log('加载面板3')
+      return '加载面板3'
+    }
+  }
 })
 </script>
 ```
@@ -231,14 +248,22 @@ const myCollapse3 = computed(() => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeCollapsePropTypes } from 'vxe-pc-ui'
 
-const itemList = ref<VxeCollapsePropTypes.Options>([
-  { name: '1', title: '标题1', slots: { default: 'default1' } },
-  { name: '2', title: '标题2', slots: { default: 'default2' } }
-])
+export default Vue.extend({
+  data () {
+    const itemList: VxeCollapsePropTypes.Options = [
+      { name: '1', title: '标题1', slots: { default: 'default1' } },
+      { name: '2', title: '标题2', slots: { default: 'default2' } }
+    ]
+
+    return {
+      itemList
+    }
+  }
+})
 </script>
 ```
 
@@ -289,15 +314,15 @@ const itemList = ref<VxeCollapsePropTypes.Options>([
 | options.icon | string |  |  |  | 图标 |
 | options.titleWidth | string |  |  |  | 标题宽度 |
 | options.titleAlign | string |  |  |  | 对齐方式 |
-| options.preload | boolean | false |  | 4.0.90 | 是否预加载 |
-| options.permissionCode | string |  |  | 4.0.40 | 权限码 |
+| options.preload | boolean | false |  |  | 是否预加载 |
+| options.permissionCode | string |  |  |  | 权限码 |
 
 ### vxe-collapse Events
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| change | { name, value, $event } |  |  | 4.4.19 | 在展开关闭面板时会触发该事件 |
-| toggle-expand |  | { expanded, name, $event } |  | 4.5.5 | 模板被展开或折叠时会触发该事件 |
+| change | { name, value, $event } |  |  | 3.4.19 | 在展开关闭面板时会触发该事件 |
+| toggle-expand |  | { expanded, name, $event } |  | 3.5.5 | 模板被展开或折叠时会触发该事件 |
 
 ### vxe-collapse-pane Props
 

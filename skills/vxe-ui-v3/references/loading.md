@@ -1,6 +1,6 @@
 ---
 name: vxe-loading
-description: 基于 vxe-pc-ui 的 Vue 3 加载状态代码。当用户要求使用 vxe-loading 显示加载中效果（局部加载、全屏加载、加载文字、加载图标、隐藏图标、加载尺寸、状态颜色、自定义图标/文字/内容插槽）时使用。不适用于进度条、步骤条场景（使用 vxe-progress / vxe-step）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）的加载状态代码。当用户要求使用 vxe-loading 显示加载中效果（局部加载、全屏加载、加载文字、加载图标、隐藏图标、加载尺寸、状态颜色、自定义图标/文字/内容插槽）时使用。不适用于进度条、步骤条场景（使用 vxe-progress / vxe-step）。
 ---
 
 # vxe-loading 加载
@@ -29,10 +29,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 加载状态代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -51,10 +57,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -71,10 +83,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -91,10 +109,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -114,10 +138,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -149,10 +179,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -184,10 +220,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -211,10 +253,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -238,10 +286,16 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      loading: true
+    }
+  }
+})
 </script>
 ```
 
@@ -264,34 +318,37 @@ const loading = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const open1Event = () => {
-  VxeUI.loading.open()
-  setTimeout(() => {
-    VxeUI.loading.close()
-  }, 1000)
-}
-
-const open2Event = () => {
-  VxeUI.loading.open({
-    text: '正则加载中，请稍后...'
-  })
-  setTimeout(() => {
-    VxeUI.loading.close()
-  }, 1000)
-}
-
-const open3Event = () => {
-  VxeUI.loading.open({
-    icon: 'vxe-icon-indicator roll',
-    text: '正则拼命加载中...'
-  })
-  setTimeout(() => {
-    VxeUI.loading.close()
-  }, 1000)
-}
+export default Vue.extend({
+  methods: {
+    open1Event () {
+      VxeUI.loading.open()
+      setTimeout(() => {
+        VxeUI.loading.close()
+      }, 1000)
+    },
+    open2Event () {
+      VxeUI.loading.open({
+        text: '正则加载中，请稍后...'
+      })
+      setTimeout(() => {
+        VxeUI.loading.close()
+      }, 1000)
+    },
+    open3Event () {
+      VxeUI.loading.open({
+        icon: 'vxe-icon-indicator roll',
+        text: '正则拼命加载中...'
+      })
+      setTimeout(() => {
+        VxeUI.loading.close()
+      }, 1000)
+    }
+  }
+})
 </script>
 ```
 

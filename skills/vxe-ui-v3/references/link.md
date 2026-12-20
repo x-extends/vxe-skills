@@ -1,6 +1,6 @@
 ---
 name: vxe-link
-description: 基于 vxe-pc-ui 的 Vue 3 编写文字链接代码。当用户要求使用 vxe-link 创建超链接、带图标/状态颜色/尺寸的文字链接，或调整 href、target、underline、disabled、router-link 等属性时使用。不适用于按钮类操作（使用 vxe-button）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写文字链接代码。当用户要求使用 vxe-link 创建超链接、带图标/状态颜色/尺寸的文字链接，或调整 href、target、underline、disabled、router-link 等属性时使用。不适用于按钮类操作（使用 vxe-button）。
 ---
 
 # vxe-link 文字链接
@@ -102,12 +102,17 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文字链接代码。当用户要�
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeLinkEvents } from 'vxe-pc-ui'
 
-const clickEvent: VxeLinkEvents.Click = () => {
-  VxeUI.modal.message({ content: '点击了链接', status: 'info' })
-}
+export default Vue.extend({
+  methods: {
+    clickEvent () {
+      VxeUI.modal.message({ content: '点击了链接', status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -156,17 +161,17 @@ const clickEvent: VxeLinkEvents.Click = () => {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.58 | 尺寸 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | href | string |  |  |  | 链接 |
 | target | string |  | _blank,_self,_parent,_top |  | 打开方式 |
 | status | string |  | primary, success, info, warning, error |  | 状态颜色 |
-| disabled | boolean | false |  | 4.7.15 | 是否禁用 |
+| disabled | boolean | false |  | 3.7.15 | 是否禁用 |
 | title | string |  |  |  | 标题 |
 | icon | string |  |  |  | 图标 |
 | router-link | {name,query,params} |  |  |  | 对应 vue-router 路由配置 |
 | underline | boolean | true |  |  | 下划线 |
 | content | string |  |  |  | 内容 |
-| permission-code | string |  |  | 4.0.40 | 权限码 |
+| permission-code | string |  |  |  | 权限码 |
 
 ### vxe-link Slots
 

@@ -1,6 +1,6 @@
 ---
 name: vxe-image
-description: 基于 vxe-pc-ui 的 Vue 3 图片显示代码。当用户要求使用 vxe-image 显示图片时使用，支持 src 单张/多张图片、宽高（width/height）、圆形（circle）、懒加载（loading）、图片预览（show-preview、mask-closable）、预览工具栏（toolbar-config）、缩略图（get-thumbnail-url-method）及 click/change/rotate 事件。不适用于批量展示一组图片（使用 vxe-image-group）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）图片显示代码。当用户要求使用 vxe-image 显示图片时使用，支持 src 单张/多张图片、宽高（width/height）、圆形（circle）、懒加载（loading）、图片预览（show-preview、mask-closable）、预览工具栏（toolbar-config）、缩略图（get-thumbnail-url-method）及 click/change/rotate 事件。不适用于批量展示一组图片（使用 vxe-image-group）。
 ---
 
 # vxe-image 图片
@@ -39,29 +39,42 @@ description: 基于 vxe-pc-ui 的 Vue 3 图片显示代码。当用户要求使�
 <template>
   <div>
     <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="100"></vxe-image>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :height="300"></vxe-image>
   </div>
 </template>
 ```
 
 ### 2. 多张图片与预览
 
-`src` 传入字符串数组可预览多张图片；`show-preview` 默认开启预览，设为 `false` 关闭；`mask-closable` 控制点击遮罩层是否关闭预览：
+`src` 传入字符串数组可预览多张图片；`show-preview` 默认开启预览，通过开关切换关闭；`mask-closable` 控制点击遮罩层是否关闭预览：
 
 ```vue
 <template>
   <div>
     <vxe-image :src="imgList1" :width="200"></vxe-image>
+    <vxe-button @click="showPreview = !showPreview">切换预览 {{ showPreview }}</vxe-button>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="200" :show-preview="showPreview"></vxe-image>
+    <vxe-image src="https://vxeui.com/resource/img/fj577.jpg" :width="100" mask-closable></vxe-image>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const imgList1 = ref([
-  'https://vxeui.com/resource/img/fj577.jpg',
-  'https://vxeui.com/resource/img/fj581.jpeg',
-  'https://vxeui.com/resource/img/fj573.jpeg'
-])
+export default Vue.extend({
+  data () {
+    const imgList1 = [
+      'https://vxeui.com/resource/img/fj577.jpg',
+      'https://vxeui.com/resource/img/fj581.jpeg',
+      'https://vxeui.com/resource/img/fj573.jpeg'
+    ]
+
+    return {
+      imgList1,
+      showPreview: true
+    }
+  }
+})
 </script>
 ```
 
@@ -110,19 +123,27 @@ const imgList1 = ref([
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeImagePropTypes } from 'vxe-pc-ui'
 
-const toolbarConfig = reactive<VxeImagePropTypes.ToolbarConfig>({
-  zoomOut: true,
-  zoomIn: true,
-  pctFull: true,
-  pct11: true,
-  rotateLeft: true,
-  rotateRight: true,
-  print: true,
-  download: true
+export default Vue.extend({
+  data () {
+    const toolbarConfig: VxeImagePropTypes.ToolbarConfig = {
+      zoomOut: true,
+      zoomIn: true,
+      pctFull: true,
+      pct11: true,
+      rotateLeft: true,
+      rotateRight: true,
+      print: true,
+      download: true
+    }
+
+    return {
+      toolbarConfig
+    }
+  }
 })
 </script>
 ```
@@ -138,21 +159,30 @@ const toolbarConfig = reactive<VxeImagePropTypes.ToolbarConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeImagePropTypes } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const imgUrl = ref('https://vxeui.com/resource/img/fj577.jpg')
-const getThumbnailUrlMethod: VxeImagePropTypes.GetThumbnailUrlMethod = ({ url }) => {
-  // 返回对应预览图片的链接
-  return url ? `${url}?w=100&h=100` : url
-}
+export default Vue.extend({
+  data () {
+    const imgUrl = 'https://vxeui.com/resource/img/fj577.jpg'
+
+    return {
+      imgUrl
+    }
+  },
+  methods: {
+    getThumbnailUrlMethod ({ url }) {
+      // 返回对应预览图片的链接
+      return url ? `${url}?w=100&h=100` : url
+    }
+  }
+})
 </script>
 ```
 
 ### 7. 事件监听
 
-监听 `change`（多图切换）与 `rotate`（旋转）事件，参数通过 `VxeImageEvents` 类型约束：
+监听 `change`（多图切换）与 `rotate`（旋转）事件：
 
 ```vue
 <template>
@@ -161,23 +191,30 @@ const getThumbnailUrlMethod: VxeImagePropTypes.GetThumbnailUrlMethod = ({ url })
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
-import { VxeImageEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const imgList1 = ref([
-  'https://vxeui.com/resource/img/fj577.jpg',
-  'https://vxeui.com/resource/img/fj581.jpeg',
-  'https://vxeui.com/resource/img/fj573.jpeg'
-])
+export default Vue.extend({
+  data () {
+    const imgList1 = [
+      'https://vxeui.com/resource/img/fj577.jpg',
+      'https://vxeui.com/resource/img/fj581.jpeg',
+      'https://vxeui.com/resource/img/fj573.jpeg'
+    ]
 
-const changeEvent: VxeImageEvents.Change = ({ url }) => {
-  console.log(`切换事件 url=${url}`)
-}
-
-const rotateEvent: VxeImageEvents.Rotate = ({ url, rotateValue }) => {
-  console.log(`旋转事件 ${rotateValue}度 url=${url}`)
-}
+    return {
+      imgList1
+    }
+  },
+  methods: {
+    changeEvent ({ url }) {
+      console.log(`切换事件 url=${url}`)
+    },
+    rotateEvent ({ url, rotateValue }) {
+      console.log(`旋转事件 ${rotateValue}度 url=${url}`)
+    }
+  }
+})
 </script>
 ```
 
@@ -188,23 +225,23 @@ const rotateEvent: VxeImageEvents.Rotate = ({ url, rotateValue }) => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | src | string \| string[] |  |  |  | 路径 |
-| get-thumbnail-url-method | (params: { url }) => string |  |  | 4.7.9 | 自定义获取图片缩略图路径的方法 |
+| get-thumbnail-url-method | (params: { url }) => string |  |  | 3.7.9 | 自定义获取图片缩略图路径的方法 |
 | alt | string |  |  |  | 当图像无法显示时的替代文本 |
 | loading | string |  | lazy |  | 懒加载 |
 | title | string |  |  |  | 标题 |
 | width | number \| string |  |  |  | 宽度 |
 | height | number \| string |  |  |  | 高度 |
-| min-width | number \| string |  |  | 4.14.1 | 最小宽度 |
-| min-height | number \| string |  |  | 4.14.1 | 最小高度 |
-| max-width | number \| string |  |  | 4.14.1 | 最大宽度 |
-| max-height | number \| string |  |  | 4.14.1 | 最大高度 |
-| draggable | boolean | false |  | 4.3.32 | 是否允许拖拽 |
-| circle | boolean |  |  | 4.12.26 | 圆形 |
-| z-index | number |  |  | 4.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
+| min-width | number \| string |  |  | 3.14.1 | 最小宽度 |
+| min-height | number \| string |  |  | 3.14.1 | 最小高度 |
+| max-width | number \| string |  |  | 3.14.1 | 最大宽度 |
+| max-height | number \| string |  |  | 3.14.1 | 最大高度 |
+| draggable | boolean | false |  | 3.3.32 | 是否允许拖拽 |
+| circle | boolean |  |  | 3.3.35 | 圆形 |
+| z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | show-preview | boolean | 默认 true，继承 setConfig.image.showPreview |  |  | 点击图片后打开预览 |
-| mask-closable | boolean | 默认 true，继承 setConfig.image.maskClosable |  | 4.2.39 | 是否允许点击遮罩层关闭图片预览 |
+| mask-closable | boolean | 默认 true，继承 setConfig.image.maskClosable |  | 3.2.9 | 是否允许点击遮罩层关闭图片预览 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| toolbar-config | VxeImagePropTypes.ToolbarConfig |  |  | 4.6.9 | 工具栏配置 |
+| toolbar-config | VxeImagePropTypes.ToolbarConfig |  |  | 3.6.9 | 工具栏配置 |
 | toolbar-config.zoomOut |  |  |  |  | 缩小按钮 |
 | toolbar-config.zoomOut.icon |  |  |  |  | 自定义图标 |
 | toolbar-config.zoomIn |  |  |  |  | 放大按钮 |
@@ -227,11 +264,11 @@ const rotateEvent: VxeImageEvents.Rotate = ({ url, rotateValue }) => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | click |  | { url, $event } |  |  | 在单击图片时触发该事件 |
-| change |  | { url, activeIndex, $event } |  | 4.7.9 | 当有多种图片在切换图片时会触发该事件 |
-| rotate |  | { url, rotateValue, $event } |  | 4.7.9 | 在图片旋转是会触发该事件 |
-| dragstart |  | { $event } |  | 4.12.26 | 在图片拖拽开始时会触发该事件 |
-| drag |  | { $event } |  | 4.12.26 | 在图片拖拽过程中会触发该事件 |
-| dragend |  | { $event } |  | 4.12.26 | 在图片拖拽结束时会触发该事件 |
+| change |  | { url, activeIndex, $event } |  | 3.7.9 | 当有多种图片在切换图片时会触发该事件 |
+| rotate |  | { url, rotateValue, $event } |  | 3.7.9 | 在图片旋转是会触发该事件 |
+| dragstart |  | { $event } |  | 3.12.26 | 在图片拖拽开始时会触发该事件 |
+| drag |  | { $event } |  | 3.12.26 | 在图片拖拽过程中会触发该事件 |
+| dragend |  | { $event } |  | 3.12.26 | 在图片拖拽结束时会触发该事件 |
 
 ## 已知差异
 

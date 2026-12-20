@@ -1,8 +1,8 @@
-# vxe-ui-v4 组件库技能包
+# vxe-ui-v3 组件库技能包
 
-基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码。
+基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码。
 
-vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 与示例适用于整个 4.x 系列，4.21.31 为参考版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
+3.21.31 为参考版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.21.31`、`vxe-table ~3.26.17`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.1`。
 
 ## 组件清单
 
@@ -30,7 +30,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 | vxe-empty | Empty 空状态：列表/页面无数据空状态提示 | references/empty.md |
 | vxe-form | Form 表单：表单、表单项、表单分组、校验 | references/form.md |
 | vxe-form-design | FormDesign 表单设计器：表单设计器、低代码表单搭建 | references/form-design.md |
-| vxe-flow-design | FlowDesign 流程设计器：流程图设计器（本版本占位组件，无详细 API/示例） | references/flow-design.md |
+| vxe-flow-design | FlowDesign 流程设计器：流程图设计器（本版本占位组件，官方 v3 文档无示例与 API 数据） | references/flow-design.md |
 | vxe-grid | Grid 配置式表格：配置式数据网格（表单/工具栏/代理/分页/导出集成） | references/grid.md |
 | vxe-gantt | Gantt 甘特图：甘特图、项目排期、任务条、里程碑 | references/gantt.md |
 | vxe-icon | Icon 图标：vxe 图标、图标字体展示 | references/icon.md |
@@ -87,25 +87,26 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 | 指南 | 说明 | 参考文件 |
 | --- | --- | --- |
 | guide-config | 全局参数：setConfig 默认参数（含各组件默认值）、全局公共参数（size/zIndex/version/useScrollbar）、主题切换（setTheme 与 CSS 变量改色）、虚拟滚动条、z-index（dom-zindex） | references/guide-config.md |
-| guide-i18n | 国际化：内置语言包注册与切换（setI18n/setLanguage/getLanguage）、vue-i18n 集成、字段级翻译（translate）、CDN 语言包 | references/guide-i18n.md |
+| guide-i18n | 国际化：内置语言包注册与切换（setI18n/setLanguage/getLanguage）、vue-i18n 集成（Vue 2 写法）、字段级翻译（translate）、CDN 语言包 | references/guide-i18n.md |
 | guide-icon | 全局图标：setIcon 全组件图标映射表替换内置图标 | references/guide-icon.md |
 | guide-permission | 权限码：permissionMethod 全局校验、permission-code 属性、VxeUI.permission 的 js 校验 | references/guide-permission.md |
 | guide-extend | 全局扩展：formats 格式化、validators 校验器、commands 命令、menus 右键菜单、interceptor 拦截器、renderer 渲染器（table/form/form-design/button/icon-picker） | references/guide-extend.md |
 
 ## 使用方式
 
-1. 将本目录（`vxe-ui-v4/`）放入 Agent 技能目录，或解压 `vxe-ui-v4.zip` 得到同名顶层目录。
+1. 将本目录（`vxe-ui-v3/`）放入 Agent 技能目录。
 2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）读 `references/guide-*.md`。
 3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）。API 表即 vxe 组件 API 的白名单，禁止使用未列出的 vxe API；不限制其他组件库共存使用。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
-5. v4 语法为 `<script lang="ts" setup>` + Composition API；禁止混入 v3 的 `Vue.extend`/Options API。若目标项目是 Vue 2 / vxe-pc-ui 3.x，改用 vxe-ui-v3 技能包。
+5. v3 语法为 `<script lang="ts">` + `Vue.extend` + Options API，挂载用 `new Vue(App).$mount('#app')`；禁止混入 v4 的 `<script setup>`/Composition API。若目标项目是 Vue 3 / vxe-pc-ui 4.x，改用 vxe-ui-v4 技能包。
 
 ## 数据来源
 
-- API 表数据取自官方 `vxe-pc-ui-v4/api/*.json`（本地 `D:\gitee\xe-api-create\dist`），由脚本展开嵌套项生成，说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
-- 示例取自官方文档仓库 `vxe-ui-docs/v4/src/views/<组件>/` 的 `CodeExample.vue` 与 `DemoN.vue`，按功能归类改写。
-- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v4/src/views/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v4/src/views/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
-- 版本数据截至 `vxe-pc-ui ~4.21.31` / `vxe-table ~4.24.17`（2026-12）。
+- API 表数据取自官方 `vxe-pc-ui-v3/api/*.json`（本地 `D:\gitee\xe-api-create\dist`），由脚本展开嵌套项生成，说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
+- 示例取自官方文档仓库 `vxe-ui-docs/v3/src/views/<组件>/` 的 `CodeExample.vue` 与 `DemoN.vue`，按功能归类改写。
+- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v3/src/views/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v3/src/views/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
+- 安装/按需引入/CDN 信息取自官方文档仓库 `v3/src/views/start/`（useUI/useTable/useGantt/useDesign 安装页）、`v3/package.json` 与官方站点 CDN 示例资源（vxeui.com/resource/useCdn/*.html）。
+- 版本数据截至 `vxe-pc-ui ~3.21.31` / `vxe-table ~3.26.17`（2026-12）。
 
 ## 已知差异与说明
 
@@ -157,9 +158,11 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 ### vxe-cascader
 
-- `show-close-button` 在官方示例（cascader/operBtn/checked/Demo1）中作为操作按钮使用，API Props 表未列出（仅列出 `show-total-button`、`show-checked-button`、`show-clear-button`）；组件 TS 类型中存在 `showCloseButton?: VxeCascaderPropTypes.ShowCloseButton`（`boolean`），以示例为准。
-- 官方 checkbox、radio、search、operBtn 系列示例通过 `tree-config` 的 `transform: true` + `keyField`/`parentField` 使用扁平数据结构；API Props 表中 `tree-config` 类型为 `any` 且未展开子键，组件 TS 类型中存在 `transform?: boolean`、`keyField?: string`、`parentField?: string`，以示例为准。
-- cascader 的 API 数据中 Events、Slots 章节为空，官方示例也未监听事件、未使用插槽，正文未列事件/插槽内容。
+- `show-close-button` 在官方示例（cascader/operBtn/checked/Demo1、cascader/operBtn/close/Demo1、cascader/other/region/Demo1、Demo2）中作为操作按钮使用，API Props 表未列出；组件 TS 类型中存在 `showCloseButton?: VxeCascaderPropTypes.ShowCloseButton`（`boolean`），以示例为准。
+- `checkbox-config`、`radio-config` 在官方示例（cascader/checkbox/checkStrictly、cascader/checkbox/trigger、cascader/radio/trigger）中使用，API Props 表未列出这两个属性；组件 TS 类型中存在 `VxeCascaderPropTypes.CheckboxConfig`（`checkStrictly`、`visibleMode`、`visibleMethod`、`checkMode`、`checkMethod`、`trigger`）、`RadioConfig`（`strict`、`visibleMode`、`visibleMethod`、`checkMode`、`checkMethod`、`trigger`），以示例为准。
+- 官方 checkbox、radio、search、operBtn 系列示例通过 `tree-config` 的 `transform: true` + `keyField`/`parentField` 使用扁平数据结构；API Props 表中 `tree-config` 类型为 `any` 且仅展开 `slots` 子键，组件 TS 类型中存在 `transform`、`keyField`、`parentField`、`childrenField`、`trigger`、`iconOpen`、`iconClose` 等，以示例为准。
+- 官方示例 cascader/base/optionProps/Demo1 监听了 `change` 事件（作用域参数 `{ value, option }`）；API 数据无 Events 章节，组件 TS 类型中存在 `change`、`clear`、`focus`、`blur`、`click`、`visibleChange` 事件，以示例为准。
+- `filterable` 在 API 表中的版本记为 4.15.4、`popup-config` 记为 4.7.95，与 v3 版本区间不符，正文未引用这两个版本号。
 
 ### vxe-collapse
 
@@ -184,6 +187,18 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 - 官方示例使用 `status` 属性设置状态颜色（`primary/success/info/warning/error`），API Props 表未列出该属性，以示例为准。
 - 官方示例使用默认插槽自定义提示内容，API 表无 Slots 章节，以示例为准。
 
+### vxe-gantt
+
+- `columns[].rowResize`（列属性，行高拖拽，如 gantt/base/resizableHeight/Demo1～Demo2、gantt/rowResizable/base/Demo1、gantt/rowResizable/fixed/Demo1 等）在官方示例中使用，但 API 表未列出（表中仅有 `columns[].resizable` 与 `row-config.resizable`）；组件 TS 类型中存在对应的 `rowResize?` 列属性，以示例为准。
+- `checkbox-config.showReserveStatus`（分页显示保留选中状态，如 gantt/checkbox/showReserveStatus/Demo1）在官方示例中使用，但 API 表未列出；组件 TS 类型的 CheckboxConfig 中存在对应的 `showReserveStatus?`，以示例为准。
+- `task-view-config.scales[].titleFormat`（自定义时间轴标题日期格式，如 gantt/scales/titleFormat/Demo1、gantt/scales/default/Demo2）在官方示例中使用，但 API 表未列出（表中仅有 `titleMethod`）；组件 TS 类型中存在对应的 `titleFormat?`，以示例为准。
+- `task-config.typeField`（任务类型字段，如 gantt/subview/inline/Demo1、gantt/other/doubleBar/Demo1～Demo2、gantt/other/multiBar/Demo1～Demo3 等示例中用于标识 milestone/subview 类型）在官方示例中使用，但 API 表未列出；组件 TS 类型中存在对应的 `typeField?`，以示例为准。
+
+### vxe-grid
+
+- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/groupFields/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/mode/Demo1、rowGroup/checkbox/base/Demo1、rowGroup/radio/base/Demo1 等共 36 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
+- `columns[].rowResize`（列属性，行高拖拽触发，如 rowResizable/base/Demo1、rowResizable/rowResize/Demo1、rowResizable/tree/Demo1、base/resizableHeight/Demo1～Demo2、rowResizable/fixed/Demo1 等共 11 个示例）在官方示例中使用，但 API 表未列出（表中仅有 `columns[].resizable` 与 `row-config.resizable`）；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowResize?` 列属性，以示例为准。
+
 ### vxe-icon
 
 - 官方示例在图标组件内放置文字内容（如 `<vxe-icon name="home" size="xlarge">特大尺寸</vxe-icon>`，见 `icon/size/Demo1.vue`），API 表无 Slots 章节，以示例为准。
@@ -204,7 +219,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 ### vxe-layout
 
-- 官方示例使用 `:backtop-config="{ status: 'primary' }"` 设置回到顶部按钮的状态颜色，API 表的 `backtop-config` 仅列出 `size` 子项（且其可选值栏混入了 status 枚举值）；库类型 `VxeLayoutBodyPropTypes.BacktopConfig extends Omit<VxeBacktopProps, 'target'>`，而 `VxeBacktopProps` 同时包含 `status` 与 `size` 属性，以示例为准。
+- 官方示例使用 `:backtop-config="{ status: 'primary' }"` 设置回到顶部按钮的状态颜色，API 表的 `backtop-config` 未列出 `status` 子项（`size` 子项的可选值栏混入了 status 枚举值）；库类型 `VxeLayoutBodyPropTypes.BacktopConfig extends Omit<VxeBacktopProps, 'target'>`，而 `VxeBacktopProps` 同时包含 `status` 与 `size` 属性，以示例为准。
 
 ### vxe-link
 
@@ -213,7 +228,8 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 ### vxe-list
 
-- `max-height` 与 `show-seq` 在官方示例（列表 base/maxHeight、base/showSeq）中作为顶层属性使用，但 API Props 表未列出二者；组件 TS 类型中存在 `maxHeight?: VxeListPropTypes.MaxHeight`（`number | string`）与 `showSeq?: VxeListPropTypes.ShowSeq`（`boolean`），可正常使用。
+- `max-height`（列表最大高度，如 list/base/maxHeight/Demo1）、`show-seq`（显示行序号，如 list/base/showSeq/Demo1）、`row-config.isCurrent` 与 `row-config.currentMethod`（当前行，如 list/current/base/Demo1、list/current/currentMethod/Demo1、list/menu/* 多个示例）、`drag-config.icon`（自定义拖拽按钮图标，如 list/drag/icon/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `maxHeight?`、`showSeq?`、`isCurrent?`、`currentMethod?`、`icon?`，以示例为准。
+- 官方示例中复选/单选的双向绑定使用 Vue 2 的 `.sync` 写法（`:check-row-keys.sync`、`:check-row-key.sync`），与 API 表「支持双向同步」的说明一致。
 
 ### vxe-loading
 
@@ -229,11 +245,11 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 ### vxe-number-input
 
 - 官方示例使用 `size` 属性设置尺寸（`xlarge/large/default/medium/small/mini`），API Props 表未列出该属性，以示例为准。
+- 官方示例中 `number-input\amount\controls\Demo3`、`number-input\number\controls\Demo4` 的 placeholder 文案「关闭鼠标滚轮」与其配置（`enabled: false` 全部关闭）不符，正文按实际配置写为「关闭全部控制」。
 
 ### vxe-password-input
 
 - 官方示例使用 `size` 属性设置尺寸（`xlarge/large/default/medium/small/mini`），API Props 表未列出该属性，以示例为准。
-- 官方示例 showTip Demo2 的 `tooltip-config` 类型标注为 `VxeNumberInputPropTypes.TooltipConfig`（官方文档仓库源码即如此），API 表将 `tooltip-config` 类型列为 `VxePasswordInputPropTypes.TooltipConfig`，以示例为准。
 
 ### vxe-pulldown
 
@@ -256,7 +272,9 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 ### vxe-select
 
-- 以下属性已废弃，API 表中标注了替代项，新代码不要使用：`filter-method`（用 `filter-config.filterMethod`）、`remote-method`（用 `remote-config.queryMethod`）、`scroll-y`（用 `virtual-y-config`）、`option-id`/`option-key`（用 `option-config.keyField`/`option-config.useKey`）、`placement`/`transfer`/`z-index`（用 `popup-config.placement`/`popup-config.transfer`/`popup-config.zIndex`）。部分官方示例仍使用 `transfer`，仅为兼容保留。
+- v3 的 API 表中 v-model 绑定值属性名为 `value`（v4 为 `model-value`），模板中 `v-model` 用法不变。
+- 其余属性、事件、方法与 v4 一致，仅版本号为 3.x 系列（如 `show-radio` 为 3.14.18、`popup-config` 为 3.11.0）。
+- 已废弃属性同 v4：`filter-method`、`remote-method`、`scroll-y`、`option-id`、`option-key`、`placement`、`transfer`、`z-index`，新代码不要使用。
 
 ### vxe-space
 
@@ -270,7 +288,17 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 - 官方示例使用 `v-model` 绑定当前进度，API 表未列出该属性；库类型 `VxeStepsPropTypes` 中存在 `modelValue?: string | number | null`，以示例为准。
 - 官方示例在 `options` 列表项中附加 `status` 字段（如 `status: 'error'`、`status: 'finish'`）设置单个步骤的状态颜色，API 表的 `options` 类型仅列出 `{ title, content }[]`；子组件 `vxe-step-item` 存在 `status` 属性，以示例为准。
-- API 表中 `vertical` 默认值标为 `true`，但源码中该属性默认值读取全局配置 `getConfig().steps.vertical`，而库默认配置里 `steps` 为空对象（未设置，取值 `undefined`）；Vue 3 对带 default 工厂的 Boolean 属性不做 `false` 兜底（仅无 default 且属性缺失时才置 `false`），故未显式传 `vertical` 时属性值为 `undefined`，组件按 `!vertical` 判定方向（`!undefined` 为 `true`），实际默认渲染横向布局；需要纵向时须显式传 `vertical`，以运行时行为为准。
+
+### vxe-table-select
+
+- 顶层 `loading`（按钮加载中）、`remote`、`remote-config` 在官方示例（table-select/base/loading/Demo1、table-select/remote/autoLoad/Demo1）中使用，API Props 表未列出这三个属性；组件 TS 类型中存在 `loading?: VxeTableSelectPropTypes.Loading`、`remote?: VxeTableSelectPropTypes.Remote`、`remoteConfig?: VxeTableSelectPropTypes.RemoteConfig`（含 `queryMethod`），以示例为准。
+- 官方 proxy/pager 的 tip 文案写「多加一个分页配置项 page-config」，但示例与 API 表实际均为 `grid-config.pager-config`，正文以示例为准写作 pager-config。
+- API 数据无 Slots/Methods 章节；Events 为 `change`、`clear`、`blur`、`focus`、`visible-change`（3.21.27）、`page-change`（3.4.26）、`form-submit`（3.4.26）、`form-reset`（3.4.26）。
+- `grid-config` 的组件 TS 类型定义为 `Omit<VxeGridProps, 'data' | 'height' | 'maxHeight' | 'minHeight' | 'size'>`，即继承 vxe-grid 的全部配置（API 表已展开 grid-config 子键）；`filterable`、`filter-config` 自 3.20.17 起提供。
+
+### vxe-table
+
+- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/groupFields/Demo1、rowGroup/handleSet/Demo1、rowGroup/spanMethod/Demo1、rowGroup/template/groupContent/Demo1、rowGroup/template/groupValues/Demo1、rowGroup/total/Demo1～Demo2 共 10 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
 
 ### vxe-tag
 
@@ -280,17 +308,30 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 - 官方示例使用 `copy-config.status` 设置复制按钮的状态颜色，API 表的 `copy-config` 子项只列出 `icon`、`showMessage`、`layout`、`trigger`，以示例为准。
 
-### vxe-timeline
-
-- API 表中 `vertical` 默认值标为 `true`，但源码中该属性默认值读取全局配置 `getConfig().timeline.vertical`，而库默认配置里 `timeline` 为空对象（未设置，取值 `undefined`）；Vue 3 对带 default 工厂的 Boolean 属性不做 `false` 兜底（仅无 default 且属性缺失时才置 `false`），故未显式传 `vertical` 时属性值为 `undefined`，组件按 `!vertical` 判定方向（`!undefined` 为 `true`），实际默认渲染横向布局；需要纵向时须显式传 `vertical`，以运行时行为为准。
-
 ### vxe-tooltip
 
 - 官方示例（tooltip/style/Demo2）使用 `#content` 插槽自定义提示内容，API Slots 章节仅列出 `default` 插槽；组件 TS 类型 `VxeTooltipSlots` 中同时存在 `default` 与 `content`（参数均为 `DefaultSlotParams`），以示例为准。
 
+### vxe-tree-select
+
+- `loading`（组件属性，如 tree-select/base/loading/Demo1）、`tree-config.loading`（tree-select/base/loading/Demo2）、`show-close-button`（tree-select/operBtn/all/Demo1、tree-select/operBtn/checked/Demo1、tree-select/other/region/Demo2 等）、`remote` 与 `remote-config`（tree-select/remote/autoLoad/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `loading?`、`showCloseButton?`、`remote?`、`remoteConfig?`（含 `queryMethod`），以示例为准。
+- API 表列出 `checkbox-config.strict`，但官方示例（tree-select/checkbox/checkStrictly/Demo1）与组件 TS 类型 `VxeTreePropTypes.CheckboxConfig.checkStrictly` 均使用 `checkStrictly`，以示例为准。
+- 官方 search/filterMethod 的 tip 文案写作「通过 [tree-method] 自定义过滤方法」，示例实际使用 `filter-config.filter-method`（API 表已列出），以示例为准。
+
+### vxe-tree
+
+- `loading`（加载中状态）与 `loading-config.icon`、`loading-config.text`（加载配置，如 tree/base/loading/Demo1～Demo3）在官方示例中使用，但 API Props 表未列出（表中仅有 loading 插槽）；组件 TS 类型中存在对应的 `loading?`、`loadingConfig?`，以示例为准。
+- `drag-config.icon`（自定义拖拽按钮图标，如 tree/drag/icon/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型的 DragConfig 中存在对应的 `icon?`，以示例为准。
+- API Props 表中复选框配置为 `checkbox-config.strict`（严格模式），与官方示例不符：示例（tree/checkbox/checkStrictly/Demo1）与组件 TS 类型的 CheckboxConfig 均使用 `checkStrictly`（TS 类型中 `strict` 属于 RadioConfig），以示例为准。
+- `footer` 插槽（自定义树底部区域，如 tree/template/footer/Demo1）在官方示例中使用，但 API Slots 表未列出；组件 TS 类型中存在对应的 `footer?` 插槽，以示例为准。
+- `tooltip-config.enterable`（是否允许鼠标进入提示框内，如 tree/tooltip/enterable/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `enterable?`，以示例为准。
+
 ### vxe-upload
 
-- 官方示例使用 `mode` 属性切换文件/图片上传模式（见 upload/image 示例，`mode="image"` 为图片模式），API Props 表未列出该属性；库类型 `VxeUploadPropTypes` 中存在 `mode?: VxeUploadPropTypes.Mode`（`Mode = null | '' | 'all' | 'image'`），以示例为准。
+- `mode`（文件/图片模式，组件 TS 类型 `VxeUploadPropTypes.Mode = null | '' | 'all' | 'image'`）、`url-args`（URL 模式自动拼接参数）、`drag-sort`（拖拽调整顺序）、`show-submit-button`（显示提交按钮）在官方示例中大量使用（如 upload/image/base、upload/file/urlMode/Demo1、upload/file/dragSort、upload/file/manualSubmit/Demo2），但 API Props 表未列出这四个属性；组件 TS 类型中存在对应的 `mode?`、`urlArgs?`、`dragSort?`、`showSubmitButton?`，以示例为准。
+- API 表 `file-types` 的说明为「用于 mode=all，指定文件的类型列表」，但官方示例（upload/file/types/Demo1）未设置 mode 而直接使用 `file-types` 限制 pdf、xlsx 格式，以示例为准。
+- 官方 manualSubmit 的 tip 文案写作「[aotu-submit]=false」为笔误，实际属性为 `auto-submit`，以示例为准。
+- image 组示例与 file 组目录结构相同（action、autoHidden、base、beforeXxx、customReview、disabled、downloadMethod、dragSort、dragToUpload、events、limitCount、limitSize、manualSubmit、moreBtn、multiple、operFn、pasteToUpload、progress、readonly、removeMethod、showError、showList、showUploadButton、singleMode、size、template/*、tip、types、uploadMethod、urlMode），除正文列出的特有示例外，其余用法与文件模式基本一致，仅增加 `mode="image"`。
 
 ### vxe-watermark
 
@@ -301,6 +342,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 ### 其他说明
 
 - **modal**：`VxeUI.modal.open/alert/confirm/message/notification` 为全局方法，不在组件 API 表内，用法详见 modal reference 正文（全局方法参数一律 camelCase）。
-- **tabs**：v4 的 v-model 绑定值为 `model-value`（v3 为 `value`）；v4 API 表版本列正常，无需特殊处理。
-- **flow-design / flow-view**：本版本为占位组件，官方 API 数据为空、无示例，reference 仅保留基础说明。
+- **tabs**：v3 的 v-model 绑定值为 `value`（v4 为 `model-value`）。
+- **flow-design / flow-view**：官方 v3 文档无该组件示例与 API 数据（vxe-design 包导出 VxeFlowDesign/VxeFlowView，官方 useDesign 安装页有提及），reference 为占位说明。
 - **image / image-group / image-preview**：三者各自独立成文件；**toolbar** 为 vxe-table 内置工具栏，独立成文件。
+- **官方 useTable 安装页笔误**：该页示例的注册行为 `createApp(App).use(VxeUITable).mount('#app')`（Vue 3 语法），v3 实际应使用 `Vue.use(VxeUITable)`；本技能包正文采用 Vue 2 写法。

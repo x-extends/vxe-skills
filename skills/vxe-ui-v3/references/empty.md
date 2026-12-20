@@ -1,6 +1,6 @@
 ---
 name: vxe-empty
-description: 基于 vxe-pc-ui 的 Vue 3 编写空状态代码。当用户要求使用 vxe-empty 显示暂无数据提示、自定义空数据图标或图片，或调整 content、icon、image-url、image-style 等属性时使用。不适用于一般提示场景（使用 vxe-tip）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写空状态代码。当用户要求使用 vxe-empty 显示暂无数据提示、自定义空数据图标或图片，或调整 content、icon、image-url、image-style 等属性时使用。不适用于一般提示场景（使用 vxe-tip）。
 ---
 
 # vxe-empty 空状态
@@ -16,7 +16,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写空状态代码。当用户要求�
 ```vue
 <template>
   <div>
-    <vxe-empty content="没有更多数据了！" />
+    <vxe-empty content="没有更多数据了！"></vxe-empty>
   </div>
 </template>
 ```
@@ -30,8 +30,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写空状态代码。当用户要求�
 ```vue
 <template>
   <div>
-    <vxe-empty content="没有更多数据了！" />
-    <vxe-empty />
+    <vxe-empty content="没有更多数据了！"></vxe-empty>
+    <vxe-empty></vxe-empty>
   </div>
 </template>
 ```
@@ -43,7 +43,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写空状态代码。当用户要求�
 ```vue
 <template>
   <div>
-    <vxe-empty icon="vxe-icon-error-circle" />
+    <vxe-empty icon="vxe-icon-error-circle"></vxe-empty>
   </div>
 </template>
 ```
@@ -55,8 +55,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写空状态代码。当用户要求�
 ```vue
 <template>
   <div>
-    <vxe-empty image-url="https://vxeui.com/resource/img/empty.png" />
-    <vxe-empty image-url="https://vxeui.com/resource/img/empty.png" :image-style="{ height: '200px' }" />
+    <vxe-empty image-url="https://vxeui.com/resource/img/empty.png"></vxe-empty>
+    <vxe-empty image-url="https://vxeui.com/resource/img/empty.png" :image-style="{ height: '200px' }"></vxe-empty>
   </div>
 </template>
 ```

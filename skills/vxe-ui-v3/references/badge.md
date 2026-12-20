@@ -1,6 +1,6 @@
 ---
 name: vxe-badge
-description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要求使用 vxe-badge 创建徽标显示数量、小圆点或自定义文字，或嵌套图标、按钮等内容添加数量提示，或调整 content、count、max、dot、size、text 等属性时使用。不适用于消息通知场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户要求使用 vxe-badge 创建徽标显示数量、小圆点或自定义文字，或嵌套图标、按钮等内容添加数量提示，或调整 content、count、max、dot、size、text 等属性时使用。不适用于消息通知场景。
 ---
 
 # vxe-badge 徽标计数
@@ -17,7 +17,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" count="8" />
+    <vxe-badge content="项目数" count="8"></vxe-badge>
   </div>
 </template>
 ```
@@ -31,7 +31,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" count="8" />
+    <vxe-badge content="项目数" count="8"></vxe-badge>
   </div>
 </template>
 ```
@@ -43,8 +43,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" count="1000" />
-    <vxe-badge content="项目数" count="1000" :max="10" />
+    <vxe-badge content="项目数" count="1000"></vxe-badge>
+    <vxe-badge content="项目数" count="1000" :max="10"></vxe-badge>
   </div>
 </template>
 ```
@@ -56,7 +56,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" dot />
+    <vxe-badge content="项目数" dot></vxe-badge>
   </div>
 </template>
 ```
@@ -68,12 +68,12 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" count="8" size="xlarge" />
-    <vxe-badge content="项目数" count="8" size="large" />
-    <vxe-badge content="项目数" count="8" />
-    <vxe-badge content="项目数" count="8" size="medium" />
-    <vxe-badge content="项目数" count="8" size="small" />
-    <vxe-badge content="项目数" count="8" size="mini" />
+    <vxe-badge content="项目数" count="8" size="xlarge"></vxe-badge>
+    <vxe-badge content="项目数" count="8" size="large"></vxe-badge>
+    <vxe-badge content="项目数" count="8"></vxe-badge>
+    <vxe-badge content="项目数" count="8" size="medium"></vxe-badge>
+    <vxe-badge content="项目数" count="8" size="small"></vxe-badge>
+    <vxe-badge content="项目数" count="8" size="mini"></vxe-badge>
   </div>
 </template>
 ```
@@ -86,7 +86,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 <template>
   <div>
     <vxe-badge count="8">
-      <vxe-icon name="user" />
+      <vxe-icon name="user"></vxe-icon>
     </vxe-badge>
     <vxe-badge count="8" size="large">
       <vxe-button>操作</vxe-button>
@@ -102,8 +102,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 ```vue
 <template>
   <div>
-    <vxe-badge content="项目数" count="8" text="新" />
-    <vxe-badge content="项目数" text="热" />
+    <vxe-badge content="项目数" count="8" text="新"></vxe-badge>
+    <vxe-badge content="项目数" text="热"></vxe-badge>
   </div>
 </template>
 ```
@@ -117,7 +117,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 | content | string \| number |  |  |  | 内容 |
 | count | number |  |  |  | 显示微标数量 |
 | dot | boolean | false |  |  | 显示小圆点 |
-| max | number | 99 |  | 4.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |
+| max | number | 99 |  | 3.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
 
 ## 已知差异

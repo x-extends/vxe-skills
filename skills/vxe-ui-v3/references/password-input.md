@@ -1,6 +1,6 @@
 ---
 name: vxe-password-input
-description: 基于 vxe-pc-ui 的 Vue 3 密码输入框代码。当用户要求使用 vxe-password-input 输入密码（默认掩码显示、可切换显示）时使用，支持清除按钮（clearable）、控制按钮（controls）、禁用（disabled）、禁止编辑（editable）、只读（readonly）、浮动标签（float-content、float-align）、前后缀图标（prefix-icon、suffix-icon 及插槽）、工具提示（show-tooltip、tooltip-config）、宽度（width）等。不适用于普通文本输入（使用 vxe-input）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）密码输入框代码。当用户要求使用 vxe-password-input 输入密码（默认掩码显示、可切换显示）时使用，支持清除按钮（clearable）、控制按钮（controls）、禁用（disabled）、禁止编辑（editable）、只读（readonly）、浮动标签（float-content、float-align）、前后缀图标（prefix-icon、suffix-icon 及插槽）、工具提示（show-tooltip、tooltip-config）、宽度（width）等。不适用于普通文本输入（使用 vxe-input）。
 ---
 
 # vxe-password-input 密码输入框
@@ -28,10 +28,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 密码输入框代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -55,11 +61,17 @@ const val1 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const userName = ref('')
-const val1 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      userName: '',
+      val1: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -81,11 +93,17 @@ const val1 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const userName = ref('')
-const val1 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      userName: '',
+      val1: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -101,11 +119,17 @@ const val1 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('abc123456')
-const isDisabled = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 'abc123456',
+      isDisabled: true
+    }
+  }
+})
 </script>
 ```
 
@@ -121,11 +145,17 @@ const isDisabled = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('abc123456')
-const isEdit = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 'abc123456',
+      isEdit: false
+    }
+  }
+})
 </script>
 ```
 
@@ -147,11 +177,17 @@ const isEdit = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const userName = ref('')
-const val1 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      userName: '',
+      val1: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -168,12 +204,18 @@ const val1 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -195,11 +237,17 @@ const val3 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const userName = ref('')
-const val1 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      userName: '',
+      val1: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -215,11 +263,17 @@ const val1 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('abc123456')
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      val1: 'abc123456',
+      isReadonly: true
+    }
+  }
+})
 </script>
 ```
 
@@ -235,16 +289,20 @@ const isReadonly = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
-import type { VxeNumberInputPropTypes } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
-
-const tooltipConfig = reactive<VxeNumberInputPropTypes.TooltipConfig>({
-  contentMethod ({ value }) {
-    return value ? `密码：${value}` : ''
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      tooltipConfig: {
+        contentMethod ({ value }) {
+          return value ? `密码：${value}` : ''
+        }
+      }
+    }
   }
 })
 </script>
@@ -313,26 +371,32 @@ const tooltipConfig = reactive<VxeNumberInputPropTypes.TooltipConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const name1 = ref('test1')
-const pawd1 = ref('abc123456')
+export default Vue.extend({
+  data () {
+    return {
+      name1: 'test1',
+      pawd1: 'abc123456',
 
-const name2 = ref('test2')
-const pawd2 = ref('abc123456')
+      name2: 'test2',
+      pawd2: 'abc123456',
 
-const name3 = ref('test3')
-const pawd3 = ref('abc123456')
+      name3: 'test3',
+      pawd3: 'abc123456',
 
-const name4 = ref('test4')
-const pawd4 = ref('abc123456')
+      name4: 'test4',
+      pawd4: 'abc123456',
 
-const name5 = ref('test5')
-const pawd5 = ref('abc123456')
+      name5: 'test5',
+      pawd5: 'abc123456',
 
-const name6 = ref('test6')
-const pawd6 = ref('abc123456')
+      name6: 'test6',
+      pawd6: 'abc123456'
+    }
+  }
+})
 </script>
 ```
 
@@ -356,11 +420,17 @@ const pawd6 = ref('abc123456')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -376,11 +446,17 @@ const val2 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -391,17 +467,17 @@ const val2 = ref('')
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | model-value | string |  |  |  | v-model 绑定值 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
+| width | string \| number |  |  | 3.18.4 | 宽度 |
 | clearable | boolean | 默认 false，继承 setConfig.passwordInput.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |
-| float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |
-| float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |
-| editable | boolean | true |  | 4.17.2 | 是否允许编辑，该模式下会保持输入框样式 |
+| float-content | string |  |  | 3.17.23 | 在上方显示浮动标签 |
+| float-align | string | center | left,right,center | 3.17.26 | 对齐方式 |
+| readonly | boolean | false |  |  | 是否只读 |
+| editable | boolean | true |  | 3.17.2 | 是否允许编辑，该模式下会保持输入框样式 |
 | disabled | boolean | false |  |  | 是否禁用 |
-| controls | boolean | true |  | 4.1.29 | 是否显示控制按钮 |
-| show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |
-| tooltip-config | VxePasswordInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |
+| controls | boolean | true |  | 3.0.15 | 是否显示控制按钮 |
+| show-tooltip | boolean | false |  | 3.17.25 | 是否在输入时显示工具提示 |
+| tooltip-config | VxePasswordInputPropTypes.TooltipConfig |  |  | 3.17.25 | tooltip 配置项 |
 | tooltip-config.theme | string | dark | dark, light |  |  |
 | tooltip-config.contentMethod | (params: { type, value, label, inputValue }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |
 | tooltip-config.enterable | boolean | true |  |  |  |
@@ -437,4 +513,3 @@ const val2 = ref('')
 ## 已知差异
 
 - 官方示例使用 `size` 属性设置尺寸（`xlarge/large/default/medium/small/mini`），API Props 表未列出该属性，以示例为准。
-- 官方示例 showTip Demo2 的 `tooltip-config` 类型标注为 `VxeNumberInputPropTypes.TooltipConfig`（官方文档仓库源码即如此），API 表将 `tooltip-config` 类型列为 `VxePasswordInputPropTypes.TooltipConfig`，以示例为准。

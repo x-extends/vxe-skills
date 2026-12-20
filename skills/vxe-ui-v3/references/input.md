@@ -1,6 +1,6 @@
 ---
 name: vxe-input
-description: 基于 vxe-pc-ui 的 Vue 3 编写输入框代码。当用户要求使用 vxe-input 创建文本输入框、搜索框、带前后缀图标/字数统计/浮动标签/清除按钮的输入框，或调整 type、size、width、clearable、editable、readonly 等属性时使用。密码输入用 vxe-password-input，多行文本用 vxe-textarea，数字输入用 vxe-number-input。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写输入框代码。当用户要求使用 vxe-input 创建文本输入框、搜索框、带前后缀图标/字数统计/浮动标签/清除按钮的输入框，或调整 type、size、width、clearable、editable、readonly 等属性时使用。密码输入用 vxe-password-input，多行文本用 vxe-textarea，数字输入用 vxe-number-input。
 ---
 
 # vxe-input 输入框
@@ -20,10 +20,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写输入框代码。当用户要求�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -44,14 +50,20 @@ const val = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-const val4 = ref('')
-const val5 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: '',
+      val4: '',
+      val5: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -67,11 +79,17 @@ const val5 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -89,18 +107,25 @@ const val2 = ref('')
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-const val4 = ref('')
-
-const countMethod: VxeInputPropTypes.CountMethod = ({ value }) => {
-  return value.length * 2
-}
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: '',
+      val4: ''
+    }
+  },
+  methods: {
+    countMethod ({ value }) {
+      return value.length * 2
+    }
+  }
+})
 </script>
 ```
 
@@ -120,15 +145,21 @@ const countMethod: VxeInputPropTypes.CountMethod = ({ value }) => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val1 = ref('')
-const val2 = ref('内容111')
-const val3 = ref('内容111')
-const isDisabled = ref(true)
-const isEditable = ref(false)
-const isReadonly = ref(true)
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '内容111',
+      val3: '内容111',
+      isDisabled: true,
+      isEditable: false,
+      isReadonly: true
+    }
+  }
+})
 </script>
 ```
 
@@ -161,25 +192,30 @@ const isReadonly = ref(true)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeInputPropTypes } from 'vxe-pc-ui'
 
-const val1 = ref('')
-const val2 = ref('')
-const val3 = ref('')
-const val4 = ref('')
-const val5 = ref('')
-const val6 = ref('')
-
-const prefixConfig = reactive<VxeInputPropTypes.PrefixConfig>({
-  icon: 'vxe-icon-user-fill'
-})
-const prefixTextConfig = reactive<VxeInputPropTypes.PrefixConfig>({
-  content: '￥'
-})
-const suffixTextConfig = reactive<VxeInputPropTypes.SuffixConfig>({
-  content: 'KG'
+export default Vue.extend({
+  data () {
+    return {
+      val1: '',
+      val2: '',
+      val3: '',
+      val4: '',
+      val5: '',
+      val6: '',
+      prefixConfig: {
+        icon: 'vxe-icon-user-fill'
+      } as VxeInputPropTypes.PrefixConfig,
+      prefixTextConfig: {
+        content: '￥'
+      } as VxeInputPropTypes.PrefixConfig,
+      suffixTextConfig: {
+        content: 'KG'
+      } as VxeInputPropTypes.SuffixConfig
+    }
+  }
 })
 </script>
 ```
@@ -195,10 +231,16 @@ const suffixTextConfig = reactive<VxeInputPropTypes.SuffixConfig>({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const val = ref('')
+export default Vue.extend({
+  data () {
+    return {
+      val: ''
+    }
+  }
+})
 </script>
 ```
 
@@ -208,32 +250,31 @@ const val = ref('')
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |
+| value | any |  |  |  | v-model 绑定值 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
-| title | string |  |  | 4.6.47 | 标题提示 |
+| title | string |  |  | 3.6.47 | 标题提示 |
 | type | string | text | text, search |  | 渲染类型 |
-| width | string \| number |  |  | 4.18.4 | 宽度 |
+| width | string \| number |  |  | 3.18.4 | 宽度 |
 | name | string |  |  |  | 原生 name 属性 |
 | form | string |  |  |  | 原生 form 属性 |
-| trim | boolean | false |  | 4.3.67 | 自动去掉左右空格 |
+| trim | boolean | false |  | 3.3.72 | 自动去掉左右空格 |
 | clearable | boolean | 默认 false，继承 setConfig.input.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |
-| float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |
-| float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |
-| autocomplete | string | off |  |  | 原生 autocomplete 属性 |
+| float-content | string |  |  | 3.17.23 | 在上方显示浮动标签 |
+| float-align | string | center | left,right,center | 3.17.26 | 对齐方式 |
 | maxlength | string \| number |  |  |  | 最大长度 |
-| max-length | string \| number |  |  | 4.1.0 | 最大长度 |
+| max-length | string \| number |  |  |  | 最大长度 |
 | multiple | boolean | false |  |  | 只对 type=date,week,month,quarter,year 有效，是否启用多选 |
 | readonly | boolean | false |  |  | 只读查看模式，该模式下会渲染成文本 |
 | disabled | boolean | false |  |  | 是否禁用 |
 | class-name | string |  |  |  | 附加 className |
 | prefix-icon | string |  |  |  | 头部图标 |
-| prefix-config | VxeInputPropTypes.PrefixConfig |  |  | 4.12.33 | 前缀配置项 |
+| prefix-config | VxeInputPropTypes.PrefixConfig |  |  | 3.12.33 | 前缀配置项 |
 | prefix-config.icon | string |  |  |  | 图标 |
 | prefix-config.content | string |  |  |  | 文本 |
 | prefix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |
 | suffix-icon | string |  |  |  | 尾部图标 |
-| suffix-config | VxeInputPropTypes.SuffixConfig |  |  | 4.12.33 | 后缀配置项 |
+| suffix-config | VxeInputPropTypes.SuffixConfig |  |  | 3.12.33 | 后缀配置项 |
 | suffix-config.icon | string |  |  |  | 图标 |
 | suffix-config.content | string |  |  |  | 文本 |
 | suffix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |
@@ -257,8 +298,8 @@ const val = ref('')
 | disabled-method | ({ date, viewType }) => boolean |  |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，该方法的返回值用来决定该日期是否允许选中 |
 | festival-method | ({ date, viewType }) => any |  |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，该方法用于返回对应日期显示的节日 |
 | transfer | boolean | 默认 false，继承 setConfig.input.transfer |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |
-| show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |
-| tooltip-config | VxeInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |
+| show-tooltip | boolean | false |  | 3.17.25 | 是否在输入时显示工具提示 |
+| tooltip-config | VxeInputPropTypes.TooltipConfig |  |  | 3.17.25 | tooltip 配置项 |
 | tooltip-config.theme | string | dark | dark, light |  |  |
 | tooltip-config.contentMethod | (params: { type, value, label, inputValue }) => string |  |  |  | 该方法可以通过返回值来重写默认的提示内容 |
 | tooltip-config.enterable | boolean | true |  |  |  |

@@ -1,6 +1,6 @@
 ---
 name: vxe-modal
-description: 基于 vxe-pc-ui 的 Vue 3 编写窗口弹窗代码。当用户要求使用 vxe-modal 创建窗口，或调用 VxeUI.modal.open/alert/confirm/message/notification 全局弹窗方法，或调整 mask、esc-closable、show-maximize、resize、draggable、before-hide-method、storage 等属性时使用。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写窗口弹窗代码。当用户要求使用 vxe-modal 创建窗口，或调用 VxeUI.modal.open/alert/confirm/message/notification 全局弹窗方法，或调整 mask、esc-closable、show-maximize、resize、draggable、before-hide-method、storage 等属性时使用。
 ---
 
 # vxe-modal 窗口（含全局弹窗方法）
@@ -29,10 +29,16 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写窗口弹窗代码。当用户要�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false
+    }
+  }
+})
 </script>
 ```
 
@@ -40,7 +46,7 @@ const showPopup = ref(false)
 
 ### 1. 底部按钮 confirm/cancel
 
-`show-footer` 显示底部区；`show-confirm-button`、`show-cancel-button` 显示确认/取消按钮（`type=alert`/`confirm` 时默认显示）；按钮文本用 `confirm-button-text`/`cancel-button-text`；监听 `@confirm`、`@cancel`。点击确认/取消默认自动关闭（`confirm-closable`/`cancel-closable`，4.2.1+）。隐藏右上角关闭按钮用 `:show-close="false"`：
+`show-footer` 显示底部区；`show-confirm-button`、`show-cancel-button` 显示确认/取消按钮（`type=alert`/`confirm` 时默认显示）；按钮文本用 `confirm-button-text`/`cancel-button-text`；监听 `@confirm`、`@cancel`。点击确认/取消默认自动关闭（`confirm-closable`/`cancel-closable`）。隐藏右上角关闭按钮用 `:show-close="false"`：
 
 ```vue
 <template>
@@ -63,23 +69,29 @@ const showPopup = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const showPopup = ref(false)
-
-const confirmEvent = () => {
-  VxeUI.modal.message({
-    content: '点击确认'
-  })
-}
-
-const cancelEvent = () => {
-  VxeUI.modal.message({
-    content: '点击取消'
-  })
-}
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false
+    }
+  },
+  methods: {
+    confirmEvent () {
+      VxeUI.modal.message({
+        content: '点击确认'
+      })
+    },
+    cancelEvent () {
+      VxeUI.modal.message({
+        content: '点击取消'
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -106,11 +118,17 @@ const cancelEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
-const showPopup2 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false,
+      showPopup2: false
+    }
+  }
+})
 </script>
 ```
 
@@ -145,20 +163,27 @@ const showPopup2 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
-const showPopup2 = ref(false)
-const loading = ref(false)
-
-const openEvent = () => {
-  showPopup.value = true
-  loading.value = true
-  setTimeout(() => {
-    loading.value = false
-  }, 3000)
-}
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false,
+      showPopup2: false,
+      loading: false
+    }
+  },
+  methods: {
+    openEvent () {
+      this.showPopup = true
+      this.loading = true
+      setTimeout(() => {
+        this.loading = false
+      }, 3000)
+    }
+  }
+})
 </script>
 ```
 
@@ -186,11 +211,17 @@ const openEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
-const showPopup2 = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false,
+      showPopup2: false
+    }
+  }
+})
 </script>
 ```
 
@@ -210,38 +241,45 @@ const showPopup2 = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeModalPropTypes } from 'vxe-pc-ui'
 
-const showPopup = ref(false)
-const loading = ref(false)
-
-const beforeHideMethod: VxeModalPropTypes.BeforeHideMethod = () => {
-  // 模拟异步
-  loading.value = true
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      loading.value = false
-      VxeUI.modal.confirm('您确定要关闭吗？').then(type => {
-        if (type === 'confirm') {
-          VxeUI.modal.message({
-            content: `允许关闭 ${type}`,
-            status: 'success'
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false,
+      loading: false
+    }
+  },
+  methods: {
+    beforeHideMethod () {
+      // 模拟异步
+      this.loading = true
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          this.loading = false
+          VxeUI.modal.confirm('您确定要关闭吗？').then(type => {
+            if (type === 'confirm') {
+              VxeUI.modal.message({
+                content: `允许关闭 ${type}`,
+                status: 'success'
+              })
+              resolve(null)
+            } else {
+              VxeUI.modal.message({
+                content: `禁止关闭 ${type}`,
+                status: 'error'
+              })
+              // 返回 Error 禁止关闭
+              reject(new Error())
+            }
           })
-          resolve(null)
-        } else {
-          VxeUI.modal.message({
-            content: `禁止关闭 ${type}`,
-            status: 'error'
-          })
-          // 返回 Error 禁止关闭
-          reject(new Error())
-        }
+        }, 300)
       })
-    }, 300)
-  })
-}
+    }
+  }
+})
 </script>
 ```
 
@@ -283,14 +321,21 @@ const beforeHideMethod: VxeModalPropTypes.BeforeHideMethod = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
-
-const openEvent = () => {
-  showPopup.value = true
-}
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false
+    }
+  },
+  methods: {
+    openEvent () {
+      this.showPopup = true
+    }
+  }
+})
 </script>
 ```
 
@@ -320,11 +365,17 @@ const openEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showHtml = ref(false)
-const showPopup = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      showHtml: false,
+      showPopup: false
+    }
+  }
+})
 </script>
 ```
 
@@ -360,46 +411,49 @@ const showPopup = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 import { VxeModalInstance } from 'vxe-pc-ui'
 
-const modalRef = ref<VxeModalInstance>()
-
-const openEvent = () => {
-  const $modal = modalRef.value
-  if ($modal) {
-    $modal.open()
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false
+    }
+  },
+  methods: {
+    openEvent () {
+      const $modal = this.$refs.modalRef as VxeModalInstance
+      if ($modal) {
+        $modal.open()
+      }
+    },
+    closeEvent () {
+      const $modal = this.$refs.modalRef as VxeModalInstance
+      if ($modal) {
+        $modal.close()
+      }
+    },
+    revertEvent () {
+      const $modal = this.$refs.modalRef as VxeModalInstance
+      if ($modal) {
+        $modal.revert()
+      }
+    },
+    maxEvent () {
+      const $modal = this.$refs.modalRef as VxeModalInstance
+      if ($modal) {
+        $modal.maximize()
+      }
+    },
+    minEvent () {
+      const $modal = this.$refs.modalRef as VxeModalInstance
+      if ($modal) {
+        $modal.minimize()
+      }
+    }
   }
-}
-
-const closeEvent = () => {
-  const $modal = modalRef.value
-  if ($modal) {
-    $modal.close()
-  }
-}
-
-const revertEvent = () => {
-  const $modal = modalRef.value
-  if ($modal) {
-    $modal.revert()
-  }
-}
-
-const maxEvent = () => {
-  const $modal = modalRef.value
-  if ($modal) {
-    $modal.maximize()
-  }
-}
-
-const minEvent = () => {
-  const $modal = modalRef.value
-  if ($modal) {
-    $modal.minimize()
-  }
-}
+})
 </script>
 ```
 
@@ -419,10 +473,16 @@ const minEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const showPopup = ref(false)
+export default Vue.extend({
+  data () {
+    return {
+      showPopup: false
+    }
+  }
+})
 </script>
 ```
 
@@ -439,21 +499,29 @@ const showPopup = ref(false)
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-let num = 1
-
-const openEvent = () => {
-  VxeUI.modal.open({
-    title: '标题1',
-    content: `每点击一次弹出一个，第 ${num++} 个`,
-    mask: false,
-    lockView: false,
-    width: 600,
-    height: 400
-  })
-}
+export default Vue.extend({
+  data () {
+    return {
+      num: 1
+    }
+  },
+  methods: {
+    openEvent () {
+      VxeUI.modal.open({
+        title: '标题1',
+        content: `每点击一次弹出一个，第 ${this.num++} 个`,
+        mask: false,
+        lockView: false,
+        width: 600,
+        height: 400
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -473,34 +541,37 @@ const openEvent = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeModalPropTypes } from 'vxe-pc-ui'
 
-const openAlert = (status: VxeModalPropTypes.Status) => {
-  VxeUI.modal.alert({
-    title: '标题1',
-    content: `状态 ${status}`,
-    status
-  })
-}
-
-const openMyAlert = (id: string) => {
-  VxeUI.modal.alert({
-    id,
-    content: '如果需要手动关闭，通过传id来实现',
-    status: 'loading',
-    lockView: false,
-    mask: false,
-    showClose: false,
-    showConfirmButton: false
-  }).then(type => {
-    console.log(`操作类型 ${type}`)
-  })
-}
-
-const closeMyAlert = (id: string) => {
-  VxeUI.modal.close(id)
-}
+export default Vue.extend({
+  methods: {
+    openAlert (status: VxeModalPropTypes.Status) {
+      VxeUI.modal.alert({
+        title: '标题1',
+        content: `状态 ${status}`,
+        status
+      })
+    },
+    openMyAlert (id: string) {
+      VxeUI.modal.alert({
+        id,
+        content: '如果需要手动关闭，通过传id来实现',
+        status: 'loading',
+        lockView: false,
+        mask: false,
+        showClose: false,
+        showConfirmButton: false
+      }).then(type => {
+        console.log(`操作类型 ${type}`)
+      })
+    },
+    closeMyAlert (id: string) {
+      VxeUI.modal.close(id)
+    }
+  }
+})
 </script>
 ```
 
@@ -513,22 +584,27 @@ const closeMyAlert = (id: string) => {
   </div>
 </template>
 
-<script lang="tsx" setup>
+<script lang="tsx">
+import Vue from 'vue'
 import { VxeUI } from 'vxe-pc-ui'
 
-const openSlotAlert = () => {
-  VxeUI.modal.alert({
-    title: '标题',
-    slots: {
-      default () {
-        return <span>
-          <vxe-icon name="question-circle-fill" />
-          <a href="https://vxeui.com/" target="_blank">自定义一个链接</a>
-        </span>
-      }
+export default Vue.extend({
+  methods: {
+    openSlotAlert () {
+      VxeUI.modal.alert({
+        title: '标题',
+        slots: {
+          default () {
+            return <span>
+              <vxe-icon name="question-circle-fill" />
+              <a href="https://vxeui.com/" target="_blank">自定义一个链接</a>
+            </span>
+          }
+        }
+      })
     }
-  })
-}
+  }
+})
 </script>
 ```
 
@@ -552,23 +628,27 @@ const openSlotAlert = () => {
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeModalPropTypes } from 'vxe-pc-ui'
 
-const openMessage = (status: VxeModalPropTypes.Status) => {
-  VxeUI.modal.message({
-    content: `状态 ${status}`,
-    status
-  })
-}
-
-const openNotification = () => {
-  VxeUI.modal.notification({
-    title: '通知标题',
-    content: '通知内容',
-    status: 'success'
-  })
-}
+export default Vue.extend({
+  methods: {
+    openMessage (status: VxeModalPropTypes.Status) {
+      VxeUI.modal.message({
+        content: `状态 ${status}`,
+        status
+      })
+    },
+    openNotification () {
+      VxeUI.modal.notification({
+        title: '通知标题',
+        content: '通知内容',
+        status: 'success'
+      })
+    }
+  }
+})
 </script>
 ```
 
@@ -581,18 +661,18 @@ const openNotification = () => {
 | model-value | any |  |  |  | v-model 绑定值 |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |
 | loading | boolean | false |  |  | 是否加载中 |
-| border | boolean | true |  | 4.17.28 | 显示边框 |
-| show-title-background | boolean | false |  | 4.17.28 | 显示标题背景 |
+| border | boolean | true |  | 3.17.28 | 显示边框 |
+| show-title-background | boolean | false |  | 3.17.28 | 显示标题背景 |
 | id | string |  |  |  | 设置唯一的 id（对于 Message 防止重复弹出 或 Storage 拖动状态保存等场景可能会用到） |
 | title | string | 消息提示 |  |  | 窗口的标题（支持开启国际化） |
 | type | string |  | alert, confirm, message |  | 窗口类型 |
 | status | string |  | info, success, warning, error, loading |  | 只对 type=alert,confirm,message 有效，消息状态 |
 | class-name | string |  |  |  | 给窗口附加 className |
 | icon-status | string |  |  |  | 自定义状态图标 |
-| use-html | boolean | false |  | 4.14.10 | 显示为 HTML 标签 |
+| use-html | boolean | false |  | 3.14.10 | 显示为 HTML 标签 |
 | content | string |  |  |  | 显示的文本（支持开启国际化） |
 | message | string |  |  |  | 请使用 content |
-| preload | boolean | false |  | 4.15.3 | 是否预加载 |
+| preload | boolean | false |  | 3.15.3 | 是否预加载 |
 | show-cancel-button | boolean | 默认false（如果 type=confirm 则默认 true） |  |  | 是否显示取消按钮 |
 | cancel-button-text | string | 取消 |  |  | 只对 type=confirm 有效，取消按钮的文本内容 |
 | show-confirm-button | boolean | 默认false（如果 type=alert\|confirm 则默认 true） |  |  | 是否显示确认按钮 |
@@ -604,12 +684,12 @@ const openNotification = () => {
 | mask | boolean | true |  |  | 是否显示遮罩层 |
 | mask-closable | boolean | false |  |  | 是否允许点击遮罩层关闭窗口 |
 | esc-closable | boolean | false |  |  | 是否允许按 Esc 键关闭窗口 |
-| confirm-closable | boolean | true |  | 4.2.1 | 点击确认按钮时自动关闭窗口 |
-| cancel-closable | boolean | true |  | 4.2.1 | 点击取消按钮时自动关闭窗口 |
-| show-maximize | Boolean | false |  | 4.0.47 | 是否显示最大化按钮 |
-| show-minimize | Boolean | false |  | 4.0.47 | 是否显示最小化按钮 |
+| confirm-closable | boolean | true |  | 3.1.1 | 点击确认按钮时自动关闭窗口 |
+| cancel-closable | boolean | true |  | 3.1.1 | 点击取消按钮时自动关闭窗口 |
+| show-maximize | Boolean | false |  |  | 是否显示最大化按钮 |
+| show-minimize | Boolean | false |  |  | 是否显示最小化按钮 |
 | show-zoom | Boolean | false |  |  | 不建议使用，被 show-maximize 和 show-minimize 替换 |
-| zoom-config | object |  |  | 4.0.72 | 缩放配置项 |
+| zoom-config | object |  |  |  | 缩放配置项 |
 | zoom-config.minimizeLayout | string | vertical | vertical,horizontal |  | 用于窗口最小化，排列模式，支持窗口最小化后的纵向和横向排列 |
 | zoom-config.minimizeMaxSize | number | 10 |  |  | 用于窗口最小化，限制最小化窗口的数量 |
 | zoom-config.minimizeVerticalOffset | any | {top: -24, left: 0} |  |  | 用于窗口最小化，设置窗口纵向排列的偏移量 |
@@ -630,37 +710,36 @@ const openNotification = () => {
 | z-index | number | 继承 setConfig.zIndex |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |
 | show-title-overflow | boolean | true |  |  | 设置标题内容过长时显示为省略号 |
 | transfer | boolean | 默认 false，继承 setConfig.modal.transfer |  |  | 是否将弹框容器插入于 body 内 |
-| append-to | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |
-| is-within-append-to | boolean | false |  | 4.17.27 | 是否在指定元素 append-to 的范围内显示 |
+| append-to | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |
+| is-within-append-to | boolean | false |  | 3.17.27 | 是否在指定元素 append-to 的范围内显示 |
 | fullscreen | boolean | false |  |  | 窗口打开时默认最大化显示（默认只会在首次打开触发一次，如果需要每次都发可以通过 remember 设置） |
 | draggable | boolean | 默认 true，继承 setConfig.modal.draggable |  |  | 是否启用窗口拖动 |
 | dblclick-zoom | boolean | 默认 true，继承 setConfig.modal.dblclickZoom |  |  | 只对 type=modal 有效，是否允许通过双击头部放大或还原窗口 |
 | remember | boolean | false |  |  | 记忆功能，会记住最后操作状态，再次打开窗口时还原窗口状态 |
 | destroy-on-close | boolean | false |  |  | 在窗口关闭时销毁内容 |
 | storage | boolean | false |  |  | 是否启用 localStorage 本地保存，会将窗口拖动的状态保存到本地（需要有 id） |
-| store-driver | string |  | indexedDB,localStorage | 4.20.33 | 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式 |
+| store-driver | string |  | indexedDB,localStorage | 3.20.33 | 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式 |
 | before-hide-method | ({ type }) => Error \| Promise<any> |  |  |  | 在窗口隐藏之前执行，可以返回 Error 阻止关闭，支持异步 |
-| use-scrollbar | boolean | false |  | 4.20.2 | 是否使用虚拟滚动条 |
-| scrollbar-config | VxeModalPropTypes.ScrollbarConfig |  |  | 4.20.2 | 滚动条配置项 |
+| use-scrollbar | boolean | false |  | 3.20.2 | 是否使用虚拟滚动条 |
+| scrollbar-config | VxeModalPropTypes.ScrollbarConfig |  |  | 3.20.2 | 滚动条配置项 |
 | scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |
 | scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |
-| scrollbar-config.padding | boolean | false |  | 4.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 4.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 4.20.12 |  |
+| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |
+| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |
 | scrollbar-config.xConfig |  |  |  |  |  |
 | scrollbar-config.xConfig.height | number |  |  |  |  |
 | scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.xConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.xConfig.position | top,bottom | bottom |  | 4.19.5 |  |
+| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |
 | scrollbar-config.xConfig.threshold | number | 1 |  |  |  |
 | scrollbar-config.yConfig |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |
 | scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.threshold | number | 1 |  |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |
+| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |
 
@@ -669,15 +748,15 @@ const openNotification = () => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | default |  | {} |  |  | 窗口内容模板 |
-| left |  | {} |  | 4.0.72 | 自定义左侧模板 |
-| right |  | {} |  | 4.0.72 | 自定义右侧模板 |
-| aside |  | {} |  | 4.0.74 | 窗口侧边栏的模板 |
+| left |  | {} |  |  | 自定义左侧模板 |
+| right |  | {} |  |  | 自定义右侧模板 |
+| aside |  | {} |  |  | 窗口侧边栏的模板 |
 | header |  | {} |  |  | 窗口头部的模板（如果使用了，则 solt title 无效） |
 | title |  | {} |  |  | 窗口标题的模板 |
 | corner |  | {} |  |  | 窗口右上角的模板 |
 | footer |  | {} |  |  | 窗口底部的模板 |
-| leftfoot |  | {} |  | 4.0.72 | 窗口底部左侧的模板 |
-| rightfoot |  | {} |  | 4.0.72 | 窗口底部右侧的模板 |
+| leftfoot |  | {} |  |  | 窗口底部左侧的模板 |
+| rightfoot |  | {} |  |  | 窗口底部右侧的模板 |
 
 ### vxe-modal Events
 
@@ -701,8 +780,8 @@ const openNotification = () => {
 | getBox() | Element |  |  |  | 获取当前窗口元素 |
 | getPosition() | {top,left} |  |  |  | 只对 type=modal 有效，获取窗口位置 |
 | setPosition(top, left) | Promise | top?: number, left?: number |  |  | 只对 type=modal 有效，设置窗口位置 |
-| isMaximized() | Boolean |  |  | 4.0.60 | 判断是否最大化显示 |
+| isMaximized() | Boolean |  |  |  | 判断是否最大化显示 |
 | zoom() | Promise<status> |  |  |  | 切换窗口最大化/还原 |
-| minimize() | Promise |  |  | 4.0.60 | 最小化窗口 |
+| minimize() | Promise |  |  |  | 最小化窗口 |
 | maximize() | Promise |  |  |  | 最大化窗口 |
 | revert() | Promise |  |  |  | 还原窗口 |

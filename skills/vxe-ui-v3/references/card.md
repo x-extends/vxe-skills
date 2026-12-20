@@ -1,6 +1,6 @@
 ---
 name: vxe-card
-description: 基于 vxe-pc-ui 的 Vue 3 编写卡片代码。当用户要求使用 vxe-card 创建卡片，设置标题（title）、边框（border）、阴影（shadow）、边距（padding）、宽高（width/height）、虚拟滚动条（use-scrollbar/scrollbar-config）、加载中状态（loading）或通过 title/extra/left/right/footer 等插槽自定义区域时使用。不适用于整页布局场景（使用 vxe-layout）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写卡片代码。当用户要求使用 vxe-card 创建卡片，设置标题（title）、边框（border）、阴影（shadow）、边距（padding）、宽高（width/height）、虚拟滚动条（use-scrollbar/scrollbar-config）、加载中状态（loading）或通过 title/extra/left/right/footer 等插槽自定义区域时使用。不适用于整页布局场景（使用 vxe-layout）。
 ---
 
 # vxe-card 卡片
@@ -183,15 +183,22 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写卡片代码。当用户要求使�
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(false)
-
-loading.value = true
-setTimeout(() => {
-  loading.value = false
-}, 3000)
+export default Vue.extend({
+  data () {
+    return {
+      loading: false
+    }
+  },
+  created () {
+    this.loading = true
+    setTimeout(() => {
+      this.loading = false
+    }, 3000)
+  }
+})
 </script>
 ```
 
@@ -218,19 +225,27 @@ setTimeout(() => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const loading = ref(false)
-
-const loadList = () => {
-  loading.value = true
-  setTimeout(() => {
-    loading.value = false
-  }, 500)
-}
-
-loadList()
+export default Vue.extend({
+  data () {
+    return {
+      loading: false
+    }
+  },
+  created () {
+    this.loadList()
+  },
+  methods: {
+    loadList () {
+      this.loading = true
+      setTimeout(() => {
+        this.loading = false
+      }, 500)
+    }
+  }
+})
 </script>
 
 <style lang="scss" scoped>
@@ -353,34 +368,33 @@ loadList()
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | title | string |  |  |  | 标题 |
-| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.9.20 | 尺寸大小 |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 3.9.20 | 尺寸大小 |
 | show-title-overflow | boolean |  |  |  | 标题是否溢出隐藏 |
 | width | number \| string |  |  |  | 宽度 |
 | height | number \| string |  |  |  | 高度 |
 | border | boolean | true |  |  | 显示边框 |
 | shadow | boolean |  |  |  | 显示阴影 |
 | padding | boolean | true |  |  | 显示边距 |
-| use-scrollbar | boolean | false |  | 4.19.8 | 是否使用虚拟滚动条 |
-| scrollbar-config | VxeCardPropTypes.ScrollbarConfig |  |  | 4.19.8 | 滚动条配置项 |
+| use-scrollbar | boolean | false |  | 3.19.8 | 是否使用虚拟滚动条 |
+| scrollbar-config | VxeCardPropTypes.ScrollbarConfig |  |  | 3.19.8 | 滚动条配置项 |
 | scrollbar-config.width | number \| string |  |  |  | 滚动条宽度 |
 | scrollbar-config.height | number \| string |  |  |  | 滚动条高度 |
-| scrollbar-config.padding | boolean | false |  | 4.19.5 |  |
-| scrollbar-config.autoHide | boolean | false |  | 4.20.1 |  |
-| scrollbar-config.fluentOverlay | boolean | false |  | 4.20.12 |  |
+| scrollbar-config.padding | boolean | false |  | 3.19.5 |  |
+| scrollbar-config.autoHide | boolean | false |  | 3.20.1 |  |
+| scrollbar-config.fluentOverlay | boolean | false |  | 3.20.12 |  |
 | scrollbar-config.xConfig |  |  |  |  |  |
 | scrollbar-config.xConfig.height | number |  |  |  |  |
 | scrollbar-config.xConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.xConfig.visible | boolean | true |  |  |  |
-| scrollbar-config.xConfig.position | top,bottom | bottom |  | 4.19.5 |  |
+| scrollbar-config.xConfig.position | top,bottom | bottom |  | 3.19.5 |  |
 | scrollbar-config.xConfig.threshold | number | 1 |  |  |  |
 | scrollbar-config.yConfig |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |
-| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |
 | scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |
-| scrollbar-config.yConfig.threshold | number | 1 |  |  |  |
+| scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |
-| scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |
+| scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |
 

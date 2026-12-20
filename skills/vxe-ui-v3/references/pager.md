@@ -1,19 +1,19 @@
 ---
 name: vxe-pager
-description: 基于 vxe-pc-ui 的 Vue 3 分页组件代码。当用户要求使用 vxe-pager 实现表格或列表分页时使用，支持当前页与每页条数双向绑定（v-model:current-page、v-model:page-size）、总条数（total）、自定义布局（layouts）、每页大小选项（page-sizes、page-size-placement）、对齐（align）、尺寸（size）、page-change 事件及 left、right、home、prev-page 等功能区插槽。不适用于普通按钮组场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）分页组件代码。当用户要求使用 vxe-pager 实现表格或列表分页时使用，支持当前页与每页条数双向绑定（:current-page.sync、:page-size.sync）、总条数（total）、自定义布局（layouts）、每页大小选项（page-sizes、page-size-placement）、对齐（align）、尺寸（size）、page-change 事件及 left、right、home、prev-page 等功能区插槽。不适用于普通按钮组场景。
 ---
 
 # vxe-pager 分页
 
-分页组件用于数据列表的翻页展示，通过 `v-model:current-page`、`v-model:page-size` 双向绑定当前页与每页条数，配合 `total` 总条数使用。
+分页组件用于数据列表的翻页展示，通过 `:current-page.sync`、`:page-size.sync` 双向绑定当前页与每页条数，配合 `total` 总条数使用。
 
 命名约定与易混点：
 
-- 用 `v-model:current-page` 绑定当前页、`v-model:page-size` 绑定每页条数，二者都是 `pageVO` 对象上的属性，通常与表格数据一起放在 `reactive` 对象中。
+- 用 `:current-page.sync` 绑定当前页、`:page-size.sync` 绑定每页条数（Vue 2 的 `.sync` 修饰符），二者都是 `pageVO` 对象上的属性，通常与表格数据一起放在 `data` 返回的对象中。
 - `layouts` 自定义布局项，可选 `Home`（首页）、`PrevJump`（前几页）、`PrevPage`（上一页）、`Number`（页码）、`JumpNumber`、`NextPage`（下一页）、`NextJump`（后几页）、`End`（末页）、`Sizes`（每页条数下拉）、`Jump`（跳页）、`FullJump`（完整跳页）、`PageCount`（总页数）、`Total`（总条数），可自由组合搭配。
 - `page-sizes` 自定义每页大小下拉选项，支持数字或 `{ label, value }` 对象；`page-size-placement` 设置每页大小下拉框的方向（`top`/`bottom`）。
 - `align` 对齐方式 `left`（居左）/`center`（居中）/`right`（默认）；`size` 值域 `xlarge/large/default/medium/small/mini`。
-- `page-change` 事件在分页改变时触发，回调参数含 `type`、`currentPage`、`pageSize`、`$event`，可用 `VxePagerEvents.PageChange` 类型标注。
+- `page-change` 事件在分页改变时触发，回调参数含 `type`、`currentPage`、`pageSize`、`$event`。
 - 功能区插槽为 `#left`、`#right` 及 `#home`、`#prev-page`、`#prev-jump`、`#number`、`#next-page`、`#next-jump`、`#end`、`#sizes`、`#full-jump`、`#jump`、`#page-count`、`#total`（官方示例模板中使用 camelCase 写法，与 kebab-case 等价），插槽参数如 `numList`、`pageCount`、`total`、`options`。
 - 键盘操作：在当前页输入框内 Arrow Up ↑ 向上翻页、Arrow Down ↓ 向下翻页；Tab 切换到上一个、Shift + Tab 切换到下一个；Spacebar 按下点击、Enter 点击。
 
@@ -22,17 +22,25 @@ description: 基于 vxe-pc-ui 的 Vue 3 分页组件代码。当用户要求使�
 ```vue
 <template>
   <div>
-    <vxe-pager v-model:current-page="pageVO.currentPage" v-model:page-size="pageVO.pageSize" :total="pageVO.total" />
+    <vxe-pager :current-page.sync="pageVO.currentPage" :page-size.sync="pageVO.pageSize" :total="pageVO.total" />
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 8
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+
+    return {
+      pageVO
+    }
+  }
 })
 </script>
 ```
@@ -47,36 +55,41 @@ const pageVO = reactive({
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
       align="left"
-      :total="pageVO.total"
-    >
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
+      :total="pageVO.total">
     </vxe-pager>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
       align="center"
-      :total="pageVO.total"
-    >
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
+      :total="pageVO.total">
     </vxe-pager>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
       align="right"
-      :total="pageVO.total"
-    >
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
+      :total="pageVO.total">
     </vxe-pager>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 8
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+
+    return {
+      pageVO
+    }
+  }
 })
 </script>
 ```
@@ -89,29 +102,36 @@ const pageVO = reactive({
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['PrevPage', 'NextPage']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxePagerEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 10,
-  total: 150
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent: VxePagerEvents.PageChange = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -122,50 +142,55 @@ const pageChangeEvent: VxePagerEvents.PageChange = () => {
   <div>
     <p>
       <vxe-pager
-        v-model:current-page="pageVO.currentPage"
-        v-model:page-size="pageVO.pageSize"
+        :current-page.sync="pageVO.currentPage"
+        :page-size.sync="pageVO.pageSize"
         :total="pageVO.total"
         :layouts="['Jump', 'PageCount']"
-        @page-change="pageChangeEvent"
-      >
+        @page-change="pageChangeEvent">
       </vxe-pager>
     </p>
     <p>
       <vxe-pager
-        v-model:current-page="pageVO.currentPage"
-        v-model:page-size="pageVO.pageSize"
+        :current-page.sync="pageVO.currentPage"
+        :page-size.sync="pageVO.pageSize"
         :total="pageVO.total"
         :layouts="['FullJump']"
-        @page-change="pageChangeEvent"
-      >
+        @page-change="pageChangeEvent">
       </vxe-pager>
     </p>
     <p>
       <vxe-pager
-        v-model:current-page="pageVO.currentPage"
-        v-model:page-size="pageVO.pageSize"
+        :current-page.sync="pageVO.currentPage"
+        :page-size.sync="pageVO.pageSize"
         :total="pageVO.total"
         :layouts="['Total']"
-        @page-change="pageChangeEvent"
-      >
+        @page-change="pageChangeEvent">
       </vxe-pager>
     </p>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxePagerEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 10,
-  total: 150
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent: VxePagerEvents.PageChange = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -175,45 +200,50 @@ const pageChangeEvent: VxePagerEvents.PageChange = () => {
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['PrevJump', 'NextJump']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['Home', 'End']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['Sizes']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxePagerEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 10,
-  total: 150
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent: VxePagerEvents.PageChange = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -224,47 +254,52 @@ const pageChangeEvent: VxePagerEvents.PageChange = () => {
   <div>
     <!-- 简版组合 -->
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['PrevPage', 'Jump', 'PageCount', 'NextPage']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
     <!-- 标准版组合 -->
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['PrevJump', 'PrevPage', 'Jump', 'PageCount', 'NextPage', 'NextJump', 'Sizes', 'Total']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
     <!-- 详细版组合 -->
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'Total']"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import { VxePagerEvents } from 'vxe-pc-ui'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 10,
-  total: 150
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 10,
+      total: 150
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent: VxePagerEvents.PageChange = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -276,28 +311,36 @@ const pageChangeEvent: VxePagerEvents.PageChange = () => {
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO.currentPage"
-      v-model:page-size="pageVO.pageSize"
+      :current-page.sync="pageVO.currentPage"
+      :page-size.sync="pageVO.pageSize"
       :total="pageVO.total"
       :page-sizes="[10, 20, 100, {label: '大量数据', value: 1000}, {label: '全量数据', value: -1}]"
-      @page-change="pageChangeEvent"
-    >
+      @page-change="pageChangeEvent">
     </vxe-pager>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 8
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -306,39 +349,46 @@ const pageChangeEvent = () => {
   <div>
     <p>
       <vxe-pager
-        v-model:current-page="pageVO.currentPage"
-        v-model:page-size="pageVO.pageSize"
+        :current-page.sync="pageVO.currentPage"
+        :page-size.sync="pageVO.pageSize"
         :total="pageVO.total"
         page-size-placement="top"
-        @page-change="pageChangeEvent"
-      >
+        @page-change="pageChangeEvent">
       </vxe-pager>
     </p>
     <p>
       <vxe-pager
-        v-model:current-page="pageVO.currentPage"
-        v-model:page-size="pageVO.pageSize"
+        :current-page.sync="pageVO.currentPage"
+        :page-size.sync="pageVO.pageSize"
         :total="pageVO.total"
         page-size-placement="bottom"
-        @page-change="pageChangeEvent"
-      >
+        @page-change="pageChangeEvent">
       </vxe-pager>
     </p>
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 8
+export default Vue.extend({
+  data () {
+    const pageVO = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 8
+    }
+
+    return {
+      pageVO
+    }
+  },
+  methods: {
+    pageChangeEvent () {
+      console.log(`分页事件：第 ${this.pageVO.currentPage} 页，每页  ${this.pageVO.pageSize} 条`)
+    }
+  }
 })
-
-const pageChangeEvent = () => {
-  console.log(`分页事件：第 ${pageVO.currentPage} 页，每页  ${pageVO.pageSize} 条`)
-}
 </script>
 ```
 
@@ -349,52 +399,65 @@ const pageChangeEvent = () => {
 ```vue
 <template>
   <div>
-    <vxe-pager v-model:current-page="pageVO1.currentPage" v-model:page-size="pageVO1.pageSize" :total="pageVO1.total" size="xlarge" />
-    <vxe-pager v-model:current-page="pageVO2.currentPage" v-model:page-size="pageVO2.pageSize" :total="pageVO2.total" size="large" />
-    <vxe-pager v-model:current-page="pageVO3.currentPage" v-model:page-size="pageVO3.pageSize" :total="pageVO3.total" />
-    <vxe-pager v-model:current-page="pageVO4.currentPage" v-model:page-size="pageVO4.pageSize" :total="pageVO4.total" size="medium" />
-    <vxe-pager v-model:current-page="pageVO5.currentPage" v-model:page-size="pageVO5.pageSize" :total="pageVO5.total" size="small" />
-    <vxe-pager v-model:current-page="pageVO6.currentPage" v-model:page-size="pageVO6.pageSize" :total="pageVO6.total" size="mini" />
+    <vxe-pager :current-page.sync="pageVO1.currentPage" :page-size.sync="pageVO1.pageSize" :total="pageVO1.total" size="xlarge" />
+    <vxe-pager :current-page.sync="pageVO2.currentPage" :page-size.sync="pageVO2.pageSize" :total="pageVO2.total" size="large" />
+    <vxe-pager :current-page.sync="pageVO3.currentPage" :page-size.sync="pageVO3.pageSize" :total="pageVO3.total" />
+    <vxe-pager :current-page.sync="pageVO4.currentPage" :page-size.sync="pageVO4.pageSize" :total="pageVO4.total" size="medium" />
+    <vxe-pager :current-page.sync="pageVO5.currentPage" :page-size.sync="pageVO5.pageSize" :total="pageVO5.total" size="small" />
+    <vxe-pager :current-page.sync="pageVO6.currentPage" :page-size.sync="pageVO6.pageSize" :total="pageVO6.total" size="mini" />
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO1 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
-})
+export default Vue.extend({
+  data () {
+    const pageVO1 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
 
-const pageVO2 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
-})
+    const pageVO2 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
 
-const pageVO3 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
-})
+    const pageVO3 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
 
-const pageVO4 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
-})
+    const pageVO4 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
 
-const pageVO5 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
-})
+    const pageVO5 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
 
-const pageVO6 = reactive({
-  currentPage: 1,
-  pageSize: 20,
-  total: 88
+    const pageVO6 = {
+      currentPage: 1,
+      pageSize: 20,
+      total: 88
+    }
+
+    return {
+      pageVO1,
+      pageVO2,
+      pageVO3,
+      pageVO4,
+      pageVO5,
+      pageVO6
+    }
+  }
 })
 </script>
 ```
@@ -407,19 +470,17 @@ const pageVO6 = reactive({
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO1.currentPage"
-      v-model:page-size="pageVO1.pageSize"
+      :current-page.sync="pageVO1.currentPage"
+      :page-size.sync="pageVO1.pageSize"
       :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']"
-      :total="pageVO1.total"
-    >
+      :total="pageVO1.total">
     </vxe-pager>
 
     <vxe-pager
-      v-model:current-page="pageVO2.currentPage"
-      v-model:page-size="pageVO2.pageSize"
+      :current-page.sync="pageVO2.currentPage"
+      :page-size.sync="pageVO2.pageSize"
       :layouts="['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total']"
-      :total="pageVO2.total"
-    >
+      :total="pageVO2.total">
       <template #home>
         <span style="background: #f7b6b6;" @click="pageVO2.currentPage = 1">首页</span>
       </template>
@@ -459,19 +520,28 @@ const pageVO6 = reactive({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO1 = reactive({
-  currentPage: 1,
-  pageSize: 15,
-  total: 200
-})
+export default Vue.extend({
+  data () {
+    const pageVO1 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 200
+    }
 
-const pageVO2 = reactive({
-  currentPage: 1,
-  pageSize: 15,
-  total: 200
+    const pageVO2 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 200
+    }
+
+    return {
+      pageVO1,
+      pageVO2
+    }
+  }
 })
 </script>
 ```
@@ -484,10 +554,9 @@ const pageVO2 = reactive({
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO1.currentPage"
-      v-model:page-size="pageVO1.pageSize"
-      :total="pageVO1.total"
-    >
+      :current-page.sync="pageVO1.currentPage"
+      :page-size.sync="pageVO1.pageSize"
+      :total="pageVO1.total">
       <template #left>
         <vxe-image src="https://vxeui.com/resource/img/546.gif" height="24"></vxe-image>
         <vxe-button content="下拉按钮">
@@ -503,13 +572,21 @@ const pageVO2 = reactive({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO1 = reactive({
-  currentPage: 1,
-  pageSize: 15,
-  total: 100
+export default Vue.extend({
+  data () {
+    const pageVO1 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 100
+    }
+
+    return {
+      pageVO1
+    }
+  }
 })
 </script>
 ```
@@ -522,10 +599,9 @@ const pageVO1 = reactive({
 <template>
   <div>
     <vxe-pager
-      v-model:current-page="pageVO1.currentPage"
-      v-model:page-size="pageVO1.pageSize"
-      :total="pageVO1.total"
-    >
+      :current-page.sync="pageVO1.currentPage"
+      :page-size.sync="pageVO1.pageSize"
+      :total="pageVO1.total">
       <template #right>
         <vxe-image src="https://vxeui.com/resource/img/546.gif" height="24"></vxe-image>
         <vxe-button content="下拉按钮">
@@ -541,13 +617,21 @@ const pageVO1 = reactive({
   </div>
 </template>
 
-<script lang="ts" setup>
-import { reactive } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const pageVO1 = reactive({
-  currentPage: 1,
-  pageSize: 15,
-  total: 100
+export default Vue.extend({
+  data () {
+    const pageVO1 = {
+      currentPage: 1,
+      pageSize: 15,
+      total: 100
+    }
+
+    return {
+      pageVO1
+    }
+  }
 })
 </script>
 ```
@@ -584,19 +668,19 @@ const pageVO1 = reactive({
 | --- | --- | --- | --- | --- | --- |
 | left |  | {} |  |  | 自定义左侧模板 |
 | right |  | {} |  |  | 自定义右侧模板 |
-| home |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义首页按钮模板 |
-| prev-page |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义上一页按钮模板 |
-| prev-jump |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义向上跳页按钮模板 |
-| next-jump |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义向下跳页按钮模板 |
-| next-page |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义下一页按钮模板 |
-| end |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义末页按钮模板 |
-| number |  | { currentPage, total, pageCount, numList } |  | 4.3.96 | 自定义页数按钮模板 |
-| number-jump |  | { currentPage, total, pageCount, numList } |  | 4.3.96 | 自定义页数带跳页按钮模板 |
-| sizes |  | { currentPage, total, pageCount, options } |  | 4.3.96 | 自定义页大小切换按钮模板 |
-| full-jump |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义完整跳页按钮模板 |
-| jump |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义跳页按钮模板 |
-| page-count |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义总页数按钮模板 |
-| total |  | { currentPage, total, pageCount } |  | 4.3.96 | 自定义总条数按钮模板 |
+| home |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义首页按钮模板 |
+| prev-page |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义上一页按钮模板 |
+| prev-jump |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义向上跳页按钮模板 |
+| next-jump |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义向下跳页按钮模板 |
+| next-page |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义下一页按钮模板 |
+| end |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义末页按钮模板 |
+| number |  | { currentPage, total, pageCount, numList } |  | 3.13.100 | 自定义页数按钮模板 |
+| number-jump |  | { currentPage, total, pageCount, numList } |  | 3.13.100 | 自定义页数带跳页按钮模板 |
+| sizes |  | { currentPage, total, pageSize, options } |  | 3.13.100 | 自定义页大小切换按钮模板 |
+| full-jump |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义完整跳页按钮模板 |
+| jump |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义跳页按钮模板 |
+| page-count |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义总页数按钮模板 |
+| total |  | { currentPage, total, pageCount } |  | 3.13.100 | 自定义总条数按钮模板 |
 
 ### vxe-pager Events
 
@@ -609,18 +693,18 @@ const pageVO1 = reactive({
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | homePage() |  |  |  |  | 手动跳转到首页页 |
-| homePageByEvent(evnt) |  | evnt: Event |  | 4.7.30 |  |
+| homePageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | endPage() |  |  |  |  | 手动跳转到末页 |
-| endPageByEvent(evnt) |  | evnt: Event |  | 4.7.30 |  |
+| endPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | prevPage() |  |  |  |  | 手动跳转到上一页 |
-| prevPageByEvent(evnt) |  | evnt: Event |  | 4.7.30 |  |
+| prevPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | nextPage() |  |  |  |  | 手动跳转到下一页 |
-| nextPageByEvent(evnt) |  | evnt: Event |  | 4.7.29 |  |
+| nextPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | prevJump() |  |  |  |  | 跨页跳转到上一页 |
-| prevJumpByEvent(evnt) |  | evnt: Event |  | 4.7.30 |  |
+| prevJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | nextJump() |  |  |  |  | 跨页跳转到下一页 |
-| nextJumpByEvent(evnt) |  | evnt: Event |  | 4.7.30 |  |
+| nextJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 |  |
 | setCurrentPage(currentPage) |  | currentPage: number |  |  | 跳转到指定页 |
-| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 4.7.30 |  |
-| setPageSize(pageSize) |  | pageSize: number |  | 4.7.30 |  |
-| setPageSizeByEvent(evnt, pageSize) |  | evnt: Event, pageSize: number |  | 4.7.30 |  |
+| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 3.7.30 |  |
+| setPageSize(pageSize) |  | pageSize: number |  | 3.7.30 |  |
+| setPageSizeByEvent(evnt, pageSize) |  | evnt: Event, pageSize: number |  | 3.7.30 |  |

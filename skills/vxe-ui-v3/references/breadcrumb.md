@@ -1,6 +1,6 @@
 ---
 name: vxe-breadcrumb
-description: 基于 vxe-pc-ui 的 Vue 3 编写面包屑导航代码。当用户要求使用 vxe-breadcrumb / vxe-breadcrumb-item 创建面包屑导航，设置条目标题（title）、自定义分隔符（separator）、路由链接（routerLink）、点击事件或配置式 options 时使用。不适用于锚点定位导航（使用 vxe-anchor）或菜单导航场景。
+description: 基于 vxe-pc-ui 3.x（Vue 2）编写面包屑导航代码。当用户要求使用 vxe-breadcrumb / vxe-breadcrumb-item 创建面包屑导航，设置条目标题（title）、自定义分隔符（separator）、路由链接（routerLink）、点击事件或配置式 options 时使用。不适用于锚点定位导航（使用 vxe-anchor）或菜单导航场景。
 ---
 
 # vxe-breadcrumb 面包屑导航（含 vxe-breadcrumb-item）
@@ -85,12 +85,17 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写面包屑导航代码。当用户�
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts">
+import Vue from 'vue'
 import { VxeUI, VxeBreadcrumbDefines } from 'vxe-pc-ui'
 
-const clickBreadcrumb = (params: VxeBreadcrumbDefines.ClickEventParams) => {
-  VxeUI.modal.message({ content: `点击了 ${params.option.title}`, status: 'info' })
-}
+export default Vue.extend({
+  methods: {
+    clickBreadcrumb (params: VxeBreadcrumbDefines.ClickEventParams) {
+      VxeUI.modal.message({ content: `点击了 ${params.option.title}`, status: 'info' })
+    }
+  }
+})
 </script>
 ```
 
@@ -148,14 +153,20 @@ const clickBreadcrumb = (params: VxeBreadcrumbDefines.ClickEventParams) => {
   </div>
 </template>
 
-<script lang="ts" setup>
-import { ref } from 'vue'
+<script lang="ts">
+import Vue from 'vue'
 
-const navList = ref([
-  { title: '首页' },
-  { title: '系统设置' },
-  { title: '菜单设置' }
-])
+export default Vue.extend({
+  data () {
+    return {
+      navList: [
+        { title: '首页' },
+        { title: '系统设置' },
+        { title: '菜单设置' }
+      ]
+    }
+  }
+})
 </script>
 ```
 

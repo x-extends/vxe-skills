@@ -1,6 +1,6 @@
 ---
 name: vxe-notice-bar
-description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求使用 vxe-notice-bar 展示滚动公告通知时使用，支持滚动内容（content）、滚动方向（direction）、循环滚动（loop）、滚动速度（speed）、动画时间（duration）、尺寸（size）及 prefix、suffix、default 插槽自定义内容。不适用于消息提示弹窗（使用 VxeUI.modal）。
+description: 基于 vxe-pc-ui 3.x（Vue 2）通知滚动条代码。当用户要求使用 vxe-notice-bar 展示滚动公告通知时使用，支持滚动内容（content）、滚动方向（direction）、循环滚动（loop）、滚动速度（speed）、动画时间（duration）、尺寸（size）及 prefix、suffix、default 插槽自定义内容。不适用于消息提示弹窗（使用 VxeUI.modal）。
 ---
 
 # vxe-notice-bar 通知滚动条
@@ -191,8 +191,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| start |  | { status, $event } |  | 4.9.28 | 在动画滚动开始时会触发该事件 |
-| end |  | { status, $event } |  | 4.9.28 | 在动画滚动结束时会触发该事件 |
+| start |  | { status, $event } |  | 3.9.28 | 在动画滚动开始时会触发该事件 |
+| end |  | { status, $event } |  | 3.9.28 | 在动画滚动结束时会触发该事件 |
 
 ## 已知差异
 
