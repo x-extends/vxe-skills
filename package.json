@@ -2,12 +2,10 @@
   "name": "vxe-ui-skills",
   "version": "0.0.1",
   "type": "module",
+  "private": true,
   "files": [
     "skills"
   ],
-  "peerDependencies": {
-    "vxe-pc-ui": "^4.0.0"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/x-extends/vxe-skills.git"
