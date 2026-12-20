@@ -1,0 +1,32 @@
+{
+  "name": "@vxe-ui/skill-v4",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "skills"
+  ],
+  "peerDependencies": {
+    "vxe-pc-ui": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x-extends/vxe-skills.git"
+  },
+  "keywords": [
+    "vxe-skills",
+    "vxe-table",
+    "vxe-gantt",
+    "vxe-design",
+    "vxe-ui",
+    "vxe-pc-ui"
+  ],
+  "author": {
+    "name": "Xu Liangzhan",
+    "email": "xu_liangzhan@163.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/x-extends/vxe-skills/issues"
+  }
+}

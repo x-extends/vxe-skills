@@ -1,0 +1,126 @@
+---
+name: vxe-badge
+description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要求使用 vxe-badge 创建徽标显示数量、小圆点或自定义文字，或嵌套图标、按钮等内容添加数量提示，或调整 content、count、max、dot、size、text 等属性时使用。不适用于消息通知场景。
+---
+
+# vxe-badge 徽标计数
+
+命名约定与易混点：
+
+- `content` 设置徽标内容，`count` 设置数量，数量显示在内容右上角。
+- `max` 限制最大数量（默认 99，只对 `count` 有效），数量超过最大值时显示 `{max}+`。
+- `dot` 显示小圆点样式，适用于只需提示、无需显示具体数量的场景；`text` 自定义徽标显示的文字，设置后将替代 `count` 显示的数字。
+- 默认插槽可自定义徽标内容（图标、按钮等），数量仍显示在插槽内容右上角。
+
+## 最小示例
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" count="8" />
+  </div>
+</template>
+```
+
+## 关键用法模式
+
+### 1. 基础内容与数量
+
+`content` 设置徽标内容，`count` 设置数量，数量显示在内容右上角：
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" count="8" />
+  </div>
+</template>
+```
+
+### 2. 最大值
+
+`max` 限制最大数量，未设置时默认按 99 处理，数量超过最大值时显示 `{max}+`：
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" count="1000" />
+    <vxe-badge content="项目数" count="1000" :max="10" />
+  </div>
+</template>
+```
+
+### 3. 小圆点
+
+`dot` 显示小圆点样式，适用于只需提示、无需显示具体数量的场景：
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" dot />
+  </div>
+</template>
+```
+
+### 4. 尺寸
+
+`size` 值域 `xlarge/large/default/medium/small/mini`，未设置时使用默认尺寸：
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" count="8" size="xlarge" />
+    <vxe-badge content="项目数" count="8" size="large" />
+    <vxe-badge content="项目数" count="8" />
+    <vxe-badge content="项目数" count="8" size="medium" />
+    <vxe-badge content="项目数" count="8" size="small" />
+    <vxe-badge content="项目数" count="8" size="mini" />
+  </div>
+</template>
+```
+
+### 5. 自定义内容插槽
+
+默认插槽自定义徽标内容，适合嵌入图标、按钮等，数量仍显示在内容右上角：
+
+```vue
+<template>
+  <div>
+    <vxe-badge count="8">
+      <vxe-icon name="user" />
+    </vxe-badge>
+    <vxe-badge count="8" size="large">
+      <vxe-button>操作</vxe-button>
+    </vxe-badge>
+  </div>
+</template>
+```
+
+### 6. 自定义文字
+
+`text` 自定义徽标显示的文字，设置后将替代 `count` 显示的数字：
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" count="8" text="新" />
+    <vxe-badge content="项目数" text="热" />
+  </div>
+</template>
+```
+
+## API
+
+### vxe-badge Props
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| content | string \| number |  |  |  | 内容 |
+| count | number |  |  |  | 显示微标数量 |
+| dot | boolean | false |  |  | 显示小圆点 |
+| max | number | 99 |  | 4.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |
+| size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |
+
+## 已知差异
+
+- 官方示例使用 `text` 属性自定义徽标显示的文字（设置后替代 `count` 显示的数字），API Props 表未列出该属性，以示例为准。
+- 官方示例使用默认插槽自定义徽标内容（嵌入图标、按钮），API 表无 Slots 章节，以示例为准。
