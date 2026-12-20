@@ -6,16 +6,16 @@ A Vxe UI 4.x skill library designed specifically for AI agents to understand and
 
 ## Install
 
-NPX
+v4.x
 
 ```
-npx skills https://github.com/x-extends/vxe-skills
+npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v4
 ```
 
-NPM
+v3.x
 
 ```
-npm install vxe-ui-skills -D
+npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v3
 ```
 
 ## License

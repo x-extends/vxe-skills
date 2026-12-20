@@ -4,18 +4,18 @@
 
 [简体中文](README.md) | 繁體中文 | [English](README.en.md) 
 
-## 安裝
+## 安装
 
-NPX
-
-```
-npx skills https://github.com/x-extends/vxe-skills
-```
-
-NPM
+v4.x
 
 ```
-npm install vxe-ui-skills -D
+npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v4
+```
+
+v3.x
+
+```
+npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v3
 ```
 
 ## 許可證
