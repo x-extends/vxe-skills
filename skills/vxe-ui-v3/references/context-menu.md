@@ -75,7 +75,7 @@ export default {
 
 #### 右键菜单
 
-**全局调用**：演示 `context-menu` 的全局调用
+**右键菜单**：演示 `context-menu` 的全局调用
 
 **调用方式**：打开右键菜单：VxeUI.contextMenu.open({ options }) 事件触发右键菜单：VxeUI.contextMenu.openByEvent(event, { options }) 关闭右键菜单：VxeUI.contextMenu.close()
 
@@ -183,7 +183,7 @@ export default {
 
 ### 2. 菜单配置
 
-**菜单配置**：通过 `options` 配置菜单选项,通过 `children` 最多支持二级菜单
+**菜单配置**：通过 `options` 配置菜单选项，通过 `options`.`children` 最多支持二级菜单
 
 ```vue
 <template>
@@ -252,9 +252,9 @@ export default {
 </script>
 ```
 
-### 3. 前缀与后缀
+### 3. 前缀与后缀图标
 
-**前缀与后缀图标**：通过 `options`.`prefixConfig` | `options`.`suffixConfig` 配置菜前缀和后缀
+**前缀与后缀图标**：通过 `options`.`prefixConfig` | `options`.`prefixIcon` 配置菜单前缀
 
 ```vue
 <template>
@@ -317,7 +317,7 @@ export default {
 </script>
 ```
 
-**配置后缀**：演示 `context-menu` 的配置后缀
+**配置后缀**：通过 `options`.`suffixConfig` 配置菜单后缀
 
 ```vue
 <template>
@@ -525,7 +525,7 @@ export default {
 </script>
 ```
 
-### 6. 是否加载中
+### 6. 加载中
 
 **加载中**：通过 `options`.`loading` 配置菜单是否加载中
 
