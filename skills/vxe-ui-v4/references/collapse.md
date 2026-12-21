@@ -39,7 +39,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写折叠面板代码。当用户要�
 
 ### 1. 基础
 
-**折叠面板**：演示 `collapse` 的折叠面板
+**基础**：演示 `collapse` 的基础用法
 
 ```vue
 <template>
@@ -75,7 +75,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写折叠面板代码。当用户要�
 </template>
 ```
 
-**不显示图标**：演示 `collapse` 的不显示图标
+**不显示图标**：通过 `expand-config`.`showIcon` 控制是否显示图标，示例中设置为 false 不显示图标
 
 ```vue
 <template>
@@ -122,7 +122,7 @@ const expandConfig = reactive<VxeCollapsePropTypes.ExpandConfig>({
 
 ### 2. 绑定值
 
-**绑定值**：通过 v-model 绑定当前值，绑定值
+**绑定值**：通过 v-model 绑定当前展开的面板，展开或收起时同步更新绑定值
 
 ```vue
 <template>
@@ -167,7 +167,7 @@ const vals = ref([])
 
 ### 3. 边距
 
-**边距**：通过 `padding` 设置内边距
+**边距**：通过 `padding` 关闭边距
 
 ```vue
 <template>
@@ -205,7 +205,7 @@ const vals = ref([])
 
 ### 4. 边框
 
-**边框**：演示 `collapse` 的边框
+**边框**：通过 `border` 显示边框
 
 ```vue
 <template>
@@ -243,7 +243,7 @@ const vals = ref([])
 
 ### 5. 图标
 
-**图标**：演示 `collapse` 的图标
+**图标**：通过 `icon` 设置面板图标
 
 ```vue
 <template>

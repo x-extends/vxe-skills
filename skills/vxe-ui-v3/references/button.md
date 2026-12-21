@@ -126,7 +126,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 </template>
 ```
 
-**普通按钮**：演示 `button` 的普通按钮
+**普通按钮的状态颜色**：演示 `button` 的普通按钮
 
 ```vue
 <template>
@@ -143,7 +143,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 
 ### 3. 圆角
 
-**圆角边框**：通过 `round` 开启圆角样式
+**圆角**：通过 `round` 开启圆角样式
 
 ```vue
 <template>
@@ -161,7 +161,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 
 ### 4. 圆形
 
-**圆形按钮**：通过 `circle` 开启圆形按钮
+**圆形**：通过 `circle` 开启圆形按钮
 
 ```vue
 <template>
@@ -178,7 +178,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 
 ### 5. 图标
 
-**图标**：图标参数 `icon` 是 `prefix-icon` 的简写
+**图标**：图标参数 `icon` 是 prefix-icon 的简写
 
 ```vue
 <template>
@@ -193,7 +193,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 </template>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式，通过 `prefix-icon` 设置前缀图标
+**文本按钮的前后缀图标**：通过 `mode` 设置显示模式，通过 `prefix-icon` 设置前缀图标
 
 ```vue
 <template>
@@ -218,7 +218,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 </template>
 ```
 
-**普通按钮**：通过 `prefix-icon` 设置前缀图标，通过 `suffix-icon` 设置后缀图标
+**普通按钮的前后缀图标**：通过 `prefix-icon` 设置前缀图标，通过 `suffix-icon` 设置后缀图标
 
 ```vue
 <template>
@@ -243,7 +243,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 </template>
 ```
 
-**前后缀插槽**：通过 `prefix`、`suffix` 插槽自定义前后缀内容
+**前后缀插槽**：通过 prefix、suffix 插槽自定义前后缀内容
 
 ```vue
 <template>
@@ -278,7 +278,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写按钮代码。当用户要求
 
 ### 6. 提示图标
 
-**前缀、后缀提示**：演示 `button` 的前缀、后缀提示
+**提示图标**：演示 `button` 的前缀、后缀提示
 
 ```vue
 <template>
@@ -340,7 +340,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式，通过 `prefix-tooltip` 设置前缀提示
+**文本按钮的前后缀提示**：通过 `mode` 设置显示模式，通过 `prefix-tooltip` 设置前缀提示
 
 ```vue
 <template>
@@ -419,7 +419,7 @@ export default {
 </template>
 ```
 
-**普通按钮**：通过 `loading` 开启加载状态
+**普通按钮的加载状态**：通过 `loading` 开启加载状态
 
 ```vue
 <template>
@@ -436,7 +436,7 @@ export default {
 
 ### 8. 路由模式
 
-**路由模式**：通过设置 routerLink={name,query,params} 参数跳转路由
+**路由模式**：通过 `router-link` 设置路由参数进行跳转
 
 ```vue
 <template>
@@ -490,7 +490,7 @@ export default {
 </template>
 ```
 
-**普通按钮组**：通过 `round` 开启圆角样式
+**圆角按钮组**：通过 `round` 开启圆角样式
 
 ```vue
 <template>
@@ -520,7 +520,7 @@ export default {
 </template>
 ```
 
-**配置式按钮组**：通过 options 配置按钮组
+**配置式按钮组**：通过 `options` 配置按钮组
 
 ```vue
 <template>
@@ -549,7 +549,7 @@ export default {
 
 ### 10. 排版方式
 
-**排版方式**：通过 vertical 设置为垂直排版
+**排版方式**：通过 `vertical` 设置为垂直排版
 
 ```vue
 <template>
@@ -573,7 +573,7 @@ export default {
 </template>
 ```
 
-**文本按钮组**：通过 `vertical` 开启纵向排列，通过 `mode` 设置显示模式
+**文本按钮组的纵向排版**：通过 `vertical` 开启纵向排列，通过 `mode` 设置显示模式
 
 ```vue
 <template>
@@ -599,7 +599,7 @@ export default {
 
 ### 11. 对齐方式
 
-**纵向按钮组**：纵向按钮组中按钮会拉伸至同宽，通过 `align` 参数控制按钮内容的对齐方式
+**对齐方式**：纵向按钮组中按钮会拉伸至同宽，通过 `align` 参数控制按钮内容的对齐方式
 
 ```vue
 <template>
@@ -629,7 +629,7 @@ export default {
 </template>
 ```
 
-**对齐方式**：按钮自身的对齐方式，配合固定宽度展示效果
+**按钮的对齐方式**：通过 `align` 设置按钮自身的对齐方式，配合固定宽度展示效果
 
 ```vue
 <template>
@@ -722,7 +722,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `options` 设置选项配置，通过 `mode` 设置显示模式
+**文本模式下拉按钮**：通过 `options` 设置选项配置，通过 `mode` 设置显示模式
 
 ```vue
 <template>
@@ -755,7 +755,7 @@ export default {
 </script>
 ```
 
-**下拉按钮图标**：通过 `show-dropdown-icon` 设置是否显示下拉按钮图标
+**不显示下拉图标**：通过 `show-dropdown-icon` 设置是否显示下拉按钮图标
 
 ```vue
 <template>
@@ -848,7 +848,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式，通过 `options` 设置选项配置
+**文本按钮的状态颜色**：通过 `mode` 设置显示模式，通过 `status` 设置状态颜色
 
 ```vue
 <template>
@@ -900,7 +900,7 @@ export default {
 </script>
 ```
 
-**点击方式触发**：通过 `trigger` 设置触发方式
+**点击触发**：通过 `trigger` 设置触发方式
 
 ```vue
 <template>
@@ -925,7 +925,7 @@ export default {
 </script>
 ```
 
-**手动方式触发**：通过 `trigger` 设置触发方式
+**手动触发**：通过 `trigger` 设置触发方式
 
 ```vue
 <template>
@@ -968,7 +968,7 @@ export default {
 
 #### 提示图标
 
-**前缀、后缀提示图标**：演示 `button` 的前缀、后缀提示图标
+**提示图标**：演示 `button` 的前缀、后缀提示图标
 
 ```vue
 <template>
@@ -1004,7 +1004,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式，通过 `options` 设置选项配置
+**文本按钮的提示图标**：通过 `mode` 设置显示模式，通过 `prefix-tooltip`、`suffix-tooltip` 设置前缀、后缀提示图标
 
 ```vue
 <template>
@@ -1067,7 +1067,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `placement` 设置弹出方向，通过 `mode` 设置显示模式
+**文本模式的固定方向**：通过 `placement` 设置弹出方向，通过 `mode` 设置显示模式
 
 ```vue
 <template>
@@ -1092,7 +1092,7 @@ export default {
 </script>
 ```
 
-**弹出面板**：通过 `popup-config` 配置弹出面板，示例设置弹出方向为 top 并自定义面板类名
+**弹出面板配置**：通过 `popup-config` 配置弹出面板，示例设置弹出方向为 top 并自定义面板类名
 
 ```vue
 <template>
@@ -1155,7 +1155,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式，通过 `options` 设置选项配置
+**文本按钮挂载 Body**：通过 `mode` 设置显示模式，通过 `transfer` 开启挂载到 Body
 
 ```vue
 <template>
@@ -1212,7 +1212,7 @@ export default {
 </script>
 ```
 
-**文本按钮**：通过 `mode` 设置显示模式
+**文本模式的插槽模板**：通过 `mode` 设置显示模式
 
 ```vue
 <template>
@@ -1273,7 +1273,7 @@ export default {
 
 ### 14. 禁用
 
-**禁用状态**：通过 `disabled` 开启禁用状态
+**禁用**：通过 `disabled` 开启禁用状态
 
 ```vue
 <template>
@@ -1424,7 +1424,7 @@ export default {
 
 ### 17. 其他
 
-**阴影**：通过 `shadow` 设置按钮阴影
+**其他**：通过 `shadow` 设置按钮阴影
 
 ```vue
 <template>
@@ -1444,7 +1444,7 @@ export default {
 </template>
 ```
 
-**原生属性**：`title` 设置原生标题提示，`class-name` 设置自定义类名
+**原生标题与自定义类名**：`title` 设置原生标题提示，`class-name` 设置自定义类名
 
 ```vue
 <template>
@@ -1466,7 +1466,7 @@ export default {
 </style>
 ```
 
-**事件监听**：鼠标移入、移出按钮会触发 `mouseenter`、`mouseleave` 事件
+**鼠标移入移出事件**：鼠标移入、移出按钮会触发 `mouseenter`、`mouseleave` 事件
 
 ```vue
 <template>
