@@ -151,7 +151,7 @@ export default {
 
 ### 5. 复选组
 
-**复选组**：演示 `checkbox` 的复选组
+**复选组**：演示 `checkbox-group` 的复选组
 
 ```vue
 <template>
@@ -261,7 +261,7 @@ export default {
 
 ### 7. 复选按钮
 
-**复选按钮**：演示 `checkbox` 的复选按钮
+**复选按钮**：演示 `checkbox-button` 的复选按钮
 
             | Tab | 切换到上一个 |
             | Shift + Tab | 切换到下一个 |
@@ -308,7 +308,7 @@ export default {
 </script>
 ```
 
-**使用垂直布局**：演示 `checkbox` 的使用垂直布局
+**使用垂直布局**：通过 `vertical` 开启垂直布局
 
 ```vue
 <template>
@@ -334,7 +334,7 @@ export default {
 
 ### 8. 按钮状态颜色
 
-**按钮状态颜色**：演示 `checkbox` 的按钮状态颜色
+**按钮状态颜色**：通过 `status` 设置按钮状态颜色
 
 ```vue
 <template>
@@ -456,7 +456,7 @@ export default {
 
 ### 10. 按钮图标
 
-**按钮图标**：演示 `checkbox` 的按钮图标
+**按钮图标**：通过 `icon` 设置按钮图标
 
 ```vue
 <template>
@@ -480,7 +480,7 @@ export default {
 </script>
 ```
 
-**图标和文字**：演示 `checkbox` 的图标和文字
+**图标和文字**：演示 `checkbox-button` 的图标和文字
 
 ```vue
 <template>
@@ -506,7 +506,7 @@ export default {
 
 ### 11. 限制最大数量
 
-**限制最大选择数量**：通过 `max` 设置最大值
+**限制最大数量**：通过 `max` 限制最大选择数量
 
 ```vue
 <template>

@@ -56,7 +56,7 @@ export default {
 
 ### 2. 高度
 
-**宽和高**：通过 `width`、`height` 设置日历的宽度和高度
+**高度**：通过 `width`、`height` 设置日历的宽度和高度
 
 ```vue
 <template>
@@ -118,7 +118,7 @@ export default {
 
 ### 4. 周视图
 
-**周视图**：演示 `calendar` 的周视图
+**周视图**：通过 `type` 设置为周视图
 
 ```vue
 <template>
@@ -140,7 +140,7 @@ export default {
 
 ### 5. 月度图
 
-**月视图**：演示 `calendar` 的月视图
+**月度图**：通过 `type` 设置为月视图
 
 ```vue
 <template>
@@ -162,7 +162,7 @@ export default {
 
 ### 6. 季度图
 
-**季度视图**：演示 `calendar` 的季度视图
+**季度图**：通过 `type` 设置为季度视图
 
 ```vue
 <template>
@@ -184,7 +184,7 @@ export default {
 
 ### 7. 年度视图
 
-**年视图**：演示 `calendar` 的年视图
+**年度视图**：通过 `type` 设置为年视图
 
 ```vue
 <template>
@@ -206,7 +206,7 @@ export default {
 
 ### 8. 自定义样式
 
-**自定义样式**：通过自定义样式配置实现个性化展示，可按需替换默认渲染内容
+**自定义样式**：通过 `cell-style` 自定义单元格样式，示例中将每月 15 日和 20 日的单元格标记为不同背景色
 
 ```vue
 <template>
@@ -378,7 +378,7 @@ export default {
 
 ### 10. 事件监听
 
-**事件监听**：演示 `calendar` 的事件监听
+**事件监听**：选择日期会触发 `change` 事件，切换视图会触发 `view-change` 事件，示例中会打印到控制台
 
 ```vue
 <template>
@@ -410,7 +410,7 @@ export default {
 
 #### 配置菜单
 
-**右键菜单**：通过 `menu-config`.`options` 来配置右键菜单
+**配置菜单**：通过 `menu-config`.`options` 来配置右键菜单
 
 ```vue
 <template>
@@ -471,7 +471,7 @@ export default {
 
 #### 前缀与后缀
 
-**前缀与后缀图标**：通过 `menu-config`.`options`.`prefixIcon` | `suffixIcon` 来配置前缀与后缀图标
+**前缀与后缀**：通过 `menu-config`.`options`.`prefixIcon` | `suffixIcon` 来配置前缀与后缀图标
 
 ```vue
 <template>
@@ -657,7 +657,7 @@ export default {
 
 #### 异步加载中
 
-**加载中**：通过 `menu-config`.`options`.`loading` 来配置是否加载中
+**异步加载中**：通过 `menu-config`.`options`.`loading` 来配置是否加载中
 
 ```vue
 <template>

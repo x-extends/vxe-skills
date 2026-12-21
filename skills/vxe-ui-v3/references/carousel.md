@@ -32,7 +32,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写轮播图代码。当用户要
 
 ### 1. 基础
 
-**轮播图**：演示 `carousel` 的轮播图
+**基础**：演示 `carousel` 的轮播图
 
 ```vue
 <template>
@@ -64,7 +64,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写轮播图代码。当用户要
 
 ### 3. 纵向排版
 
-**纵向排版**：演示 `carousel` 的纵向排版
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>
@@ -80,7 +80,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写轮播图代码。当用户要
 
 ### 4. 配置式
 
-**自动切换**：可以通过 `options` 配置数据列表
+**配置式**：可以通过 `options` 配置数据列表
 
 ```vue
 <template>
@@ -105,7 +105,7 @@ export default {
 </script>
 ```
 
-**纵向排版**：通过 `options` 设置选项配置
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>
@@ -132,7 +132,7 @@ export default {
 
 ### 5. 绑定值
 
-**绑定值**：通过 v-model 绑定当前值，绑定值
+**绑定值**：通过 v-model 绑定当前显示的图片，切换时同步更新绑定值
 
 ```vue
 <template>
@@ -158,7 +158,7 @@ export default {
 </script>
 ```
 
-**纵向排版**：演示 `carousel` 的纵向排版
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>
@@ -212,7 +212,7 @@ export default {
 </script>
 ```
 
-**纵向排版**：通过 `show-preview` 开启纵向排版
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>
@@ -240,7 +240,7 @@ export default {
 
 ### 7. 自定义插槽模板
 
-**自定义模板**：通过自定义插槽实现模板，可按需替换默认渲染内容
+**自定义插槽模板**：通过默认插槽自定义轮播项内容，示例中使用 img 图片替换 url 属性的默认渲染
 
 ```vue
 <template>
@@ -268,7 +268,7 @@ export default {
 
 ### 8. 自动切换
 
-**自动切换**：可以通过 `interval` 指定自动切换的时间
+**自动切换**：通过 `auto-play` 开启自动播放，通过 `interval` 指定自动切换的时间间隔
 
 ```vue
 <template>
@@ -282,7 +282,7 @@ export default {
 </template>
 ```
 
-**纵向排版**：通过 `auto-play` 设置自动播放
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>
@@ -324,7 +324,7 @@ export default {
 </style>
 ```
 
-**纵向排版**：演示 `carousel` 的纵向排版
+**纵向排版**：通过 `vertical` 设置纵向排版
 
 ```vue
 <template>

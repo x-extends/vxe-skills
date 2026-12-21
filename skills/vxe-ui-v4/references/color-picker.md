@@ -41,9 +41,9 @@ const val1 = ref('')
 
 ### 1. 全局调用
 
-#### 格式转换
+#### 类型转换
 
-**类型转换**：调用 VxeUI.color.toHexString(color) 方法 RGB 转换 HEX 值
+**类型转换**：调用 VxeUI.color.toHexString(color) 方法将颜色值转为 HEX 字符串
 
 ```vue
 <template>
@@ -69,7 +69,7 @@ const txt1 = computed(() => {
 </script>
 ```
 
-**RGB 字符串**：调用 VxeUI.color.toRgbString(color) 方法 HEX 转换 RGB 值
+**RGB 字符串**：调用 VxeUI.color.toRgbString(color) 方法将颜色值转为 RGB 字符串
 
 ```vue
 <template>
@@ -95,7 +95,7 @@ const txt1 = computed(() => {
 </script>
 ```
 
-#### 解析为指定格式
+#### 解析格式
 
 **解析格式**：调用 VxeUI.color.parseColor(color) 方法解析当前颜色格式
 
@@ -280,7 +280,7 @@ const txt1 = computed(() => {
 
 ### 2. 尺寸大小
 
-**图标选择**：通过 `size` 设置尺寸
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
@@ -320,7 +320,7 @@ const val1 = ref('')
 </script>
 ```
 
-### 4. 面板默认颜色
+### 4. 默认面板颜色
 
 **默认面板颜色**：当绑定值为空时，可以通过 `default-color` 设置面板的颜色
 
@@ -338,9 +338,9 @@ const val1 = ref('')
 </script>
 ```
 
-### 5. 快捷颜色
+### 5. 自定义快捷颜色
 
-**自定义快捷颜色**：通过自定义插槽实现快捷颜色，可按需替换默认渲染内容
+**自定义快捷颜色**：通过 `colors` 设置自定义快捷颜色
 
 ```vue
 <template>
@@ -387,7 +387,7 @@ const colorList = ref([
 </script>
 ```
 
-### 6. RGB 格式
+### 6. RGB 类型
 
 **RGB 类型**：默认是 RGB 格式
 
@@ -412,9 +412,9 @@ const val3 = ref('rgb(0, 0, 139, 0.8)')
 </script>
 ```
 
-### 7. HEX 格式
+### 7. HEX 类型
 
-**HEX 类型**：设置为 HEX 类型
+**HEX 类型**：通过 `type` 设置为 HEX 类型
 
 ```vue
 <template>
@@ -437,7 +437,7 @@ const val3 = ref('#00ffffcc')
 </script>
 ```
 
-### 8. 取色器
+### 8. 显示取色器
 
 **显示取色器**：通过 `show-eye-dropper` 启用取色器功能
 

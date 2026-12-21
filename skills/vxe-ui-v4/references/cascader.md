@@ -119,7 +119,7 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 
 #### 层级结构
 
-**层级结构**：支持渲染带有树层级结构的数据，例如 `tree-config`.`title-field`、`tree-config`.`children-field`
+**层级结构**：支持渲染带有树层级结构的数据，例如 `tree-config`.`keyField`、`tree-config`.`childrenField`
 
 ```vue
 <template>
@@ -239,7 +239,7 @@ const treeList = ref<NodeVO[]>([
 
 #### 平级结构
 
-**平级结构**：支持自动转换带有父子层级字段的平级列表数据，例如 `tree-config`.`title-field`、`tree-config`.`key-field`、`parent-field`。只需要设置 `tree-config`.`transform` 就可以开启自动转换
+**平级结构**：支持自动转换带有父子层级字段的平级列表数据，例如 `tree-config`.`keyField`、`tree-config`.`parentField`。只需要设置 `tree-config`.`transform` 就可以开启自动转换
 
 ```vue
 <template>
@@ -383,7 +383,7 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 
 #### 自定义图标
 
-**自定义图标**：通过自定义插槽实现图标，可按需替换默认渲染内容
+**自定义图标**：通过 `tree-config`.`iconOpen`、`tree-config`.`iconClose` 自定义展开与收起状态的图标
 
 ```vue
 <template>
@@ -517,7 +517,7 @@ const changeEvent: VxeCascaderEvents.Change = ({ value, option }) => {
 
 #### 显示完整路径
 
-**显示为完整路径**：通过设置 `show-full-label` 显示为哦完整路径的内容
+**显示完整路径**：通过设置 `show-full-label` 显示为完整路径的内容
 
 ```vue
 <template>
@@ -661,7 +661,7 @@ const cascaderOptions = reactive<VxeCascaderProps<NodeVO>>({
 
 #### 选中子节点
 
-**只允许选中子节点**：通过 `tree-config`.`radio-config`.`visibleMode` 设置单选框是否显示
+**选中子节点**：通过 `radio-config`.`visibleMode` 和 `radio-config`.`checkMode` 设置仅最后一级节点显示单选框并可选中
 
 ```vue
 <template>
@@ -739,7 +739,7 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 </script>
 ```
 
-**自定义单选框**：通过 `tree-config`.`radio-config`.`visibleMethod` 自定义单选框是否显示，当需要进行判断逻辑时就非常有用了
+**自定义单选框**：通过 `radio-config`.`visibleMethod` 自定义单选框是否显示，通过 `radio-config`.`checkMethod` 自定义是否可选中，当需要进行判断逻辑时就非常有用了
 
 ```vue
 <template>
@@ -982,7 +982,7 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 
 #### 选中子节点
 
-**只允许选中子节点**：通过 `tree-config`.`checkbox-config`.`visibleMode` 设置复选框是否显示
+**选中子节点**：通过 `checkbox-config`.`visibleMode` 和 `checkbox-config`.`checkMode` 设置仅最后一级节点显示复选框并可选中
 
 ```vue
 <template>
@@ -1062,7 +1062,7 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 </script>
 ```
 
-**自定义复选框**：通过 `tree-config`.`checkbox-config`.`visibleMethod` 自定义复选框是否显示，当需要进行判断逻辑时就非常有用了
+**自定义复选框**：通过 `checkbox-config`.`visibleMethod` 自定义复选框是否显示，通过 `checkbox-config`.`checkMethod` 自定义是否可选中，当需要进行判断逻辑时就非常有用了
 
 ```vue
 <template>
@@ -1400,7 +1400,7 @@ const cascaderOptions = reactive<VxeCascaderProps<NodeVO>>({
 
 #### 多选按钮
 
-**多选按钮**：通过 `show-checked-button` 启用全选按钮、`show-clear-button` 清除按钮钮等
+**多选按钮**：通过 `show-checked-button` 启用全选按钮、`show-clear-button` 清除按钮等
 
 ```vue
 <template>
@@ -1463,7 +1463,7 @@ const cascaderOptions = reactive<VxeCascaderProps<NodeVO>>({
 </script>
 ```
 
-**自动关闭**：通过 `checked-closable`, `clear-closable` 设置点击操作按钮后自动关闭
+**自动关闭**：通过 `checked-closable` 设置点击操作按钮后自动关闭
 
 ```vue
 <template>

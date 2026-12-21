@@ -124,7 +124,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写头像代码。当用户要求
 </template>
 ```
 
-**图标**：通过 `status` 设置状态颜色，`circle` 设置为圆形头像
+**图标**：通过 `status` 设置状态颜色，通过 `icon` 设置图标头像
 
 ```vue
 <template>
@@ -225,7 +225,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写头像代码。当用户要求
 
 ### 9. 宽高
 
-**宽度**：通过 `width` 设置头像宽度
+**宽高**：通过 `width` 设置头像宽度
 
 ```vue
 <template>

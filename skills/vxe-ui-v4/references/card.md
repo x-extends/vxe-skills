@@ -44,7 +44,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写卡片代码。当用户要求使�
 
 ### 1. 基础
 
-**卡片**：演示 `card` 的卡片
+**基础**：演示 `card` 的基础用法
 
 ```vue
 <template>
@@ -100,7 +100,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写卡片代码。当用户要求使�
 
 ### 3. 高度
 
-**固定高度**：通过 `height` 设置高度
+**高度**：通过 `height` 设置高度
 
 ```vue
 <template>
@@ -161,7 +161,7 @@ setTimeout(() => {
 
 ### 5. 显示/隐藏边框
 
-**边框**：通过 border 属性设置
+**显示/隐藏边框**：通过 `border` 设置边框显示
 
 ```vue
 <template>
@@ -175,7 +175,7 @@ setTimeout(() => {
 </template>
 ```
 
-**不显示边框**：通过 `border` 开启边框显示
+**不显示边框**：通过 `border` 关闭边框显示
 
 ```vue
 <template>
@@ -191,7 +191,7 @@ setTimeout(() => {
 
 ### 6. 显示/隐藏边距
 
-**边距**：默认是显示边距的，可以通过 padding 属性设置间距
+**显示/隐藏边距**：默认是显示边距的，可以通过 padding 属性设置间距
 
 ```vue
 <template>
@@ -205,7 +205,7 @@ setTimeout(() => {
 </template>
 ```
 
-**不显示边距**：通过 `padding` 设置内边距
+**不显示边距**：通过 `padding` 关闭边距
 
 ```vue
 <template>
@@ -219,7 +219,7 @@ setTimeout(() => {
 </template>
 ```
 
-**不显示边距和边框**：通过 `padding` 设置内边距
+**不显示边距和边框**：通过 `padding` 关闭边距，通过 `border` 关闭边框
 
 ```vue
 <template>
@@ -251,7 +251,7 @@ setTimeout(() => {
 
 ### 8. 自定义模板
 
-**自定义插槽模板**：通过自定义插槽实现内容，可按需替换默认渲染内容
+**自定义模板**：通过自定义插槽实现内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -320,7 +320,7 @@ setTimeout(() => {
 </style>
 ```
 
-**不显示边距**：演示 `card` 的不显示边距
+**自定义模板不显示边距**：在自定义模板的基础上，通过 `padding` 关闭边距
 
 ```vue
 <template>
@@ -389,9 +389,39 @@ setTimeout(() => {
 </style>
 ```
 
+**自定义头部插槽模板**：通过 header 插槽自定义头部区域，替代默认的标题与附加内容渲染
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-card title="标题">
+        <template #header>
+          <div class="bg1">自定义头部</div>
+        </template>
+        <template #default>
+          <div class="bg3">内容1</div>
+          <div class="bg3">内容2</div>
+          <div class="bg3">内容3</div>
+        </template>
+      </vxe-card>
+    </p>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+.bg1 {
+  background-color: #a6c9ed;
+}
+.bg3 {
+  background-color: #dfedfb;
+}
+</style>
+```
+
 ### 9. 实现可刷新
 
-**实现可刷新**：演示 `card` 的可刷新
+**实现可刷新**：演示 `card` 的可刷新效果，点击刷新按钮触发 `loading` 加载状态
 
 ```vue
 <template>
@@ -445,7 +475,7 @@ loadList()
 
 ##### 使用滚动条
 
-**原生滚动条**：演示 `card` 的原生滚动条
+**使用滚动条**：演示 `card` 的原生滚动条，通过 `use-scrollbar` 关闭虚拟滚动条
 
 ```vue
 <template>
@@ -485,7 +515,7 @@ loadList()
 
 ##### 使用滚动条
 
-**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+**使用滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
 
 ```vue
 <template>
