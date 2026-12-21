@@ -399,7 +399,7 @@ export default {
 
 ### 8. 其他
 
-**阴影**：通过 `shadow` 控制是否显示按钮阴影，默认为 true，示例中第二个按钮设置为 false 不显示阴影
+**其他**：通过 `shadow` 控制是否显示按钮阴影，默认为 true，示例中第二个按钮设置为 false 不显示阴影
 
 ```vue
 <template>

@@ -196,7 +196,7 @@ const activeHref = ref('#xxx41')
 
 ### 2. 显示标记
 
-**隐藏标记**：通过 `show-marker` 设置是否显示右侧标记，设置为 false 时隐藏标记
+**显示标记**：通过 `show-marker` 设置是否显示右侧标记，设置为 false 时隐藏标记
 
 ```vue
 <template>
@@ -273,7 +273,7 @@ const activeHref = ref('#xxx41')
 
 ### 3. 事件监听
 
-**点击事件**：点击链接会触发 `click` 事件，示例中点击链接后弹出提示信息
+**事件监听**：点击链接会触发 `click` 事件，示例中点击链接后弹出提示信息
 
 ```vue
 <template>
