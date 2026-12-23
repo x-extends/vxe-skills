@@ -111,7 +111,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**尺寸大小**：设置大小为 medium
+**尺寸大小**：通过设置 `size`="medium" 调整甘特图为中等尺寸
 
 ```vue
 <template>
@@ -157,7 +157,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**尺寸大小**：设置大小为 small
+**尺寸大小**：通过设置 `size`="small" 调整甘特图为小尺寸
 
 ```vue
 <template>
@@ -203,7 +203,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**尺寸大小**：设置大小为 mini
+**尺寸大小**：通过设置 `size`="mini" 调整甘特图为迷你尺寸
 
 ```vue
 <template>
@@ -777,7 +777,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'columnConfi
 </script>
 ```
 
-**横向滚动条**：横向滚动条
+**横向滚动条**：列宽拖动调整后超出容器宽度时会出现横向滚动条
 
 ```vue
 <template>
@@ -893,7 +893,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'rowConfig'>
 </script>
 ```
 
-**纵向滚动条**：纵向滚动条
+**纵向滚动条**：行高拖动调整后超出容器高度时会出现纵向滚动条
 
 ```vue
 <template>
@@ -1388,7 +1388,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**自适应页签高度**：自适应页签高度
+**自适应页签高度**：在页签组件中通过设置 `height`="100%" 让甘特图自动铺满页签容器，页签高度变化时甘特图高度也会随之自适应
 
 ```vue
 <template>
@@ -1540,8 +1540,6 @@ const ganttOptions3 = reactive<VxeGanttProps<RowVO>>({
 
 **冻结列**：冻结列，通过设置 `fixed`=left|right 来启用冻结列 当横向内容过多时，将列冻结在左右两侧
 
-**冻结列注意事项**：冻结列建议设置 `show-overflow` 该值，启用优化模式大幅提升渲染速度，亦可防止冻结列里面的组件重复渲染等问题
-
 ```vue
 <template>
   <div>
@@ -1574,7 +1572,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   taskBarConfig: {
     showProgress: true,
     showContent: true
@@ -1612,7 +1609,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**冻结分组表头**：冻结分组表头
+**冻结分组表头**：通过给分组内所有列设置 `fixed` 实现冻结分组表头，冻结分组时需按组整体设置
 
 **冻结分组时**：冻结分组时，必须按照每一组进行冻结
 
@@ -1649,7 +1646,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   taskBarConfig: {
     showProgress: true,
     showContent: true
@@ -1766,7 +1762,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**分组表头与固定列**：分组表头与固定列
+**分组表头与固定列**：通过 `fixed` 将分组列头整组固定在左右两侧，示例可切换各分组列的冻结位置
 
 ```vue
 <template>
@@ -2209,7 +2205,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**加载中**：修改加载中图标及文字
+**加载中**：通过 `loading-config` 的 icon、text 自定义加载中的图标和提示文字
 
 ```vue
 <template>
@@ -2277,7 +2273,7 @@ setTimeout(() => {
 </script>
 ```
 
-**自定义加载中插槽**：自定义加载中插槽
+**自定义加载中插槽**：通过 #loading 插槽自定义加载中的展示内容
 
 ```vue
 <template>
@@ -2343,6 +2339,3520 @@ setTimeout(() => {
     { id: 10012, title: 'C计划', start: '2024-03-05', end: '2024-03-14', progress: 90 }
   ]
 }, 10000)
+</script>
+```
+
+#### 表格高度
+
+**表格高度**：当纵向内容过多时，固定表头就非常有用了，通过设置 `height` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+    { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+    { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+    { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 },
+    { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+    { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 }
+  ]
+})
+</script>
+```
+
+#### 表格最大高度
+
+**表格最大高度**：当一个表格高度需要自适应的时候可以设置为最大高度，通过设置 `max-height` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  maxHeight: 200,
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', sortable: true },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 }
+  ]
+})
+</script>
+```
+
+**表格最大高度**：如果设置 `max-height`，当内容为达到最大高度时会自适应
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  maxHeight: 200,
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', sortable: true },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+</script>
+```
+
+**表格最大高度**：也可以设置相对于父容器的百分比
+
+```vue
+<template>
+  <div>
+    <div style="height: 400px;">
+      <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  maxHeight: '100%',
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', sortable: true },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 44, address: 'test ret', start: '2024-03-19', end: '2024-04-09', progress: 73 }
+  ]
+})
+</script>
+```
+
+#### 表格最小高度
+
+**表格最小高度**：当一个表格高度需要限制最小高度，通过设置 `min-height` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  minHeight: 200,
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 }
+  ]
+})
+</script>
+```
+
+**也可以同时设置最小高与最大高**：同时设置 `min-height` 与 `max-height`，甘特图会随数据量在最小高度与最大高度之间自适应
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="loadList">加载数据</vxe-button>
+    </p>
+
+    <div style="height: 400px;">
+      <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  loading: false,
+  minHeight: 200,
+  maxHeight: '100%',
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    ganttOptions.data = [
+      { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+      { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+      { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+      { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+      { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+      { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+      { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+      { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+      { id: 10009, name: '张三9', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+      { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 44, address: 'test ret', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+      { id: 10011, name: '王五11', role: '开发工程师', sex: '男', age: 48, address: 'test ret', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+      { id: 10012, name: '赵六12', role: '测试工程师', sex: '男', age: 37, address: 'test ret', start: '2024-03-23', end: '2024-04-17', progress: 87 }
+    ]
+    ganttOptions.loading = false
+  }, 300)
+}
+</script>
+```
+
+#### 设置列宽
+
+**设置列宽**：列宽，通过设置 `width` 参数，支持固定像素、百分比、等比例分配等，如果不设置则按照表格的宽度进行均匀分配
+
+**注意事项**：不应该全部都使用固定像素，应该当所有列加起来的宽度小于表格宽度时，就会出现空白区，可以配合 "%" 或 "`min-width`" 实现等比例缩放
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq' },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '性别' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ]
+})
+</script>
+```
+
+**设置列宽**：部分固定列宽，其余自动分配剩余空间
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="changeNameWidth(300)">修改name=300宽度</vxe-button>
+    <vxe-button @click="changeNameWidth(400)">修改name=400宽度</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+const ganttRef = ref<VxeGanttInstance>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq' },
+    { field: 'name', title: '姓名', width: 200 },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '性别', width: 140 },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ]
+})
+
+const changeNameWidth = (width: number) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setColumnWidth('name', width)
+  }
+}
+</script>
+```
+
+**设置百分比**：列宽支持百分比设置，例如 `width`="30%"，列会按容器宽度比例分配
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: '10%' },
+    { field: 'name', title: '姓名', width: '30%' },
+    { field: 'role', title: '岗位', width: '20%' },
+    { field: 'sex', title: '性别', width: '20%' },
+    { field: 'date', title: '日期', width: '20%' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ]
+})
+</script>
+```
+
+#### 设置小列列宽
+
+**列最小宽度**：列最小宽度，通过设置 `min-width` 参数，对于需要限制最小宽时就非常有用了
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 80 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', minWidth: 140 },
+    { field: 'sex', title: '性别', minWidth: 120 },
+    { field: 'date', title: '日期', minWidth: 120 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ]
+})
+</script>
+```
+
+#### 设置最大列宽
+
+**列最大宽度**：列最大宽度，通过设置 `max-width` 参数，对于存在宽度或最小宽时，希望限制在最大宽度内时就非常有用了
+
+**注意事项**：避免全部列都使用最大列宽，应该当所有列加起来的宽度小于表格宽度时，就会出现空白区
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 80 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', minWidth: 140, maxWidth: 200 },
+    { field: 'sex', title: '性别', minWidth: 120, maxWidth: 200 },
+    { field: 'date', title: '日期', minWidth: 120, maxWidth: 200 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ]
+})
+</script>
+```
+
+#### 冻结表头和列
+
+**冻结表头和列**：横纵内容过多时，同时固定列和表头
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action>
+        <vxe-button mode="text">按钮1</vxe-button>
+        <vxe-button mode="text">按钮2</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  columnConfig: {
+    resizable: true
+  },
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70, fixed: 'left' },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'role', title: '岗位', minWidth: 300 },
+    { field: 'sex', title: '性别', minWidth: 500 },
+    { field: 'date', title: '日期', minWidth: 600 },
+    { field: 'action', title: '操作', fixed: 'right', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+    { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+    { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+    { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 },
+    { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+    { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 }
+  ]
+})
+</script>
+```
+
+**动态切换冻结列**：通过调用 `setColumnFixed` 或 `clearColumnFixed` 动态切换列的冻结状态
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="toggleFixedColumn('seq', 'left')">切换第一列固定</vxe-button>
+      <vxe-button @click="toggleFixedColumn('name', 'left')">切换第二列固定</vxe-button>
+      <vxe-button @click="toggleFixedColumn('date', 'right')">切换第五列固定</vxe-button>
+      <vxe-button @click="toggleFixedColumn('action', 'right')">切换第六列固定</vxe-button>
+    </p>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #action>
+        <vxe-button mode="text">按钮1</vxe-button>
+        <vxe-button mode="text">按钮2</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'role', title: '岗位', minWidth: 300 },
+    { field: 'sex', title: '性别', minWidth: 500 },
+    { field: 'date', title: '日期', minWidth: 600 },
+    { field: 'action', title: '操作', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+    { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+    { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+    { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 },
+    { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+    { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 }
+  ]
+})
+
+const toggleFixedColumn = (field: VxeColumnPropTypes.Field, type: VxeColumnPropTypes.Fixed) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const column = $gantt.getColumnByField(field)
+    if (column) {
+      if (column.fixed) {
+        $gantt.clearColumnFixed(column)
+      } else {
+        $gantt.setColumnFixed(column, type)
+      }
+    }
+  }
+}
+</script>
+```
+
+**冻结表头和列**：分组表头（注：固定列必须按组进行设置）
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  height: 500,
+  columns: [
+    {
+      title: '基本信息',
+      fixed: 'left',
+      children: [
+        { type: 'seq', width: 70, fixed: 'left' },
+        { field: 'name', title: '姓名', width: 300, fixed: 'left' }
+      ]
+    },
+    {
+      title: '更多信息',
+      children: [
+        { field: 'role', title: '岗位', width: 400 },
+        { field: 'age', title: '年龄', minWidth: 200 },
+        {
+          title: '详细信息',
+          children: [
+            { field: 'sex', title: '性别', minWidth: 600 },
+            { field: 'num', title: '数量', minWidth: 500 }
+          ]
+        }
+      ]
+    },
+    {
+      title: '额外信息',
+      fixed: 'right',
+      children: [
+        { field: 'date3', title: '日期', width: 140, fixed: 'right' },
+        { field: 'address', title: '操作', fixed: 'right', width: 200 }
+      ]
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+    { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+    { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+    { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 },
+    { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+    { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 }
+  ],
+  footerData: [
+    { sex: '567', age: '123' }
+  ]
+})
+</script>
+```
+
+#### 隐藏表头
+
+**隐藏表头**：隐藏头部，通过设置 `show-header` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showHeader: false,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+</script>
+```
+
+**显示/隐藏头部**：通过动态修改 `show-header` 控制表头的显示或隐藏
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="ganttOptions.showHeader = !ganttOptions.showHeader">切换显示/隐藏表头</vxe-button>
+    </p>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  height: 300,
+  showHeader: false,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+</script>
+```
+
+#### 格式化内容
+
+**格式化内容**：局部自定义 `formatter`、`header-formatter`、`footer-formatter` 格式化内容
+
+**注意事项**：`formatter` 只会在对应的 `field` 值发生改变时触发格式化，如果想要多字段关联变化请使用 自定义模板 `header-formatter` 只会在对应的 `title` 值发生改变时触发格式化，如果想要多字段关联变化请使用 自定义模板 `footer-formatter` 只会在对应的 `field` 值发生改变时触发格式化，如果想要多字段关联变化请使用 自定义模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  name: string
+  bankCard: string
+  sex: string
+  time: number
+  date: string
+  amount: number
+  num: number
+  num7: number
+  num8: number
+  num9: number
+  start: string
+  end: string
+  progress: number
+}
+
+const sexList = [
+  { label: '女', value: '0' },
+  { label: '男', value: '1' }
+]
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'num',
+      title: '数量',
+      formatter ({ cellValue }) {
+        return XEUtils.commafy(Number(cellValue), { digits: 2 })
+      },
+      headerFormatter ({ cellValue }) {
+        return `标题：${cellValue}`
+      },
+      footerFormatter ({ cellValue }) {
+        return XEUtils.commafy(Number(cellValue), { digits: 2 })
+      }
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      formatter ({ cellValue }) {
+        const item = sexList.find(item => item.value === cellValue)
+        return item ? item.label : cellValue
+      }
+    },
+    {
+      field: 'time',
+      title: '时间',
+      formatter ({ cellValue }) {
+        return XEUtils.toDateString(cellValue, 'yyyy-MM-dd HH:ss:mm')
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', bankCard: '6222525678789432', sex: '0', time: 1599320111520, date: '2020-11-14T07:14:41.000Z', amount: 998.3, num: 863.345, num7: 863.345, num8: 863.345, num9: 863.345, start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', bankCard: '6222525675674564', sex: '1', time: 1590820967410, date: '2022-10-24T08:14:18.000Z', amount: 777776536.3, num: 854.7789, num7: 854.7789, num8: 854.7789, num9: 854.7789, start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', bankCard: '6222525477686963', sex: '0', time: 1599390785410, date: '2020-09-04T06:08:25.000Z', amount: 253.486, num: 963.1456, num7: 963.1456, num8: 963.1456, num9: 963.1456, start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', bankCard: '6222525678678946', sex: '1', time: 1597385230710, date: '2019-10-20T20:40:20.000Z', amount: 9990000.66, num: 963.9856, num7: 963.9856, num8: 963.9856, num9: 963.9856, start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', num: 15236.9844 }
+  ]
+})
+</script>
+```
+
+**格式化内容**：全局格式化内容，使用 formatter 添加格式函数，会在渲染的时候自动调用
+
+**补充说明**：用于实现业务中统一的格式化处理，这对于很多场景非常有用，减少很多不必要的重复代码
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  bankCard: string
+  sex: string
+  time: number
+  date: string
+  amount: number
+  num: number
+  num7: number
+  num8: number
+  num9: number
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'date', title: '转日期', width: 180, formatter: 'formatDate' },
+    { field: 'time', title: '转日期格式', width: 140, formatter: ['formatDate', 'yyyy-MM-dd'] },
+    { field: 'amount', title: '格式化金额', formatter: 'formatAmount', footerFormatter: 'formatAmount' },
+    { field: 'bankCard', title: '银行卡', width: 180, formatter: 'formatBankcard' },
+    { field: 'num7', title: '数值' },
+    { field: 'num8', title: '截取2位数', formatter: 'formatCutNumber', footerFormatter: 'formatCutNumber' },
+    { field: 'num9', title: '四舍五入2位数', formatter: 'formatFixedNumber', footerFormatter: 'formatFixedNumber' },
+    { field: 'sex', title: '格式化性别', formatter: 'formatSex' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', bankCard: '6222525678789432', sex: '0', time: 1599320111520, date: '2020-11-14T07:14:41.000Z', amount: 998.3, num: 863.345, num7: 863.345, num8: 863.345, num9: 863.345, start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', bankCard: '6222525675674564', sex: '1', time: 1590820967410, date: '2022-10-24T08:14:18.000Z', amount: 777776536.3, num: 854.7789, num7: 854.7789, num8: 854.7789, num9: 854.7789, start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', bankCard: '6222525477686963', sex: '0', time: 1599390785410, date: '2020-09-04T06:08:25.000Z', amount: 253.486, num: 963.1456, num7: 963.1456, num8: 963.1456, num9: 963.1456, start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', bankCard: '6222525678678946', sex: '1', time: 1597385230710, date: '2019-10-20T20:40:20.000Z', amount: 9990000.66, num: 963.9856, num7: 963.9856, num8: 963.9856, num9: 963.9856, start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', amount: 965.38469, num8: 98100.368, num9: 10003.6 }
+  ]
+})
+</script>
+```
+
+#### HTML 类型
+
+**HTML 类型**：设置 `type`=`html` 显示为 HTML 标签，不支持和其他功能列共存，需要启用 `column-config`.`useKey` 与 `row-config`.`useKey`
+
+**注意事项**：动态渲染任意 HTML 是非常危险的，很容易导致 XSS 攻击，请确保内容是可信的
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  describe: string
+  describeHtml: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  rowConfig: {
+    useKey: true
+  },
+  columnConfig: {
+    useKey: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', sortable: true },
+    {
+      field: 'describeHtml',
+      title: '<span class=red>HTML 标签与筛选</span>',
+      type: 'html',
+      sortBy: 'describe',
+      filters: [
+        { label: '包含 aa', value: 'aa' },
+        { label: '包含 bb', value: 'bb' }
+      ],
+      filterMethod  ({ value, row }) {
+        return row.describeHtml.indexOf(value) > -1
+      }
+    },
+    { field: 'role', title: '<span class=green>HTML 标签与格式化</span>', type: 'html' }
+  ],
+  data: [
+    { name: 'xx1', describe: '字母 aa -1', describeHtml: '<span style="color: red">字母 <span style="color: blue">aa</span> -1</span>', role: 'oo1', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { name: 'xx2', describe: '字母 bb -2', describeHtml: '<span style="color: blue">字母 <span style="color: green">bb</span> -2</span>', role: 'oo2', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { name: 'xx3', describe: '字母 cc -3', describeHtml: '<span style="color: green">字母 <span style="color: red">cc</span> -3</span>', role: 'oo3', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { name: 'xx4', describe: '字母 dd -4', describeHtml: '<span style="color: blue">字母 <span style="color: green">dd</span> -4</span>', role: 'oo4', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 空数据提示
+
+**空数据提示**：当数据为空时，通过 `empty-text` 设置空数据提示文本，可以使用 渲染器 实现全局复用
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  emptyText: '没有更多数据了！',
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+</script>
+```
+
+**空数据提示**：可以通过 slot=`empty` 自定义提示语
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #empty>
+        <span style="color: red;">
+          <img src="https://n.sinaimg.cn/sinacn17/w120h120/20180314/89fc-fyscsmv5911424.gif">
+          <p>没有更多数据了！</p>
+        </span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+</script>
+```
+
+**出现滚动条**：数据为空且甘特图出现滚动条时，空状态内容依然会在可视区域内正常显示
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #empty>
+        <span style="color: red;">
+          <img src="https://vxeui.com/resource/img/546.gif">
+          <p>不用再看了，没有更多数据了！</p>
+        </span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  sex: string
+  age: number
+  date12: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  loading: false,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'sex', title: '性别', width: 300 },
+    { field: 'age', title: '年龄', width: 300 },
+    { field: 'date12', title: '日期', width: 300 },
+    { field: 'address', title: '地址', width: 300 }
+  ],
+  data: []
+})
+
+ganttOptions.loading = true
+setTimeout(() => {
+  ganttOptions.data = []
+  ganttOptions.loading = false
+}, 2000)
+</script>
+```
+
+#### 加载数据
+
+**加载数据**：数据是双向同步的，修改 `data` 就可以自动刷新
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadList1Event">修改1</vxe-button>
+    <vxe-button status="primary" @click="loadList2Event">修改2</vxe-button>
+    <vxe-button status="primary" @click="loadList3Event">修改3</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+const loadList1Event = () => {
+  ganttOptions.data = [
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ]
+}
+
+const loadList2Event = () => {
+  ganttOptions.data = [
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 }
+  ]
+}
+
+const loadList3Event = () => {
+  ganttOptions.data = [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 60 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-03', end: '2024-03-08', progress: 67 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 74 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 81 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 88 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 95 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 12 },
+    { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 19 },
+    { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 26 },
+    { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 33 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 40 },
+    { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 47 },
+    { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 54 },
+    { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 61 },
+    { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 68 },
+    { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 75 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 82 }
+  ]
+}
+</script>
+```
+
+**加载数据**：除了修改 `data` 之外，还可以通过调用 `loadData``reloadData` 方法刷新数据
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadList1Event">修改1</vxe-button>
+    <vxe-button status="primary" @click="loadList2Event">修改2</vxe-button>
+    <vxe-button status="primary" @click="loadList3Event">修改3</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+const loadList1Event = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.loadData([
+      { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+      { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+      { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+      { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+      { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+    ])
+  }
+}
+
+const loadList2Event = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.loadData([
+      { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+      { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+      { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+      { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+      { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+      { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+      { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+      { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+      { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+      { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+      { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+      { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 }
+    ])
+  }
+}
+
+const loadList3Event = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.loadData([
+      { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+      { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+      { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 },
+      { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 60 },
+      { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-03', end: '2024-03-08', progress: 67 },
+      { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 74 },
+      { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 81 },
+      { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 88 },
+      { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 26, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 95 },
+      { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 38, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 12 },
+      { id: 10011, name: '王五11', role: '测试工程师', sex: '女', age: 29, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 19 },
+      { id: 10012, name: '赵六12', role: '开发工程师', sex: '男', age: 27, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 26 },
+      { id: 10013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 33 },
+      { id: 10014, name: '李四14', role: '开发工程师', sex: '男', age: 34, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 40 },
+      { id: 10015, name: '王五15', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 47 },
+      { id: 10016, name: '赵六16', role: '开发工程师', sex: '女', age: 20, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 54 },
+      { id: 10017, name: '张三17', role: '测试工程师', sex: '男', age: 31, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 61 },
+      { id: 10018, name: '李四18', role: '开发工程师', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 68 },
+      { id: 10019, name: '王五19', role: '测试工程师', sex: '男', age: 37, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 75 },
+      { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 41, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 82 }
+    ])
+  }
+}
+</script>
+```
+
+#### 列配置
+
+**更新列配置**：表格列 `columns` 和数据 `data` 都是双向同步，改变对应的属性即可更新
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadColumConfig">更新列配置</vxe-button>
+    <vxe-button status="primary" @click="loadColumData">更新列与数据</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  loading: false,
+  columns: [],
+  data: []
+})
+
+const loadColumConfig = () => {
+  // 模拟后台接口
+  ganttOptions.loading = true
+  setTimeout(() => {
+    ganttOptions.columns = [
+      { type: 'seq', width: 70 },
+      { field: 'name', title: '姓名' },
+      { field: 'role', title: '岗位' },
+      { field: 'age', title: '年龄' }
+    ]
+    ganttOptions.data = []
+    ganttOptions.loading = false
+  }, 500)
+}
+
+const loadColumData = () => {
+  // 模拟后台接口
+  ganttOptions.loading = true
+  setTimeout(() => {
+    ganttOptions.columns = [
+      { type: 'seq', width: 70 },
+      { field: 'name', title: '姓名' },
+      { field: 'sex', title: '性别' },
+      { field: 'age', title: '年龄' },
+      { field: 'address', title: '地址' }
+    ]
+    ganttOptions.data = [
+      { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+      { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+      { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+      { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+    ]
+    ganttOptions.loading = false
+  }, 500)
+}
+</script>
+```
+
+**增加、删除列配置**：动态向 `columns` 中增加或删除列配置
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="addColumn()">增加列</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions">
+      <template #attrHeader="{ column }">
+        <span>{{ column.title }}</span>
+        <vxe-button mode="text" status="error" @click="removeColumn(column.field)">删除</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  attr1: string
+  attr2: string
+  attr3: string
+  attr4: string
+  attr5: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'columns'>>({
+  border: true,
+  loading: false,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', attr1: '', attr2: '', attr3: '', attr4: '', attr5: '', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', attr1: '', attr2: '', attr3: '', attr4: '', attr5: '', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', attr1: '', attr2: '', attr3: '', attr4: '', attr5: '', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', attr1: '', attr2: '', attr3: '', attr4: '', attr5: '', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+
+let keyFlag = 1
+
+const addColumn = () => {
+  ganttOptions.columns.push({
+    field: `attr_${keyFlag}`,
+    title: `列_${keyFlag}`,
+    width: 140,
+    slots: {
+      header: 'attrHeader'
+    }
+  })
+  keyFlag++
+}
+
+const removeColumn = (field: string) => {
+  ganttOptions.columns = ganttOptions.columns.filter(item => item.field !== field)
+}
+</script>
+```
+
+#### 行主键
+
+**行主键**：通过 `row-config`.`keyField` 来设置，表格的每一行都必须存在行唯一主键，如果不存则自动生成.
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: false,
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+**行主键**：自定义行主键生成逻辑，生成规则可以通过 `row-config`.`createKeyMethod` 来自定义，也可以全局定义。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+let idKey = 100000000
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: false,
+  height: 300,
+  rowConfig: {
+    keyField: 'id',
+    createKeyMethod () {
+      return idKey++
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 对齐方式
+
+**列对齐方式**：通过 `align` 设置指定列的对齐方式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '列居中', align: 'center' },
+    { field: 'sex', title: '列头居中', headerAlign: 'center' },
+    { field: 'age', title: '列尾居中', footerAlign: 'center' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', name: '777', sex: '333', age: '111', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ]
+})
+</script>
+```
+
+**整体对齐方式**：通过 `align` 设置表格整体对齐方式
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.align">
+      <vxe-radio-button checked-value="left" content="居左"></vxe-radio-button>
+      <vxe-radio-button checked-value="center" content="居中"></vxe-radio-button>
+      <vxe-radio-button checked-value="right" content="居右"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  align: 'left',
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', name: '777', sex: '333', age: '111', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ]
+})
+</script>
+```
+
+**表头对齐方式**：通过 `header-align` 设置表头对齐方式
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.headerAlign">
+      <vxe-radio-button checked-value="left" content="居左"></vxe-radio-button>
+      <vxe-radio-button checked-value="center" content="居中"></vxe-radio-button>
+      <vxe-radio-button checked-value="right" content="居右"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  headerAlign: 'left',
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', name: '777', sex: '333', age: '111', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ]
+})
+</script>
+```
+
+**表尾对齐方式**：通过 `footer-align` 设置表尾对齐方式
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.footerAlign">
+      <vxe-radio-button checked-value="left" content="居左"></vxe-radio-button>
+      <vxe-radio-button checked-value="center" content="居中"></vxe-radio-button>
+      <vxe-radio-button checked-value="right" content="居右"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  footerAlign: 'left',
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ],
+  footerData: [
+    { seq: '合计', name: '777', sex: '333', age: '111', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ]
+})
+</script>
+```
+
+#### 动态样式
+
+**动态样式**：行的动态颜色、单元格动态样式，表头的动态样式、表尾的动态样式、可以通过设置 `cell-style`、`header-cell-style`、`row-style` ...等参数
+
+**注意事项**：当自定义样式之后可能会覆盖表格的样式，比如选中行..等，记得自行处理好相关样式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  headerCellStyle ({ column }) {
+    if (column.field === 'name') {
+      return {
+        backgroundColor: '#f60',
+        color: '#ffffff'
+      }
+    }
+  },
+  rowStyle ({ rowIndex }) {
+    if ([2, 3, 5].includes(rowIndex)) {
+      return {
+        backgroundColor: 'red',
+        color: '#ffffff'
+      }
+    }
+  },
+  cellStyle ({ row, column }) {
+    if (column.field === 'sex') {
+      if (row.sex >= '1') {
+        return {
+          backgroundColor: '#187'
+        }
+      } else if (row.age === 26) {
+        return {
+          backgroundColor: '#2db7f5'
+        }
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 单元格样式
+
+**单元格样式**：行的颜色、单元格样式，表头的样式、表尾的样式、全部都可以完全自定义，通过设置 `cell-class-name`、`header-cell-class-name`、`row-class-name` ...等参数 （注：当自定义样式之后可能会覆盖表格的样式，比如选中行..等，记得自行处理好相关样式）
+
+```vue
+<template>
+  <div>
+    <vxe-gantt class="mygantt-style1" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  headerCellClassName ({ column }) {
+    if (column.field === 'name') {
+      return 'col-blue'
+    }
+    return null
+  },
+  rowClassName ({ rowIndex }) {
+    if ([2, 3, 5].includes(rowIndex)) {
+      return 'row-green'
+    }
+    return null
+  },
+  cellClassName ({ row, column }) {
+    if (column.field === 'sex') {
+      if (row.sex >= '1') {
+        return 'col-red'
+      } else if (row.age === 26) {
+        return 'col-orange'
+      }
+    }
+    return null
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    {
+      field: 'age',
+      title: '年龄',
+      headerClassName () {
+        return 'col-orange'
+      }
+    },
+    { field: 'attr1', title: 'Attr1' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+</script>
+
+<style lang="scss">
+.mygantt-style1.vxe-gantt .vxe-body--row.row-green {
+  background-color: #187;
+  color: #fff;
+}
+.mygantt-style1.vxe-gantt .vxe-header--column.col-blue {
+  background-color: #2db7f5;
+  color: #fff;
+}
+.mygantt-style1.vxe-gantt .vxe-header--column.col-orange {
+  background-color: orange;
+  color: #fff;
+}
+.mygantt-style1.vxe-gantt .vxe-body--column.col-red {
+  background-color: red;
+  color: #fff;
+}
+</style>
+```
+
+**单元格样式**：通过 `cell-click` 事件点击改变颜色
+
+```vue
+<template>
+  <div>
+    <vxe-gantt
+      class="mygantt-style2"
+      v-bind="ganttOptions"
+      @cell-click="cellClickEvent"
+    >
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+import { VxeTableEvents, VxeTableDefines } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const selectRow = ref<RowVO>()
+const selectColumn = ref<VxeTableDefines.ColumnInfo<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  cellClassName ({ row, column }) {
+    if (row === selectRow.value && column === selectColumn.value) {
+      return 'col-orange'
+    }
+    return null
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'attr1', title: 'Attr1' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+
+const cellClickEvent: VxeTableEvents.CellClick<RowVO> = ({ row, column }) => {
+  selectRow.value = row
+  selectColumn.value = column
+}
+</script>
+
+<style lang="scss">
+.mygantt-style2.vxe-gantt .vxe-body--column.col-orange {
+  background-color: #eecbb4;
+  color: #fff;
+}
+</style>
+```
+
+#### 标题前缀图标
+
+**标题前缀图标**：通过 `title-prefix` 设置列头标题的前缀图标
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 70 },
+    {
+      field: 'name',
+      title: '姓名',
+      titlePrefix: {
+        content: '提示内容'
+      }
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      titlePrefix: {
+        icon: 'vxe-icon-user-fill',
+        iconStatus: 'primary',
+        useHtml: true,
+        content: '点击链接：<a href="https://vxeui.com" target="_blank" style="color:#95c7fb;">vxe-ui 官网</a>'
+      }
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      titlePrefix: {
+        icon: 'vxe-icon-warning-circle-fill',
+        iconStatus: 'warning',
+        content: '警告提示'
+      }
+    },
+    {
+      field: 'address',
+      title: '地址',
+      titlePrefix: {
+        icon: 'vxe-icon-warning-triangle-fill',
+        iconStatus: 'error',
+        content: '错误提示'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 标题后缀图标
+
+**标题后缀图标**：通过 `title-suffix` 设置列头标题的后缀图标
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 70 },
+    {
+      field: 'name',
+      title: '姓名',
+      titleSuffix: {
+        content: '提示内容'
+      }
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      titleSuffix: {
+        icon: 'vxe-icon-user-fill',
+        iconStatus: 'primary',
+        useHtml: true,
+        content: '点击链接：<a href="https://vxeui.com" target="_blank" style="color:#95c7fb;">vxe-ui 官网</a>'
+      }
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      titleSuffix: {
+        icon: 'vxe-icon-warning-circle-fill',
+        iconStatus: 'warning',
+        content: '警告提示'
+      }
+    },
+    {
+      field: 'address',
+      title: '地址',
+      titleSuffix: {
+        icon: 'vxe-icon-warning-triangle-fill',
+        iconStatus: 'error',
+        content: '错误提示'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 文本提示
+
+**文本提示**：通过 `tooltip-config`.`showAll` 开启全表工具提示，还可以配合 `contentMethod` 方法重写默认的提示内容，显示逻辑完全自定义控制，可以返回 null 使用默认的提示消息 还可以设置 `tooltip-config`.`enterable` 允许鼠标进入 tooltip 中 如果需要更灵活的展示，还可以使用自定义提示插槽模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  date: string
+  rate: number
+  address: string
+  content: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  showFooter: true,
+  rowConfig: {
+    useKey: true
+  },
+  columnConfig: {
+    useKey: true
+  },
+  headerTooltipConfig: {
+    showAll: true,
+    enterable: true,
+    contentMethod: ({ column }) => {
+      const { field, title } = column
+      // 重写默认的提示内容
+      if (field === 'date' || field === 'rate') {
+        return `自定义表头：${title}`
+      }
+      // 其余的单元格使用默认行为
+      return null
+    }
+  },
+  tooltipConfig: {
+    showAll: true,
+    enterable: true,
+    contentMethod: ({ column, row }) => {
+      const { field } = column
+      // 重写默认的提示内容
+      if (field === 'date' || field === 'rate') {
+        return `自定义单元格：${row[field]}`
+      }
+      // 其余的单元格使用默认行为
+      return null
+    }
+  },
+  footerTooltipConfig: {
+    showAll: true,
+    enterable: true,
+    contentMethod: ({ column, row }) => {
+      const { field } = column
+      // 重写默认的提示内容
+      if (field === 'date' || field === 'rate') {
+        return `自定义表尾：${row[field]}`
+      }
+      // 其余的单元格使用默认行为
+      return null
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期' },
+    { field: 'rate', title: '费率' },
+    { field: 'address', title: '地址', width: 160 },
+    { type: 'html', field: 'content', title: '内容', width: 200 }
+  ],
+  data: [
+    { name: '张三1', role: '前端', date: '2020-02-28', rate: 5, address: 'address1', content: 'xxxxx1<br>换行换行11111111111', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { name: '李四2', role: '后端', date: '2020-02-22', rate: 2, address: 'address2', content: 'xxxxx1<br>换行换行2', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { name: '王五3', role: '前端', date: '2020-01-01', rate: 0, address: 'address3', content: 'xxxxx1<br>换行换行<br>3333', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { name: '赵六4', role: '设计师', date: '2020-02-23', rate: 1, address: 'address4', content: 'xxxxx1<br>换行换行4', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { name: '张三5', role: '前端', date: '2020-01-20', rate: 3, address: 'address5', content: 'xxxxx1<br>换行换行55', start: '2024-03-09', end: '2024-03-20', progress: 38 }
+  ],
+  footerData: [
+    { seq: '合计', date: '2020-09-05', rate: 999.8 }
+  ]
+})
+</script>
+```
+
+**文本提示**：当内容很多时，还可以通过 `tooltip-config`.`width`、`tooltip-config`.`height`、`tooltip-config`.`maxWidth`、`tooltip-config`.`maxHeight` 设置容器宽高
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  height: 300,
+  showFooter: true,
+  rowConfig: {
+    useKey: true
+  },
+  columnConfig: {
+    useKey: true
+  },
+  headerTooltipConfig: {
+    theme: 'dark',
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  tooltipConfig: {
+    theme: 'light',
+    maxWidth: 400,
+    maxHeight: 300
+  },
+  footerTooltipConfig: {
+    theme: 'light',
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: 'NameNameNameNameNameNameNameNameNameNameNameNameNameName' },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址', width: 160 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区广州市天河区 广州市天河区 广州市天河区广州市天河区广州市天河区广州市天河区 广州市天河区 广州市天河区广州市天河区广州市天河区广州市天河区 广州市天河区 广州市天河区广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区 上海市浦东新区上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 57, address: '上海市浦东新区 上海市浦东新区 上海市浦东新区上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '产品经理', sex: '女', age: 24, address: '上海市浦东新区 上海市浦东新区 上海市浦东新区上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 ', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 39, address: '深圳市南山区 深圳市南山区 深圳市南山区 深圳市南山区 深圳市南山区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 36, address: '上海市浦东新区 上海市浦东新区 上海市浦东新区上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', age: 45, address: '上海市浦东新区 上海市浦东新区 上海市浦东新区上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区 上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ],
+  footerData: [
+    { seq: '合计', role: '开发工程师开发工程师开发工程师p开发工程师开发工程师开发工程师开发工程师', age: 3 }
+  ]
+})
+</script>
+```
+
+#### 数据表格列
+
+**获取当前列**：可以通过调用 `getColumns`, `getTableColumn` 等方法获取当前列信息
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="handleGetColumn">获取当前列</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  showFooter: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 }
+  ]
+})
+
+const handleGetColumn = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const tableColumn = $gantt.getColumns()
+    console.log(tableColumn.map(conf => {
+      return {
+        title: conf.title,
+        field: conf.field,
+        type: conf.type,
+        width: conf.width
+      }
+    }))
+    VxeUI.modal.message({
+      content: `共 ${tableColumn.length} 列`,
+      status: 'success'
+    })
+  }
+}
+</script>
+```
+
+#### 获取表格数据
+
+**获取当前数据**：可以通过调用 `getData`, `getTableData` 等方法获取当前数据
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="handleGetData">获取当前数据</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  showFooter: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '测试工程师', sex: '男', age: 21, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 }
+  ]
+})
+
+const handleGetData = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const data = $gantt.getData()
+    console.log(data)
+    VxeUI.modal.message({
+      content: `共 ${data.length} 行`,
+      status: 'success'
+    })
+  }
+}
+</script>
+```
+
+#### 高亮列
+
+**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  height: 300,
+  columnConfig: {
+    isCurrent: true,
+    isHover: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+
+</script>
+```
+
+**是否允许被选择**：通过设置 `current-column-config`.`beforeSelectMethod` 来控制是否允许被选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: {
+    isCurrent: true,
+    isHover: true
+  },
+  currentColumnConfig: {
+    beforeSelectMethod ({ column }) {
+      if (column.field === 'age') {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '深圳市南山区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, address: '深圳市南山区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  currentColumnDisabled () {
+    VxeUI.modal.message({
+      content: '禁止选中',
+      status: 'error'
+    })
+  }
+}
+</script>
+```
+
+#### 序号
+
+**序号**：设置 `type`=`seq` 开启序号列
+
+**补充说明**：行数据对象索引说明： rowIndex：指向 `data` 中的索引，对应方法 `getRowIndex` $rowIndex：指向 Element dom 渲染中的实际行索引，对应方法 `getVMRowIndex` _rowIndex：指向当前表格数据的索引，对应方法 `getVTRowIndex` 列配置对象索引说明： columnIndex：指向 `columns` 中的索引，对应方法 `getColumnIndex` $columnIndex：指向 Element dom 渲染中的实际列索引，对应方法 `getVMColumnIndex` _columnIndex：指向当前表格列的索引，对应方法 `getVTColumnIndex`
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+**序号**：使用 `seq-config`.`startIndex` 自定义起始序号
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  seqConfig: {
+    startIndex: 100
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+**序号**：使用 `seq-config`.`seqMethod` 自定义方法
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 300,
+  seqConfig: {
+    seqMethod ({ rowIndex }) {
+      return `NO${rowIndex + 1000}`
+    }
+  },
+  columns: [
+    { type: 'seq', width: 100 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 基础
+
+**配置式表格**：适合用于低代码平台，纯 JSON 生成表单
+
+```vue
+<template>
+  <div>
+    <vxe-gantt :columns="tableColumn" :data="tableData"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import type { VxeGanttPropTypes } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const tableColumn = ref<VxeGanttPropTypes.Columns>([
+  { type: 'seq', width: 70 },
+  { field: 'name', title: '姓名' },
+  { field: 'sex', title: '性别' },
+  { field: 'age', title: '年龄' }
+])
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+])
+</script>
+```
+
+**动态列控制**：通过动态修改 `columns` 控制列的显示与隐藏
+
+```vue
+<template>
+  <div>
+    显示name<vxe-switch v-model="showName"></vxe-switch>
+    显示address<vxe-switch v-model="showAddress"></vxe-switch>
+
+    <vxe-gantt :columns="tableColumn" :data="tableData"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed } from 'vue'
+import type { VxeGanttPropTypes } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const showName = ref(true)
+const showAddress = ref(true)
+
+const tableColumn = computed(() => {
+  const defCols: VxeGanttPropTypes.Columns<RowVO> = [
+    { type: 'seq', width: 70 },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ]
+  if (showName.value) {
+    defCols.splice(1, 0, { field: 'name', title: '姓名' })
+  }
+  if (showAddress.value) {
+    defCols.push({ field: 'address', title: '地址' })
+  }
+  return defCols
+})
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+])
+</script>
+```
+
+#### 完整案例
+
+**完整示例**：综合演示甘特图常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, onMounted } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexOptions = [
+  { label: '女', value: '0' },
+  { label: '男', value: '1' }
+]
+
+const ageOptions = [
+  { label: '大于16岁', value: 16 },
+  { label: '大于26岁', value: 26 },
+  { label: '大于30岁', value: 30 }
+]
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  stripe: true,
+  loading: false,
+  height: 400,
+  columnConfig: {
+    resizable: true
+  },
+  rowConfig: {
+    isHover: true
+  },
+  checkboxConfig: {
+    labelField: 'id',
+    highlight: true,
+    range: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { type: 'checkbox', title: 'ID', width: 140 },
+    { field: 'name', title: '姓名', sortable: true },
+    {
+      field: 'sex',
+      title: '性别',
+      filters: sexOptions,
+      filterMultiple: false,
+      formatter ({ cellValue }) {
+        const item = sexOptions.find(item => item.value === cellValue)
+        return item ? item.label : ''
+      }
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: ageOptions,
+      filterMethod ({ value, row }) {
+        return row.age >= value
+      },
+      sortable: true
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+onMounted(() => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    ganttOptions.data = [
+      { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+      { id: 10002, name: '李四2', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+      { id: 10003, name: '王五3', role: '产品经理', sex: '0', age: 32, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+      { id: 10004, name: '赵六4', role: '设计师', sex: '1', age: 23, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+      { id: 10005, name: '张三5', role: '开发工程师', sex: '1', age: 30, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+      { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+      { id: 10007, name: '王五7', role: '测试工程师', sex: '0', age: 29, address: '上海市浦东新区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+      { id: 10008, name: '赵六8', role: '开发工程师', sex: '0', age: 35, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+      { id: 10009, name: '张三9', role: '测试工程师', sex: '1', age: 21, address: '上海市浦东新区', start: '2024-03-19', end: '2024-04-09', progress: 73 },
+      { id: 10010, name: '李四10', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区', start: '2024-03-21', end: '2024-04-13', progress: 80 },
+      { id: 10011, name: '王五11', role: '测试工程师', sex: '0', age: 29, address: '上海市浦东新区', start: '2024-03-23', end: '2024-04-17', progress: 87 },
+      { id: 10012, name: '赵六12', role: '开发工程师', sex: '1', age: 27, address: '上海市浦东新区', start: '2024-03-25', end: '2024-04-21', progress: 94 },
+      { id: 10013, name: '张三13', role: '测试工程师', sex: '0', age: 24, address: '上海市浦东新区', start: '2024-03-27', end: '2024-04-25', progress: 11 },
+      { id: 10014, name: '李四14', role: '开发工程师', sex: '1', age: 34, address: '上海市浦东新区', start: '2024-03-29', end: '2024-04-29', progress: 18 },
+      { id: 10015, name: '王五15', role: '测试工程师', sex: '1', age: 21, address: '上海市浦东新区', start: '2024-04-01', end: '2024-05-03', progress: 25 },
+      { id: 10016, name: '赵六16', role: '开发工程师', sex: '0', age: 20, address: '上海市浦东新区', start: '2024-04-03', end: '2024-05-07', progress: 32 },
+      { id: 10017, name: '张三17', role: '测试工程师', sex: '1', age: 31, address: '上海市浦东新区', start: '2024-04-05', end: '2024-05-11', progress: 39 },
+      { id: 10018, name: '李四18', role: '开发工程师', sex: '0', age: 32, address: '上海市浦东新区', start: '2024-04-07', end: '2024-05-15', progress: 46 },
+      { id: 10019, name: '王五19', role: '测试工程师', sex: '1', age: 37, address: '上海市浦东新区', start: '2024-04-09', end: '2024-05-19', progress: 53 },
+      { id: 10020, name: '赵六20', role: '开发工程师', sex: '1', age: 41, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 60 }
+    ]
+    ganttOptions.loading = false
+  }, 500)
+})
+</script>
+```
+
+#### 自适应列宽
+
+**根据内容自适应宽度**：当值设置为 `width`='auto' | `min-width`='auto' 时可以根据内容自适应宽度
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  virtualXConfig: {
+    enabled: false
+  },
+  columns: [
+    { type: 'seq', width: '80' },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'age', title: '年龄', width: 'auto', sortable: true },
+    { field: 'sex', title: '头部宽度 头部宽度 头部', width: 'auto' },
+    { field: 'address', title: '地址', width: 'auto' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师 开发工程师 开发工程师 ', sex: '男', age: 28, address: '内容宽度', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '内容宽度 内容宽度 内容宽度 内容宽度 内容宽度 内容宽度', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '内容宽度 内容宽度 内容宽度 内容', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ],
+  footerData: [
+    { age: '999' }
+  ]
+})
+</script>
+```
+
+**自适应列宽**：使用 `min-width`='auto' 方式可以避免宽度不够时不会自动铺满表格
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  virtualXConfig: {
+    enabled: false
+  },
+  columns: [
+    { type: 'seq', width: '80' },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'age', title: '年龄', minWidth: 'auto', sortable: true },
+    { field: 'sex', title: '头部宽度 头部宽度 头部', minWidth: 'auto' },
+    { field: 'address', title: '地址', minWidth: 'auto' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师 开发工程师 开发工程师 ', sex: '男', age: 28, address: '内容宽度', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '内容宽度 内容宽度 内容宽度 内容宽度 内容宽度 内容宽度', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '内容宽度 内容宽度 内容宽度 内容', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ],
+  footerData: [
+    { age: '999' }
+  ]
+})
+</script>
+```
+
+**自适应列宽**：对于某些场景，如果希望只对单元格进行自适应列宽，而列头保持自动换行不做设置，可以通过 `column-config`.`auto-options` 来控制
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  virtualXConfig: {
+    enabled: false
+  },
+  columnConfig: {
+    autoOptions: {
+      isCalcHeader: false, // 不自适应计算列头宽度
+      isCalcBody: true,
+      isCalcFooter: true
+    }
+  },
+  columns: [
+    { type: 'seq', width: '80' },
+    { field: 'name', title: '姓名', width: 300 },
+    { field: 'age', title: '年龄', width: 'auto' },
+    { field: 'sex', title: '头部宽度 头部宽度 头部', width: 'auto' },
+    { field: 'address', title: '地址', width: 'auto' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师 开发工程师 开发工程师 ', sex: '男', age: 28, address: '内容宽度', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '内容宽度 内容宽度 内容宽度 内容宽度 内容宽度 内容宽度', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '内容宽度 内容宽度 内容宽度 内容', start: '2024-03-05', end: '2024-03-12', progress: 24 }
+  ],
+  footerData: [
+    { age: '999' }
+  ]
+})
+</script>
+```
+
+#### 设置列高
+
+**自适应列高**：列头默认是自适应高度的，内容多高就多高
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: 'Sex Sex Sex Sex Sex Sex Sex', width: 100 },
+    { field: 'age', title: '年龄', width: 100 },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+#### 圆角
+
+**圆角**：圆角边框，通过设置 `round` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  round: true,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
+</script>
+```
+
+**出现滚动条时**：开启圆角边框并出现滚动条时的效果，原生滚动条样式受浏览器支持限制，可通过样式自行修改
+
+**注意事项**：原生滚动条的样式受限于浏览器支持情况，可以自行通过样式去修改
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  round: true,
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 400 },
+    { field: 'role', title: '岗位', width: 360 },
+    { field: 'sex', title: '性别', width: 200 },
+    { field: 'age', title: '年龄', width: 280 },
+    { field: 'attr1', title: 'Attr1', width: 420 },
+    { field: 'attr2', title: 'Attr2', width: 380 },
+    { field: 'address', title: '地址', width: 300 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 22, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 49, address: '上海市浦东新区', start: '2024-03-09', end: '2024-03-20', progress: 38 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 52, address: '上海市浦东新区', start: '2024-03-11', end: '2024-03-24', progress: 45 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '男', age: 39, address: '上海市浦东新区', start: '2024-03-13', end: '2024-03-28', progress: 52 },
+    { id: 10008, name: '赵六8', role: '测试工程师', sex: '女', age: 35, address: '广州市天河区', start: '2024-03-15', end: '2024-04-01', progress: 59 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '男', age: 45, address: '上海市浦东新区', start: '2024-03-17', end: '2024-04-05', progress: 66 },
+    { id: 10010, name: '李四10', role: '测试工程师', sex: '女', age: 24, address: '广州市天河区', start: '2024-03-19', end: '2024-04-09', progress: 73 }
+  ]
+})
+</script>
+```
+
+#### 隐藏列
+
+**隐藏列**：通过 `visible` 设置列是否显示
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址', visible: false }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-04', progress: 10 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-03', end: '2024-03-08', progress: 17 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-05', end: '2024-03-12', progress: 24 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-07', end: '2024-03-16', progress: 31 }
+  ]
+})
 </script>
 ```
 
@@ -3264,7 +6774,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**仅显示横向边框**：仅显示横向边框
+**仅显示横向边框**：通过 `taskViewConfig`.`viewStyle`.`border` 设置任务视图仅显示横向边框
 
 ```vue
 <template>
@@ -4071,8 +7581,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 **单元格高度**：可以通过 `cell-config`.`height` 设置所有单元格高度
 
-**设置行高**：如果同时设置 `show-overflow` 则固定高度，否则是最小高度
-
 ```vue
 <template>
   <div>
@@ -4095,7 +7603,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   showFooter: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -4129,8 +7636,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 **表头单元格高度**：可以通过 `header-cell-config`.`height` 设置所有表头单元格高度
 
-**设置行高**：如果同时设置 `show-header-overflow` 则固定高度，否则是最小高度
-
 ```vue
 <template>
   <div>
@@ -4153,7 +7658,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   showFooter: true,
-  showHeaderOverflow: true,
   headerCellConfig: {
     height: 80
   },
@@ -4187,8 +7691,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 **表尾单元格高度**：可以通过 `footer-cell-config`.`height` 设置所有表尾单元格高度
 
-**设置行高**：如果同时设置 `show-footer-overflow` 则固定高度，否则是最小高度
-
 ```vue
 <template>
   <div>
@@ -4211,7 +7713,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   showFooter: true,
-  showFooterOverflow: false,
   footerCellConfig: {
     height: 80
   },
@@ -4564,7 +8065,5871 @@ const saveMergeData = () => {
 </script>
 ```
 
-### 8. 表尾数据
+### 8. 单元格 - 渲染 - 配置式
+
+#### FormatNumberInput 格式化数值
+
+**负数自动标红**：FormatNumberInput 格式化数字, { name: 'FormatNumberInput', showNegativeStatus: boolean, props: {} }
+
+**注意事项**：需要注意只要特定的控件才支持自动显示负数标红
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  num1: number | null
+  num2: number | null
+  num3: number | null
+  num4: number | null
+  num5: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'num1', title: '数值', cellRender: { name: 'FormatNumberInput' } },
+    { field: 'num2', title: '数值（负数标红）', cellRender: { name: 'FormatNumberInput', showNegativeStatus: true } },
+    { field: 'num5', title: '小数', cellRender: { name: 'FormatNumberInput', props: { type: 'float', digits: 3 } } },
+    { field: 'num3', title: '货币', align: 'right', cellRender: { name: 'FormatNumberInput', props: { type: 'amount', showCurrency: true } } },
+    { field: 'num4', title: '货币（负数标红）', align: 'right', cellRender: { name: 'FormatNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', num1: 10000000, num2: 10000000, num3: 10000000, num4: 10000000, num5: 1000 },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', num1: -20000, num2: -20000, num3: -20000, num4: -20000, num5: 0.1 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', num1: null, num2: null, num3: null, num4: null, num5: 500.2 },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', num1: 0, num2: 0, num3: 0, num4: 0, num5: 90.6847 }
+  ]
+})
+</script>
+```
+
+#### FormatSelect 格式化列表选项
+
+**FormatSelect**：FormatSelect 格式化列表选项, { name: 'FormatSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string | string[] | null
+  start: string
+  end: string
+  progress: number
+}
+
+const sexCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'FormatSelect',
+  options: [
+    { label: '女', value: '0' },
+    { label: '男', value: '1' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'sex', title: '性别', width: 300, cellRender: sexCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '0' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '1' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: ['1'] },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: ['1', '0'] }
+  ]
+})
+</script>
+```
+
+#### FormatTreeSelect 格式化树选项
+
+**FormatTreeSelect**：FormatTreeSelect 格式化树选项 { name: 'FormatTreeSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  city: string | string[] | null
+  start: string
+  end: string
+  progress: number
+}
+
+const cityCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'FormatTreeSelect',
+  options: [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'city', title: '城市', width: 300, cellRender: cityCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', city: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', city: '1-2' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', city: '1-1' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', city: ['1-1', '2-1'] }
+  ]
+})
+</script>
+```
+
+#### VxeText 文本
+
+**文本**：查看 `text` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+import type { VxeTextProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const roleCellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeTextProps>>({
+  name: 'VxeText',
+  props: {
+    clickToCopy: true
+  }
+})
+
+const addressCellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeTextProps>>({
+  name: 'VxeText',
+  props: {
+    clickToCopy: true,
+    status: 'error'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', width: 120, cellRender: roleCellRender },
+    { field: 'address', title: '地址', width: 300, cellRender: addressCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### VxeLink 链接
+
+**链接**：查看 `link` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+import type { VxeLinkProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const roleCellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeLinkProps>>({
+  name: 'VxeLink',
+  props: {
+    href: 'https://vxeui.com?id={row.id}'// href 参数支持字符串模板，可以直接读取 {row,column} 变量
+  }
+})
+
+const addressCellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeLinkProps>>({
+  name: 'VxeLink',
+  props: {
+    href: 'https://vxeui.com?id={row.id}&name={row.name}',
+    target: '_blank',
+    status: 'error'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', width: 120, cellRender: roleCellRender },
+    { field: 'address', title: '地址', width: 300, cellRender: addressCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### VxeSwitch 开关
+
+**开关**：查看 `switch` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  flag1: boolean
+  flag2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const flag1CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeSwitch',
+  props: {
+    disabled: true
+  }
+})
+
+const flag2CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeSwitch',
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change2', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'flag1', title: '只读', width: 120, cellRender: flag1CellRender },
+    { field: 'flag2', title: '可编辑', width: 120, cellRender: flag2CellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', flag1: false, flag2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', flag1: true, flag2: true },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', flag1: false, flag2: false }
+  ]
+})
+</script>
+```
+
+#### VxeRadioGroup 单选组
+
+**单选组**：查看 `radio-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  hobby1: string
+  hobby2: string
+  start: string
+  end: string
+  progress: number
+}
+
+const hobby1CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeRadioGroup',
+  props: {
+    disabled: true
+  },
+  options: [
+    { label: '爬山', value: '1' },
+    { label: '游泳', value: '2' },
+    { label: '干饭', value: '3' }
+  ]
+})
+
+const hobby2CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeRadioGroup',
+  options: [
+    { label: '爬山', value: '1' },
+    { label: '游泳', value: '2' },
+    { label: '干饭', value: '3' }
+  ],
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'hobby1', title: '只读', width: 300, cellRender: hobby1CellRender },
+    { field: 'hobby2', title: '编辑', width: 300, cellRender: hobby2CellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', hobby1: '', hobby2: '3' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', hobby1: '2', hobby2: '' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', hobby1: '1', hobby2: '2' }
+  ]
+})
+</script>
+```
+
+#### VxeCheckbox 复选框
+
+**复选框**：查看 `checkbox` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  checked1: boolean
+  checked2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const hc1CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeCheckbox',
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change1', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const hc2CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeCheckbox',
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change2', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'checked1', title: '复选框1', width: 100, cellRender: hc1CellRender },
+    { field: 'checked2', title: '复选框2', width: 100, cellRender: hc2CellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', checked1: false, checked2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', checked1: true, checked2: false },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', checked1: false, checked2: true }
+  ]
+})
+</script>
+```
+
+#### VxeCheckboxGroup 复选组
+
+**复选组**：查看 `checkbox-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  hobbyList1: string[]
+  hobbyList2: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const hobbyList1CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeCheckboxGroup',
+  props: {
+    disabled: true
+  },
+  options: [
+    { label: '爬山', value: '1' },
+    { label: '游泳', value: '2' },
+    { label: '干饭', value: '3' }
+  ]
+})
+
+const hobbyList2CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeCheckboxGroup',
+  options: [
+    { label: '爬山', value: '1' },
+    { label: '游泳', value: '2' },
+    { label: '干饭', value: '3' }
+  ],
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'hobbyList1', title: '只读', width: 300, cellRender: hobbyList1CellRender },
+    { field: 'hobbyList2', title: '编辑', width: 300, cellRender: hobbyList2CellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', hobbyList1: [], hobbyList2: ['1', '2'] },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', hobbyList1: ['2'], hobbyList2: [] },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', hobbyList1: ['1', '3'], hobbyList2: ['2'] }
+  ]
+})
+</script>
+```
+
+#### VxeButton 按钮
+
+**按钮**：查看 `button` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      title: '按钮',
+      width: 200,
+      cellRender: {
+        name: 'VxeButton',
+        props: {
+          mode: 'text',
+          content: '查看',
+          status: 'primary'
+        },
+        events: {
+          click (cellParams) {
+            const { row } = cellParams
+            VxeUI.modal.message({
+              content: `点击了按钮 ${row.name}`,
+              status: 'success'
+            })
+          }
+        }
+      }
+    },
+    {
+      title: '下拉按钮',
+      width: 200,
+      cellRender: {
+        name: 'VxeButton',
+        props: {
+          mode: 'text',
+          content: '查看',
+          status: 'primary',
+          options: [
+            { name: '1', content: '下拉按钮1', status: 'primary' },
+            { name: '2', content: '下拉按钮2', status: 'error' },
+            { name: '3', content: '下拉按钮3' }
+          ]
+        },
+        events: {
+          click (cellParams) {
+            const { row } = cellParams
+            VxeUI.modal.message({
+              content: `点击了按钮 ${row.name}`,
+              status: 'success'
+            })
+          },
+          dropdownClick (cellParams) {
+            const { row } = cellParams
+            VxeUI.modal.message({
+              content: `点击了下拉按钮 ${row.name}`,
+              status: 'success'
+            })
+          }
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+</script>
+```
+
+#### VxeButtonGroup 按钮组
+
+**按钮组**：查看 `button-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      title: '按钮组',
+      width: 200,
+      cellRender: {
+        name: 'VxeButtonGroup',
+        props: {
+          mode: 'text'
+        },
+        options: [
+          { content: '查看', name: 'view' },
+          { content: '删除', status: 'error', name: 'del' }
+        ],
+        events: {
+          click (cellParams, params) {
+            VxeUI.modal.message({
+              content: `点击了 ${params.name}`,
+              status: 'success'
+            })
+          }
+        }
+      }
+    },
+    {
+      title: '下拉按钮组',
+      width: 300,
+      cellRender: {
+        name: 'VxeButtonGroup',
+        props: {
+          mode: 'text'
+        },
+        options: [
+          { content: '查看', name: 'view' },
+          {
+            content: '下拉按钮A',
+            name: 'A',
+            options: [
+              { name: 'A1', content: '下拉按钮1' },
+              { name: 'A2', content: '下拉按钮2' },
+              { name: 'A3', content: '下拉按钮3' }
+            ]
+          },
+          {
+            content: '下拉按钮B',
+            status: 'error',
+            name: 'B',
+            options: [
+              { name: 'B1', content: '下拉按钮1', status: 'success' },
+              { name: 'B2', content: '下拉按钮2', status: 'primary' }
+            ]
+          }
+        ],
+        events: {
+          click (cellParams, params) {
+            VxeUI.modal.message({
+              content: `点击了 ${params.name}`,
+              status: 'success'
+            })
+          },
+          dropdownClick (cellParams, params) {
+            VxeUI.modal.message({
+              content: `点击了下拉按钮 ${params.name}`,
+              status: 'success'
+            })
+          }
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+</script>
+```
+
+#### VxeImage 图片
+
+**图片**：查看 `image` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  imgUrl: string
+  start: string
+  end: string
+  progress: number
+}
+
+const imgUrlCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImage',
+  props: {
+    width: 36,
+    height: 36
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'imgUrl', title: '图片', width: 80, cellRender: imgUrlCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' }
+  ]
+})
+</script>
+```
+
+#### VxeImageGroup 图片组
+
+**图片组**：查看 `image-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  imgList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const imgListCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImageGroup',
+  props: {
+    imageStyle: {
+      width: 36,
+      height: 36
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'imgList', title: '图片组', width: 300, cellRender: imgListCellRender }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '开发工程师',
+      imgList: [
+        'https://vxeui.com/resource/img/fj581.jpeg'
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '测试工程师',
+      imgList: [
+        'https://vxeui.com/resource/img/fj577.jpg',
+        'https://vxeui.com/resource/img/fj581.jpeg',
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png'
+      ]
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '产品经理',
+      imgList: [
+        'https://vxeui.com/resource/img/fj577.jpg',
+        'https://vxeui.com/resource/img/fj573.jpeg'
+      ]
+    }
+  ]
+})
+</script>
+```
+
+#### VxeTextEllipsis 多行文本溢出省略
+
+**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+
+**小提示**：但需要给单元格显示 tooltip 工具提示时，可以通过设置 `tooltip-config`.`showAll` 来开启
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+import type { VxeTextEllipsisProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const addressCellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeTextEllipsisProps>>({
+  name: 'VxeTextEllipsis',
+  props: {
+    lineClamp: 3
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别', width: 100 },
+    { field: 'address', title: '多行文本溢出省略', width: 400, cellRender: addressCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 42, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '女', age: 36, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 39, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 56, address: '这是一个多行的文本溢出省略组件' }
+  ]
+})
+</script>
+```
+
+#### VxeRate 评分
+
+**评分**：查看 `rate` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  num: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const numCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeRate',
+  props: {
+    disabled: true
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'num', title: '只读', width: 300, cellRender: numCellRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', num: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', num: 4 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', num: 2 }
+  ]
+})
+</script>
+```
+
+#### VxeUpload 上传
+
+**查看图片/附件**：查看 `upload` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+import type { VxeUploadProps, VxeUploadPropTypes } from 'vxe-pc-ui'
+import axios from 'axios'
+
+interface RowVO {
+  id: number
+  name: string
+  fileList1: VxeUploadPropTypes.ModelValue
+  fileList2: VxeUploadPropTypes.ModelValue
+  fileList3: VxeUploadPropTypes.ModelValue
+  fileList4: VxeUploadPropTypes.ModelValue
+  imgList1: VxeUploadPropTypes.ModelValue
+  imgList2: VxeUploadPropTypes.ModelValue
+  imgList3: VxeUploadPropTypes.ModelValue
+  imgList4: VxeUploadPropTypes.ModelValue
+  start: string
+  end: string
+  progress: number
+}
+
+const fileList1CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    readonly: true,
+    moreConfig: {
+      maxCount: 1,
+      layout: 'horizontal'
+    }
+  }
+})
+
+const fileList2CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    multiple: true,
+    showButtonText: false,
+    dragSort: true,
+    progressText: '{percent}%',
+    moreConfig: {
+      maxCount: 1,
+      layout: 'horizontal'
+    },
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // return { url: ''}
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+
+const fileList3CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    readonly: true,
+    moreConfig: {
+      maxCount: 0,
+      layout: 'horizontal'
+    }
+  }
+})
+
+const fileList4CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    multiple: true,
+    showButtonText: false,
+    dragSort: true,
+    progressText: '{percent}%',
+    moreConfig: {
+      maxCount: 0,
+      layout: 'horizontal'
+    },
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // return { url: ''}
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180 },
+    { field: 'fileList3', title: '精简列表', width: 100, cellRender: fileList3CellRender },
+    { field: 'fileList1', title: '附件列表', width: 240, cellRender: fileList1CellRender },
+    { field: 'fileList4', title: '精简上传', width: 160, cellRender: fileList4CellRender },
+    { field: 'fileList2', title: '上传附件', width: 300, cellRender: fileList2CellRender }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [],
+      imgList2: [],
+      imgList3: [],
+      imgList4: [],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      fileList1: [],
+      fileList2: [],
+      fileList3: [],
+      fileList4: []
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList2: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList3: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList4: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ]
+    }
+  ]
+})
+</script>
+```
+
+**上传图片**：通过 cell-render 使用 `upload` 组件渲染图片列表与图片上传
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeColumnPropTypes } from 'vxe-table'
+import type { VxeUploadProps, VxeUploadPropTypes } from 'vxe-pc-ui'
+import axios from 'axios'
+
+interface RowVO {
+  id: number
+  name: string
+  fileList1: VxeUploadPropTypes.ModelValue
+  fileList2: VxeUploadPropTypes.ModelValue
+  fileList3: VxeUploadPropTypes.ModelValue
+  fileList4: VxeUploadPropTypes.ModelValue
+  imgList1: VxeUploadPropTypes.ModelValue
+  imgList2: VxeUploadPropTypes.ModelValue
+  imgList3: VxeUploadPropTypes.ModelValue
+  imgList4: VxeUploadPropTypes.ModelValue
+  start: string
+  end: string
+  progress: number
+}
+
+const imgList1CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    mode: 'image',
+    readonly: true,
+    moreConfig: {
+      maxCount: 1
+    },
+    imageConfig: {
+      width: 32,
+      height: 32
+    }
+  }
+})
+
+const imgList2CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    mode: 'image',
+    multiple: true,
+    showButtonText: false,
+    dragSort: true,
+    progressText: '{percent}%',
+    moreConfig: {
+      maxCount: 1
+    },
+    imageConfig: {
+      width: 32,
+      height: 32
+    },
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // return { url: ''}
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+
+const imgList3CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    mode: 'image',
+    readonly: true,
+    moreConfig: {
+      maxCount: 0,
+      layout: 'horizontal'
+    }
+  }
+})
+
+const imgList4CellRender = reactive<VxeColumnPropTypes.CellRender<RowVO, VxeUploadProps>>({
+  name: 'VxeUpload',
+  props: {
+    mode: 'image',
+    multiple: true,
+    showButtonText: false,
+    dragSort: true,
+    progressText: '{percent}%',
+    moreConfig: {
+      maxCount: 0
+    },
+    imageConfig: {
+      width: 32,
+      height: 32
+    },
+    uploadMethod ({ file }) {
+      const formData = new FormData()
+      formData.append('file', file)
+      return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+        // return { url: ''}
+        return {
+          ...res.data
+        }
+      })
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  cellConfig: {
+    padding: {
+      top: false,
+      bottom: false
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180 },
+    { field: 'fileList3', title: '精简列表', width: 100, cellRender: imgList3CellRender },
+    { field: 'imgList1', title: '图片列表', width: 160, cellRender: imgList1CellRender },
+    { field: 'fileList4', title: '精简上传', width: 160, cellRender: imgList4CellRender },
+    { field: 'imgList2', title: '上传图片', width: 210, cellRender: imgList2CellRender }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [],
+      imgList2: [],
+      imgList3: [],
+      imgList4: [],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      fileList1: [],
+      fileList2: [],
+      fileList3: [],
+      fileList4: []
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList2: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList3: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList4: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList3: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList4: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ]
+    }
+  ]
+})
+</script>
+```
+
+#### VxeSlider 滑块
+
+**滑块**：查看 `slider` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  num: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'num',
+      title: '只读',
+      width: 300,
+      cellRender: {
+        name: 'VxeSlider',
+        props: {
+          readonly: true
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', num: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', num: 4 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', num: 2 }
+  ]
+})
+</script>
+```
+
+#### 实现全部单元格可编辑
+
+**实现全部单元格可编辑**：通过配置实现所有单元格可编辑，适用于需要整体录入的场景
+
+**注意事项**：适用数据量不超过几千上万行或者列不超过几十上百列的场景，渲染得越多就越卡顿，具体取决于数据量
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  age: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 600,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, cellRender: { name: 'VxeInput' } },
+    { field: 'nickname', title: '昵称', width: 300, cellRender: { name: 'VxeInput' } },
+    { field: 'role', title: '岗位', width: 300, cellRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', width: 140, cellRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname1', role: '开发工程师', age: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname2', role: '测试工程师', age: 41 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname3', role: '产品经理', age: 58 },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname4', role: '开发工程师', age: 37 },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname5', role: '测试工程师', age: 20 },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname6', role: '测试工程师', age: 39 },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname7', role: '开发工程师', age: 22 },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname8', role: '开发工程师', age: 29 },
+    { id: 10009, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname9', role: '测试工程师', age: 22 },
+    { id: 10010, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname10', role: '产品经理', age: 33 },
+    { id: 10011, name: '王五11', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname11', role: '开发工程师', age: 45 },
+    { id: 10012, name: '赵六12', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname12', role: '测试工程师', age: 27 },
+    { id: 10013, name: '张三13', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname13', role: '开发工程师', age: 31 },
+    { id: 10014, name: '李四14', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname14', role: '产品经理', age: 50 },
+    { id: 10015, name: '王五15', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname15', role: '测试工程师', age: 24 },
+    { id: 10016, name: '赵六16', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname16', role: '开发工程师', age: 36 },
+    { id: 10017, name: '张三17', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname17', role: '测试工程师', age: 28 },
+    { id: 10018, name: '李四18', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname18', role: '产品经理', age: 42 },
+    { id: 10019, name: '王五19', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname19', role: '开发工程师', age: 25 },
+    { id: 10020, name: '赵六20', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname20', role: '测试工程师', age: 34 }
+  ]
+})
+</script>
+```
+
+### 9. 单元格 - 渲染 - 插槽式
+
+#### VxeText 文本
+
+**文本**：查看 `text` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #role_default="{ row }">
+        <vxe-text click-to-copy>{{ row.role }}</vxe-text>
+      </template>
+
+      <template #address_default="{ row }">
+        <vxe-text status="error" click-to-copy>{{ row.address }}</vxe-text>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', width: 120, slots: { default: 'role_default' } },
+    { field: 'address', title: '地址', width: 300, slots: { default: 'address_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### VxeLink 链接
+
+**链接**：查看 `link` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #role_default="{ row }">
+        <vxe-link :href="`https://vxeui.com?id=${row.id}`">{{ row.role }}</vxe-link>
+      </template>
+
+      <template #address_default="{ row }">
+        <vxe-link :href="`https://vxeui.com?id=${row.id}&name=${row.name}`" status="error" target="_blank">{{ row.address }}</vxe-link>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'role', title: '岗位', width: 120, slots: { default: 'role_default' } },
+    { field: 'address', title: '地址', width: 300, slots: { default: 'address_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### VxeTag 标签
+
+**标签**：查看 `tag` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #status>
+        <vxe-tag status="info">未开始</vxe-tag>
+        <vxe-tag status="success">已完成</vxe-tag>
+        <vxe-tag status="primary">待处理</vxe-tag>
+        <vxe-tag status="error">已驳回</vxe-tag>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  status: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'status', title: '状态', width: 300, slots: { default: 'status' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '3' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '3' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  status: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'status',
+      title: '标签',
+      width: 300,
+      slots: {
+        default: () => {
+          return <span>
+            <vxe-tag status="info">未开始</vxe-tag>
+            <vxe-tag status="success">已完成</vxe-tag>
+            <vxe-tag status="primary">待处理</vxe-tag>
+            <vxe-tag status="error">已驳回</vxe-tag>
+          </span>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '3' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '2' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '3' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, status: '1' }
+  ]
+})
+</script>
+```
+
+#### VxeCheckbox 复选框
+
+**复选框**：查看 `checkbox` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #c1Default="{ row }">
+        <vxe-checkbox v-model="row.checked1"></vxe-checkbox>
+      </template>
+
+      <template #c2Default="{ row }">
+        <vxe-checkbox v-model="row.checked2"></vxe-checkbox>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  checked1: boolean
+  checked2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'checked1', title: '复选框1', width: 100, slots: { default: 'c1Default' } },
+    { field: 'checked2', title: '复选框2', width: 100, slots: { default: 'c2Default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', checked1: false, checked2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', checked1: true, checked2: false },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', checked1: false, checked2: true }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #checked1Default="{ row }">
+        <vxe-checkbox v-model="row.checked1"></vxe-checkbox>
+      </template>
+
+      <template #checked2Default="{ row }">
+        <vxe-checkbox v-model="row.checked2"></vxe-checkbox>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  checked1: boolean
+  checked2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'checked1',
+      title: '复选框1',
+      width: 100,
+      slots: {
+        default ({ row }) {
+          return <vxe-checkbox v-model={row.checked1}></vxe-checkbox>
+        }
+      }
+    },
+    {
+      field: 'checked2',
+      title: '复选框2',
+      width: 100,
+      slots: {
+        default ({ row }) {
+          return <vxe-checkbox v-model={row.checked2}></vxe-checkbox>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', checked1: false, checked2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', checked1: true, checked2: false },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', checked1: false, checked2: true }
+  ]
+})
+</script>
+```
+
+#### VxeCheckboxGroup 复选组
+
+**复选组**：查看 `checkbox-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #hl1Default="{ row }">
+        <vxe-checkbox-group v-model="row.hobbyList1" :options="hobbyOptions"></vxe-checkbox-group>
+      </template>
+
+      <template #hl2Default="{ row }">
+        <vxe-checkbox-group v-model="row.hobbyList2" :options="hobbyOptions"></vxe-checkbox-group>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  hobbyList1: string[]
+  hobbyList2: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const hobbyOptions = ref([
+  { label: '爬山', value: '1' },
+  { label: '游泳', value: '2' },
+  { label: '干饭', value: '3' }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'hobbyList1', title: '只读', width: 300, slots: { default: 'hl1Default' } },
+    { field: 'hobbyList2', title: '编辑', width: 300, slots: { default: 'hl2Default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', hobbyList1: [], hobbyList2: ['1', '2'] },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', hobbyList1: ['2'], hobbyList2: [] },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', hobbyList1: ['1', '3'], hobbyList2: ['2'] }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #hobbyList1Default="{ row }">
+        <vxe-checkbox-group v-model="row.checked1" :options="hobbyOptions"></vxe-checkbox-group>
+      </template>
+
+      <template #hobbyList2Default="{ row }">
+        <vxe-checkbox-group v-model="row.checked2" :options="hobbyOptions"></vxe-checkbox-group>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  hobbyList1: string[]
+  hobbyList2: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const hobbyOptions = ref([
+  { label: '爬山', value: '1' },
+  { label: '游泳', value: '2' },
+  { label: '干饭', value: '3' }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'hobbyList1',
+      title: '只读',
+      width: 300,
+      slots: {
+        default ({ row }) {
+          return <vxe-checkbox-group v-model={row.hobbyList1} options={hobbyOptions.value}></vxe-checkbox-group>
+        }
+      }
+    },
+    {
+      field: 'hobbyList2',
+      title: '编辑',
+      width: 300,
+      slots: {
+        default ({ row }) {
+          return <vxe-checkbox-group v-model={row.hobbyList2} options={hobbyOptions.value}></vxe-checkbox-group>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', hobbyList1: [], hobbyList2: ['1', '2'] },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', hobbyList1: ['2'], hobbyList2: [] },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', hobbyList1: ['1', '3'], hobbyList2: ['2'] }
+  ]
+})
+</script>
+```
+
+#### VxeSwitch 开关
+
+**开关**：查看 `switch` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #flag1_default="{ row }">
+        <vxe-switch v-model="row.flag1" disabled></vxe-switch>
+      </template>
+
+      <template #flag2_default="{ row }">
+        <vxe-switch v-model="row.flag2"></vxe-switch>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  flag1: boolean
+  flag2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'flag1', title: '开关', width: 120, slots: { default: 'flag1_default' } },
+    { field: 'flag2', title: '可编辑', width: 120, slots: { default: 'flag2_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', flag1: false, flag2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', flag1: true, flag2: true },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', flag1: false, flag2: false }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  flag1: boolean
+  flag2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'flag1',
+      title: '开关',
+      width: 120,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-switch v-model={row.flag1} disabled></vxe-switch>
+        }
+      }
+    },
+    {
+      field: 'flag2',
+      title: '可编辑',
+      width: 120,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-switch v-model={row.flag2}></vxe-switch>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', flag1: false, flag2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', flag1: true, flag2: true },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', flag1: false, flag2: false }
+  ]
+})
+</script>
+```
+
+#### VxeButtonGroup 按钮组
+
+**按钮组**：查看 `button-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action>
+        <vxe-button-group mode="text" @click="clickEvent">
+          <vxe-button name="del">查看</vxe-button>
+          <vxe-button status="error" name="error">删除</vxe-button>
+        </vxe-button-group>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { title: '按钮组', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+
+const clickEvent = (params) => {
+  VxeUI.modal.message({
+    content: `点击了 ${params.name}`,
+    status: 'success'
+  })
+}
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      title: '按钮组',
+      width: 200,
+      slots: {
+        default: () => {
+          return <vxe-button-group mode="text" onClick={clickEvent}>
+            <vxe-button name="del">查看</vxe-button>
+            <vxe-button status="error" name="error">删除</vxe-button>
+          </vxe-button-group>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+
+const clickEvent = (params) => {
+  VxeUI.modal.message({
+    content: `点击了 ${params.name}`,
+    status: 'success'
+  })
+}
+</script>
+```
+
+#### VxeButton 按钮
+
+**按钮**：查看 `button` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action1>
+        <vxe-button mode="text" @click="viewEvent">查看</vxe-button>
+        <vxe-button mode="text" status="error" @click="delEvent">删除</vxe-button>
+        <vxe-button mode="text" content="更多">
+          <template #dropdowns>
+            <vxe-button mode="text" @click="downloadEvent">下载</vxe-button>
+            <vxe-button mode="text">导出数据</vxe-button>
+            <vxe-button mode="text">导入数据</vxe-button>
+          </template>
+        </vxe-button>
+      </template>
+
+      <template #action2="{ row }">
+        <vxe-button mode="text" content="配置式下拉" :options="downBtns" @dropdown-click="dropdownClickEvent($event, row)"></vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import { VxeUI, VxeButtonPropTypes } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const downBtns = ref<VxeButtonPropTypes.Options>([
+  { name: '1', content: '下拉按钮1' },
+  { name: '2', content: '下拉按钮2' },
+  { name: '3', content: '下拉按钮3' }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { title: '按钮1', width: 200, slots: { default: 'action1' } },
+    { title: '按钮2', width: 140, slots: { default: 'action2' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10009, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 100010, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+
+const dropdownClickEvent = (params, row) => {
+  VxeUI.modal.message({
+    content: `点击了 ${params.name} id=${row.id}`,
+    status: 'success'
+  })
+}
+
+const viewEvent = () => {
+  VxeUI.modal.message({
+    content: '点击了查看',
+    status: 'success'
+  })
+}
+
+const delEvent = () => {
+  VxeUI.modal.confirm({
+    title: '操作提示',
+    content: '请您确认是否删除？'
+  })
+}
+
+const downloadEvent = () => {
+  VxeUI.modal.message({
+    content: '点击了下载',
+    status: 'success'
+  })
+}
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import { VxeUI, VxeButtonPropTypes } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const downBtns = ref<VxeButtonPropTypes.Options>([
+  { name: '1', content: '下拉按钮1' },
+  { name: '2', content: '下拉按钮2' },
+  { name: '3', content: '下拉按钮3' }
+])
+
+const dropdownClickEvent = (params, row) => {
+  VxeUI.modal.message({
+    content: `点击了 ${params.name} id=${row.id}`,
+    status: 'success'
+  })
+}
+
+const viewEvent = () => {
+  VxeUI.modal.message({
+    content: '点击了查看',
+    status: 'success'
+  })
+}
+
+const delEvent = () => {
+  VxeUI.modal.confirm({
+    title: '操作提示',
+    content: '请您确认是否删除？'
+  })
+}
+
+const downloadEvent = () => {
+  VxeUI.modal.message({
+    content: '点击了下载',
+    status: 'success'
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      title: '按钮1',
+      width: 200,
+      slots: {
+        default: () => {
+          return <span>
+            <vxe-button mode="text" onClick={viewEvent}>查看</vxe-button>
+            <vxe-button mode="text" status="error" onClick={delEvent}>删除</vxe-button>
+            <vxe-button
+              mode="text"
+              content="更多"
+              v-slots={
+                {
+                  dropdowns () {
+                    return [
+                      <vxe-button mode="text" onClick={downloadEvent}>下载</vxe-button>,
+                      <vxe-button mode="text">导出数据</vxe-button>,
+                      <vxe-button mode="text">导入数据</vxe-button>
+                    ]
+                  }
+                }
+              }>
+            </vxe-button>
+          </span>
+        }
+      }
+    },
+    {
+      title: '按钮2',
+      width: 140,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-button mode="text" content="配置式下拉" options={downBtns.value} onDropdownClick={(params) => dropdownClickEvent(params, row)}></vxe-button>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10009, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 100010, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+</script>
+```
+
+#### VxeImage 图片
+
+**图片**：查看 `image` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #default_imgUrl="{ row }">
+        <vxe-image :src="row.imgUrl" width="36" height="36"></vxe-image>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  imgUrl: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'imgUrl', title: '图片', width: 80, slots: { default: 'default_imgUrl' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  imgUrl: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    {
+      field: 'imgUrl',
+      title: '图片',
+      width: 80,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-image src={row.imgUrl} width="36" height="36"></vxe-image>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' }
+  ]
+})
+</script>
+```
+
+#### VxeInput 单行输入框
+
+**输入框**：查看 `input` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #role_default="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位', slots: { default: 'role_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'role',
+      title: '岗位',
+      slots: {
+        default: ({ row }) => {
+          return <vxe-input v-model={row.role}></vxe-input>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理' }
+  ]
+})
+</script>
+```
+
+#### VxeTextarea 文本域
+
+**文本域**：查看 `textarea` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #remark_default="{ row }">
+        <vxe-textarea v-model="row.remark" style="height: 80px;"></vxe-textarea>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  remark: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  cellConfig: {
+    height: 100
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'remark', title: '备注', width: 300, slots: { default: 'remark_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注11 备注 备注 备注 注' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注22 备注 备注 备注备注备注 注' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注 备注333 备注 备注备注333备注备注备注 备注备注333备注备注备注 备注备注333备注备注备注' }
+  ]
+})
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  remark: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  cellConfig: {
+    height: 100
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'remark',
+      title: '备注',
+      width: 300,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-textarea v-model={row.remark} style="height: 80px;"></vxe-textarea>
+        }
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注11 备注 备注 备注 注' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注22 备注 备注 备注备注备注 注' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, remark: '备注 备注333 备注 备注备注333备注备注备注 备注备注333备注备注备注 备注备注333备注备注备注' }
+  ]
+})
+</script>
+```
+
+#### VxeUpload 上传
+
+**查看图片/附件**：通过单元格模板渲染 VxeUpload 组件，实现图片/附件的上传与查看，查看 `upload` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #fileList1_default="{ row }">
+        <vxe-upload
+          v-model="row.fileList1"
+          readonly
+          :more-config="{maxCount: 1, layout: 'horizontal'}"
+          :upload-method="uploadMethod"
+        >
+        </vxe-upload>
+      </template>
+
+      <template #fileList2_default="{ row }">
+        <vxe-upload
+          v-model="row.fileList2"
+          multiple
+          :more-config="{maxCount: 1, layout: 'horizontal'}"
+          :show-button-text="false"
+          :upload-method="uploadMethod"
+        >
+        </vxe-upload>
+      </template>
+
+      <template #imgList1_default="{ row }">
+        <vxe-upload
+          v-model="row.imgList1"
+          readonly
+          mode="image"
+          :more-config="{ maxCount: 1 }"
+          :image-config="{ width: 32, height: 32 }"
+          :upload-method="uploadMethod"
+        >
+        </vxe-upload>
+      </template>
+
+      <template #imgList2_default="{ row }">
+        <vxe-upload
+          v-model="row.imgList2"
+          multiple
+          mode="image"
+          :more-config="{ maxCount: 1 }"
+          :image-config="{ width: 32, height: 32 }"
+          :show-button-text="false"
+          :upload-method="uploadMethod"
+        >
+        </vxe-upload>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeUploadPropTypes } from 'vxe-pc-ui'
+import axios from 'axios'
+
+interface RowVO {
+  id: number
+  name: string
+  fileList1: VxeUploadPropTypes.ModelValue
+  fileList2: VxeUploadPropTypes.ModelValue
+  imgList1: VxeUploadPropTypes.ModelValue
+  imgList2: VxeUploadPropTypes.ModelValue
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  cellConfig: {
+    padding: {
+      top: false,
+      bottom: false
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180 },
+    { field: 'fileList1', title: '附件列表', width: 240, slots: { default: 'fileList1_default' } },
+    { field: 'fileList2', title: '上传附件', width: 300, slots: { default: 'fileList2_default' } },
+    { field: 'imgList1', title: '图片列表', width: 160, slots: { default: 'imgList1_default' } },
+    { field: 'imgList2', title: '上传图片', width: 210, slots: { default: 'imgList2_default' } }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [],
+      imgList2: [],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      fileList1: [],
+      fileList2: []
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList2: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ]
+    }
+  ]
+})
+
+const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+    // return { url: ''}
+    return {
+      ...res.data
+    }
+  })
+}
+</script>
+```
+
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeUploadPropTypes } from 'vxe-pc-ui'
+import axios from 'axios'
+
+interface RowVO {
+  id: number
+  name: string
+  fileList1: VxeUploadPropTypes.ModelValue
+  fileList2: VxeUploadPropTypes.ModelValue
+  imgList1: VxeUploadPropTypes.ModelValue
+  imgList2: VxeUploadPropTypes.ModelValue
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  cellConfig: {
+    padding: {
+      top: false,
+      bottom: false
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180 },
+    {
+      field: 'fileList1',
+      title: '附件列表',
+      width: 240,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-upload
+            readonly
+            v-model={row.fileList1}
+            more-config={
+              { maxCount: 1, layout: 'horizontal' }
+            }
+            upload-method={uploadMethod}>
+          </vxe-upload>
+        }
+      }
+    },
+    {
+      field: 'fileList2',
+      title: '上传附件',
+      width: 300,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-upload
+            multiple
+            v-model={row.fileList2}
+            more-config={
+              { maxCount: 1, layout: 'horizontal' }
+            }
+            show-button-text={false}
+            upload-method={uploadMethod}>
+          </vxe-upload>
+        }
+      }
+    },
+    {
+      field: 'imgList1',
+      title: '图片列表',
+      width: 160,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-upload
+            readonly
+            v-model={row.imgList1}
+            mode="image"
+            more-config={
+              { maxCount: 1 }
+            }
+            image-config={
+              { width: 32, height: 32 }
+            }
+            upload-method={uploadMethod}>
+          </vxe-upload>
+        }
+      }
+    },
+    {
+      field: 'imgList2',
+      title: '上传图片',
+      width: 210,
+      slots: {
+        default: ({ row }) => {
+          return <vxe-upload
+          multiple
+          v-model={row.imgList2}
+          mode="image"
+          more-config={
+            { maxCount: 1 }
+          }
+          image-config={
+            { width: 32, height: 32 }
+          }
+          show-button-text={false}
+          upload-method={uploadMethod}>
+        </vxe-upload>
+        }
+      }
+    }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [],
+      imgList2: [],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      imgList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+      ],
+      fileList1: [],
+      fileList2: []
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      imgList1: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      imgList2: [
+        { name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }
+      ],
+      fileList1: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ],
+      fileList2: [
+        { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+        { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+        { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+      ]
+    }
+  ]
+})
+
+const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+    // return { url: ''}
+    return {
+      ...res.data
+    }
+  })
+}
+</script>
+```
+
+#### VxeModal 弹窗
+
+**弹窗**：查看 `modal` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action="{ row }">
+        <vxe-button mode="text" status="primary" @click="selectEvent(row)">关联订单</vxe-button>
+      </template>
+    </vxe-gantt>
+
+    <vxe-modal
+      v-model="showPopup"
+      resize
+      show-footer
+      show-confirm-button
+      show-cancel-button
+      show-maximize
+      title="关联订单"
+      height="400"
+      width="800"
+      @show="showSubEvent"
+      @confirm="confirmSubEvent"
+    >
+      <vxe-grid ref="productGridRef" v-bind="productGridOptions"></vxe-grid>
+    </vxe-modal>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import { VxeGridProps, VxeGridInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  productId: number | null
+  productName: string
+  productPrice: number| null
+  start: string
+  end: string
+  progress: number
+}
+
+interface ProductVO {
+  id: number
+  name: string
+  price: number
+}
+
+const productGridRef = ref<VxeGridInstance<ProductVO>>()
+
+const showPopup = ref(false)
+const selectRow = ref<RowVO | null>(null)
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '采购人员', minWidth: 200 },
+    { field: 'productName', title: '商品名称', minWidth: 200 },
+    { field: 'productPrice', title: '商品价格', width: 120 },
+    { title: '操作', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, productId: null, name: '张三', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: '', productPrice: null },
+    { id: 10002, productId: 1002, name: '李四', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: 'Vxe 企业版授权', productPrice: 12499 },
+    { id: 10003, productId: null, name: '王五', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: '', productPrice: null }
+  ]
+})
+
+const productGridOptions = reactive<VxeGridProps<ProductVO>>({
+  border: true,
+  height: '100%',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'radio', width: 60 },
+    { field: 'name', title: '姓名' },
+    { field: 'price', title: '价格' }
+  ],
+  data: [
+    { id: 1001, name: 'Vxe 企业版授权', price: 12499 },
+    { id: 1002, name: 'Vxe 高级筛选扩展', price: 1099 },
+    { id: 1003, name: 'Vxe 零代码平台', price: 16888 }
+  ]
+})
+
+const selectEvent = (row: RowVO) => {
+  showPopup.value = true
+  selectRow.value = row
+}
+
+const showSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    if (row && row.productId) {
+      const productRow = $productGrid.getRowById(row.productId)
+      $productGrid.setRadioRow(productRow)
+    } else {
+      $productGrid.clearRadioRow()
+    }
+  }
+}
+
+const confirmSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    const selectProduct = $productGrid.getRadioRecord()
+    if (row && selectProduct) {
+      row.productId = selectProduct.id
+      row.productName = selectProduct.name
+      row.productPrice = selectProduct.price
+    }
+  }
+}
+</script>
+```
+
+#### VxeDrawer 抽屉
+
+**抽屉**：查看 `drawer` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action="{ row }">
+        <vxe-button mode="text" status="primary" @click="selectEvent(row)">关联订单</vxe-button>
+      </template>
+    </vxe-gantt>
+
+    <vxe-drawer
+      v-model="showPopup"
+      show-footer
+      show-confirm-button
+      show-cancel-button
+      title="关联订单"
+      width="800"
+      @show="showSubEvent"
+      @confirm="confirmSubEvent"
+    >
+      <vxe-grid ref="productGridRef" v-bind="productGridOptions"></vxe-grid>
+    </vxe-drawer>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import { VxeGridProps, VxeGridInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  productId: number | null
+  productName: string
+  productPrice: number| null
+  start: string
+  end: string
+  progress: number
+}
+
+interface ProductVO {
+  id: number
+  name: string
+  price: number
+}
+
+const productGridRef = ref<VxeGridInstance<ProductVO>>()
+
+const showPopup = ref(false)
+const selectRow = ref<RowVO | null>(null)
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '采购人员', minWidth: 200 },
+    { field: 'productName', title: '商品名称', minWidth: 200 },
+    { field: 'productPrice', title: '商品价格', width: 120 },
+    { title: '操作', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, productId: null, name: '张三', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: '', productPrice: null },
+    { id: 10002, productId: 1002, name: '李四', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: 'Vxe 企业版授权', productPrice: 12499 },
+    { id: 10003, productId: null, name: '王五', start: '2024-03-01', end: '2024-03-05', progress: 50, productName: '', productPrice: null }
+  ]
+})
+
+const productGridOptions = reactive<VxeGridProps<ProductVO>>({
+  border: true,
+  height: '100%',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'radio', width: 60 },
+    { field: 'name', title: '姓名' },
+    { field: 'price', title: '价格' }
+  ],
+  data: [
+    { id: 1001, name: 'Vxe 企业版授权', price: 12499 },
+    { id: 1002, name: 'Vxe 高级筛选扩展', price: 1099 },
+    { id: 1003, name: 'Vxe 零代码平台', price: 16888 }
+  ]
+})
+
+const selectEvent = (row: RowVO) => {
+  showPopup.value = true
+  selectRow.value = row
+}
+
+const showSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    if (row && row.productId) {
+      const productRow = $productGrid.getRowById(row.productId)
+      $productGrid.setRadioRow(productRow)
+    } else {
+      $productGrid.clearRadioRow()
+    }
+  }
+}
+
+const confirmSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    const selectProduct = $productGrid.getRadioRecord()
+    if (row && selectProduct) {
+      row.productId = selectProduct.id
+      row.productName = selectProduct.name
+      row.productPrice = selectProduct.price
+    }
+  }
+}
+</script>
+```
+
+#### VxeImageGroup 图片组
+
+**图片组**：查看 `image-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #imgList_default="{ row }">
+        <vxe-image-group :url-list="row.imgList" :image-style="{width: 36, height: 36}"></vxe-image-group>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  imgList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'imgList', title: '图片组', width: 300, slots: { default: 'imgList_default' } }
+  ],
+  data: [
+    {
+      id: 10001,
+      name: '张三1',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '开发工程师',
+      imgList: [
+        'https://vxeui.com/resource/img/fj581.jpeg'
+      ]
+    },
+    {
+      id: 10002,
+      name: '李四2',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '测试工程师',
+      imgList: [
+        'https://vxeui.com/resource/img/fj577.jpg',
+        'https://vxeui.com/resource/img/fj581.jpeg',
+        'https://vxeui.com/resource/img/fj573.jpeg',
+        'https://vxeui.com/resource/img/fj562.png'
+      ]
+    },
+    {
+      id: 10003,
+      name: '王五3',
+      start: '2024-03-01',
+      end: '2024-03-05',
+      progress: 50,
+      role: '产品经理',
+      imgList: [
+        'https://vxeui.com/resource/img/fj577.jpg',
+        'https://vxeui.com/resource/img/fj573.jpeg'
+      ]
+    }
+  ]
+})
+</script>
+```
+
+#### VxeRadioGroup 单选组
+
+**单选组**：查看 `radio-group` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #hobby1_default="{ row }">
+        <vxe-radio-group v-model="row.hobby1" :options="hobbyOptions" disabled></vxe-radio-group>
+      </template>
+      <template #hobby2_default="{ row }">
+        <vxe-radio-group v-model="row.hobby2" :options="hobbyOptions"></vxe-radio-group>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  hobby1: string
+  hobby2: string
+  start: string
+  end: string
+  progress: number
+}
+
+const hobbyOptions = ref([
+  { label: '爬山', value: '1' },
+  { label: '游泳', value: '2' },
+  { label: '干饭', value: '3' }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'hobby1', title: '只读', width: 300, slots: { default: 'hobby1_default' } },
+    { field: 'hobby2', title: '编辑', width: 300, slots: { default: 'hobby2_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', hobby1: '', hobby2: '3' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', hobby1: '2', hobby2: '1' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', hobby1: '1', hobby2: '' }
+  ]
+})
+</script>
+```
+
+#### VxeRate 评分
+
+**评分**：查看 `rate` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #num_default="{ row }">
+        <vxe-rate v-model="row.num" disabled></vxe-rate>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  num: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'num', title: '只读', width: 300, slots: { default: 'num_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', num: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', num: 4 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', num: 2 }
+  ]
+})
+</script>
+```
+
+#### VxeSlider 滑块
+
+**滑块**：查看 `slider` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #num_default="{ row }">
+        <vxe-slider v-model="row.num" readonly></vxe-slider>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  num: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'num', title: '只读', width: 300, slots: { default: 'num_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', num: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', num: 4 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', num: 2 }
+  ]
+})
+</script>
+```
+
+#### VxeTextEllipsis 文本溢出省略
+
+**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #address_default="{ row }">
+        <vxe-text-ellipsis v-model="row.address" line-clamp="3"></vxe-text-ellipsis>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别', width: 100 },
+    { field: 'address', title: '多行文本溢出省略', width: 400, slots: { default: 'address_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 42, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '女', age: 36, address: '这是一个多行的文本溢出省略组件' },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 39, address: '这是一个多行的文本溢出省略组件，用于实现多行文本溢出省略，这将非常有用，如果没有超出，则显示全部文本，如超出指定行数之后，文字会被会自动截断，并且会出现省略，后面文字会被隐藏将不会被显示出来。' },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 56, address: '这是一个多行的文本溢出省略组件' }
+  ]
+})
+</script>
+```
+
+#### 实现全部单元格可编辑
+
+**实现全部单元格可编辑**：通过配置实现所有单元格可编辑，适用于需要整体录入的场景
+
+**注意事项**：适用数据量不超过几千上万行或者列不超过几十上百列的场景，渲染得越多就越卡顿，具体取决于数据量
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #name_default="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #nickname_default="{ row }">
+        <vxe-input v-model="row.nickname"></vxe-input>
+      </template>
+      <template #role_default="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+      <template #age_default="{ row }">
+        <vxe-number-input v-model="row.age"></vxe-number-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  age: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, slots: { default: 'name_default' } },
+    { field: 'nickname', title: '昵称', width: 300, slots: { default: 'nickname_default' } },
+    { field: 'role', title: '岗位', width: 300, slots: { default: 'role_default' } },
+    { field: 'age', title: '年龄', width: 140, slots: { default: 'age_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname1', role: '开发工程师', age: null },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname2', role: '测试工程师', age: 41 },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname3', role: '产品经理', age: 58 },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname4', role: '开发工程师', age: 37 },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname5', role: '测试工程师', age: 20 },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname6', role: '测试工程师', age: 39 },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname7', role: '开发工程师', age: 22 },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname8', role: '开发工程师', age: 29 },
+    { id: 10009, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname9', role: '测试工程师', age: 22 },
+    { id: 10010, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname10', role: '产品经理', age: 33 },
+    { id: 10011, name: '王五11', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname11', role: '开发工程师', age: 45 },
+    { id: 10012, name: '赵六12', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname12', role: '测试工程师', age: 27 },
+    { id: 10013, name: '张三13', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname13', role: '开发工程师', age: 31 },
+    { id: 10014, name: '李四14', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname14', role: '产品经理', age: 50 },
+    { id: 10015, name: '王五15', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname15', role: '测试工程师', age: 24 },
+    { id: 10016, name: '赵六16', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname16', role: '开发工程师', age: 36 },
+    { id: 10017, name: '张三17', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname17', role: '测试工程师', age: 28 },
+    { id: 10018, name: '李四18', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname18', role: '产品经理', age: 42 },
+    { id: 10019, name: '王五19', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname19', role: '开发工程师', age: 25 },
+    { id: 10020, name: '赵六20', start: '2024-03-01', end: '2024-03-05', progress: 50, nickname: 'Nickname20', role: '测试工程师', age: 34 }
+  ]
+})
+</script>
+```
+
+**虚拟滚动**：开启 `virtual-y-config` 虚拟滚动，适用于大数据量下的全部单元格可编辑场景
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #name_default="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #nickname_default="{ row }">
+        <vxe-input v-model="row.nickname"></vxe-input>
+      </template>
+      <template #role_default="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+      <template #age_default="{ row }">
+        <vxe-number-input v-model="row.age"></vxe-number-input>
+      </template>
+      <template #sex_default="{ row }">
+        <vxe-input v-model="row.sex"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  age: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const loadList = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const list: RowVO[] = []
+    for (let i = 0; i < 1000; i++) {
+      list.push(
+        { id: 10000 + i, name: '测试工程师' + i, nickname: 'Nickname' + i, role: i % 3 ? '测试工程师' : '开发工程师', age: i % 2 ? 18 : null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+      )
+    }
+    ganttOptions.data = list
+    ganttOptions.loading = false
+  }, 200)
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  loading: false,
+  virtualYConfig: { enabled: true },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, slots: { default: 'name_default' } },
+    { field: 'nickname', title: '昵称', width: 300, slots: { default: 'nickname_default' } },
+    { field: 'role', title: '岗位', width: 300, slots: { default: 'role_default' } },
+    { field: 'age', title: '年龄', width: 140, slots: { default: 'age_default' } },
+    { field: 'sex', title: '性别', width: 140, slots: { default: 'sex_default' } }
+  ],
+  data: []
+})
+
+loadList()
+</script>
+```
+
+### 10. 单元格提示
+
+#### 默认提示方式
+
+**默认提示方式**：当使用想要切换默认的提示方式时就非常有用了，可以统一切换。
+
+**小提示**：表体提示默认由 `tooltip-config`.`mode` 设置 表头提示默认由 `header-tooltip-config`.`mode` 设置 表尾提示默认由 `footer-tooltip-config`.`mode` 设置
+
+```vue
+<template>
+  <div>
+    表头：<vxe-radio-group v-model="headerTooltipConfig.mode">
+      <vxe-radio-button checked-value="tooltip" content="tooltip"></vxe-radio-button>
+      <vxe-radio-button checked-value="title" content="title"></vxe-radio-button>
+      <vxe-radio-button checked-value="ellipsis" content="ellipsis"></vxe-radio-button>
+    </vxe-radio-group>
+    表体：<vxe-radio-group v-model="tooltipConfig.mode">
+      <vxe-radio-button checked-value="tooltip" content="tooltip"></vxe-radio-button>
+      <vxe-radio-button checked-value="title" content="title"></vxe-radio-button>
+      <vxe-radio-button checked-value="ellipsis" content="ellipsis"></vxe-radio-button>
+    </vxe-radio-group>
+    表尾：<vxe-radio-group v-model="footerTooltipConfig.mode">
+      <vxe-radio-button checked-value="tooltip" content="tooltip"></vxe-radio-button>
+      <vxe-radio-button checked-value="title" content="title"></vxe-radio-button>
+      <vxe-radio-button checked-value="ellipsis" content="ellipsis"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  name: string
+  role: string
+  date: string
+  rate: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const tooltipConfig = reactive<VxeTablePropTypes.TooltipConfig<RowVO>>({
+  mode: 'tooltip'
+})
+
+const headerTooltipConfig = reactive<VxeTablePropTypes.HeaderTooltipConfig<RowVO>>({
+  mode: 'tooltip'
+})
+
+const footerTooltipConfig = reactive<VxeTablePropTypes.FooterTooltipConfig<RowVO>>({
+  mode: 'tooltip'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  showFooter: true,
+  tooltipConfig,
+  headerTooltipConfig,
+  footerTooltipConfig,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 140 },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期日期日期日期日期日期日期日期日期日期日期日期日期', width: 200 },
+    { field: 'rate', title: '费率' },
+    { field: 'address', title: '地址', width: 200 }
+  ],
+  data: [
+    { name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-02-14', rate: 5, address: '地址 地址 地址地址地址 地址 地址地址' },
+    { name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '后端', date: '2020-02-22', rate: 2, address: '地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址' },
+    { name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-01', rate: 0, address: '地址 地址 地址' },
+    { name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', date: '2020-02-23', rate: 1, address: '地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址' },
+    { name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-20', rate: 3, address: '地址 地址 地址 地址 地址地址' }
+  ],
+  footerData: [
+    { seq: '合计', name: '111111111111', rate: '3333333333333333333333333333333333333333', address: '222222222222222222222222222222222222222222222222222222222222222222222222222222222' }
+  ]
+})
+</script>
+```
+
+#### 自定义单元格提示
+
+**自定义单元格提示**：可以通过 `tooltip-config`.`showAll` 显示全局单元格提示
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  date: string
+  rate: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  tooltipConfig: {
+    theme: 'light',
+    maxWidth: 600,
+    contentMethod (params) {
+      const { column } = params
+      if (column.field === 'name') {
+        // 当返回任意值时使用自定义模板来渲染
+        return true
+      }
+      // 其他列返回null不做处理
+      return null
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '名称（显示表格提示）', minWidth: 140 },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期', width: 200 },
+    { field: 'rate', title: '费率' },
+    { field: 'address', title: '地址（默认显示提示）', width: 200 }
+  ],
+  data: [
+    { name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-02-14', rate: 5, address: '地址 地址 地址地址地址 地址 地址地址' },
+    { name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '后端', date: '2020-02-22', rate: 2, address: '地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址地址 地址 地址 地址 地址 地址' },
+    { name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-01', rate: 0, address: '地址 地址 地址' },
+    { name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', date: '2020-02-23', rate: 1, address: '地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址地址 地址 地址' },
+    { name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-20', rate: 3, address: '地址 地址 地址 地址 地址地址' }
+  ]
+})
+</script>
+```
+
+#### 自定义宽高
+
+**自定义宽高**：当内容很多时，还可以通过 `tooltip-config`.`width`、`tooltip-config`.`height`、`tooltip-config`.`maxWidth`、`tooltip-config`.`maxHeight` 设置容器宽高
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #header-tooltip="{ column }">
+        <div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+        </div>
+      </template>
+      <template #tooltip="{ row, column }">
+        <div style="width: 800px;">
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+        </div>
+      </template>
+      <template #footer-tooltip="{ row, column }">
+        <div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+        </div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  date: string
+  rate: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  showFooter: true,
+  headerTooltipConfig: {
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  tooltipConfig: {
+    maxWidth: 400,
+    maxHeight: 300
+  },
+  footerTooltipConfig: {
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期日期日期日期日期日期日期日期日期', width: 200 },
+    { field: 'rate', title: '费率' },
+    { field: 'address', title: '地址地址地址地址地址地址地址地址地址地址', width: 200 }
+  ],
+  data: [
+    { name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-02-14', rate: 5, address: 'address1' },
+    { name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '后端', date: '2020-02-22', rate: 2, address: 'address1' },
+    { name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端前端前端前端前端前端前端前端', date: '2020-01-01', rate: 0, address: '深圳市深圳市深圳市深圳市深圳市深圳市' },
+    { name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师设计师设计师设计师设计师设计师设计师', date: '2020-02-23', rate: 1, address: '上海市上海市上海市上海市上海市上海市' },
+    { name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-20', rate: 3, address: '广州市广州市广州市广州市广州市广州市广州市广州市广州市' }
+  ],
+  footerData: [
+    { seq: '合计', date: '2020-02-23', rate: '123456789123456789123456789123456789' }
+  ]
+})
+</script>
+```
+
+**自定义宽高**：原生滚动条搭配工具提示框可能样式会不一致，可以通过 `use-scrollbar` 启用虚拟滚动条完美显示
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #header-tooltip="{ column }">
+        <div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+          <div style="color: red;">自定义表头：{{ column.title }}</div>
+        </div>
+      </template>
+      <template #tooltip="{ row, column }">
+        <div style="width: 800px;">
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+          <div style="color: orange;">自定义：{{ row[column.field] }}</div>
+          <vxe-link status="primary" href="https://vxeui.com/" target="_blank">点击查看官网</vxe-link>
+        </div>
+      </template>
+      <template #footer-tooltip="{ row, column }">
+        <div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+          <div style="color: chartreuse">自定义表尾：{{ row[column.field] }}</div>
+        </div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  name: string
+  role: string
+  date: string
+  rate: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  showFooter: true,
+  useScrollbar: true,
+  headerTooltipConfig: {
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  tooltipConfig: {
+    maxWidth: 400,
+    maxHeight: 300
+  },
+  footerTooltipConfig: {
+    maxWidth: 200,
+    maxHeight: 100
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期日期日期日期日期日期日期日期日期', width: 200 },
+    { field: 'rate', title: '费率' },
+    { field: 'address', title: '地址地址地址地址地址地址地址地址地址地址', width: 200 }
+  ],
+  data: [
+    { name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-02-14', rate: 5, address: 'address1' },
+    { name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '后端', date: '2020-02-22', rate: 2, address: 'address1' },
+    { name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端前端前端前端前端前端前端前端', date: '2020-01-01', rate: 0, address: '深圳市深圳市深圳市深圳市深圳市深圳市' },
+    { name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师设计师设计师设计师设计师设计师设计师', date: '2020-02-23', rate: 1, address: '上海市上海市上海市上海市上海市上海市' },
+    { name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '前端', date: '2020-01-20', rate: 3, address: '广州市广州市广州市广州市广州市广州市广州市广州市广州市' }
+  ],
+  footerData: [
+    { seq: '合计', date: '2020-02-23', rate: '123456789123456789123456789123456789' }
+  ]
+})
+</script>
+```
+
+### 11. 允许调整列宽
+
+#### 拖拽模式
+
+**调整列宽**：调整列宽之后，对于未设置列宽的列会重新动态分配剩余宽度
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '最小列宽', minWidth: '20%' },
+    { field: 'age', title: '年龄' },
+    { field: 'time', title: '时间' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+**拖拽模式**：通过设置 `resizable-config`.`dragMode`='fixed' 属性启用固定宽度模式
+
+**注意事项**：在该模式下拖拽列宽之后将会始终保持和界面看到的列宽完全一致，不会再重新动态分配剩余列宽
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  resizableConfig: {
+    dragMode: 'fixed'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '最小列宽', minWidth: '20%' },
+    { field: 'age', title: '年龄' },
+    { field: 'time', title: '时间' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 分组列头
+
+**分组表头列宽拖动**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    {
+      title: '基本信息',
+      children: [
+        { type: 'seq', width: 70 },
+        { field: 'name', title: '姓名' }
+      ]
+    },
+    {
+      title: '更多信息',
+      children: [
+        { field: 'role', title: '岗位' },
+        { field: 'age', title: '年龄' },
+        {
+          title: '详细信息',
+          children: [
+            { field: 'sex', title: '性别' },
+            { field: 'date', title: '日期', width: 140 }
+          ]
+        },
+        { field: 'address', title: '地址', width: 200 }
+      ]
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+**左右冻结列的分组表头拖动**：同时设置左右冻结列与分组表头时，分组表头同样支持拖动调整列宽
+
+```vue
+
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    {
+      title: '基本信息',
+      fixed: 'left',
+      children: [
+        { type: 'seq', width: 70, fixed: 'left' },
+        { field: 'name', title: '姓名', width: 100, fixed: 'left' }
+      ]
+    },
+    {
+      title: '更多信息',
+      children: [
+        { field: 'role', title: '岗位', width: 300 },
+        { field: 'attr1', title: 'Attr1', width: 300 },
+        {
+          title: '详细信息',
+          children: [
+            { field: 'sex', title: '性别', width: 300 },
+            { field: 'date', title: '日期', width: 400 },
+            { field: 'attr2', title: 'Attr2', width: 180 },
+            { field: 'attr3', title: 'Attr3', width: 200 },
+            { field: 'attr4', title: 'Attr4', width: 300 }
+          ]
+        }
+      ]
+    },
+    {
+      title: '其他信息',
+      fixed: 'right',
+      children: [
+        { field: 'age', title: '年龄', width: 100, fixed: 'right' },
+        { field: 'address', title: '地址', width: 100, fixed: 'right' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 冻结列
+
+**冻结列列宽调整**：冻结左列宽拖动（冻结左不允许超过表格右边距）
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70, fixed: 'left' },
+    { field: 'name', title: '姓名', width: 100, fixed: 'left' },
+    { field: 'sex', title: '性别', width: 100, fixed: 'left' },
+    { field: 'age', title: '年龄', width: 100, fixed: 'left' },
+    { field: 'attr1', title: 'Attr1', width: 200 },
+    { field: 'attr2', title: 'Attr2', width: 200 },
+    { field: 'attr3', title: 'Attr3', width: 200 },
+    { field: 'attr4', title: 'Attr4', width: 200 },
+    { field: 'time', title: '时间', width: 200 },
+    { field: 'address', title: '地址', width: 200 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+**冻结列**：冻结右列宽拖动（冻结右不允许超过表格左边距）
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', width: 200 },
+    { field: 'sex', title: '性别', width: 200 },
+    { field: 'age', title: '年龄', width: 200 },
+    { field: 'attr1', title: 'Attr1', width: 200 },
+    { field: 'attr2', title: 'Attr2', width: 200 },
+    { field: 'attr3', title: 'Attr3', width: 200 },
+    { field: 'attr4', title: 'Attr4', width: 200 },
+    { field: 'role', title: '岗位', width: 100, fixed: 'right' },
+    { field: 'attr6', title: 'Atrr6', width: 100, fixed: 'right' },
+    { field: 'address', title: '地址', width: 100, fixed: 'right' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+**冻结列**：左右冻结列宽拖动（冻结左不允许超过冻结右，冻结右不允许超过冻结左）
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70, fixed: 'left' },
+    { field: 'name', title: '姓名', width: 100, fixed: 'left' },
+    { field: 'sex', title: '性别', width: 100, fixed: 'left' },
+    { field: 'age', title: '年龄', width: 100, fixed: 'left' },
+    { field: 'attr1', title: 'Attr1', width: 200 },
+    { field: 'attr2', title: 'attr2 其他2', width: 200 },
+    { field: 'attr3', title: 'Attr3', width: 200 },
+    { field: 'attr4', title: 'attr4 其他4', width: 200 },
+    { field: 'date', title: '日期', width: 100, fixed: 'right' },
+    { field: 'attr6', title: 'Atrr6', width: 100, fixed: 'right' },
+    { field: 'address', title: '地址', width: 100, fixed: 'right' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 双击自适应列宽
+
+**双击自适应列宽**：通过 `resizable-config`.`isDblclickAutoWidth` 启用双击自适应列宽
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  resizableConfig: {
+    isDblclickAutoWidth: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别', width: 100 },
+    { field: 'age', title: '年龄', width: 100 },
+    { field: 'time', title: '时间', width: 200 },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男 男 男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2 李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男 男 男 男 男 男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师 设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 所有单元格可拖拽
+
+**所有单元格可拖拽调整列宽**：通过 `resizable-config`.`isAllColumnDrag` 启用所有单元格允许拖拽调整列宽
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  resizableConfig: {
+    isAllColumnDrag: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别', width: 100 },
+    { field: 'age', title: '年龄', width: 100 },
+    { field: 'time', title: '时间', width: 200 },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男 男 男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2 李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男 男 男 男 男 男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师 设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 限制拖拽最小列宽
+
+**限制拖拽最小列宽**：通过 `resizable-config`.`minWidth` 自定义最小列宽的限制，默认是继承 column.`min-width` 限制，当需要脱离列限制时就有用了
+
+**重要提醒**：该功能虽然可以突破列限制，但是会失去部分功能的支持，建议通过列 `min-width` 来设置而不是 `resizable-config`.`minWidth` 来突破限制，该功能作为特殊场景使用
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  resizableConfig: {
+    minWidth: 60
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'sex', title: '性别', minWidth: 120 },
+    { field: 'age', title: '年龄', width: 120 },
+    { field: 'time', title: '时间', width: 120 },
+    { field: 'address', title: '地址', minWidth: 160 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男 男 男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2 李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男 男 男 男 男 男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师 设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 限制拖拽最大列宽
+
+**限制拖拽最大列宽**：通过 `resizable-config`.`maxWidth` 自定义最大列宽的限制，默认是继承 column.`max-width` 限制，当需要脱离列限制时就有用了
+
+**重要提醒**：该功能虽然可以突破列限制，但是会失去部分功能的支持，建议通过列 `max-width` 来设置而不是 `resizable-config`.`maxWidth` 来突破限制，该功能作为特殊场景使用
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  resizableConfig: {
+    maxWidth: 1000
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200 },
+    { field: 'sex', title: '性别', minWidth: 120, maxWidth: 200 },
+    { field: 'age', title: '年龄', width: 120, maxWidth: 200 },
+    { field: 'time', title: '时间', width: 120, maxWidth: 200 },
+    { field: 'address', title: '地址', minWidth: 160 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男 男 男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2 李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师 测试工程师 测试工程师 测试工程师 测试工程师 测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男 男 男 男 男 男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师 设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+</script>
+```
+
+#### 手动操作列宽
+
+**手动操作列宽**：通过调用 `setColumnWidth` 设置列宽与 `getColumnWidth` 获取列宽
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="updateWidth('name', 200)">设置 name=200</vxe-button>
+    <vxe-button status="primary" @click="updateWidth('name', 400)">设置 name=400</vxe-button>
+    <vxe-button status="success" @click="getWidth('name')">获取 name</vxe-button>
+    <vxe-button status="success" @click="getWidth('address')">获取 address</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'time', title: '时间' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+
+const updateWidth = (field: string, width: number) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setColumnWidth(field, width)
+  }
+}
+
+const getWidth = (field: string) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    VxeUI.modal.message({
+      title: '获取列宽',
+      content: `宽度：${$gantt.getColumnWidth(field)}px`
+    })
+  }
+}
+</script>
+```
+
+### 12. 表尾数据
 
 #### 是否启用表尾
 
@@ -4721,7 +14086,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   loading: false,
   height: 400,
   showFooter: true,
-  showOverflow: true,
   taskBarConfig: {
     showProgress: true,
     showContent: true
@@ -4772,7 +14136,7 @@ loadList()
 </script>
 ```
 
-### 9. 单选框
+### 13. 单选框
 
 #### 高亮选择行
 
@@ -4990,7 +14354,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**点击行触发**：点击行触发
+**点击行触发**：通过 `radio-config`.`trigger`='row' 设置点击行触发勾选
 
 ```vue
 <template>
@@ -5114,7 +14478,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 10. 复选框
+### 14. 复选框
 
 #### 高亮选择行
 
@@ -5420,7 +14784,7 @@ const clearSelectEvent = () => {
 </script>
 ```
 
-**树结构复选框的禁用**：树结构复选框的禁用
+**树结构复选框的禁用**：树结构下通过 `checkMethod` 禁用部分节点的复选框
 
 **禁用注意事项**：需要注意当树形结构禁用复选框时，如果被禁用了父节点，那么就会失去联动能力
 
@@ -5615,7 +14979,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**点击行触发**：点击行触发
+**点击行触发**：通过 `checkbox-config`.`trigger`='row' 设置点击行触发勾选
 
 ```vue
 <template>
@@ -5736,7 +15100,6 @@ const pagerVO = reactive({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -5800,9 +15163,9 @@ handlePageData()
 </script>
 ```
 
-**分页保留选中状态**：给分页的复选项赋值，支持给未知数据赋值，比如第二页之后的数据
+**分页保留选中状态**：给分页的复选项赋值，支持给未知数据赋值，比如第二页之后的数据，可以调用 `setCheckboxRowByKey` 按主键设置勾选状态
 
-**小提示**：未知数据只有主键，不存在具体数据，只有当加载过才会自动转成实际行数据
+**小提示**：当调用 `setCheckboxRowByKey` 设置未加载的数据时，由于未知数据只有主键、不存在具体数据，通过 `getCheckboxReserveRecords` 获取的数据也只有主键，例如 { id: 10006 }；只有当对应数据加载过之后，才会自动转换成实际行数据
 
 ```vue
 <template>
@@ -5860,7 +15223,6 @@ const pagerVO = reactive({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -5934,7 +15296,7 @@ handlePageData()
 
 #### 分页显示保留选中状态
 
-**分页显示保留选中状态**：启用保留选中状态后默认是每页独立状态显示，可以通过 `checkbox-config`.`showReserveStatus` 启用，当存在保留记录时，则未勾选当前页数据也会显示未半选状态
+**分页显示保留选中状态**：启用保留选中状态后，默认是每页独立状态显示，可以通过 `checkbox-config`.`showReserveStatus` 启用；启用后，当数据存在保留记录时，即使当前页未勾选也会显示保留选中状态
 
 ```vue
 <template>
@@ -5992,7 +15354,6 @@ const pagerVO = reactive({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -6236,7 +15597,592 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
-### 11. 高亮行
+**树表格**：树表格场景下通过 `checkbox-config`.`isShiftKey` 启用批量范围选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  rowConfig: {
+    keyField: 'id',
+    isHover: true
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    highlight: true,
+    isShiftKey: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { type: 'checkbox', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'mp3', size: 1024, date: '2020-08-01' },
+    { id: 10050, parentId: null, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'mp4', size: 0, date: '2021-04-01' },
+    { id: 24300, parentId: 10050, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 1024, date: '2020-03-01' },
+    { id: 20045, parentId: 24300, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'html', size: 600, date: '2021-04-01' },
+    { id: 10053, parentId: 24300, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 0, date: '2021-04-01' },
+    { id: 24330, parentId: 10053, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'txt', size: 25, date: '2021-10-01' },
+    { id: 21011, parentId: 10053, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'pdf', size: 512, date: '2020-01-01' },
+    { id: 22200, parentId: 10053, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23666, parentId: null, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'xlsx', size: 2048, date: '2020-11-01' },
+    { id: 23677, parentId: 23666, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23671, parentId: 23677, name: '王五11', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23672, parentId: 23677, name: '赵六12', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23688, parentId: 23666, name: '张三13', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23681, parentId: 23688, name: '李四14', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23682, parentId: 23688, name: '王五15', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 24555, parentId: null, name: '赵六16', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 224, date: '2020-10-01' },
+    { id: 24566, parentId: 24555, name: '张三17', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 24577, parentId: 24555, name: '李四18', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  checkboxRangeSelect ({ rangeRecords }) {
+    const $gantt = ganttRef.value
+    if ($gantt) {
+      console.log('按键批量选择', rangeRecords.length)
+    }
+  }
+}
+</script>
+```
+
+#### 显示已选数量
+
+**显示已选数量**：通过调用 `getCheckboxRecords` 获取当前已选数据
+
+```vue
+<template>
+  <div>
+    <div>已选：{{ selectSize }} 行</div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive, computed } from 'vue'
+import type { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  rowConfig: {
+    keyField: 'id',
+    isHover: true
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    highlight: true
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 300 },
+    { field: 'id', title: 'ID' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 23, address: '上海市浦东新区' },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区' }
+  ]
+})
+
+const selectSize = computed(() => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const selectRecords = $gantt.getCheckboxRecords()
+    return selectRecords.length
+  }
+  return 0
+})
+</script>
+```
+
+#### 自定义模板
+
+**自定义插槽模板**：使用插槽 `checkbox` 来自定义模板
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="selectRowEvent(ganttOptions.data[1], true)">选中第二行</vxe-button>
+    <vxe-button @click="selectRowEvent(ganttOptions.data[1], false)">取消选中第二行</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #checkbox_header="{ checked, indeterminate }">
+        <span class="custom-checkbox" @click.stop="toggleAllCheckboxEvent">
+          <i v-if="indeterminate" class="vxe-icon-square-minus"></i>
+          <i v-else-if="checked" class="vxe-icon-square-checked"></i>
+          <i v-else class="vxe-icon-checkbox-unchecked"></i>
+        </span>
+      </template>
+
+      <template #checkbox_cell="{ row, checked, indeterminate }">
+        <span class="custom-checkbox" @click.stop="toggleCheckboxEvent(row)">
+          <i v-if="indeterminate" class="vxe-icon-square-minus"></i>
+          <i v-else-if="checked" class="vxe-icon-square-checked"></i>
+          <i v-else class="vxe-icon-checkbox-unchecked"></i>
+        </span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'checkbox', width: 60, slots: { header: 'checkbox_header', checkbox: 'checkbox_cell' } },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'num', title: '数量' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '0', age: 28, num: 234, address: '上海市浦东新区' },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '1', age: 22, num: 34, address: '广州市天河区' },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '0', age: 32, num: 12, address: '上海市浦东新区' }
+  ]
+})
+
+const toggleAllCheckboxEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.toggleAllCheckboxRow()
+  }
+}
+
+const toggleCheckboxEvent = (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.toggleCheckboxRow(row)
+  }
+}
+const selectRowEvent = (row: RowVO, checked: boolean) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setCheckboxRow(row, checked)
+  }
+}
+</script>
+```
+
+**自定义模板**：实现自定义模板的同时，又能同时保持默认勾选逻辑，例如保持禁用状态等
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="selectRowEvent(ganttOptions.data[8], true)">选中张三9</vxe-button>
+    <vxe-button @click="selectRowEvent(ganttOptions.data[8], false)">取消选中张三9</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #checkbox_header="{ checked, indeterminate }">
+        <span class="custom-checkbox" @click.stop="toggleAllCheckboxEvent">
+          <i v-if="indeterminate" class="vxe-icon-square-minus"></i>
+          <i v-else-if="checked" class="vxe-icon-checkbox-checked"></i>
+          <i v-else class="vxe-icon-checkbox-unchecked"></i>
+          <span style="color: red;">全选</span>
+        </span>
+      </template>
+
+      <template #checkbox_cell="{ row, checked, indeterminate, disabled}">
+        <span class="custom-checkbox" @click.stop="toggleCheckboxEvent(row, disabled)">
+          <i v-if="indeterminate" :class="disabled ? 'vxe-icon-square-minus-fill' : 'vxe-icon-square-minus'"></i>
+          <i v-else-if="checked" :class="disabled ? 'vxe-icon-square-checked-fill': 'vxe-icon-checkbox-checked'"></i>
+          <i v-else-if="disabled" class="vxe-icon-square-fill"></i>
+          <i v-else class="vxe-icon-checkbox-unchecked"></i>
+          <span style="color: red;">{{ row.name }}</span>
+        </span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id',
+    isHover: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    checkMethod ({ row }) {
+      return ![20045, 23671, 24566, 23666].includes(row.id)
+    }
+  },
+  columns: [
+    { type: 'checkbox', title: 'All', minWidth: 300, treeNode: true, slots: { header: 'checkbox_header', checkbox: 'checkbox_cell' } },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'mp3', size: 1024, date: '2020-08-01' },
+    { id: 10050, parentId: null, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'mp4', size: 0, date: '2021-04-01' },
+    { id: 24300, parentId: 10050, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 1024, date: '2020-03-01' },
+    { id: 20045, parentId: 24300, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'html', size: 600, date: '2021-04-01' },
+    { id: 10053, parentId: 24300, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 0, date: '2021-04-01' },
+    { id: 24330, parentId: 10053, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'txt', size: 25, date: '2021-10-01' },
+    { id: 21011, parentId: 10053, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'pdf', size: 512, date: '2020-01-01' },
+    { id: 22200, parentId: 10053, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23666, parentId: null, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'xlsx', size: 2048, date: '2020-11-01' },
+    { id: 23677, parentId: 23666, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23671, parentId: 23677, name: '王五11', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 500, date: '2021-06-01' },
+    { id: 23672, parentId: 23677, name: '赵六12', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'pdf', size: 1024, date: '2021-08-01' },
+    { id: 23688, parentId: 23666, name: '张三13', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'txt', size: 400, date: '2021-06-01' },
+    { id: 23681, parentId: 23688, name: '李四14', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-07-01' },
+    { id: 23682, parentId: 23688, name: '王五15', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'html', size: 1024, date: '2021-06-01' },
+    { id: 24555, parentId: null, name: '赵六16', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 224, date: '2020-10-01' },
+    { id: 24566, parentId: 24555, name: '张三17', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 24577, parentId: null, name: '李四18', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 25100, parentId: 24577, name: '王五19', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'avi', size: 224, date: '2020-10-01' },
+    { id: 25120, parentId: 25100, name: '赵六20', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'js', size: 300, date: '2021-06-01' },
+    { id: 25111, parentId: 25100, name: '张三21', start: '2024-03-01', end: '2024-03-05', progress: 50, type: 'xlsx', size: 2048, date: '2021-06-01' }
+  ]
+})
+
+const toggleAllCheckboxEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 默认强制勾选子级
+    // $gantt.toggleAllCheckboxRow()
+
+    // 高级用法：如果设置 force=false，则不强制设置子级，会自动根据设置的规则来决定是否勾选
+    $gantt.toggleAllCheckboxRow({
+      force: false
+    })
+  }
+}
+
+const toggleCheckboxEvent = (row: RowVO, disabled: boolean) => {
+  if (disabled) {
+    return
+  }
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 默认强制勾选子级
+    // $gantt.toggleCheckboxRow(row)
+
+    // 高级用法：如果设置 force=false，则不强制设置子级，会自动根据设置的规则来决定是否勾选
+    $gantt.toggleCheckboxRow(row, {
+      force: false
+    })
+  }
+}
+const selectRowEvent = (row: RowVO, checked: boolean) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 默认强制勾选子级
+    $gantt.setCheckboxRow(row, checked)
+
+    // 高级用法：如果设置 force=false，则不强制设置子级，会自动根据设置的规则来决定是否勾选
+    // $gantt.setCheckboxRow(row, {
+    //   checked: checked,
+    //   force: false
+    // })
+  }
+}
+</script>
+```
+
+#### 自定义实现复选框
+
+**自定义实现复选框**：使用插槽 `checkbox` 来实现多列复选框，非常灵活的实现各种复杂的业务逻辑
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #checked1_header>
+        <vxe-checkbox v-model="isAllChecked1" :indeterminate="isIndeterminate1" @change="changeAll1Event"></vxe-checkbox>
+      </template>
+      <template #checked1_default="{ row }">
+        <vxe-checkbox v-model="row.checked1" @change="updateChecked1State"></vxe-checkbox>
+      </template>
+
+      <template #checked2_header>
+        <vxe-checkbox v-model="isAllChecked2" :indeterminate="isIndeterminate2" @change="changeAll2Event"></vxe-checkbox>
+      </template>
+      <template #checked2_default="{ row }">
+        <vxe-checkbox v-model="row.checked2" @change="updateChecked2State"></vxe-checkbox>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  checked1: boolean
+  checked2: boolean
+  start: string
+  end: string
+  progress: number
+}
+
+// 全选状态（true: 全选, false: 全不选）
+const isAllChecked1 = ref(false)
+const isAllChecked2 = ref(false)
+
+// 半选状态（true: 部分选中, false: 非部分选中）
+const isIndeterminate1 = ref(false)
+const isIndeterminate2 = ref(false)
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  rowConfig: {
+    keyField: 'id',
+    isHover: true
+  },
+  columns: [
+    { field: 'checked1', title: '', width: 60, slots: { header: 'checked1_header', default: 'checked1_default' } },
+    { field: 'name', title: '姓名' },
+    { field: 'checked2', title: '', width: 60, slots: { header: 'checked2_header', default: 'checked2_default' } },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '性别' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10002, name: '李四2', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', checked1: false, checked2: false },
+    { id: 10003, name: '王五3', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10004, name: '赵六4', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10005, name: '张三5', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10006, name: '李四6', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '女', age: 23, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10007, name: '王五7', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '女', age: 38, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10008, name: '赵六8', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '设计师', sex: '男', age: 24, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10009, name: '张三9', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '男', age: 35, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10010, name: '李四10', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '女', age: 31, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10011, name: '王五11', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '产品经理', sex: '女', age: 45, address: '上海市浦东新区', checked1: false, checked2: false },
+    { id: 10012, name: '赵六12', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '测试工程师', sex: '男', age: 39, address: '广州市天河区', checked1: false, checked2: false },
+    { id: 10013, name: '张三13', start: '2024-03-01', end: '2024-03-05', progress: 50, role: '开发工程师', sex: '女', age: 38, address: '上海市浦东新区', checked1: false, checked2: false }
+  ]
+})
+
+// 更新第一列复选框的全选和半选状态
+const updateChecked1State = () => {
+  const { data = [] } = ganttOptions
+  const total = data.length
+  if (total === 0) {
+    isAllChecked1.value = false
+    isIndeterminate1.value = false
+    return
+  }
+
+  const checkedCount = data.filter(row => row.checked1).length
+  isAllChecked1.value = checkedCount === total
+  isIndeterminate1.value = checkedCount > 0 && checkedCount < total
+}
+
+// 更新第二列复选框的全选和半选状态
+const updateChecked2State = () => {
+  const { data = [] } = ganttOptions
+  const total = data.length
+  if (total === 0) {
+    isAllChecked2.value = false
+    isIndeterminate2.value = false
+    return
+  }
+
+  const checkedCount = data.filter(row => row.checked2).length
+  isAllChecked2.value = checkedCount === total
+  isIndeterminate2.value = checkedCount > 0 && checkedCount < total
+}
+
+// 全选/取消全选第一列
+const changeAll1Event = () => {
+  const { data = [] } = ganttOptions
+  const newValue = isAllChecked1.value
+  data.forEach(row => {
+    row.checked1 = newValue
+  })
+  // 批量更新后手动更新一次状态（避免循环中频繁触发，直接最后同步状态）
+  updateChecked1State()
+}
+
+// 全选/取消全选第二列
+const changeAll2Event = () => {
+  const { data = [] } = ganttOptions
+  const newValue = isAllChecked2.value
+  data.forEach(row => {
+    row.checked2 = newValue
+  })
+  updateChecked2State()
+}
+
+updateChecked1State()
+updateChecked2State()
+</script>
+```
+
+### 15. 高亮行
 
 #### 当前行
 
@@ -6445,7 +16391,395 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
-### 12. 子任务
+### 16. 子任务
+
+#### 基础使用
+
+**子任务**：子任务，通过配置 `tree-config` 和指定列 `tree-node` 属性来开启子任务 子任务支持两种结构： 1.父子层级列表，设置 `transform` 开启自动将列表转成树结构，通过 `rowField` 和 `parentField`指定字段名 2.树层级列表，带有树层级的结构
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="getTreeExpansionEvent">获取已展开</vxe-button>
+      <vxe-button @click="expandAllEvent">展开所有</vxe-button>
+      <vxe-button @click="clearExpandEvent">关闭所有</vxe-button>
+    </p>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const getTreeExpansionEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const treeExpandRecords = $gantt.getTreeExpandRecords()
+    VxeUI.modal.alert(treeExpandRecords.length)
+  }
+}
+
+const expandAllEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.clearTreeExpand()
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: 'inner',
+  columnConfig: {
+    resizable: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  toggleTreeExpand (params) {
+    const $gantt = ganttRef.value
+    if ($gantt) {
+      const { row, expanded } = params
+      console.log('节点展开事件', expanded, '获取父节点：', $gantt.getParentRow(row))
+    }
+  }
+}
+</script>
+```
+
+**树层级列表**：树层级列表，数据本身已带有树层级结构，无需开启 `transform`，通过 `tree-config` 和列 `tree-node` 属性即可开启子任务
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="getTreeExpansionEvent">获取已展开</vxe-button>
+      <vxe-button @click="expandAllEvent">展开所有</vxe-button>
+      <vxe-button @click="clearExpandEvent">关闭所有</vxe-button>
+    </p>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+import { VxeUI } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  type: string
+  size: number
+  date: string,
+  start: string
+  end: string
+  progress: number
+  children?: RowVO[]
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const getTreeExpansionEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const treeExpandRecords = $gantt.getTreeExpandRecords()
+    VxeUI.modal.alert(treeExpandRecords.length)
+  }
+}
+
+const expandAllEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.clearTreeExpand()
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: {
+    resizable: true
+  },
+  treeConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 1000, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    {
+      id: 1005,
+      name: '李四2',
+      type: 'mp4',
+      size: 0,
+      date: '2021-04-01',
+      start: '2021-04-01',
+      end: '2021-04-08',
+      progress: 71,
+      children: [
+        { id: 24300, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+        { id: 20045, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+        {
+          id: 10053,
+          name: 'test abc96',
+          type: 'avi',
+          size: 0,
+          date: '2021-04-01',
+          start: '2021-04-01',
+          end: '2021-04-08',
+          progress: 71,
+          children: [
+            { id: 24330, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+            { id: 21011, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+            { id: 22200, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+          ]
+        }
+      ]
+    },
+    { id: 23666, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 24555, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  toggleTreeExpand (params) {
+    const $gantt = ganttRef.value
+    if ($gantt) {
+      const { row, expanded } = params
+      console.log('节点展开事件', expanded, '获取父节点：', $gantt.getParentRow(row))
+    }
+  }
+}
+</script>
+```
+
+**默认展开树节点**：默认展开树节点，通过 `tree-config`={`expandRowKeys`: []} 设置默认展开树节点的主键
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  rowConfig: { keyField: 'id' },
+  columnConfig: { resizable: true },
+  treeConfig: {
+    transform: true,
+    expandRowKeys: [24300]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+**默认展开所有树节点**：默认展开所有树节点，通过 `tree-config`={`expandAll`: true} 设置默认展开所有树节点
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  rowConfig: { keyField: 'id' },
+  treeConfig: { transform: true, expandAll: true },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 180, title: '序号', treeNode: true },
+    { field: 'name', title: '姓名' },
+    {
+      title: '基本信息',
+      children: [
+        { field: 'size', title: 'Size11' },
+        { field: 'type', title: 'Type22' }
+      ]
+    },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
 
 #### 平级结构
 
@@ -6806,7 +17140,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 序号
 
-**序号**：树形结构默认的序号是按层级的
+**序号**：树形结构默认的序号显示模式为层级序号，即按树节点的层级依次编号
 
 ```vue
 <template>
@@ -7225,7 +17559,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
-  showOverflow: true,
   border: 'outer',
   rowConfig: {
     useKey: true
@@ -7283,7 +17616,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'
 </script>
 ```
 
-**单选框与连接线**：单选框与连接线
+**单选框与连接线**：开启树节点连接线，同时配置单选框列进行选择
 
 ```vue
 <template>
@@ -7306,7 +17639,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   rowConfig: {
@@ -7369,7 +17701,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**复选框与连接线**：复选框与连接线
+**复选框与连接线**：开启树节点连接线，同时配置复选框列进行选择
 
 ```vue
 <template>
@@ -7392,7 +17724,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   rowConfig: {
@@ -7455,7 +17786,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**筛选与排序**：筛选与排序
+**筛选与排序**：开启树节点连接线，同时使用列筛选和排序功能
 
 ```vue
 <template>
@@ -7479,7 +17810,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   height: 400,
@@ -7563,7 +17893,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 节点缩进
 
-**节点缩进**：通过 css 变量来全局设置
+**节点缩进**：通过 CSS 变量 --vxe-ui-table-tree-node-indent 全局设置树节点缩进
 
 ```vue
 <template>
@@ -7600,7 +17930,6 @@ interface RowVO {
 const nodeIndent = ref('20px')
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   rowConfig: {
@@ -7690,7 +18019,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   rowConfig: {
@@ -7754,7 +18082,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'
 
 ##### 线宽度
 
-**线宽度**：通过 css 变量来全局设置
+**线宽度**：通过 CSS 变量 --vxe-ui-table-tree-node-line-width 全局设置树节点连接线宽度
 
 ```vue
 <template>
@@ -7793,7 +18121,6 @@ interface RowVO {
 const lineWidth = ref('3px')
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   rowConfig: {
     useKey: true
@@ -7881,7 +18208,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
-  showOverflow: true,
   border: 'outer',
   stripe: true,
   rowConfig: {
@@ -7945,7 +18271,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'
 
 ##### 线颜色
 
-**线颜色**：通过 css 变量来全局设置
+**线颜色**：通过 CSS 变量 --vxe-ui-table-tree-node-line-color 全局设置树节点连接线颜色
 
 ```vue
 <template>
@@ -7987,7 +18313,6 @@ const colorList = ref([
 ])
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: 'outer',
   rowConfig: {
     useKey: true
@@ -8078,7 +18403,6 @@ const colorList = ref([
 ])
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
-  showOverflow: true,
   border: 'outer',
   rowConfig: {
     useKey: true
@@ -8139,7 +18463,2473 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'
 </script>
 ```
 
-### 13. 行内展示子任务
+#### 表格最大高度
+
+**表格最大高度**：当一个表格高度需要自适应的时候可以通过 `max-height` 设置为最大高度
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="expandAllEvent()">展开所有</vxe-button>
+      <vxe-button @click="clearExpandEvent()">关闭所有</vxe-button>
+    </p>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const expandAllEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.clearTreeExpand()
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  maxHeight: 400,
+  columnConfig: { resizable: true },
+  treeConfig: { transform: true, rowField: 'id', parentField: 'parentId' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 手风琴效果
+
+**手风琴展开效果**：手风琴展开效果，通过配置 `tree-config`.`accordion` 属性来开启同一级的节点，限制只能展开一个
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: {
+    resizable: true
+  },
+  treeConfig: {
+    transform: true,
+    accordion: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 高亮行
+
+**显示高亮行**：使用 `row-config`.`isCurrent` 参数
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-button @click="selectRowEvent">设置第二行选中</vxe-button>
+      <vxe-button @click="clearSelectEvent">取消选中</vxe-button>
+      <vxe-button @click="getCurrentEvent">获取高亮行</vxe-button>
+    </p>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeWithRequired } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const selectRowEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setCurrentRow(ganttOptions.data[1])
+  }
+}
+
+const clearSelectEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.clearCurrentRow()
+  }
+}
+
+const getCurrentEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    VxeUI.modal.alert(JSON.stringify($gantt.getCurrentRecord()))
+  }
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
+  border: true,
+  height: 300,
+  rowConfig: { isCurrent: true, isHover: true },
+  treeConfig: { transform: true, rowField: 'id', parentField: 'parentId' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 280, treeNode: true },
+    { field: 'name', title: '姓名' },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  currentRowChange ({ rowIndex }) {
+    console.log(`行选中事件 ${rowIndex}`)
+  }
+}
+</script>
+```
+
+**是否允许被选择**：通过设置 `current-row-config`.`beforeSelectMethod` 来控制是否允许被选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  rowConfig: {
+    isCurrent: true,
+    isHover: true
+  },
+  currentRowConfig: {
+    beforeSelectMethod ({ row }) {
+      if (row.type === 'mp4') {
+        return false
+      }
+      return true
+    }
+  },
+  treeConfig: { transform: true, rowField: 'id', parentField: 'parentId' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 280, treeNode: true },
+    { field: 'name', title: '姓名' },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 高亮列
+
+**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: { isCurrent: true, isHover: true },
+  treeConfig: { transform: true, rowField: 'id', parentField: 'parentId' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 280, treeNode: true },
+    { field: 'name', title: '姓名' },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+**是否允许被选择**：通过设置 `current-column-config`.`beforeSelectMethod` 来控制是否允许被选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  columnConfig: {
+    isCurrent: true,
+    isHover: true
+  },
+  currentColumnConfig: {
+    beforeSelectMethod ({ column }) {
+      if (column.field === 'size') {
+        return false
+      }
+      return true
+    }
+  },
+  treeConfig: { transform: true, rowField: 'id', parentField: 'parentId' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 280, treeNode: true },
+    { field: 'name', title: '姓名' },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 单选框
+
+**树结构场景下使用单选框选择**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  radioConfig: {
+    labelField: 'name'
+  },
+  columns: [
+    { type: 'radio', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+**单选子任务**：单选子任务,使用 radio 方式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  treeConfig: { transform: true },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  radioConfig: { labelField: 'name', highlight: true },
+  columns: [
+    { type: 'radio', title: '姓名', width: 400, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+**两种方式同时使用**：单选框和复选框两种选择方式也可以同时使用
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents">
+      <template #radio_header>
+        <vxe-button mode="text" :disabled="!selectRow" @click="clearCurrentRowEvent">取消</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const selectRow = ref<RowVO | null>()
+
+const clearCurrentRowEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    selectRow.value = null
+    $gantt.clearRadioRow()
+    $gantt.clearCurrentRow()
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  rowConfig: { isCurrent: true },
+  columnConfig: { resizable: true },
+  treeConfig: { transform: true },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  radioConfig: { labelField: 'name', trigger: 'row' },
+  columns: [
+    { type: 'radio', width: 400, treeNode: true, slots: { header: 'radio_header' } },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  currentRowChange ({ row }) {
+    selectRow.value = row
+  }
+}
+</script>
+```
+
+#### 复选框
+
+##### 基础
+
+**复选框**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+##### 默认选中
+
+**默认选中**：通过指定 `checkRowKeys` 设置默认选中的行
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  rowConfig: { keyField: 'id' },
+  columnConfig: { resizable: true },
+  treeConfig: { transform: true },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  checkboxConfig: { labelField: 'name', checkRowKeys: [10053, 23666] },
+  columns: [
+    { type: 'checkbox', title: '性别', width: 400, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  checkboxChange () {
+    const $gantt = ganttRef.value
+    if ($gantt) {
+      const records = $gantt.getCheckboxRecords()
+      console.info(`勾选${records.length}个树形节点`, records)
+    }
+  }
+}
+</script>
+```
+
+##### 显示字段内容
+
+**显示字段内容**：通过 labelField 设置复选框显示的字段名
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  checkboxConfig: {
+    labelField: 'name'
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+##### 父子不关联
+
+**父子不关联**：父子不关联默认是不显示列头全选的
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    checkStrictly: true
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+##### 父子不关联与全选
+
+**父子不关联与全选**：通过 showHeader 启用列头全选
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    checkStrictly: true,
+    showHeader: true
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 排序
+
+**使用树深层排序**：树表格按列排序时，支持对深层树节点进行排序
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true, sortable: true },
+    { field: 'size', title: '尺寸', sortable: true },
+    { field: 'type', title: '类型', sortable: true },
+    { field: 'date', title: '日期', sortable: true }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 256, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-04-17', start: '2021-04-17', end: '2021-04-24', progress: 87 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-25', start: '2021-04-25', end: '2021-05-02', progress: 70 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'avi', size: 25, date: '2021-10-23', start: '2021-10-23', end: '2021-10-30', progress: 93 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'avi', size: 512, date: '2020-01-15', start: '2020-01-15', end: '2020-01-22', progress: 85 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'mp4', size: 1024, date: '2021-06-19', start: '2021-06-19', end: '2021-06-26', progress: 89 },
+    { id: 23666, parentId: null, name: '张三9', type: 'mp4', size: 4086, date: '2020-11-21', start: '2020-11-21', end: '2020-11-28', progress: 91 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-06', start: '2021-06-06', end: '2021-06-13', progress: 76 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2021-06-05', start: '2021-06-05', end: '2021-06-12', progress: 75 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-03', start: '2021-06-03', end: '2021-06-10', progress: 73 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'mp4', size: 256, date: '2021-06-12', start: '2021-06-12', end: '2021-06-19', progress: 82 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-08', start: '2021-06-08', end: '2021-06-15', progress: 78 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-16', start: '2021-06-16', end: '2021-06-23', progress: 86 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-14', start: '2021-06-14', end: '2021-06-21', progress: 84 }
+  ]
+})
+</script>
+```
+
+**树结构**：树结构场景下使用服务端排序，通过 `sort-config`.`remote` 开启
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+import { VxeTablePropTypes, VxeWithRequired } from 'vxe-table'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+// 模拟后台接口
+const findList = (order?: VxeTablePropTypes.SortOrder) => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    ganttOptions.loading = false
+    // 将有关联的列表转成树结构
+    const mockData = [
+      { id: 1000, parentId: null, name: 'test abc1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+      { id: 1005, parentId: 1000, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+      { id: 24300, parentId: 1000, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+      { id: 20045, parentId: null, name: 'test abc4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+      { id: 20046, parentId: 20045, name: 'test abc66', type: 'html', size: 55, date: '2021-04-23', start: '2021-04-23', end: '2021-04-30', progress: 93 },
+      { id: 26897, parentId: 1000, name: '王五223', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+      { id: 20146, parentId: 26897, name: 'test ab44c4', type: 'html', size: 67, date: '2021-04-22', start: '2021-04-22', end: '2021-04-29', progress: 92 },
+      { id: 20356, parentId: 26897, name: 'test abc5666', type: 'html', size: 55, date: '2021-05-23', start: '2021-05-23', end: '2021-05-30', progress: 93 },
+      { id: 10053, parentId: null, name: 'test abc96', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+      { id: 24330, parentId: 10053, name: 'test abc5', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+      { id: 21011, parentId: 24330, name: '李四6', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+      { id: 22200, parentId: 10053, name: '王五7', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+      { id: 22201, parentId: 22200, name: '赵六88', type: 'mp3', size: 34, date: '2021-07-01', start: '2021-07-01', end: '2021-07-08', progress: 71 },
+      { id: 22266, parentId: 22200, name: '王五167', type: 'mp3', size: 34, date: '2021-07-22', start: '2021-07-22', end: '2021-07-29', progress: 92 },
+      { id: 22277, parentId: 22200, name: '张三3457', type: 'mp3', size: 5, date: '2021-07-15', start: '2021-07-15', end: '2021-07-22', progress: 85 },
+      { id: 22886, parentId: 22200, name: '王五6787', type: 'mp3', size: 1, date: '2021-01-22', start: '2021-01-22', end: '2021-01-29', progress: 92 },
+      { id: 23666, parentId: null, name: '赵六8', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+      { id: 24555, parentId: null, name: 'test abc9', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 }
+    ]
+    if (order === 'asc') {
+      ganttOptions.data = XEUtils.toArrayTree(mockData, { key: 'id', parentKey: 'parentId', sortKey: 'date', reverse: false })
+    } else if (order === 'desc') {
+      ganttOptions.data = XEUtils.toArrayTree(mockData, { key: 'id', parentKey: 'parentId', sortKey: 'date', reverse: true })
+    } else {
+      ganttOptions.data = XEUtils.toArrayTree(mockData, { key: 'id', parentKey: 'parentId' })
+    }
+  }, 300)
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
+  height: 500,
+  loading: false,
+  sortConfig: { remote: true },
+  treeConfig: { childrenField: 'children' },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'id', title: 'ID', width: 80 },
+    { field: 'name', title: '名称', treeNode: true },
+    { field: 'size', title: '大小', width: 140 },
+    { field: 'type', title: '类型', width: 140 },
+    { field: 'date', title: '修改日期', width: 260, sortable: true }
+  ],
+  data: []
+})
+
+findList()
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  sortChange ({ order }) {
+    findList(order)
+  }
+}
+</script>
+```
+
+#### 筛选
+
+**树结构筛选**：树结构会默认情况下是父级被匹配到则所有子级也被匹配
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    {
+      field: 'type',
+      title: '类型',
+      filters: [
+        { label: 'mp3', value: 'mp3' },
+        { label: 'mp4', value: 'mp4' },
+        { label: 'html', value: 'html' },
+        { label: 'js', value: 'js' },
+        { label: 'css', value: 'css' }
+      ]
+    },
+    {
+      field: 'date',
+      title: '日期',
+      filters: [
+        { label: '2020-08-22', value: '2020-08-22' },
+        { label: '2021-06-11', value: '2021-06-11' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'mp4', size: 0, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'js', size: 256, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'js', size: 0, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'js', size: 25, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'css', size: 512, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'mp4', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23666, parentId: null, name: '张三9', type: 'mp4', size: 4086, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'mp4', size: 256, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'css', size: 224, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 }
+  ]
+})
+</script>
+```
+
+**筛选**：如果需要对每个层级的子节点进行筛选，通过设置 `filter-config`.`filterConfig` 则会对每一行进行筛选，该模式下如果不存在子级，则父级就转为普通节点，不可展开。
+
+**注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  filterConfig: {
+    isEvery: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    {
+      field: 'type',
+      title: '类型',
+      filters: [
+        { label: 'mp3', value: 'mp3' },
+        { label: 'mp4', value: 'mp4' },
+        { label: 'html', value: 'html' },
+        { label: 'js', value: 'js' },
+        { label: 'css', value: 'css' }
+      ]
+    },
+    {
+      field: 'date',
+      title: '日期',
+      filters: [
+        { label: '2020-08-22', value: '2020-08-22' },
+        { label: '2021-06-11', value: '2021-06-11' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'mp4', size: 0, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'js', size: 256, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'js', size: 0, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'js', size: 25, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'css', size: 512, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'mp4', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23666, parentId: null, name: '张三9', type: 'mp4', size: 4086, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'mp4', size: 256, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'css', size: 224, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 }
+  ]
+})
+</script>
+```
+
+#### 冻结列
+
+**使用冻结列**：子任务与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70, fixed: 'left' },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true, fixed: 'left' },
+    { field: 'size', title: '尺寸', width: 300 },
+    { field: 'type', title: '类型', width: 200 },
+    { field: 'attr1', title: 'Attr1', width: 400 },
+    { field: 'attr2', title: 'Attr2', width: 500 },
+    { field: 'attr3', title: 'Attr3', width: 400 },
+    { field: 'date', title: '日期', width: 200, fixed: 'right' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 256, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-04-17', start: '2021-04-17', end: '2021-04-24', progress: 87 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-25', start: '2021-04-25', end: '2021-05-02', progress: 70 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'avi', size: 25, date: '2021-10-23', start: '2021-10-23', end: '2021-10-30', progress: 93 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'avi', size: 512, date: '2020-01-15', start: '2020-01-15', end: '2020-01-22', progress: 85 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'mp4', size: 1024, date: '2021-06-19', start: '2021-06-19', end: '2021-06-26', progress: 89 },
+    { id: 23666, parentId: null, name: '张三9', type: 'mp4', size: 4086, date: '2020-11-21', start: '2020-11-21', end: '2020-11-28', progress: 91 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-06', start: '2021-06-06', end: '2021-06-13', progress: 76 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2021-06-05', start: '2021-06-05', end: '2021-06-12', progress: 75 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-03', start: '2021-06-03', end: '2021-06-10', progress: 73 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'mp4', size: 256, date: '2021-06-12', start: '2021-06-12', end: '2021-06-19', progress: 82 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-08', start: '2021-06-08', end: '2021-06-15', progress: 78 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-16', start: '2021-06-16', end: '2021-06-23', progress: 86 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-14', start: '2021-06-14', end: '2021-06-21', progress: 84 }
+  ]
+})
+</script>
+```
+
+#### 默认展开
+
+**默认展开**：通过设置 `tree-config`.`expandRowKeys` 属性默认展开指定节点
+
+**注意事项**：当数据未加载时，会在首次加载数据时触发 expandRowKeys 默认展开，非首次情况下通过调用 `setTreeExpand` 方法展开
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  rowConfig: {
+    keyField: 'id'
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId',
+    expandRowKeys: [10050, 23666]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+**默认展开**：通过设置 `tree-config`.`expandAll` 属性默认展开全部节点
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  rowConfig: {
+    keyField: 'id'
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId',
+    expandAll: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+</script>
+```
+
+#### 数据分组
+
+**实现数据分组**：将平级列表数据转换为树结构，按指定字段动态分组展示
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="listToGroup()">取消分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup('name')">按名称+类型分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup('type')">按类型分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup('date')">按时间分组</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: string
+  date: string
+  start: string
+  end: string
+  progress: number
+  children?: RowVO[]
+}
+
+const allList = [
+  { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: '1024', date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+  { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24300, parentId: null, name: '王五3', type: 'avi', size: '1024', date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+  { id: 20045, parentId: null, name: '赵六4', type: 'html', size: '600', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 10053, parentId: null, name: '张三5', type: 'avi', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24330, parentId: null, name: '李四6', type: 'txt', size: '25', date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+  { id: 21011, parentId: null, name: '王五7', type: 'pdf', size: '512', date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+  { id: 22200, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: '2048', date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+  { id: 23677, parentId: null, name: '张三9', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23671, parentId: null, name: '王五3', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23672, parentId: null, name: '李四6', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23688, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23681, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23682, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24555, parentId: null, name: '张三1', type: 'avi', size: '224', date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+  { id: 24566, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24577, parentId: null, name: '张三1', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+]
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
+  height: 400,
+  border: 'inner',
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: allList
+})
+
+let idKey = 1
+const handleGroupByField = (list: RowVO[], field: string) => {
+  const result: RowVO[] = []
+  XEUtils.each(XEUtils.groupBy(list, field), (childList, field) => {
+    result.push({
+      id: idKey++,
+      parentId: null,
+      name: field,
+      type: '',
+      size: '',
+      date: '',
+      start: '2024-03-01',
+      end: '2024-03-02',
+      progress: 0,
+      children: childList
+    })
+  })
+  return XEUtils.toTreeArray(result, { key: 'id', parentKey: 'parentId', children: 'children' })
+}
+
+const listToGroup = (field?: string) => {
+  if (field) {
+    ganttOptions.treeConfig.transform = true
+    ganttOptions.data = handleGroupByField(allList, field)
+  } else {
+    ganttOptions.treeConfig.transform = false
+    ganttOptions.data = allList
+  }
+}
+</script>
+```
+
+**不显示分组字段**：分组后动态移除被分组字段所在的列，不显示分组字段
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="listToGroup('date')">按时间分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup('type')">按类型分组</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTablePropTypes, VxeWithRequired } from 'vxe-table'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: string
+  date: string
+  start: string
+  end: string
+  progress: number
+  children?: RowVO[]
+}
+
+const allList = [
+  { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: '1024', date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+  { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24300, parentId: null, name: '王五3', type: 'avi', size: '1024', date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+  { id: 20045, parentId: null, name: '赵六4', type: 'html', size: '600', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 10053, parentId: null, name: '张三5', type: 'avi', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24330, parentId: null, name: '李四6', type: 'txt', size: '25', date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+  { id: 21011, parentId: null, name: '王五7', type: 'pdf', size: '512', date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+  { id: 22200, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: '2048', date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+  { id: 23677, parentId: null, name: '张三9', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23671, parentId: null, name: '王五3', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23672, parentId: null, name: '李四6', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23688, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23681, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23682, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24555, parentId: null, name: '张三1', type: 'avi', size: '224', date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+  { id: 24566, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24577, parentId: null, name: '张三1', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+]
+
+const allColumns: VxeTablePropTypes.Columns = [
+  { field: 'name', title: '姓名', treeNode: true },
+  { field: 'size', title: '尺寸' },
+  { field: 'type', title: '类型' },
+  { field: 'date', title: '日期' }
+]
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
+  height: 400,
+  border: 'inner',
+  loading: false,
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [],
+  data: allList
+})
+
+let idKey = 1
+const handleGroupByField = (list: RowVO[], field: string) => {
+  const result: RowVO[] = []
+  XEUtils.each(XEUtils.groupBy(list, field), (childList, field) => {
+    result.push({
+      id: idKey++,
+      parentId: null,
+      name: field,
+      type: '',
+      size: '',
+      date: '',
+      start: '2024-03-01',
+      end: '2024-03-02',
+      progress: 0,
+      children: childList
+    })
+  })
+  return XEUtils.toTreeArray(result, { key: 'id', parentKey: 'parentId', children: 'children' })
+}
+
+const listToGroup = (field?: string) => {
+  ganttOptions.columns = allColumns.filter(conf => conf.field !== field)
+  ganttOptions.data = []
+  ganttOptions.loading = true
+  setTimeout(() => {
+    if (field) {
+      ganttOptions.treeConfig.transform = true
+      ganttOptions.data = handleGroupByField(allList, field)
+    } else {
+      ganttOptions.treeConfig.transform = false
+      ganttOptions.data = allList
+    }
+    ganttOptions.loading = false
+  }, 200)
+}
+
+listToGroup('date')
+</script>
+```
+
+#### 多字段分组
+
+**实现多字段分组**：将平级列表数据按多个字段组合转换为树结构分组展示
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="listToGroup()">取消分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup(['name', 'type'])">按名称+类型分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup(['type', 'date'])">按类型+时间分组</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: string
+  date: string
+  start: string
+  end: string
+  progress: number
+  children?: RowVO[]
+}
+
+const allList = [
+  { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: '1024', date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+  { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24300, parentId: null, name: '王五3', type: 'avi', size: '1024', date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+  { id: 20045, parentId: null, name: '赵六4', type: 'html', size: '600', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 10053, parentId: null, name: '张三5', type: 'avi', size: '0', date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+  { id: 24330, parentId: null, name: '李四6', type: 'txt', size: '25', date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+  { id: 21011, parentId: null, name: '王五7', type: 'pdf', size: '512', date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+  { id: 22200, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: '2048', date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71 },
+  { id: 23677, parentId: null, name: '张三9', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23671, parentId: null, name: '王五3', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23672, parentId: null, name: '李四6', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23688, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23681, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 23682, parentId: null, name: '赵六8', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24555, parentId: null, name: '张三1', type: 'avi', size: '224', date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+  { id: 24566, parentId: null, name: '李四2', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+  { id: 24577, parentId: null, name: '张三1', type: 'js', size: '1024', date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+]
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'treeConfig'>>({
+  height: 400,
+  border: 'inner',
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { field: 'name', title: '姓名', treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: allList
+})
+
+let idKey = 1
+const handleGroupByField = (list: RowVO[], fields: string[]) => {
+  if (fields && fields.length) {
+    const result: RowVO[] = []
+    XEUtils.each(XEUtils.groupBy(list, fields[0]), (childList, field) => {
+      result.push({
+        id: idKey++,
+        parentId: null,
+        name: field,
+        type: '',
+        size: '',
+        date: '',
+        start: '2024-03-01',
+        end: '2024-03-02',
+        progress: 0,
+        children: handleGroupByField(childList, fields.slice(1))
+      })
+    })
+    return XEUtils.toTreeArray(result, { key: 'id', parentKey: 'parentId', children: 'children', clear: true })
+  }
+  return list
+}
+
+const listToGroup = (fields?: string[]) => {
+  if (fields) {
+    ganttOptions.treeConfig.transform = true
+    ganttOptions.data = handleGroupByField(allList, fields)
+  } else {
+    ganttOptions.treeConfig.transform = false
+    ganttOptions.data = allList
+  }
+}
+</script>
+```
+
+#### 自定义合并
+
+**自定义合并**：通过 `span-method` 自定义合并行函数，将对分组行进行合并
+
+**如何优化合并**：合并会影响渲染性能，如果是非连续的小范围合并，则不影响性能。当所有行都被合并为一个单元格时就等同于关闭纵向虚拟滚动，当所有列都被合并为一个单元格时就等同于关闭横向虚拟滚动。应该避免合并范围过大的使用场景
+
+**小提示**：如果使用 `merge-cells` 方式则是全功能的，支持虚拟滚动； 如果使用 `span-method` 方式的虚拟滚动支持部分功能，存在功能限制：如果进行跨行合并，则不支持纵向虚拟滚动；如果进行跨列合并，则不支持横向虚拟滚动
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+  children?: RowVO[]
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId',
+    childrenField: 'children'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  virtualXConfig: {
+    enabled: false
+  },
+  spanMethod ({ row, column }) {
+    if (row.children && row.children.length) {
+      if (column.type !== 'seq') {
+        if (column.field === 'name') {
+          return { rowspan: 1, colspan: 4 }
+        }
+        return { rowspan: 0, colspan: 0 }
+      }
+    }
+    return { rowspan: 1, colspan: 1 }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-22', start: '2020-08-22', end: '2020-08-29', progress: 92 },
+    { id: 10050, parentId: null, name: 'Abc2-----------------------------------占满一行--------------------------------------', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 24300, parentId: 10050, name: '王五3-----------------------------------占满一行--------------------------------------', type: 'avi', size: 256, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-04-17', start: '2021-04-17', end: '2021-04-24', progress: 87 },
+    { id: 10053, parentId: 24300, name: '张三5-----------------------------------占满一行--------------------------------------', type: 'avi', size: 0, date: '2021-04-25', start: '2021-04-25', end: '2021-05-02', progress: 70 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'avi', size: 25, date: '2021-10-23', start: '2021-10-23', end: '2021-10-30', progress: 93 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'avi', size: 512, date: '2020-01-15', start: '2020-01-15', end: '2020-01-22', progress: 85 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'mp4', size: 1024, date: '2021-06-19', start: '2021-06-19', end: '2021-06-26', progress: 89 },
+    { id: 23666, parentId: null, name: '张三9-----------------------------------占满一行--------------------------------------', type: 'mp4', size: 4086, date: '2020-11-21', start: '2020-11-21', end: '2020-11-28', progress: 91 },
+    { id: 23677, parentId: 23666, name: 'Abc10----------------------------------占满一行--------------------------------------', type: 'js', size: 7226, date: '2021-06-06', start: '2021-06-06', end: '2021-06-13', progress: 76 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2021-06-05', start: '2021-06-05', end: '2021-06-12', progress: 75 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-03', start: '2021-06-03', end: '2021-06-10', progress: 73 },
+    { id: 23688, parentId: 23666, name: '张三13-----------------------------------占满一行--------------------------------------', type: 'mp4', size: 256, date: '2021-06-12', start: '2021-06-12', end: '2021-06-19', progress: 82 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2021-06-11', start: '2021-06-11', end: '2021-06-18', progress: 81 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-08', start: '2021-06-08', end: '2021-06-15', progress: 78 },
+    { id: 24555, parentId: null, name: 'Abc16-----------------------------------占满一行--------------------------------------', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-16', start: '2021-06-16', end: '2021-06-23', progress: 86 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-14', start: '2021-06-14', end: '2021-06-21', progress: 84 }
+  ]
+})
+</script>
+```
+
+#### 右键菜单
+
+**右键菜单操作**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
+
+            | Arrow Up ↑ | 移动到上一个菜单选项 |
+            | Arrow Down ↓ | 移动到下一个菜单选项 |
+            | Arrow Left ← | 关闭二级菜单 |
+            | Arrow Right → | 打开二级菜单 |
+            | Esc | 关闭菜单选项 |
+            | Enter | 选中当前菜单选项 |
+            | Spacebar | 选中当前菜单选项 |
+          
+
+```vue
+<template>
+  <div>
+    <vxe-toolbar ref="toolbarRef" custom></vxe-toolbar>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents">
+      <template #name_edit="{ row }">
+        <vxe-input v-model="row.name" mode="text"></vxe-input>
+      </template>
+      <template #size_edit="{ row }">
+        <vxe-input v-model="row.size" mode="text"></vxe-input>
+      </template>
+      <template #type_edit="{ row }">
+        <vxe-input v-model="row.type" mode="text"></vxe-input>
+      </template>
+      <template #date_edit="{ row }">
+        <vxe-date-picker v-model="row.date" type="date"></vxe-date-picker>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref, nextTick } from 'vue'
+import { VxeGanttInstance, VxeGanttListeners, VxeGanttProps } from 'vxe-gantt'
+import { VxeToolbarInstance } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+  hasChild?: boolean
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+const toolbarRef = ref<VxeToolbarInstance>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  keepSource: true,
+  columnConfig: { resizable: true },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  menuConfig: {
+    header: {
+      options: [
+        [
+          { code: 'hideCurrColumn', name: '隐藏列', disabled: false },
+          { code: 'showAllColumn', name: '取消所有隐藏列', disabled: false }
+        ]
+      ]
+    },
+    body: {
+      options: [
+        [
+          { code: 'expand', name: '展开节点', disabled: false },
+          { code: 'contract', name: '收缩节点', disabled: false }
+        ]
+      ]
+    },
+    visibleMethod ({ row, type, options }) {
+      const $gantt = ganttRef.value
+      if ($gantt) {
+        if (type === 'body') {
+          options.forEach(list => {
+            list.forEach(item => {
+              if (item.code === 'expand' || item.code === 'contract') {
+                if (row && row.hasChild) {
+                  const isExpand = $gantt.isTreeExpandByRow(row)
+                  item.disabled = item.code === 'expand' ? isExpand : !isExpand
+                } else {
+                  item.disabled = true
+                }
+              }
+            })
+          })
+        }
+      }
+      return true
+    }
+  },
+  editConfig: { trigger: 'click', mode: 'row', showStatus: true },
+  columns: [
+    { type: 'checkbox', width: 120, treeNode: true },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'name_edit' } },
+    { field: 'size', title: '尺寸', editRender: {}, slots: { edit: 'size_edit' } },
+    { field: 'type', title: '类型', editRender: {}, slots: { edit: 'type_edit' } },
+    { field: 'date', title: '日期', editRender: {}, slots: { edit: 'date_edit' } }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01', start: '2020-08-01', end: '2020-08-08', progress: 71 },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71, hasChild: true },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71, hasChild: true },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71, hasChild: true },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01', start: '2020-01-01', end: '2020-01-08', progress: 71 },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01', start: '2020-11-01', end: '2020-11-08', progress: 71, hasChild: true },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71, hasChild: true },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71, hasChild: true },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01', start: '2020-10-01', end: '2020-10-08', progress: 71, hasChild: true },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01', start: '2021-06-01', end: '2021-06-08', progress: 71 }
+  ]
+})
+
+nextTick(() => {
+  // 将表格和工具栏进行关联
+  const $gantt = ganttRef.value
+  const $toolbar = toolbarRef.value
+  if ($gantt && $toolbar) {
+    $gantt.connect($toolbar)
+  }
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  menuClick ({ menu, row, column }) {
+    const $gantt = ganttRef.value
+    if ($gantt) {
+      switch (menu.code) {
+        case 'hideCurrColumn':
+          $gantt.hideColumn(column)
+          break
+        case 'showAllColumn':
+          $gantt.resetColumn()
+          break
+        case 'expand':
+          $gantt.setTreeExpand(row, true)
+          break
+        case 'contract':
+          $gantt.setTreeExpand(row, false)
+          break
+      }
+    }
+  }
+}
+</script>
+```
+
+#### 实现产品列表带明细
+
+**实现产品列表带明细**：通过子任务方式实现产品列表带子产品明细表
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #product_default="{ row }">
+        <div>{{ row.productName }}</div>
+        <div>编码：<vxe-text :content="row.productNO" click-to-copy></vxe-text></div>
+        <div>品牌：{{ row.brand }}</div>
+      </template>
+
+      <template #sku_default="{ row }">
+        <div>SKU：<vxe-text :content="row.sku" click-to-copy></vxe-text></div>
+        <div>颜色：{{ row.color }}</div>
+      </template>
+
+      <template #quantity_default="{ row }">
+        <div>价格：￥{{ formatAmount(row.amount) }}</div>
+        <div>库存：{{ row.inventory }}</div>
+        <div>数量：{{ row.quantity }}</div>
+      </template>
+
+      <template #status_default="{ row }">
+        <vxe-tag v-if="row.status === 'complete'" status="success" content="已完成"></vxe-tag>
+        <vxe-tag v-else-if="row.status === 'cancel'" status="warning" content="已取消"></vxe-tag>
+        <vxe-tag v-else-if="row.status === 'pending'" status="error" content="待付款"></vxe-tag>
+        <vxe-tag v-else status="info" content="未提交"></vxe-tag>
+      </template>
+
+      <template #user_default="{ row }">
+        <div>负责人：{{ row.createBy }}</div>
+        <div>提交时间：{{ row.createDate }}</div>
+        <div>审批人：{{ row.createBy }}</div>
+        <div>审批时间：{{ row.createDate }}</div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  productImg: string
+  productName: string
+  productNO: string
+  producType: string
+  category: string
+  brand: string
+  sku: string
+  color: string
+  status: string
+  amount: number
+  quantity: number
+  inventory: number
+  updateBy: string
+  updateDate: string
+  createBy: string
+  createDate: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 800,
+  cellConfig: {
+    height: 100
+  },
+  rowConfig: {
+    keyField: 'id',
+    isHover: true,
+    isCurrent: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 100, treeNode: true },
+    {
+      field: 'productImg',
+      title: '图片',
+      width: 100,
+      cellRender: {
+        name: 'VxeImage',
+        props: {
+          width: 80,
+          height: 80
+        }
+      }
+    },
+    { field: 'productName', title: '产品信息', minWidth: 360, slots: { default: 'product_default' } },
+    { field: 'sku', title: 'SKU', minWidth: 180, slots: { default: 'sku_default' } },
+    { field: 'quantity', title: '数量', width: 120, slots: { default: 'quantity_default' } },
+    { field: 'status', title: '状态', width: 100, slots: { default: 'status_default' } },
+    { field: 'createDate', title: '负责人', width: 160, slots: { default: 'user_default' } }
+  ],
+  data: [
+    { id: 10001, parentId: null, productImg: 'https://vxeui.com/resource/productImg/product8.png', productName: '笔记本电脑', productNO: 'X2023653453464565435854', producType: '', brand: '地球第三品牌', category: '笔记本电脑', status: 'failure', sku: '34534456', color: '蓝色', amount: 5600, quantity: 475, inventory: 745, updateBy: '小明', updateDate: '2026-01-02', createBy: '小明', createDate: '2026-01-02', start: '2026-01-02', end: '2026-01-09', progress: 72 },
+    { id: 10002, parentId: null, productImg: 'https://vxeui.com/resource/productImg/product7.png', productName: '台式机', productNO: 'X20236585965676576867876', producType: '', brand: '地球第三品牌', category: '台式机', status: 'pending', sku: '567575675', color: '黑色', amount: 8933, quantity: 210, inventory: 396, updateBy: '老徐', updateDate: '2026-01-01', createBy: '老徐', createDate: '2026-01-01', start: '2026-01-01', end: '2026-01-08', progress: 71 },
+    { id: 10003, parentId: null, productImg: 'https://vxeui.com/resource/productImg/product3.png', productName: '手机', productNO: 'X202365859650245345435', producType: '', brand: '地球第三品牌', category: '手机', status: 'complete', sku: '123424', color: '粉色', amount: 4200, quantity: 666, inventory: 758, updateBy: '张三', updateDate: '2026-01-03', createBy: '张三', createDate: '2026-01-03', start: '2026-01-03', end: '2026-01-10', progress: 73 },
+    { id: 10004, parentId: 10003, productImg: 'https://vxeui.com/resource/productImg/product2.png', productName: '卫星手机', productNO: 'X2023658597578657432543', producType: '', brand: '地球第三品牌', category: '手机', status: 'cancel', sku: '4564564456', color: '灰色', amount: 3500, quantity: 380, inventory: 482, updateBy: '老王', updateDate: '2026-01-01', createBy: '老王', createDate: '2026-01-01', start: '2026-01-01', end: '2026-01-08', progress: 71 },
+    { id: 10005, parentId: 10001, productImg: 'https://vxeui.com/resource/productImg/product7.png', productName: '触摸屏笔记本', productNO: 'X202365823410205224', producType: '', brand: '地球第三品牌', category: '笔记本电脑', status: 'cancel', sku: '67876876', color: '白色', amount: 5760, quantity: 562, inventory: 1052, updateBy: '老六', updateDate: '2026-01-04', createBy: '老六', createDate: '2026-01-04', start: '2026-01-04', end: '2026-01-11', progress: 74 },
+    { id: 10006, parentId: 10003, productImg: 'https://vxeui.com/resource/productImg/product6.png', productName: '四折叠手机', productNO: 'X202365859657896895354', producType: '', brand: '地球第三品牌', category: '手机', status: 'pending', sku: '234234234', color: '灰色', amount: 6800, quantity: 110, inventory: 140, updateBy: '老徐', updateDate: '2026-01-08', createBy: '老徐', createDate: '2026-01-08', start: '2026-01-08', end: '2026-01-15', progress: 78 },
+    { id: 10007, parentId: 10002, productImg: 'https://vxeui.com/resource/productImg/product11.png', productName: '无显卡主机', productNO: 'X20236585965824535443543', producType: '', brand: '地球第三品牌', category: '台式机', status: 'complete', sku: '45645654646', color: '黑色', amount: 9990, quantity: 200, inventory: 500, updateBy: '老王', updateDate: '2026-01-11', createBy: '老王', createDate: '2026-01-11', start: '2026-01-11', end: '2026-01-18', progress: 81 },
+    { id: 10008, parentId: null, productImg: 'https://vxeui.com/resource/productImg/product7.png', productName: '显示器', productNO: 'X20236554738756876753453', producType: '', brand: '地球第三品牌', category: '显示器', status: 'complete', sku: '678768678678', color: '银色', amount: 1200, quantity: 98, inventory: 132, updateBy: '小红', updateDate: '2026-01-08', createBy: '小红', createDate: '2026-01-08', start: '2026-01-08', end: '2026-01-15', progress: 78 },
+    { id: 10009, parentId: 10003, productImg: 'https://vxeui.com/resource/productImg/product4.png', productName: '折叠手机', productNO: 'X2023652344756876578789', producType: '', brand: '地球第三品牌', category: '手机', status: 'cancel', sku: '32543543', color: '绿色', amount: 2400, quantity: 758, inventory: 820, updateBy: '老徐', updateDate: '2026-01-23', createBy: '老徐', createDate: '2026-01-23', start: '2026-01-23', end: '2026-01-30', progress: 93 },
+    { id: 10010, parentId: 10001, productImg: 'https://vxeui.com/resource/productImg/product5.png', productName: '双折叠笔记本', productNO: 'X20236586789088096547', producType: '', brand: '地球第三品牌', category: '笔记本电脑', status: 'failure', sku: '6575676575', color: '银色', amount: 7200, quantity: 69, inventory: 204, updateBy: '老六', updateDate: '2026-01-10', createBy: '老六', createDate: '2026-01-10', start: '2026-01-10', end: '2026-01-17', progress: 80 },
+    { id: 10011, parentId: 10008, productImg: 'https://vxeui.com/resource/productImg/product1.png', productName: '32寸显示器', productNO: 'X20236585932540987768', producType: '', brand: '地球第三品牌', category: '显示器', status: 'complete', sku: '8768768768', color: '黑色', amount: 860, quantity: 165, inventory: 425, updateBy: '李四', updateDate: '2026-01-22', createBy: '李四', createDate: '2026-01-22', start: '2026-01-22', end: '2026-01-29', progress: 92 },
+    { id: 10012, parentId: 10002, productImg: 'https://vxeui.com/resource/productImg/product11.png', productName: '64G独显主机', productNO: 'X20236585963453654567678', producType: '', brand: '地球第三品牌', category: '台式机', status: 'cancel', sku: '567567756', color: '白色', amount: 13400, quantity: 100, inventory: 436, updateBy: '张三', updateDate: '2026-01-18', createBy: '张三', createDate: '2026-01-18', start: '2026-01-18', end: '2026-01-25', progress: 88 },
+    { id: 10013, parentId: 10008, productImg: 'https://vxeui.com/resource/productImg/product4.png', productName: '24寸显示器', productNO: 'X202365853455677887698790', producType: '', brand: '地球第三品牌', category: '显示器', status: 'pending', sku: '1233123', color: '黑色', amount: 1022, quantity: 39, inventory: 1000, updateBy: '老徐', updateDate: '2026-01-17', createBy: '老徐', createDate: '2026-01-17', start: '2026-01-17', end: '2026-01-24', progress: 87 },
+    { id: 10014, parentId: 10001, productImg: 'https://vxeui.com/resource/productImg/product6.png', productName: '虚拟键盘笔记本', productNO: 'X202365807645670879', producType: '', brand: '地球第三品牌', category: '笔记本电脑', status: 'complete', sku: '4568787', color: '银色', amount: 11000, quantity: 369, inventory: 2000, updateBy: '李四', updateDate: '2026-01-15', createBy: '李四', createDate: '2026-01-15', start: '2026-01-15', end: '2026-01-22', progress: 85 }
+  ]
+})
+
+const formatAmount = (num: number) => {
+  return XEUtils.commafy(num)
+}
+</script>
+```
+
+### 17. 行内展示子任务
 
 #### 父级行内展示子任务
 
@@ -8626,7 +21416,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </style>
 ```
 
-### 14. 可编辑
+### 18. 可编辑
 
 #### 编辑表格单元格
 
@@ -9187,7 +21977,7 @@ const confirmEvent = async () => {
 </script>
 ```
 
-### 15. 数据校验
+### 19. 数据校验
 
 #### 校验模式
 
@@ -9233,7 +22023,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   columnConfig: {
@@ -9371,7 +22160,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   columnConfig: {
@@ -9509,7 +22297,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   editConfig: {
@@ -9656,7 +22443,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   editConfig: {
@@ -9812,7 +22598,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig'>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   editConfig: {
@@ -9951,7 +22736,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig'>>({
   border: true,
-  showOverflow: true,
   keepSource: true,
   height: 300,
   editConfig: {
@@ -10044,7 +22828,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-### 16. 行高调整
+### 20. 行高调整
 
 #### 行高拖拽
 
@@ -10406,7 +23190,7 @@ const getHeight = (rowOrId: RowVO | string | number) => {
 </script>
 ```
 
-### 17. 行拖拽
+### 21. 行拖拽
 
 #### 拖拽调整行顺序
 
@@ -10486,7 +23270,7 @@ const resultEvent = () => {
 </script>
 ```
 
-**还可以同时配置多个触发按钮**：还可以同时配置多个触发按钮
+**还可以同时配置多个触发按钮**：除了拖拽按钮外，还可以同时配置多个列作为拖拽触发按钮
 
 ```vue
 <template>
@@ -10611,7 +23395,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**拖拽按钮冻结在在左侧**：拖拽按钮冻结在在左侧
+**拖拽按钮冻结在左侧**：将拖拽列固定在左侧，拖拽按钮随列一并冻结在左侧
 
 ```vue
 <template>
@@ -10677,7 +23461,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**拖拽按钮冻结在在右侧**：拖拽按钮冻结在在右侧
+**拖拽按钮冻结在右侧**：将拖拽列固定在右侧，拖拽按钮随列一并冻结在右侧
 
 ```vue
 <template>
@@ -10805,7 +23589,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**自定义插槽模板**：自定义插槽模板
+**自定义插槽模板**：通过 #rowDragIcon 插槽自定义拖拽按钮模板
 
 ```vue
 <template>
@@ -11975,7 +24759,7 @@ const resultEvent3 = () => {
 </script>
 ```
 
-### 18. 行分组
+### 22. 行分组
 
 #### 行分组
 
@@ -12159,7 +24943,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   height: 500,
-  showOverflow: true,
   aggregateConfig: {},
   taskBarConfig: {
     showProgress: true,
@@ -12205,7 +24988,7 @@ const cancelRowGroup = () => {
 </script>
 ```
 
-### 19. 右键菜单
+### 23. 右键菜单
 
 #### 自定义前缀
 
@@ -12317,7 +25100,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
-**自定义前缀**：使用 svg 图标
+**自定义前缀**：通过 `prefix-config`.`icon` 使用 SVG 渲染自定义图标
 
 ```vue
 <template>
@@ -12587,7 +25370,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
-**自定义后缀**：使用 svg 图标
+**自定义后缀**：通过 `suffix-config`.`icon` 使用 SVG 渲染自定义图标
 
 ```vue
 <template>
@@ -12828,13 +25611,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     { id: 10010, title: '功能验收', start: '2024-03-12', end: '2024-03-20', progress: 81 }
   ],
   menuConfig: {
-    header: {
-      options: [
-        [
-          { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
-        ]
-      ]
-    },
     body: {
       options: [
         [
@@ -12852,17 +25628,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
               { code: 'fixedRight', name: '冻结在右侧', prefixConfig: { icon: 'vxe-icon-fixed-right' } }
             ]
           }
-        ],
-        [
-          { code: 'myPrint', name: '打印（Ctrl+P）', prefixConfig: { icon: 'vxe-icon-print' }, visible: true, disabled: false },
-          { code: 'myExport', name: '导出.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
-        ]
-      ]
-    },
-    footer: {
-      options: [
-        [
-          { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
         ]
       ]
     }
@@ -12921,40 +25686,20 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const menuConfig = reactive<VxeTablePropTypes.MenuConfig<RowVO>>({
   enabled: true,
-  header: {
-    options: [
-      [
-        { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
-      ]
-    ]
-  },
   body: {
     options: [
       [
         { code: 'copy', name: '复制内容（Ctrl+C）', prefixConfig: { icon: 'vxe-icon-copy' }, visible: true, disabled: false },
         { code: 'clear', name: '清除内容', visible: true, disabled: false },
         { code: 'reload', name: '刷新表格', visible: true, disabled: false }
-      ],
-      [
-        { code: 'myPrint', name: '打印（Ctrl+P）', prefixConfig: { icon: 'vxe-icon-print' }, visible: true, disabled: false },
-        { code: 'myExport', name: '导出.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
       ]
     ]
   },
-  footer: {
-    options: [
-      [
-        { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' }, visible: true, disabled: false }
-      ]
-    ]
-  },
-  visibleMethod ({ options, row, column }) {
+  visibleMethod ({ options, column }) {
     // 示例：只有 title 列允许操作，清除按钮只能在 start,end 才显示
     // 显示之前处理按钮的操作权限
     const isCopyDisabled = !column || column.field !== 'title'
     const isClearVisible = column && column.field === 'title'
-    const isMyPrintVisible = row && row.progress < 30
-    const isMyExportVisible = row && row.progress > 80
     options.forEach(list => {
       list.forEach(item => {
         if (item.code === 'copy') {
@@ -12962,12 +25707,6 @@ const menuConfig = reactive<VxeTablePropTypes.MenuConfig<RowVO>>({
         }
         if (item.code === 'clear') {
           item.visible = isClearVisible
-        }
-        if (item.code === 'myPrint') {
-          item.visible = isMyPrintVisible
-        }
-        if (item.code === 'myExport') {
-          item.visible = isMyExportVisible
         }
       })
     })
@@ -13034,12 +25773,6 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
         case 'clear':
           $gantt.clearData(row, column.field)
           break
-        case 'myPrint':
-          $gantt.print()
-          break
-        case 'myExport':
-          $gantt.exportData()
-          break
       }
     }
   }
@@ -13051,7 +25784,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 **权限码**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
 
-**查看全局权限控制**：查看全局权限控制
+**查看全局权限控制**：点击查看全局权限控制的详细文档说明
 
 ```vue
 <template>
@@ -13119,7 +25852,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     header: {
       options: [
         [
-          { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' } },
           { code: 'download', name: '下载（无权限显示）', permissionCode: 'UserDownloadPage' }
         ]
       ]
@@ -13141,17 +25873,12 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
               { code: 'fixedRight', name: '冻结在右侧', prefixConfig: { icon: 'vxe-icon-fixed-right' } }
             ]
           }
-        ],
-        [
-          { code: 'myPrint', name: '打印', prefixConfig: { icon: 'vxe-icon-print' } },
-          { code: 'myExport', name: '导出.csv', prefixConfig: { icon: 'vxe-icon-download' } }
         ]
       ]
     },
     footer: {
       options: [
         [
-          { code: 'exportAll', name: '导出所有.csv', prefixConfig: { icon: 'vxe-icon-download' } },
           { code: 'download', name: '下载（无权限显示）', permissionCode: 'UserDownloadPage' }
         ]
       ]
@@ -13171,7 +25898,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
-### 20. 查询表单
+### 24. 查询表单
 
 #### 查询表单
 
@@ -13199,7 +25926,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   height: 500,
   taskBarConfig: {
@@ -13268,6 +25994,98 @@ const ganttEvents: VxeGanttListeners = {
 </script>
 ```
 
+#### 表单的默认值
+
+**绑定表单数据**：可以 `form-config`.data 设置表单的默认值
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  formConfig: {
+    data: {
+      title: '',
+      start: '',
+      end: ''
+    },
+    items: [
+      { field: 'title', title: '任务名称', span: 6, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 6, itemRender: { name: 'VxeInput' } },
+      { field: 'end', title: '结束时间', span: 6, itemRender: { name: 'VxeInput' } },
+      {
+        span: 6,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners = {
+  formSubmit () {
+    console.log('form submit')
+  },
+  formReset () {
+    console.log('form reset')
+  }
+}
+</script>
+```
+
 #### 带折叠的查询表单
 
 **折叠表单**：通过给表单项设置 `folding` 属性默认是不显示的，设置 `collapse-node` 为折叠按钮的操作项
@@ -13292,7 +26110,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   height: 500,
   taskBarConfig: {
@@ -13360,7 +26177,217 @@ const ganttEvents: VxeGanttListeners = {
 </script>
 ```
 
-### 21. 工具栏
+#### 自定义项插槽模板
+
+**自定义项模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #titleItem="{ data }">
+        <vxe-input v-model="data.title"></vxe-input>
+      </template>
+
+      <template #startItem="{ data }">
+        <vxe-input v-model="data.start"></vxe-input>
+      </template>
+
+      <template #endItem="{ data }">
+        <vxe-input v-model="data.end"></vxe-input>
+      </template>
+
+      <template #actionItem>
+        <vxe-button status="primary" @click="searchEvent">搜索</vxe-button>
+        <vxe-button @click="resetEvent">重置</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const defaultData = {
+  title: '',
+  start: '',
+  end: ''
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'formConfig'>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  formConfig: {
+    data: XEUtils.clone(defaultData, true),
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: {}, slots: { default: 'titleItem' } },
+      { field: 'start', title: '开始时间', span: 8, itemRender: {}, slots: { default: 'startItem' } },
+      { field: 'end', title: '结束时间', span: 8, itemRender: {}, slots: { default: 'endItem' } },
+      { span: 24, align: 'center', itemRender: {}, slots: { default: 'actionItem' } }
+    ]
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 }
+  ]
+})
+
+const searchEvent = async () => {
+  console.log('search gantt form', ganttOptions.formConfig.data)
+}
+
+const resetEvent = () => {
+  ganttOptions.formConfig.data = XEUtils.clone(defaultData, true)
+  console.log('reset gantt form')
+}
+</script>
+```
+
+#### 自定义表单插槽模板
+
+**自定义表单模板**：如果遇到复杂场景时，也可以通过插槽自定义实现
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #form>
+        <vxe-form ref="formRef" v-bind="formOptions">
+          <template #action>
+            <vxe-button status="primary" @click="searchEvent">搜索</vxe-button>
+            <vxe-button @click="resetEvent">重置</vxe-button>
+          </template>
+        </vxe-form>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeFormProps, VxeFormInstance } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+interface FormDataVO {
+  title: string
+  start: string
+  end: string
+}
+
+const formRef = ref<VxeFormInstance>()
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 'auto',
+  data: {
+    title: '',
+    start: '',
+    end: ''
+  },
+  items: [
+    { field: 'title', title: '任务名称', itemRender: { name: 'VxeInput' } },
+    { field: 'start', title: '开始时间', itemRender: { name: 'VxeInput' } },
+    { field: 'end', title: '结束时间', itemRender: { name: 'VxeInput' } },
+    { slots: { default: 'action' } }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 }
+  ]
+})
+
+const searchEvent = async () => {
+  console.log('search form', formOptions.data)
+}
+
+const resetEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.reset()
+  }
+  console.log('reset form')
+}
+</script>
+```
+
+### 25. 工具栏
 
 #### 左侧按钮
 
@@ -13387,7 +26414,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   height: 400,
   toolbarConfig: {
     buttons: [
@@ -13463,7 +26489,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   height: 400,
   toolbarConfig: {
     tools: [
@@ -13516,7 +26541,7 @@ const ganttEvents: VxeGanttListeners = {
 
 #### 刷新列表
 
-**刷新列表**：刷新列表
+**刷新列表**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code refresh 刷新列表
 
 **刷新列表**：内置 code 功能：refresh 刷新
 
@@ -13638,7 +26663,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 最大化显示
 
-**最大化**：最大化
+**最大化**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化甘特图
 
 **最大化显示**：内置 code 功能：zoom 最大化
 
@@ -13663,9 +26688,7 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   height: 500,
-  printConfig: {},
   columnConfig: {
     resizable: true
   },
@@ -13703,7 +26726,1260 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 22. 个性化设置
+#### 个性化设置
+
+**个性化设置**：工具栏：通过 `toolbar-config` 属性配置，支持显示/隐藏列、列宽拖动状态的保存功能，可以通过表格的 `custom-config` 参数开启将列个性化的设置状态保存到本地
+
+**补充说明**：内置 code 功能：custom 个性化设置
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  id: 'toolbar_demo_1',
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  customConfig: {
+    storage: true
+  },
+  toolbarConfig: {
+    // 方式1
+    custom: true,
+    buttons: [
+      // 方式2
+      { name: '自定义个性化设置按钮', code: 'custom', round: true, status: 'primary' }
+    ],
+    tools: [
+      // 方式3
+      { name: '自定义个性化设置按钮', code: 'custom', status: 'success' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      title: '分类',
+      field: 'group1',
+      children: [
+        { field: 'nickname', title: '昵称' },
+        { field: 'role', title: '岗位' }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  custom ({ type }) {
+    console.log(type)
+  }
+}
+</script>
+```
+
+**个性化设置**：通过 `custom-config`.`mode` 设置弹窗模式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  id: 'toolbar_demo_1',
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  customConfig: {
+    mode: 'modal'
+  },
+  toolbarConfig: {
+    // 方式1
+    custom: true,
+    buttons: [
+      // 方式2
+      { name: '自定义个性化设置按钮', code: 'custom', round: true, status: 'primary' }
+    ],
+    tools: [
+      // 方式3
+      { name: '自定义个性化设置按钮', code: 'custom', status: 'success' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**个性化设置**：通过 `custom-config`.`drawer` 设置抽屉模式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  id: 'toolbar_demo_1',
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  customConfig: {
+    mode: 'drawer'
+  },
+  toolbarConfig: {
+    // 方式1
+    custom: true,
+    buttons: [
+      // 方式2
+      { name: '自定义个性化设置按钮', code: 'custom', round: true, status: 'primary' }
+    ],
+    tools: [
+      // 方式3
+      { name: '自定义个性化设置按钮', code: 'custom', status: 'success' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 完整功能
+
+**配置式完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #name_edit="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #nickname_edit="{ row }">
+        <vxe-input v-model="row.nickname"></vxe-input>
+      </template>
+      <template #role_edit="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+      <template #address_edit="{ row }">
+        <vxe-input v-model="row.address"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+// 模拟后台接口
+const fetchApi = (currentPage: number, pageSize: number) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10009, name: '张三9', nickname: 'T9', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100010, name: '李四10', nickname: 'T10', role: '开发工程师', sex: '男', age: 35, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100011, name: '王五11', nickname: 'T11', role: '测试工程师', sex: '女', age: 26, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100012, name: '赵六12', nickname: 'T12', role: '开发工程师', sex: '男', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100013, name: '张三13', nickname: 'T13', role: '测试工程师', sex: '女', age: 22, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+      ]
+      resolve({
+        page: {
+          total: list.length
+        },
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const delApi = (removeRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `delete，${removeRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const saveApi = (insertRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `success, ${insertRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  pagerConfig: {
+    enabled: true,
+    pageSize: 15
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  toolbarConfig: {
+    refresh: true,
+    zoom: true,
+    custom: true,
+    buttons: [
+      { name: '新增', code: 'myAdd', status: 'primary' },
+      { name: '删除', code: 'myDel', status: 'error' },
+      { name: '保存', code: 'mySave', status: 'success' }
+    ]
+  },
+  proxyConfig: {
+    response: {
+      result: 'result',
+      total: 'page.total'
+    },
+    ajax: {
+      // 接收 Promise
+      query: ({ page }) => {
+        return fetchApi(page.currentPage, page.pageSize)
+      },
+      // body 对象： { removeRecords }
+      delete: ({ body }) => {
+        return delApi(body.removeRecords)
+      },
+      // body 对象： { insertRecords, updateRecords, removeRecords, pendingRecords }
+      save: ({ body }) => {
+        return saveApi(body.insertRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: { autofocus: '.vxe-input--inner' }, slots: { edit: 'name_edit' } },
+    { field: 'nickname', title: '昵称', editRender: {}, slots: { edit: 'nickname_edit' } },
+    { field: 'role', title: '岗位', editRender: {}, slots: { edit: 'role_edit' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'address_edit' } }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners = {
+  toolbarButtonClick (params) {
+    console.log(params.code)
+  }
+}
+</script>
+```
+
+**自定义功能顺序、按钮样式等**：通过 `toolbar-config` 自定义工具栏按钮和工具的顺序、图标及样式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #name_edit="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #nickname_edit="{ row }">
+        <vxe-input v-model="row.nickname"></vxe-input>
+      </template>
+      <template #role_edit="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+      <template #address_edit="{ row }">
+        <vxe-input v-model="row.address"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+// 模拟后台接口
+const fetchApi = (currentPage: number, pageSize: number) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10009, name: '张三9', nickname: 'T9', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100010, name: '李四10', nickname: 'T10', role: '开发工程师', sex: '男', age: 35, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100011, name: '王五11', nickname: 'T11', role: '测试工程师', sex: '女', age: 26, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100012, name: '赵六12', nickname: 'T12', role: '开发工程师', sex: '男', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100013, name: '张三13', nickname: 'T13', role: '测试工程师', sex: '女', age: 22, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+      ]
+      resolve({
+        page: {
+          total: list.length
+        },
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const delApi = (removeRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `delete，${removeRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const saveApi = (insertRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `success, ${insertRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  pagerConfig: {
+    enabled: true,
+    pageSize: 15
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  toolbarConfig: {
+    buttons: [
+      { name: '新增', code: 'myAdd', status: 'primary' },
+      { name: '删除', code: 'myDel', status: 'error' },
+      { name: '保存', code: 'mySave', status: 'success' }
+    ],
+    tools: [
+      { code: 'zoom', icon: 'vxe-icon-fullscreen', circle: true },
+      { code: 'custom', icon: 'vxe-icon-custom-column', circle: true },
+      { code: 'refresh', icon: 'vxe-icon-repeat', circle: true }
+    ]
+  },
+  proxyConfig: {
+    response: {
+      result: 'result',
+      total: 'page.total'
+    },
+    ajax: {
+      // 接收 Promise
+      query: ({ page }) => {
+        return fetchApi(page.currentPage, page.pageSize)
+      },
+      // body 对象： { removeRecords }
+      delete: ({ body }) => {
+        return delApi(body.removeRecords)
+      },
+      // body 对象： { insertRecords, updateRecords, removeRecords, pendingRecords }
+      save: ({ body }) => {
+        return saveApi(body.insertRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: { autofocus: '.vxe-input--inner' }, slots: { edit: 'name_edit' } },
+    { field: 'nickname', title: '昵称', editRender: {}, slots: { edit: 'nickname_edit' } },
+    { field: 'role', title: '岗位', editRender: {}, slots: { edit: 'role_edit' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'address_edit' } }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners = {
+  toolbarButtonClick (params) {
+    console.log(params.code)
+  }
+}
+</script>
+```
+
+#### 自定义图标
+
+**自定义图标**：自定义工具栏按钮图标，可以局部替换也可全局替换
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #name_edit="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #nickname_edit="{ row }">
+        <vxe-input v-model="row.nickname"></vxe-input>
+      </template>
+      <template #role_edit="{ row }">
+        <vxe-input v-model="row.role"></vxe-input>
+      </template>
+      <template #address_edit="{ row }">
+        <vxe-input v-model="row.address"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+// 模拟后台接口
+const fetchApi = (currentPage: number, pageSize: number) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10009, name: '张三9', nickname: 'T9', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100010, name: '李四10', nickname: 'T10', role: '开发工程师', sex: '男', age: 35, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100011, name: '王五11', nickname: 'T11', role: '测试工程师', sex: '女', age: 26, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100012, name: '赵六12', nickname: 'T12', role: '开发工程师', sex: '男', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 100013, name: '张三13', nickname: 'T13', role: '测试工程师', sex: '女', age: 22, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+      ]
+      resolve({
+        page: {
+          total: list.length
+        },
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const delApi = (removeRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `delete，${removeRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+// 模拟后台接口
+const saveApi = (insertRecords: RowVO[]) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: [],
+        msg: `success, ${insertRecords.length}条`
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  keepSource: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  pagerConfig: {
+    enabled: true,
+    pageSize: 15
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  toolbarConfig: {
+    refresh: true,
+    refreshOptions: {
+      icon: 'vxe-icon-refresh',
+      iconLoading: 'vxe-icon-refresh roll'
+    },
+    zoom: true,
+    zoomOptions: {
+      iconIn: 'vxe-icon-fullscreen',
+      iconOut: 'vxe-icon-minimize'
+    },
+    custom: true,
+    customOptions: {
+      icon: 'vxe-icon-menu'
+    }
+  },
+  proxyConfig: {
+    response: {
+      result: 'result',
+      total: 'page.total'
+    },
+    ajax: {
+      // 接收 Promise
+      query: ({ page }) => {
+        return fetchApi(page.currentPage, page.pageSize)
+      },
+      // body 对象： { removeRecords }
+      delete: ({ body }) => {
+        return delApi(body.removeRecords)
+      },
+      // body 对象： { insertRecords, updateRecords, removeRecords, pendingRecords }
+      save: ({ body }) => {
+        return saveApi(body.insertRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: { autofocus: '.vxe-input--inner' }, slots: { edit: 'name_edit' } },
+    { field: 'nickname', title: '昵称', editRender: {}, slots: { edit: 'nickname_edit' } },
+    { field: 'role', title: '岗位', editRender: {}, slots: { edit: 'role_edit' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'address_edit' } }
+  ]
+})
+</script>
+```
+
+#### 自定义插槽模板
+
+##### 自定义左侧模板
+
+**自定义左侧模板**：通过插槽完全自定义工具栏左侧内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarButtons>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      buttons: 'toolbarButtons'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 自定义左侧前缀模板
+
+**自定义左侧前缀模板**：通过插槽在工具栏左侧按钮前添加自定义内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarButtonPrefix>
+        <vxe-button status="error">前缀按钮1</vxe-button>
+      </template>
+
+      <template #toolbarButtons>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      buttonPrefix: 'toolbarButtonPrefix',
+      buttons: 'toolbarButtons'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 自定义左侧后缀模板
+
+**自定义左侧后缀模板**：通过插槽在工具栏左侧按钮后添加自定义内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarButtons>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+
+      <template #toolbarButtonSuffix>
+        <vxe-button status="error">后缀按钮2</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      buttons: 'toolbarButtons',
+      buttonSuffix: 'toolbarButtonSuffix'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 自定义右侧模板
+
+**自定义右侧模板**：通过插槽完全自定义工具栏右侧内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarTools>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      tools: 'toolbarTools'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 自定义右侧前缀模板
+
+**自定义右侧前缀模板**：通过插槽在工具栏右侧工具前添加自定义内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarToolPrefix>
+        <vxe-button status="error">前缀按钮1</vxe-button>
+      </template>
+
+      <template #toolbarTools>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      toolPrefix: 'toolbarToolPrefix',
+      tools: 'toolbarTools'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 自定义右侧后缀模板
+
+**自定义右侧后缀模板**：通过插槽在工具栏右侧工具后添加自定义内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #toolbarTools>
+        <vxe-button status="primary">按钮1</vxe-button>
+        <vxe-button status="primary">按钮2</vxe-button>
+        <vxe-button status="primary">按钮3</vxe-button>
+      </template>
+
+      <template #toolbarToolSuffix>
+        <vxe-button status="error">后缀按钮2</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  toolbarConfig: {
+    slots: {
+      tools: 'toolbarTools',
+      toolSuffix: 'toolbarToolSuffix'
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', nickname: 'T6', role: '设计师', sex: '女', age: 21, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', nickname: 'T7', role: '测试工程师', sex: '男', age: 29, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', nickname: 'T8', role: '开发工程师', sex: '男', age: 35, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+### 26. 个性化设置
 
 #### 使用工具栏
 
@@ -13772,7 +28048,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**分组列头**：分组列头
+**分组列头**：通过 `custom-config`.`immediate` 让个性化设置实时生效，支持分组列头调整
 
 ```vue
 <template>
@@ -13906,7 +28182,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**分组列头**：分组列头
+**分组列头**：通过 `custom-config` 开启弹窗模式并设置 `immediate`，支持分组列头的个性化调整
 
 ```vue
 <template>
@@ -14041,7 +28317,348 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 23. 数据分页
+#### 弹出层展示模式
+
+**弹出层展示模式**：在表格设置高度或最小高度的情况下个性化设置弹出层默认内部模式（自适应表格高度），表格多高就最大多高；未设置高度情况下默认外部模式（不跟随表格高度）
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: '',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  toolbarConfig: {
+    custom: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 81 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 75 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 82 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 79 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 80 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 72 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 94 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 99 },
+    { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 83 },
+    { id: 10010, title: '功能验收', start: '2024-03-12', end: '2024-03-20', progress: 78 }
+  ]
+})
+</script>
+```
+
+**弹出层展示模式**：强制渲染弹出层为内部模式，可以通过 `custom-config`.`popupOptions`.`mode` 来强制指定内部和外部展示
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-radio-group v-model="customConfig.popupOptions.mode">
+      <vxe-radio-button checked-value="inside" content="内部"></vxe-radio-button>
+      <vxe-radio-button checked-value="outside" content="外部"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const customConfig = reactive<VxeTablePropTypes.CustomConfig<RowVO> & Required<Pick<VxeTablePropTypes.CustomConfig, 'popupOptions'>>>({
+  popupOptions: {
+    mode: 'inside'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: '',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  customConfig,
+  toolbarConfig: {
+    custom: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 81 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 75 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 82 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 79 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 80 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 72 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 94 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 99 },
+    { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 83 },
+    { id: 10010, title: '功能验收', start: '2024-03-12', end: '2024-03-20', progress: 78 }
+  ]
+})
+</script>
+```
+
+**弹出层展示模式**：强制渲染弹出层为外部模式，可以通过 `custom-config`.`popupOptions`.`transfer` 来设置
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="ganttOptions.height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: '',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columnConfig: {
+    resizable: true
+  },
+  customConfig: {
+    popupOptions: {
+      transfer: true
+    }
+  },
+  toolbarConfig: {
+    custom: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 81 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 75 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 82 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 79 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 80 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 72 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 94 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 99 },
+    { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 83 },
+    { id: 10010, title: '功能验收', start: '2024-03-12', end: '2024-03-20', progress: 78 }
+  ]
+})
+</script>
+```
+
+### 27. 数据分页
+
+#### 实现后端分页
+
+**实现后端分页**：通过设置 `pager-config` 开启表格分页
+
+**注意事项**：如果是按需加载，分页功能需要导入 `pager` 组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 80 },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 77 },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 90 },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 79 },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 82 },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 81 },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 72 },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 75 },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 75 },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 77 },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 74 },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 88 }
+]
+
+// 模拟后端接口分页
+const getList = (pageSize: number, currentPage: number) => {
+  return new Promise<{
+    total: number
+    result: RowVO[]
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        total: allList.length,
+        result: allList.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+      })
+    }, 200)
+  })
+}
+
+const pagerVO = reactive({
+  total: 0,
+  currentPage: 1,
+  pageSize: 10
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  loading: false,
+  height: 500,
+  pagerConfig: pagerVO,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70, fixed: 'left' },
+    { field: 'title', title: '任务名称', minWidth: 160 },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: []
+})
+
+const loadList = () => {
+  const { pageSize, currentPage } = pagerVO
+  ganttOptions.loading = true
+  getList(pageSize, currentPage).then((data) => {
+    ganttOptions.data = data.result
+    pagerVO.total = data.total
+    ganttOptions.loading = false
+  })
+}
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  pageChange ({ pageSize, currentPage }) {
+    pagerVO.currentPage = currentPage
+    pagerVO.pageSize = pageSize
+    loadList()
+  }
+}
+
+loadList()
+</script>
+```
 
 #### 实现前端分页
 
@@ -14113,7 +28730,6 @@ const pagerVO = reactive({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -14217,7 +28833,6 @@ const pagerVO = reactive<VxeGanttPropTypes.PagerConfig>({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -14320,7 +28935,6 @@ const pagerVO = reactive({
 })
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   loading: false,
   height: 500,
@@ -14360,7 +28974,688 @@ handlePageData()
 </script>
 ```
 
-### 24. 日期轴
+#### 自定义插槽模板
+
+##### 自定义分页模板
+
+**自定义分页模板**：通过 `pager` 插槽来自定义分页模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #pager>
+        <vxe-pager
+          v-model:current-page="pageVO.currentPage"
+          v-model:page-size="pageVO.pageSize"
+          :total="pageVO.total"
+          @page-change="pageChange"
+        >
+        </vxe-pager>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxePagerEvents } from 'vxe-pc-ui'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 80 },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 77 },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 90 },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 79 },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 82 },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 81 },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 72 },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 75 },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 75 },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 77 },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 74 },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 88 }
+]
+
+const pageVO = reactive({
+  total: 0,
+  currentPage: 1,
+  pageSize: 10
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  loading: false,
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: []
+})
+
+// 前端分页
+const handlePageData = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const { pageSize, currentPage } = pageVO
+    pageVO.total = allList.length
+    ganttOptions.data = allList.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ganttOptions.loading = false
+  }, 100)
+}
+
+const pageChange: VxePagerEvents.PageChange = ({ pageSize, currentPage }) => {
+  pageVO.currentPage = currentPage
+  pageVO.pageSize = pageSize
+  handlePageData()
+}
+
+handlePageData()
+</script>
+```
+
+##### 自定义左侧模板
+
+**自定义左侧模板**：通过插槽 pagerLeft 自定义分页左侧内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #pagerLeft>
+        <span style="background: #f7b6b6;">左侧</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttPropTypes, VxeGanttListeners } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 80 },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 77 },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 90 },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 79 },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 82 },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 81 },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 72 },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 75 },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 75 },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 77 },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 74 },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 88 }
+]
+
+const pagerConfig = reactive<VxeWithRequired<VxeGanttPropTypes.PagerConfig, 'currentPage' | 'pageSize'>>({
+  total: 0,
+  currentPage: 1,
+  pageSize: 10,
+  slots: {
+    left: 'pagerLeft'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  loading: false,
+  border: true,
+  height: 500,
+  pagerConfig,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: []
+})
+
+// 前端分页
+const handlePageData = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const { pageSize, currentPage } = pagerConfig
+    pagerConfig.total = allList.length
+    ganttOptions.data = allList.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ganttOptions.loading = false
+  }, 100)
+}
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  pageChange ({ pageSize, currentPage }) {
+    pagerConfig.currentPage = currentPage
+    pagerConfig.pageSize = pageSize
+    handlePageData()
+  }
+}
+
+handlePageData()
+</script>
+```
+
+##### 自定义右侧模板
+
+**自定义右侧模板**：通过插槽 pagerRight 自定义分页右侧内容
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #pagerRight>
+        <span style="background: #f7b6b6;">右侧</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttPropTypes, VxeGanttListeners } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 80 },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 77 },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 90 },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 79 },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 82 },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 81 },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 72 },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 75 },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 75 },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 77 },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 74 },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 88 }
+]
+
+const pagerConfig = reactive<VxeWithRequired<VxeGanttPropTypes.PagerConfig, 'currentPage' | 'pageSize'>>({
+  total: 0,
+  currentPage: 1,
+  pageSize: 10,
+  slots: {
+    right: 'pagerRight'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  loading: false,
+  border: true,
+  height: 500,
+  pagerConfig,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: []
+})
+
+// 前端分页
+const handlePageData = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const { pageSize, currentPage } = pagerConfig
+    pagerConfig.total = allList.length
+    ganttOptions.data = allList.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ganttOptions.loading = false
+  }, 100)
+}
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  pageChange ({ pageSize, currentPage }) {
+    pagerConfig.currentPage = currentPage
+    pagerConfig.pageSize = pageSize
+    handlePageData()
+  }
+}
+
+handlePageData()
+</script>
+```
+
+##### 自定义功能模板
+
+**自定义功能模板**：通过 pagerHome、pagerPrevJump、pagerPrevPage、pagerNumber、pagerNextPage、pagerNextJump、pagerEnd 等分页插槽自定义分页功能模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #pagerHome>
+        <span style="background: #f7b6b6;" @click="pagerConfig.currentPage = 1">首页</span>
+      </template>
+      <template #pagerPrevJump>
+        <span style="background: #8989d7;" @click="pagerConfig.currentPage -= 3">向上跳页</span>
+      </template>
+      <template #pagerPrevPage>
+        <span style="background: #f785ef;" @click="pagerConfig.currentPage--">上一页</span>
+      </template>
+      <template #pagerNumber="{ numList }">
+        <span>
+          <span v-for="(num, i) in numList" :key="i" @click="pagerConfig.currentPage = num">{{ num }}，</span>
+        </span>
+      </template>
+      <template #pagerNextPage>
+        <span style="background: #c0f9dc;" @click="pagerConfig.currentPage++">下一页</span>
+      </template>
+      <template #pagerNextJump>
+        <span style="background: #48f146;" @click="pagerConfig.currentPage += 3">向下跳页</span>
+      </template>
+      <template #pagerEnd="{ pageCount }">
+        <span style="background: #f9f192;" @click="pagerConfig.currentPage = pageCount">末页</span>
+      </template>
+      <template #pagerSizes="{ options }">
+        <span style="background: #cff395;">选择页大小 <vxe-select v-model="pagerConfig.pageSize" :options="options" transfer></vxe-select></span>
+      </template>
+      <template #pagerFullJump>
+        <span style="background: #dbd7d7;">跳页<vxe-number-input v-model="pagerConfig.currentPage" type="integer"></vxe-number-input></span>
+      </template>
+      <template #pagerPageCount="{ pageCount }">
+        <span style="background: #f3b27a;">总页数 {{ pageCount }}</span>
+      </template>
+      <template #pagerTotal="{ total }">
+        <span style="background: #f95e5e;">总条数 {{ total }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttPropTypes, VxeGanttListeners } from 'vxe-gantt'
+import type { VxeWithRequired } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 80 },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 77 },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 90 },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 79 },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 82 },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 81 },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 72 },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 75 },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 75 },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 77 },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 74 },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 88 }
+]
+
+const pagerConfig = reactive<VxeWithRequired<VxeGanttPropTypes.PagerConfig, 'currentPage' | 'pageSize'>>({
+  total: 0,
+  currentPage: 1,
+  pageSize: 10,
+  layouts: ['Home', 'PrevJump', 'PrevPage', 'Number', 'NextPage', 'NextJump', 'End', 'Sizes', 'FullJump', 'PageCount', 'Total'],
+  slots: {
+    home: 'pagerHome',
+    prevJump: 'pagerPrevJump',
+    prevPage: 'pagerPrevPage',
+    number: 'pagerNumber',
+    nextPage: 'pagerNextPage',
+    nextJump: 'pagerNextJump',
+    end: 'pagerEnd',
+    sizes: 'pagerSizes',
+    fullJump: 'pagerFullJump',
+    pageCount: 'pagerPageCount',
+    total: 'pagerTotal'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  loading: false,
+  border: true,
+  height: 500,
+  pagerConfig,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ],
+  data: []
+})
+
+// 前端分页
+const handlePageData = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const { pageSize, currentPage } = pagerConfig
+    pagerConfig.total = allList.length
+    ganttOptions.data = allList.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ganttOptions.loading = false
+  }, 100)
+}
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  pageChange ({ pageSize, currentPage }) {
+    pagerConfig.currentPage = currentPage
+    pagerConfig.pageSize = pageSize
+    handlePageData()
+  }
+}
+
+handlePageData()
+</script>
+```
+
+### 28. 权限码
+
+#### 列权限
+
+**列权限**：通过给列配置 `permissionCode` 权限码后，会根据权限来自动隐藏
+
+**补充说明**：查看全局权限控制
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #action>
+        <vxe-button mode="text" status="error">删除</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  rowConfig: {
+    isCurrent: true
+  },
+  columnConfig: {
+    resizable: true
+  },
+  toolbarConfig: {
+    custom: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'checkbox', field: 'checkbox', width: 60 },
+    { type: 'seq', width: 60 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', permissionCode: 'UserManagePage' },
+    { field: 'end', title: '结束时间（无权限显示）', permissionCode: 'UserDownloadPage' },
+    { field: 'progress', title: '进度' },
+    { field: 'action', title: '操作（无权限显示）', width: 100, permissionCode: 'CopyUserBtn1', slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+    { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+    { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 }
+  ]
+})
+</script>
+```
+
+#### 右键菜单权限
+
+**右键菜单权限**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
+
+**补充说明**：查看全局权限控制
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  height: 400,
+  rowConfig: {
+    isCurrent: true
+  },
+  columnConfig: {
+    resizable: true
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'checkbox', field: 'checkbox', width: 60 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 82 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 93 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76 },
+    { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 74 },
+    { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 88 },
+    { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 81 },
+    { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 95 },
+    { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 89 },
+    { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 84 }
+  ],
+  menuConfig: {
+    header: {
+      options: [
+        [
+          { code: 'download', name: '下载（无权限显示）', permissionCode: 'UserDownloadPage' }
+        ]
+      ]
+    },
+    body: {
+      options: [
+        [
+          { code: 'copy', name: '复制内容（无权限显示）', permissionCode: 'CopyUserBtn1', prefixConfig: { icon: 'vxe-icon-copy' } },
+          { code: 'clear', name: '清除内容（无权限操作）', permissionCode: 'DeleteUserBtn1' },
+          { code: 'reload', name: '刷新表格' }
+        ],
+        [
+          {
+            code: 'fixed',
+            name: '冻结列',
+            children: [
+              { code: 'cancelFixed', name: '取消冻结', permissionCode: 'UserManagePage' },
+              { code: 'fixedLeft', name: '冻结在左侧（无权限操作）', permissionCode: 'AddUserBtn1', prefixConfig: { icon: 'vxe-icon-fixed-left' } },
+              { code: 'fixedRight', name: '冻结在右侧', prefixConfig: { icon: 'vxe-icon-fixed-right' } }
+            ]
+          }
+        ]
+      ]
+    },
+    footer: {
+      options: [
+        [
+          { code: 'download', name: '下载（无权限显示）', permissionCode: 'UserDownloadPage' }
+        ]
+      ]
+    }
+  },
+  footerData: [
+    { checkbox: '合计', title: 135 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  menuClick ({ menu }) {
+    VxeUI.modal.message({ content: `点击了 ${menu.code}`, status: 'success' })
+    console.log('触发 menu-click')
+  }
+}
+</script>
+```
+
+### 29. 日期轴
 
 #### 基础配置
 
@@ -14389,7 +29684,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14450,7 +29744,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14518,7 +29811,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14579,7 +29871,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14647,7 +29938,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14708,7 +29998,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14776,7 +30065,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14837,7 +30125,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14905,7 +30192,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -14966,7 +30252,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15034,7 +30319,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15095,7 +30379,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15163,7 +30446,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15224,7 +30506,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15292,7 +30573,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15353,7 +30633,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15421,7 +30700,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15482,7 +30760,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15549,7 +30826,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15610,7 +30886,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15672,7 +30947,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15734,7 +31008,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15796,7 +31069,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15858,7 +31130,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15921,7 +31192,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -15983,7 +31253,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -16045,7 +31314,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -16124,7 +31392,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**单行日期轴**：单行日期轴
+**单行日期轴**：通过 `task-view-config`.`scales` 配置单行日期轴，仅显示日期刻度
 
 ```vue
 <template>
@@ -16168,7 +31436,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**多行日期轴**：多行日期轴
+**多行日期轴**：通过 `task-view-config`.`scales` 配置季度、月、天、日期多行日期轴
 
 ```vue
 <template>
@@ -16279,7 +31547,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周二开始**：周二开始
+**周二开始**：通过 `startDay` 设置周的开始日为周二
 
 ```vue
 <template>
@@ -16346,7 +31614,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周三开始**：周三开始
+**周三开始**：通过 `startDay` 设置周的开始日为周三
 
 ```vue
 <template>
@@ -16413,7 +31681,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周四开始**：周四开始
+**周四开始**：通过 `startDay` 设置周的开始日为周四
 
 ```vue
 <template>
@@ -16480,7 +31748,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周五开始**：周五开始
+**周五开始**：通过 `startDay` 设置周的开始日为周五
 
 ```vue
 <template>
@@ -16547,7 +31815,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周六开始**：周六开始
+**周六开始**：通过 `startDay` 设置周的开始日为周六
 
 ```vue
 <template>
@@ -16614,7 +31882,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**周日开始**：周日开始
+**周日开始**：通过 `startDay` 设置周的开始日为周日
 
 ```vue
 <template>
@@ -16780,7 +32048,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**自定义日期跨度时的标题**：自定义日期跨度时的标题
+**自定义日期跨度时的标题**：通过 `task-view-config`.`scales` 中的 titleMethod 自定义不同日期跨度下的标题
 
 ```vue
 <template>
@@ -16803,7 +32071,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   cellConfig: {
     height: 80
   },
@@ -16993,7 +32260,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 25. 多维度显示
+### 30. 多维度显示
 
 #### 日期多维度切换
 
@@ -17254,7 +32521,7 @@ const changeViewEvent = () => {
 </script>
 ```
 
-### 26. 里程碑
+### 31. 里程碑
 
 #### 里程碑配置
 
@@ -17382,7 +32649,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**每个任务单独自定义图标**：每个任务单独自定义图标
+**每个任务单独自定义图标**：通过 `task-bar-milestone-config`.icon 方法根据任务行数据单独返回每个任务的图标
 
 ```vue
 <template>
@@ -17519,7 +32786,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**每个任务单独自定义图标状态颜色**：每个任务单独自定义图标状态颜色
+**每个任务单独自定义图标状态颜色**：通过 `task-bar-milestone-config`.iconStatus 方法根据任务行数据单独返回图标状态颜色
 
 ```vue
 <template>
@@ -17664,7 +32931,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 27. 数据代理
+### 32. 数据代理
 
 #### 查询接口
 
@@ -17735,6 +33002,107 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     }
   },
   columns: [
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+</script>
+```
+
+**同时加载表尾数据**：列表查询的同时加载表尾数据，接口响应中通过 footerData 字段返回表尾数据
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+// 模拟接口
+const findList = () => {
+  console.log('调用查询接口')
+  return new Promise<{
+    list: RowVO[]
+    footerData: any[]
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        list: [
+          { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+          { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+          { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+          { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+          { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+          { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+          { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+          { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+          { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+          { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+          { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+          { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+          { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+          { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+          { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+          { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+          { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+          { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+          { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+          { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+          { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+          { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+          { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+          { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+        ],
+        footerData: [
+          { seq: '合计', title: '24 个任务' }
+        ]
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  showFooter: true,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // showLoading: false, // 关闭加载中
+    response: {
+      list: 'list', // 配置响应结果列表字段
+      footerData: 'footerData' // 配置响应结果表尾字段
+    },
+    ajax: {
+      query: () => {
+        // 默认接收 Promise<any[]>
+        return findList()
+      }
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
     { field: 'title', title: '任务名称' },
     { field: 'start', title: '开始时间', width: 100 },
     { field: 'end', title: '结束时间', width: 100 }
@@ -17854,7 +33222,3151 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-### 28. 虚拟滚动（超大数据量表格）
+**同时加载表尾数据**：分页查询的同时加载表尾数据，接口响应中通过 footerData 字段返回表尾数据
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  return new Promise<{
+    result: RowVO[]
+    footerData: any[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        footerData: [
+          { seq: '合计', title: '24 个任务' }
+        ],
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  showFooter: true,
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // showLoading: false, // 关闭加载中
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    //   footerData: 'footerData' // 配置响应结果表尾字段
+    // },
+    response: {
+      footerData: 'footerData' // 配置响应结果表尾字段
+    },
+    ajax: {
+      query: ({ page }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage)
+      }
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 手动调用 - 操作分页
+
+**切换页数**：手动调用分页方法切换页码、每页条数或重新加载
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="changeHomePageEvent">首页</vxe-button>
+    <vxe-button @click="changeEndPageEvent">末页</vxe-button>
+    <vxe-button @click="changeCurrPage($event, 1)">切换页数1</vxe-button>
+    <vxe-button @click="changeCurrPage($event, 2)">切换页数2</vxe-button>
+    <vxe-button @click="changePageSize($event, 10)">切换大小10</vxe-button>
+    <vxe-button @click="changePageSize($event, 20)">切换大小20</vxe-button>
+    <vxe-button @click="reloadEvent">重新加载</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import type { VxeButtonDefines, VxeButtonEvents } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // showLoading: false, // 关闭加载中
+    seq: true, // 启用自动序号
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    ajax: {
+      query: ({ page }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+
+const changeHomePageEvent: VxeButtonEvents.Click = (params) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.homePageByEvent(params.$event)
+  }
+}
+
+const changeEndPageEvent: VxeButtonEvents.Click = (params) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.endPageByEvent(params.$event)
+  }
+}
+
+const changeCurrPage = (params: VxeButtonDefines.ClickEventParams, num: number) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setCurrentPageByEvent(params.$event, num)
+  }
+}
+
+const changePageSize = (params: VxeButtonDefines.ClickEventParams, num: number) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.setPageSizeByEvent(params.$event, num)
+  }
+}
+
+const reloadEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('reload')
+  }
+}
+</script>
+```
+
+**直接修改绑定的数据**：直接修改 `pager-config` 中的 currentPage、pageSize，然后调用 `commitProxy` 重新查询
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="changeCurrPage(1)">切换页数1</vxe-button>
+    <vxe-button @click="changeCurrPage(2)">切换页数2</vxe-button>
+    <vxe-button @click="changePageSize(10)">切换大小10</vxe-button>
+    <vxe-button @click="changePageSize(20)">切换大小20</vxe-button>
+    <vxe-button @click="reloadEvent">重新加载</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive, nextTick } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps, VxeGanttListeners, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'pagerConfig'>>({
+  border: true,
+  height: 400,
+  pagerConfig: {
+    currentPage: 1,
+    pageSize: 10
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // showLoading: false, // 关闭加载中
+    seq: true, // 启用自动序号
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    ajax: {
+      query: ({ page }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  pageChange ({ currentPage, pageSize }) {
+    ganttOptions.pagerConfig.currentPage = currentPage
+    ganttOptions.pagerConfig.pageSize = pageSize
+  }
+}
+
+const changeCurrPage = async (num: number) => {
+  ganttOptions.pagerConfig.currentPage = num
+  await nextTick()
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('query')
+  }
+}
+
+const changePageSize = async (num: number) => {
+  ganttOptions.pagerConfig.pageSize = num
+  await nextTick()
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('query')
+  }
+}
+
+const reloadEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('reload')
+  }
+}
+</script>
+```
+
+#### 工具栏 - 查询
+
+**与工具栏刷新配合使用**：通过 `proxy-config`.`ajax`.query 配置获取列表数据源，再通过 `toolbar-config`.`refresh` 开启工具栏刷新按钮。刷新按钮会在点击后自动调用 ajax.query 并将数据进行渲染。
+
+**补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
+
+**重要提示**：当点击刷新按钮时，默认会执行 reload 操作，如果需要 query 操作，可以设置 `toolbar-config`.`refresh`.code='query'；如果不希望自动调用 ajax.query 也可以分开，配置 `toolbar-config`.`refresh`.`queryMethod` 自定义刷新方法。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+// 模拟接口
+const findList = () => {
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+        { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+        { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+        { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+        { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+        { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+        { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+        { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+        { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' }
+      ]
+      resolve(list)
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    ajax: {
+      query: () => {
+        return findList()
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 手动调用 - 查询
+
+**手动调用查询**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用刷新列表，通过调用提交代理 `commitProxy`(code) 方法
+
+**补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="reloadEvent">手动刷新-重置分页</vxe-button>
+    <vxe-button status="primary" @click="queryEvent">手动刷新-不重置分页</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {
+    pageSize: 10
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    ajax: {
+      query: ({ page }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+
+const reloadEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('reload')
+  }
+}
+
+const queryEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('query')
+  }
+}
+</script>
+```
+
+**手动调用 - 查询**：还可以传额外参数 `commitProxy`(code, { ... })，接收 query(params, customParams)
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="reloadEvent">手动刷新-重置分页</vxe-button>
+    <vxe-button status="primary" @click="queryEvent">手动刷新-不重置分页</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {
+    pageSize: 10
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    ajax: {
+      query: ({ page }, customParams) => {
+        console.log('自定义参数', customParams)
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ]
+})
+
+const reloadEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('reload', { myReload: 1 })
+  }
+}
+
+const queryEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('query', { myQuery: 1 })
+  }
+}
+</script>
+```
+
+#### 集成排序查询
+
+**集成服务端排序**：服务端排序使用数据代理，通过设置参数 `sort-config`.`remote` 和 `proxy-config`.`sort` 就可以实现自动调用 query 查询
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, sorts: any[]) => {
+  const sortItem = sorts[0]
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  if (sortItem) {
+    console.log(`排序参数 ${sortItem.field}=${sortItem.order}`)
+  }
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      const currList = sortItem
+        ? XEUtils.orderBy(list, {
+          field: sortItem.field,
+          order: sortItem.order
+        })
+        : list
+      resolve({
+        result: currList.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: currList.length
+        }
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  sortConfig: {
+    remote: true
+  },
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    sort: true, // 启用排序请求代理
+    ajax: {
+      query: ({ page, sorts }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, sorts)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', sortable: true },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100, sortable: true }
+  ]
+})
+</script>
+```
+
+**默认排序**：通过 `sort-config`.`defaultSort` 设置默认排序字段与排序方式，查询时自动携带排序参数
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, sorts: any[]) => {
+  const sortItem = sorts[0]
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  if (sortItem) {
+    console.log(`排序参数 ${sortItem.field}=${sortItem.order}`)
+  }
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      const currList = sortItem
+        ? XEUtils.orderBy(list, {
+          field: sortItem.field,
+          order: sortItem.order
+        })
+        : list
+      resolve({
+        result: currList.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: currList.length
+        }
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  sortConfig: {
+    remote: true,
+    defaultSort: {
+      field: 'title',
+      order: 'desc'
+    }
+  },
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' },
+      { code: 'initial', name: '点击初始（恢复初始状态）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    sort: true, // 启用排序请求代理
+    ajax: {
+      query: ({ page, sorts }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, sorts)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', sortable: true },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100, sortable: true }
+  ]
+})
+</script>
+```
+
+#### 手动调用 - 操作排序
+
+**实现单列的服务端排序**：手动设置排序条件实现单列服务端排序
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="handleSort('title', 'desc')">只修改 title 倒序</vxe-button>
+    <vxe-button @click="handleSort('title', 'asc')">只修改 title 升序</vxe-button>
+    <vxe-button @click="handleUpdateSort($event, 'title', 'desc')">修改并触发 title 倒序</vxe-button>
+    <vxe-button @click="handleUpdateSort($event, 'title', 'asc')">修改并触发 title 升序</vxe-button>
+    <vxe-button @click="handleClearEvent">清除排序</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import type { VxeButtonDefines, VxeButtonEvents } from 'vxe-pc-ui'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, sorts: any[]) => {
+  const sortItem = sorts[0]
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  if (sortItem) {
+    console.log(`排序参数 ${sortItem.field}=${sortItem.order}`)
+  }
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      const currList = sortItem
+        ? XEUtils.orderBy(list, {
+          field: sortItem.field,
+          order: sortItem.order
+        })
+        : list
+      resolve({
+        result: currList.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: currList.length
+        }
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  sortConfig: {
+    remote: true
+  },
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    sort: true, // 启用排序请求代理
+    ajax: {
+      query: ({ page, sorts }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, sorts)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', sortable: true },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100, sortable: true }
+  ]
+})
+
+const handleSort = (field: string, order: 'asc' | 'desc') => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 设置排序状态，默认不会更新数据，调用该方法不会触发任何事件
+    $gantt.setSort({ field, order })
+  }
+}
+
+const handleUpdateSort = (params: VxeButtonDefines.ClickEventParams, field: string, order: 'asc' | 'desc') => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 设置排序状态，调用该方法会自动触发 sort-change 事件
+    $gantt.setSortByEvent(params.$event, { field, order })
+  }
+}
+
+const handleClearEvent: VxeButtonEvents.Click = ({ $event }) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 单列排序模式，清除排序，调用该方法会自动触发 clear-sort 与 sort-change 事件
+    $gantt.clearSortByEvent($event)
+  }
+}
+</script>
+```
+
+**手动调用 - 操作排序**：实现多列的服务端排序，通过 `sort-config`.`multiple` 启用
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="handleSort('title', 'desc')">只修改 title 倒序</vxe-button>
+    <vxe-button @click="handleSort('title', 'asc')">只修改 title 升序</vxe-button>
+    <vxe-button @click="handleUpdateSort($event, 'title', 'desc')">修改并触发 title 倒序</vxe-button>
+    <vxe-button @click="handleUpdateSort($event, 'title', 'asc')">修改并触发 title 升序</vxe-button>
+    <vxe-button @click="handleClearEvent">清除排序</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import type { VxeButtonDefines, VxeButtonEvents } from 'vxe-pc-ui'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, sorts: any[]) => {
+  const sortItem = sorts[0]
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  if (sortItem) {
+    console.log(`排序参数 ${sortItem.field}=${sortItem.order}`)
+  }
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      const currList = sortItem
+        ? XEUtils.orderBy(list, {
+          field: sortItem.field,
+          order: sortItem.order
+        })
+        : list
+      resolve({
+        result: currList.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: currList.length
+        }
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  sortConfig: {
+    remote: true,
+    multiple: true
+  },
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    sort: true, // 启用排序请求代理
+    ajax: {
+      query: ({ page, sorts }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, sorts)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', sortable: true },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100, sortable: true }
+  ]
+})
+
+const handleSort = (field: string, order: 'asc' | 'desc') => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 设置排序状态，默认不会更新数据，调用该方法不会触发任何事件
+    $gantt.setSort({ field, order })
+  }
+}
+
+const handleUpdateSort = (params: VxeButtonDefines.ClickEventParams, field: string, order: 'asc' | 'desc') => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 设置排序状态，调用该方法会自动触发 sort-change 事件
+    $gantt.setSortByEvent(params.$event, { field, order })
+  }
+}
+
+const handleClearEvent: VxeButtonEvents.Click = ({ $event }) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 单列排序模式，清除排序，调用该方法会自动触发 clear-sort 与 sort-change 事件
+    $gantt.clearSortByEvent($event)
+  }
+}
+</script>
+```
+
+#### 集成筛选查询
+
+**集成服务端筛选**：服务端筛选使用数据代理，通过设置参数 `filter-config`.`remote` 和 `proxy-config`.`filter` 就可以实现自动调用 query 查询
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, filterList: any[]) => {
+  const filterItem = filterList[0]
+  const filterRoles = filterItem ? filterItem.values : []
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`)
+  if (filterItem) {
+    console.log(`筛选参数 ${filterItem.field}=${filterItem.values}`)
+  }
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      const currList = filterRoles.length ? list.filter(item => filterRoles.includes(item.responsibleBy)) : list
+      resolve({
+        result: currList.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: currList.length
+        }
+      })
+    }, 300)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  filterConfig: {
+    remote: true
+  },
+  pagerConfig: {},
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'query', name: '点击查询（不重置条件）' },
+      { code: 'reload', name: '点击刷新（重置条件）' }
+    ],
+    refresh: true
+  },
+  proxyConfig: {
+    // response: {
+    //   result: 'result', // 配置响应结果列表字段
+    //   total: 'page.total' // 配置响应结果总页数字段
+    // },
+    filter: true, // 启用筛选请求代理
+    ajax: {
+      query: ({ page, filters }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, filters)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    {
+      field: 'responsibleBy',
+      title: '负责人',
+      width: 120,
+      filters: [
+        { label: '张三', value: '张三' },
+        { label: '李四', value: '李四' },
+        { label: '王五', value: '王五' },
+        { label: '赵六', value: '赵六' }
+      ]
+    }
+  ]
+})
+</script>
+```
+
+#### 集成表单查询
+
+**配置表单查询**：只需要通过 `form-config`.items 配置表单项并通过 `proxy-config`.form 启用表单数据代理，就可以非常简单的渲染一个查询表单。 如果需要默认值，还可以通过 `itemRender`.`defaultValue` 设置
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput', defaultValue: '项目' } },
+      { field: 'responsibleBy', title: '负责人', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 8, itemRender: { name: 'VxeDatePicker' } },
+      { field: 'end', title: '结束时间', span: 8, folding: true, itemRender: { name: 'VxeDatePicker' } },
+      { field: 'progress', title: '进度', span: 8, folding: true, itemRender: { name: 'VxeNumberInput', props: { type: 'integer' } } },
+      {
+        span: 24,
+        align: 'center',
+        collapseNode: true,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 启用表单代理
+    form: true,
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 },
+    { field: 'responsibleBy', title: '负责人', width: 120 }
+  ]
+})
+</script>
+```
+
+**集成表单查询**：通过设置 `itemRender`.`changeToSubmit` 是否在 change 时自动提交,该参数对于下拉选项类型的控件就非常有用了
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      {
+        field: 'responsibleBy',
+        title: '负责人',
+        span: 8,
+        itemRender: {
+          name: 'VxeSelect',
+          options: [
+            { label: '张三', value: '张三' },
+            { label: '李四', value: '李四' },
+            { label: '王五', value: '王五' },
+            { label: '赵六', value: '赵六' }
+          ],
+          changeToSubmit: true
+        }
+      },
+      { field: 'start', title: '开始时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'end', title: '结束时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'progress', title: '进度', span: 8, itemRender: { name: 'VxeNumberInput', props: { type: 'integer' }, changeToSubmit: true } },
+      {
+        span: 24,
+        align: 'center',
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 启用表单代理
+    form: true,
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 },
+    { field: 'responsibleBy', title: '负责人', width: 120 }
+  ]
+})
+</script>
+```
+
+**集成表单查询**：默认情况下，提交表单是 reload 默认会重置表格条件，如果希望只查询，不清除表格条件，可以通过 `proxy-config`.`formOptions`.`submitMode` 修改为 query
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      {
+        field: 'responsibleBy',
+        title: '负责人',
+        span: 8,
+        itemRender: {
+          name: 'VxeSelect',
+          options: [
+            { label: '张三', value: '张三' },
+            { label: '李四', value: '李四' },
+            { label: '王五', value: '王五' },
+            { label: '赵六', value: '赵六' }
+          ],
+          changeToSubmit: true
+        }
+      },
+      { field: 'start', title: '开始时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'end', title: '结束时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'progress', title: '进度', span: 8, itemRender: { name: 'VxeNumberInput', props: { type: 'integer' }, changeToSubmit: true } },
+      {
+        span: 24,
+        align: 'center',
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 启用表单代理
+    form: true,
+    formOptions: {
+      // 代理表单提交模式
+      submitMode: 'query'
+    },
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 },
+    { field: 'responsibleBy', title: '负责人', width: 120 }
+  ]
+})
+</script>
+```
+
+**集成表单查询**：默认情况下，重置表单会同时重置表单和表格条件，如果希望只重置表单，不清除表格条件，可以通过 `proxy-config`.`formOptions`.`resetMode` 修改为 reset_form
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      {
+        field: 'responsibleBy',
+        title: '负责人',
+        span: 8,
+        itemRender: {
+          name: 'VxeSelect',
+          options: [
+            { label: '张三', value: '张三' },
+            { label: '李四', value: '李四' },
+            { label: '王五', value: '王五' },
+            { label: '赵六', value: '赵六' }
+          ],
+          changeToSubmit: true
+        }
+      },
+      { field: 'start', title: '开始时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'end', title: '结束时间', span: 8, itemRender: { name: 'VxeDatePicker', changeToSubmit: true } },
+      { field: 'progress', title: '进度', span: 8, itemRender: { name: 'VxeNumberInput', props: { type: 'integer' }, changeToSubmit: true } },
+      {
+        span: 24,
+        align: 'center',
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 启用表单代理
+    form: true,
+    formOptions: {
+      // 代理表单提交模式
+      submitMode: 'query',
+      // 代理表单的重置方式
+      resetMode: 'reset_form'
+    },
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 },
+    { field: 'responsibleBy', title: '负责人', width: 120 }
+  ]
+})
+</script>
+```
+
+#### 集成表尾查询
+
+**配置表尾汇总查询**：通过 `proxy-config`.`ajax`.queryFooter 配置查询表尾接口
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+// 模拟接口
+const findSummary = (queryObj: any) => {
+  console.log('调用查询表尾汇总接口', queryObj)
+  return new Promise<any[]>(resolve => {
+    setTimeout(() => {
+      resolve([
+        { seq: '合计', title: '24 个任务', progress: 82 }
+      ])
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  showFooter: true,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput', defaultValue: '项目' } },
+      { field: 'responsibleBy', title: '负责人', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 8, itemRender: { name: 'VxeDatePicker' } },
+      { field: 'end', title: '结束时间', span: 8, folding: true, itemRender: { name: 'VxeDatePicker' } },
+      { field: 'progress', title: '进度', span: 8, folding: true, itemRender: { name: 'VxeNumberInput', props: { type: 'integer' } } },
+      {
+        span: 24,
+        align: 'center',
+        collapseNode: true,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 启用表单代理
+    form: true,
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      },
+      queryFooter ({ form }) {
+        return findSummary(form)
+      }
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 集成分页序号
+
+**代理分页序号**：代理分页序号，如果希望序号跟随分页而变化，可以通过 `proxy-config`.`seq` 启用分页序号。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    page: {
+      total: number
+    }
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        page: {
+          total: list.length
+        }
+      })
+    }, 100)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  pagerConfig: {},
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'responsibleBy', title: '负责人', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'end', title: '结束时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'progress', title: '进度', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      {
+        span: 24,
+        align: 'center',
+        collapseNode: true,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    // 开启分页序号
+    seq: true,
+    form: true,
+    ajax: {
+      query: ({ page, form }) => {
+        return findPageList(page.pageSize, page.currentPage, form)
+      }
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 工具栏 - 删除已选
+
+**配置删除行接口**：通过 `proxy-config`.`ajax`.delete 配置删除接口
+
+**补充说明**：内置功能 code：delete（删除选中）
+
+**重要提示**：当点击删除按钮时。如果已选有数据则会自动触发调用 `ajax`.delete 方法，调用成功之后会执行 query 操作，刷新当前列表。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+// 模拟接口
+const findList = () => {
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+        { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+        { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+        { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+        { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+        { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+        { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+        { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+        { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' }
+      ]
+      resolve(list)
+    }, 100)
+  })
+}
+
+// 模拟接口
+const deleteApi = (removeRecords: RowVO[]) => {
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`已删除 ${removeRecords.length} 行`, removeRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'delete', name: '删除选中' }
+    ]
+  },
+  proxyConfig: {
+    ajax: {
+      query: () => {
+        // 接收 Promise<any[]>
+        return findList()
+      },
+      delete: ({ body }) => {
+        // 接收 Promise<any>
+        return deleteApi(body.removeRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 手动调用 - 删除已选
+
+**手动调用删除已选行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="batchRemoveEvent">手动删除</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+// 模拟接口
+const findList = () => {
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+        { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+        { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+        { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+        { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+        { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+        { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+        { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+        { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' }
+      ]
+      resolve(list)
+    }, 100)
+  })
+}
+
+// 模拟接口
+const deleteApi = (removeRecords: RowVO[]) => {
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(removeRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    ajax: {
+      query: () => {
+        return findList()
+      },
+      delete: ({ body }) => {
+        return deleteApi(body.removeRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+
+const batchRemoveEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('delete')
+  }
+}
+</script>
+```
+
+#### 工具栏 - 批量标记删除
+
+**配置批量标记删除**：通过 `proxy-config`.`ajax`.save 保存接口
+
+**补充说明**：内置功能 code：mark_cancel（标记/取消标记）save（保存）
+
+**重要提示**：当点击标记按钮时，如果已被标记，则取消标记状态，否则为标记状态。当点击保存时，如果已选有被标记数据则会自动触发调用 `ajax`.save 方法，调用成功之后会执行 query 操作，刷新当前列表。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+// 模拟接口
+const findList = () => {
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+        { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+        { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+        { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+        { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+        { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+        { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+        { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+        { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' }
+      ]
+      resolve(list)
+    }, 100)
+  })
+}
+
+// 模拟接口
+const saveApi = (pendingRecords: RowVO[]) => {
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`已删除 ${pendingRecords.length} 行`, pendingRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'mark_cancel', status: 'error', name: '删除/取消' },
+      { code: 'save', status: 'success', name: '保存' }
+    ]
+  },
+  proxyConfig: {
+    ajax: {
+      query: () => {
+        // 接收 Promise<any[]>
+        return findList()
+      },
+      save: ({ body }) => {
+        // 接收 Promise<any>
+        return saveApi(body.pendingRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+</script>
+```
+
+#### 手动调用 - 标记删除状态
+
+**手动调用标记删除行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用将指定行标记为删除状态，通过调用 `setPendingRow` 方法设置标记状态。最后通过调用提交代理 `commitProxy`(code) 方法保存。
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="setPendingEvent">设置第2行尾标记状态</vxe-button>
+    <vxe-button status="primary" @click="saveEvent">保存</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+// 模拟接口
+const findList = () => {
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      const list = [
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+        { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+        { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+        { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+        { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+        { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+        { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+        { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+        { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' }
+      ]
+      resolve(list)
+    }, 100)
+  })
+}
+
+// 模拟接口
+const saveApi = (pendingRecords: RowVO[]) => {
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`已删除 ${pendingRecords.length} 行`, pendingRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 400,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  proxyConfig: {
+    ajax: {
+      query: () => {
+        return findList()
+      },
+      save: ({ body }) => {
+        // 接收 Promise<any>
+        return saveApi(body.pendingRecords)
+      }
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 },
+    { field: 'progress', title: '进度', width: 100 }
+  ]
+})
+
+const setPendingEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const data = $gantt.getData()
+    $gantt.setPendingRow(data[1], true)
+  }
+}
+
+const saveEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('save')
+  }
+}
+</script>
+```
+
+#### 工具栏 - 增删改查
+
+**增删改查**：配置数据代理，通用通用型表格，比如所有表格的格式和接口都是类似的，那么就只需要配置就能很简单的实现增删改查
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    total: number
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        total: list.length
+      })
+    }, 100)
+  })
+}
+
+// 模拟接口
+const findSummary = (queryObj: any) => {
+  console.log('调用查询表尾汇总接口', queryObj)
+  return new Promise<any[]>(resolve => {
+    setTimeout(() => {
+      resolve([
+        { checkbox: '合计', title: '24 个任务', progress: 82 }
+      ])
+    }, 100)
+  })
+}
+
+// 模拟接口
+const deleteApi = (removeRecords: RowVO[]) => {
+  console.log('调用删除接口', removeRecords)
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`已删除 ${removeRecords.length} 行`, removeRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+// 模拟接口
+const saveApi = (pendingRecords: RowVO[], insertRecords: RowVO[], updateRecords: RowVO[]) => {
+  console.log('调用保存接口', pendingRecords, insertRecords, updateRecords)
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`删除行 ${pendingRecords.length} 行`, pendingRecords)
+      console.log(`新增行 ${insertRecords.length} 行`, insertRecords)
+      console.log(`更新行 ${updateRecords.length} 行`, updateRecords)
+      resolve()
+    }, 200)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  showFooter: true,
+  height: 600,
+  pagerConfig: {
+    pageSize: 15
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'responsibleBy', title: '负责人', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'end', title: '结束时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'progress', title: '进度', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      {
+        span: 24,
+        align: 'center',
+        collapseNode: true,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  toolbarConfig: {
+    buttons: [
+      { code: 'insert_edit', name: '新增' },
+      { code: 'delete', name: '直接删除' },
+      { code: 'mark_cancel', status: 'error', name: '删除/取消' },
+      { code: 'save', status: 'success', name: '保存' }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 640
+    }
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', editRender: { name: 'VxeInput' } },
+    { field: 'responsibleBy', title: '负责人', width: 120, editRender: { name: 'VxeInput' } },
+    { field: 'start', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'end', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } }
+  ],
+  proxyConfig: {
+    form: true, // 启用表单代理
+    response: {
+      result: 'result', // 配置响应结果列表字段
+      total: 'total' // 配置响应结果总页数字段
+    },
+    ajax: {
+      query: ({ page, form }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, form)
+      },
+      queryFooter ({ form }) {
+        // 默认接收 Promise<any[]>
+        return findSummary(form)
+      },
+      delete: ({ body }) => {
+        // 接收 Promise<any>
+        return deleteApi(body.removeRecords)
+      },
+      save: ({ body }) => {
+        // 接收 Promise<any>
+        return saveApi(body.pendingRecords, body.insertRecords, body.updateRecords)
+      }
+    }
+  }
+})
+</script>
+```
+
+#### 手动调用 - 增删改查
+
+**手动调用 - 增删改查**：当需要对细节逻辑灵活的进行详细控制时，通过调用 `commitProxy`(code) 方法以及相关实例方法完成新增、删除、标记、保存等操作
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="addEvent">新增</vxe-button>
+    <vxe-button @click="reloadEvent">刷新</vxe-button>
+    <vxe-button @click="queryEvent">查询</vxe-button>
+    <vxe-button @click="batchRemoveEvent">删除</vxe-button>
+    <vxe-button @click="setPendingEvent">设置第2行尾标记状态</vxe-button>
+    <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #action="{ row }">
+        <vxe-button mode="text" status="warning" @click="pendingRow(row)">标记</vxe-button>
+        <vxe-button mode="text" status="error" @click="removeRow(row)">删除</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  responsibleBy: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const list = [
+  { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 96, responsibleBy: '张三' },
+  { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 84, responsibleBy: '李四' },
+  { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 100, responsibleBy: '王五' },
+  { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 76, responsibleBy: '赵六' },
+  { id: 10005, title: '界面设计', start: '2024-03-08', end: '2024-03-15', progress: 73, responsibleBy: '张三' },
+  { id: 10006, title: '前端实现', start: '2024-03-10', end: '2024-03-21', progress: 96, responsibleBy: '李四' },
+  { id: 10007, title: '后端实现', start: '2024-03-15', end: '2024-03-24', progress: 82, responsibleBy: '王五' },
+  { id: 10008, title: '接口联调', start: '2024-03-20', end: '2024-03-29', progress: 92, responsibleBy: '赵六' },
+  { id: 10009, title: '测试用例编制', start: '2024-03-19', end: '2024-03-20', progress: 94, responsibleBy: '张三' },
+  { id: 10010, title: '上线部署', start: '2024-03-12', end: '2024-03-20', progress: 73, responsibleBy: '李四' },
+  { id: 10011, title: '用户验收', start: '2024-03-01', end: '2024-03-04', progress: 82, responsibleBy: '王五' },
+  { id: 10012, title: '性能优化', start: '2024-03-02', end: '2024-03-08', progress: 79, responsibleBy: '赵六' },
+  { id: 10013, title: '安全审查', start: '2024-03-08', end: '2024-03-11', progress: 79, responsibleBy: '张三' },
+  { id: 10014, title: '版本复盘', start: '2024-03-12', end: '2024-03-16', progress: 87, responsibleBy: '李四' },
+  { id: 10015, title: '功能验收', start: '2024-03-05', end: '2024-03-06', progress: 70, responsibleBy: '王五' },
+  { id: 10016, title: '灰度发布', start: '2024-03-06', end: '2024-03-11', progress: 87, responsibleBy: '赵六' },
+  { id: 10017, title: '需求变更确认', start: '2024-03-08', end: '2024-03-09', progress: 76, responsibleBy: '张三' },
+  { id: 10018, title: '项目总结', start: '2024-03-24', end: '2024-03-26', progress: 89, responsibleBy: '李四' },
+  { id: 10019, title: '培训支持', start: '2024-03-20', end: '2024-03-28', progress: 87, responsibleBy: '王五' },
+  { id: 10020, title: '问题修复', start: '2024-03-23', end: '2024-03-28', progress: 99, responsibleBy: '赵六' },
+  { id: 10021, title: '文档编写', start: '2024-03-16', end: '2024-03-25', progress: 71, responsibleBy: '张三' },
+  { id: 10022, title: '环境搭建', start: '2024-03-05', end: '2024-03-24', progress: 100, responsibleBy: '李四' },
+  { id: 10023, title: '运维监控', start: '2024-03-08', end: '2024-03-28', progress: 98, responsibleBy: '王五' },
+  { id: 10024, title: '数据迁移', start: '2024-03-09', end: '2024-03-16', progress: 95, responsibleBy: '赵六' }
+]
+
+// 模拟接口
+const findPageList = (pageSize: number, currentPage: number, queryObj: any) => {
+  console.log(`调用查询接口 pageSize=${pageSize} currentPage=${currentPage}`, queryObj)
+  return new Promise<{
+    result: RowVO[]
+    total: number
+  }>(resolve => {
+    setTimeout(() => {
+      resolve({
+        result: list.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+        total: list.length
+      })
+    }, 100)
+  })
+}
+
+// 模拟接口
+const findSummary = (queryObj: any) => {
+  console.log('调用查询表尾汇总接口', queryObj)
+  return new Promise<any[]>(resolve => {
+    setTimeout(() => {
+      resolve([
+        { checkbox: '合计', title: '24 个任务', progress: 82 }
+      ])
+    }, 100)
+  })
+}
+
+// 模拟接口
+const deleteApi = (removeRecords: RowVO[]) => {
+  console.log('调用删除接口', removeRecords)
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`已删除 ${removeRecords.length} 行`, removeRecords)
+      resolve()
+    }, 150)
+  })
+}
+
+// 模拟接口
+const saveApiAll = (pendingRecords: RowVO[], removeRecords: RowVO[], insertRecords: RowVO[], updateRecords: RowVO[]) => {
+  console.log('调用保存接口', pendingRecords, insertRecords, updateRecords)
+  return new Promise<void>(resolve => {
+    setTimeout(() => {
+      console.log(`标记行 ${pendingRecords.length} 行`, pendingRecords)
+      console.log(`删除行 ${removeRecords.length} 行`, removeRecords)
+      console.log(`新增行 ${insertRecords.length} 行`, insertRecords)
+      console.log(`更新行 ${updateRecords.length} 行`, updateRecords)
+      resolve()
+    }, 200)
+  })
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  showFooter: true,
+  height: 600,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  pagerConfig: {
+    pageSize: 15
+  },
+  formConfig: {
+    items: [
+      { field: 'title', title: '任务名称', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'responsibleBy', title: '负责人', span: 8, itemRender: { name: 'VxeInput' } },
+      { field: 'start', title: '开始时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'end', title: '结束时间', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      { field: 'progress', title: '进度', span: 8, folding: true, itemRender: { name: 'VxeInput' } },
+      {
+        span: 24,
+        align: 'center',
+        collapseNode: true,
+        itemRender: {
+          name: 'VxeButtonGroup',
+          options: [
+            { type: 'submit', content: '搜索', status: 'primary' },
+            { type: 'reset', content: '重置' }
+          ]
+        }
+      }
+    ]
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 720
+    }
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', editRender: { name: 'VxeInput' } },
+    { field: 'responsibleBy', title: '负责人', width: 120, editRender: { name: 'VxeInput' } },
+    { field: 'start', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'end', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { title: '操作', width: 160, slots: { default: 'action' } }
+  ],
+  proxyConfig: {
+    form: true,
+    response: {
+      result: 'result', // 配置响应结果列表字段
+      total: 'total' // 配置响应结果总页数字段
+    },
+    ajax: {
+      query: ({ page, form }) => {
+        // 默认接收 Promise<{ result: [], page: { total: 100 } }>
+        return findPageList(page.pageSize, page.currentPage, form)
+      },
+      queryFooter ({ form }) {
+        // 默认接收 Promise<any[]>
+        return findSummary(form)
+      },
+      delete: ({ body }) => {
+        // 接收 Promise<any>
+        return deleteApi(body.removeRecords)
+      },
+      save: ({ body }) => {
+        // 接收 Promise<any>
+        return saveApiAll(body.pendingRecords, body.removeRecords, body.insertRecords, body.updateRecords)
+      }
+    }
+  }
+})
+
+const addEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('insert_edit')
+  }
+}
+
+const pendingRow = (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.togglePendingRow(row)
+  }
+}
+
+const removeRow = (row: RowVO) => {
+  VxeUI.modal.confirm({
+    title: '删除提醒',
+    content: '请确认要删除该行吗？'
+  }).then(type => {
+    if (type === 'confirm') {
+      const $gantt = ganttRef.value
+      if ($gantt) {
+        $gantt.setCheckboxRow(row, true)
+        $gantt.commitProxy('remove')
+      }
+    }
+  })
+}
+
+const reloadEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('reload')
+  }
+}
+
+const queryEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('query')
+  }
+}
+
+const batchRemoveEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('delete')
+  }
+}
+
+const setPendingEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const row = $gantt.getData(1)
+    $gantt.setPendingRow(row, true)
+  }
+}
+
+const saveEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.commitProxy('save')
+  }
+}
+</script>
+```
+
+### 33. 虚拟滚动（超大数据量表格）
 
 #### 纵向虚拟滚动
 
@@ -17894,9 +36406,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
-  showHeaderOverflow: true,
-  showFooterOverflow: true,
   height: 600,
   virtualYConfig: {
     enabled: true,
@@ -17984,9 +36493,6 @@ const dataOptions = ref([
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
-  showHeaderOverflow: true,
-  showFooterOverflow: true,
   height: 600,
   treeConfig: {
     transform: true,
@@ -18099,7 +36605,7 @@ onMounted(() => {
 </script>
 ```
 
-### 29. 滚动条
+### 34. 滚动条
 
 #### 原生滚动条
 
@@ -18925,7 +37431,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'scrollbarCo
 </script>
 ```
 
-**配合自动隐藏**：配合自动隐藏
+**配合自动隐藏**：通过 `scrollbar-config`.`fluentOverlay` 启用悬浮叠加滚动条，并结合 `autoHide` 实现自动隐藏
 
 ```vue
 <template>
@@ -19005,11 +37511,11 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'scrollbarCo
 </script>
 ```
 
-### 30. 自定义插槽模板
+### 35. 自定义插槽模板
 
 #### 自定义布局模板
 
-**自定义插槽模板**：使用自定义插槽模板
+**自定义插槽模板**：通过自定义插槽模板自由组合甘特图各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
 
 **自定义布局模板**：`form`：自定义表单模板 `toolbar`：自定义工具栏模板 `top`：自定义顶部模板 `bottom`：自定义底部模板 `left`：自定义左边模板 `right`：自定义右边模板 `asideLeft`：自定义左侧模板 `asideRight`：自定义右侧模板 `pager`：自定义分页模板
 
@@ -19075,7 +37581,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   height: 400,
-  showOverflow: true,
   customConfig: {
     mode: 'drawer'
   },
@@ -19178,7 +37683,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   height: 400,
-  showOverflow: true,
   customConfig: {
     mode: 'drawer'
   },
@@ -19220,7 +37724,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**左右两侧**：左右两侧，中间内容区
+**左右两侧**：通过 `layouts` 自定义布局，将区域分为左右两侧和中间内容区
 
 ```vue
 <template>
@@ -19284,7 +37788,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   height: 400,
-  showOverflow: true,
   customConfig: {
     mode: 'drawer'
   },
@@ -19325,7 +37828,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**去掉左右两侧**：去掉左右两侧
+**去掉左右两侧**：通过 `layouts` 自定义布局，去掉左右两侧区域
 
 ```vue
 <template>
@@ -19389,7 +37892,6 @@ interface RowVO {
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   height: 400,
-  showOverflow: true,
   customConfig: {
     mode: 'drawer'
   },
@@ -19458,7 +37960,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   height: 500,
   taskBarConfig: {
@@ -19550,7 +38051,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   taskBarConfig: {
     showProgress: true,
     showContent: true
@@ -19596,7 +38096,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   taskBarConfig: {
     showProgress: true,
     showContent: true
@@ -19904,9 +38403,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
-  showHeaderOverflow: true,
-  showFooterOverflow: true,
   showFooter: true,
   taskViewConfig: {
     tableStyle: {
@@ -20046,9 +38542,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   height: 300,
-  showOverflow: true,
-  showHeaderOverflow: true,
-  showFooterOverflow: true,
   showFooter: true,
   headerTooltipConfig: {
     maxWidth: 200,
@@ -20123,7 +38616,6 @@ interface RowVO {
 }
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
-  showOverflow: true,
   border: true,
   height: 500,
   taskBarConfig: {
@@ -20608,7 +39100,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**放弃自带功能**：放弃自带功能，自定义实现
+**放弃自带功能**：放弃内置复选框功能，通过插槽自行实现勾选逻辑
 
 ```vue
 <template>
@@ -20917,7 +39409,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   editConfig: {
     mode: 'cell',
     trigger: 'click'
@@ -20966,7 +39457,6 @@ interface RowVO {
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   editConfig: {
     mode: 'cell',
     trigger: 'click'
@@ -21040,7 +39530,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
-  showOverflow: true,
   editConfig: {
     mode: 'cell',
     trigger: 'click'
@@ -21083,7 +39572,7 @@ const validEvent = () => {
 </script>
 ```
 
-### 31. 功能示例
+### 36. 功能示例
 
 #### 商品计划进度
 
@@ -21620,9 +40109,9 @@ loadList()
 
 #### 实现拆分多个任务条
 
-**实现多个任务条**：实现计划进度和实际进度多个任务条；以此为例，不管是三层进度、四层进度都能轻松实现们，该方式只能对一级任务进行拆分，无法再拆分子级。
+**实现多个任务条**：实现计划进度和实际进度多个任务条，以此为例，不管是三层进度、四层进度都能轻松实现；该方式只能对一级任务进行拆分，无法再拆分子级
 
-**小提示**：该方式只能可以实现一级拆分
+**小提示**：该方式只能实现一级任务拆分，无法继续拆分更细层级的子任务
 
 ```vue
 <template>
@@ -22472,7 +40961,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
   border: true,
-  showOverflow: true,
   height: 400,
   taskViewConfig: {
     tableStyle: {
@@ -22574,7 +41062,7 @@ const scrollDateEvent = (date: string) => {
 </script>
 ```
 
-**虚拟滚动启用后**：虚拟滚动启用后
+**虚拟滚动启用后**：启用虚拟滚动后，可通过 `scrollToRow`、`scrollToColumn`、`scrollToTaskView`、`scrollToDateView` 定位到指定行、列或任务
 
 ```vue
 <template>
@@ -22635,7 +41123,6 @@ const ganttRef = ref<VxeGanttInstance<RowVO>>()
 
 const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'data'>>({
   border: true,
-  showOverflow: true,
   height: 500,
   taskViewConfig: {
     tableStyle: {
@@ -22775,6 +41262,8894 @@ setTimeout(() => {
   }
   ganttOptions.data = list
 }, 100)
+</script>
+```
+
+### 37. 筛选
+
+#### 数据筛选
+
+**筛选**：通过 `filters` 开启筛选功能
+
+**小提示**：当表格被放置在滚动条的容器中，可能会导致筛选面板被遮挡，可以通过设置 `filter-config`.`transfer` 参数解决
+
+```vue
+<template>
+  <div>
+    <vxe-button status="success" @click="getDataEvent">获取筛选后数据</vxe-button>
+
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' },
+        { label: '李四6', value: '李四6' },
+        { label: '王五7', value: '王五7' },
+        { label: '赵六8', value: '赵六8' },
+        { label: '张三9', value: '张三9' },
+        { label: '李四10', value: '李四10' },
+        { label: '王五11', value: '王五11' },
+        { label: '赵六12', value: '赵六12' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '测试工程师', sex: '女', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100011, name: '赵六12', role: '产品经理', sex: '女', age: 37, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100012, name: '赵六12', role: '开发工程师', sex: '男', age: 44, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100013, name: '张三13', role: '开发工程师', sex: '女', age: 33, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100014, name: '李四14', role: '产品经理', sex: '男', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100015, name: '王五15', role: '测试工程师', sex: '女', age: 39, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100016, name: '赵六16', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100017, name: '张三17', role: '测试工程师', sex: '女', age: 42, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100018, name: '李四18', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100019, name: '王五19', role: '产品经理', sex: '女', age: 51, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100020, name: '赵六20', role: '开发工程师', sex: '女', age: 49, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const getDataEvent = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const { visibleData } = $gantt.getTableData()
+    console.log(visibleData)
+  }
+}
+</script>
+```
+
+#### 实现表尾合计
+
+**实线表尾合计**：使用 `footer-data` 来实现表尾合计。
+
+```vue
+<template>
+  <div>
+    <vxe-gantt
+      ref="ganttRef"
+      v-bind="ganttOptions"
+      v-on="ganttEvents"
+    >
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref, onMounted } from 'vue'
+import { VxeGanttInstance, VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance>()
+
+const sumRow = reactive({
+  id: '合计',
+  name: '-',
+  sex: '-',
+  age: '-',
+  address: '-'
+})
+
+const meanRow = reactive({
+  id: '平均',
+  name: '-',
+  sex: '-',
+  age: '-',
+  address: '-'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  showFooter: true,
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ],
+  footerData: [
+    sumRow,
+    meanRow
+  ]
+})
+
+const sumMethod = (list: RowVO[], field: string) => {
+  let num = 0
+  list.forEach(row => {
+    num += Number(row[field])
+  })
+  return `${num}`
+}
+
+const meanMethod = (list: RowVO[], field: string) => {
+  let num = 0
+  list.forEach(row => {
+    num += Number(row[field])
+  })
+  return (num / list.length).toFixed(2)
+}
+
+const updateFooter = () => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  const { visibleData } = $gantt.getTableData()
+  sumRow.age = sumMethod(visibleData, 'age')
+  meanRow.age = meanMethod(visibleData, 'age')
+}
+
+const ganttEvents: VxeGanttListeners = {
+  filterChange () {
+    updateFooter()
+  }
+}
+
+onMounted(() => {
+  updateFooter()
+})
+</script>
+```
+
+**实现表尾合计**：旧方式，通过 `footer-method` 来实现表尾合计
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance>()
+
+const sumMethod = (list: RowVO[], field: string) => {
+  let num = 0
+  list.forEach(row => {
+    num += Number(row[field])
+  })
+  return num
+}
+
+const meanMethod = (list: RowVO[], field: string) => {
+  let num = 0
+  list.forEach(row => {
+    num += Number(row[field])
+  })
+  return (num / list.length).toFixed(2)
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  showFooter: true,
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ],
+  footerMethod ({ columns }) {
+    const $gantt = ganttRef.value
+    if (!$gantt) {
+      return [
+        ['合计'],
+        ['平均']
+      ]
+    }
+    const { visibleData } = $gantt.getTableData()
+    return [
+      columns.map((column, index) => {
+        if (index === 0) {
+          return '合计'
+        }
+        if (column.field === 'age') {
+          return sumMethod(visibleData, column.field)
+        }
+        return '-'
+      }),
+      columns.map((column, index) => {
+        if (index === 0) {
+          return '平均'
+        }
+        if (column.field === 'age') {
+          return meanMethod(visibleData, column.field)
+        }
+        return '-'
+      })
+    ]
+  }
+})
+</script>
+```
+
+#### 自定义图标
+
+**自定义图标**：通过 `filter-config`.`icon` 自定义筛选按钮图标
+
+```vue
+<template>
+  <div>
+    显示图标按钮：<vxe-switch v-model="filterConfig.showIcon"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeTablePropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const filterConfig = reactive<VxeTablePropTypes.FilterConfig<RowVO>>({
+  showIcon: true,
+  iconNone: 'vxe-icon-ellipsis-v',
+  iconMatch: 'vxe-icon-ellipsis-v'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig,
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 显示隐藏图标
+
+**筛选图标**：通过 `filter-config`.`iconVisibleMethod` 可以精确控制指定列的显示与隐藏筛选按钮图标
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig: {
+    iconVisibleMethod ({ column }) {
+      if (column.field === 'name') {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 服务端筛选
+
+**服务端筛选**：配置 `filter-config`.`remote` 和 `filter-change` 与 `clear-all-filter` 事件，实现服务端筛选
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const queryFilterConfs = ref<{
+  field: string
+  vals: string[]
+}[]>([])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  loading: false,
+  height: 400,
+  columnConfig: {
+    resizable: true
+  },
+  filterConfig: {
+    remote: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300 },
+    {
+      field: 'role',
+      title: '岗位',
+      width: 240,
+      filters: [
+        { label: '开发工程师', value: '开发工程师' },
+        { label: '测试工程师', value: '测试工程师' },
+        { label: '产品经理', value: '产品经理' },
+        { label: '设计师', value: '设计师' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      width: 200,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    { field: 'age', title: '年龄', width: 200 },
+    { field: 'address', title: '地址', width: 300 }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  const mockList = [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, num: '3.8', num2: '3.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, num: '511', num2: '511', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, num: '12.8', num2: '12.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, num: '103', num2: '103', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, num: '56', num2: '56', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, num: '49', num2: '49', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, num: '400.9', num2: '400.9', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 48, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '女', age: 29, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10011, name: '王五11', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10012, name: '赵六12', role: '测试工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10013, name: '张三13', role: '开发工程师', sex: '男', age: 23, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '女', age: 21, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10015, name: '王五15', role: '开发工程师', sex: '女', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10016, name: '赵六16', role: '测试工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10017, name: '张三17', role: '开发工程师', sex: '男', age: 28, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10018, name: '李四18', role: '产品经理', sex: '女', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10019, name: '王五19', role: '设计师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10021, name: '张三21', role: '设计师', sex: '男', age: 51, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10022, name: '李四22', role: '产品经理', sex: '女', age: 64, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '王五23', role: '产品经理', sex: '男', age: 67, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10024, name: '赵六24', role: '开发工程师', sex: '女', age: 45, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '张三25', role: '产品经理', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10025, name: '王五23', role: '开发工程师', sex: '男', age: 59, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10026, name: '李四26', role: '设计师', sex: '女', age: 53, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10027, name: '王五27', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10028, name: '赵六28', role: '设计师', sex: '男', age: 30, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10029, name: '张三29', role: '测试工程师', sex: '男', age: 25, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+
+  ganttOptions.loading = true
+  const searchConfs = queryFilterConfs.value
+  setTimeout(() => {
+    ganttOptions.loading = false
+    const result = searchConfs.length
+      ? mockList.filter(item => {
+        return searchConfs.every(fItem => {
+          const cellValue = item[fItem.field]
+          return fItem.vals.some(val => `${cellValue}`.indexOf(val) > -1)
+        })
+      })
+      : mockList
+    ganttOptions.data = result
+    ganttOptions.loading = false
+  }, 300)
+}
+
+const ganttEvents: VxeGanttListeners = {
+  filterChange ({ filterList }) {
+    const searchConfs = filterList.map(item => {
+      return {
+        field: item.field,
+        vals: item.values
+      }
+    })
+    queryFilterConfs.value = searchConfs
+    loadList()
+  },
+  clearAllFilter () {
+    queryFilterConfs.value = []
+    loadList()
+  }
+}
+
+loadList()
+</script>
+```
+
+#### 服务端分页筛选
+
+**服务端分页筛选**：配置 `filter-config`.`remote` 和 `filter-change` 与 `clear-all-filter` 事件，实现服务端筛选
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const queryFilterConfs = ref<{
+  field: string
+  vals: string[]
+}[]>([])
+
+const pageVO = reactive({
+  currentPage: 1,
+  pageSize: 10,
+  total: 0
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  loading: false,
+  height: 400,
+  columnConfig: {
+    resizable: true
+  },
+  filterConfig: {
+    remote: true
+  },
+  pagerConfig: pageVO,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300 },
+    {
+      field: 'role',
+      title: '岗位',
+      width: 240,
+      filters: [
+        { label: '开发工程师', value: '开发工程师' },
+        { label: '测试工程师', value: '测试工程师' },
+        { label: '产品经理', value: '产品经理' },
+        { label: '设计师', value: '设计师' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      width: 200,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    { field: 'age', title: '年龄', width: 200 },
+    { field: 'address', title: '地址', width: 300 }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  const mockList = [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, num: '3.8', num2: '3.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, num: '511', num2: '511', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, num: '12.8', num2: '12.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, num: '103', num2: '103', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, num: '56', num2: '56', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, num: '49', num2: '49', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, num: '400.9', num2: '400.9', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 48, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '女', age: 29, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10011, name: '王五11', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10012, name: '赵六12', role: '测试工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10013, name: '张三13', role: '开发工程师', sex: '男', age: 23, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '女', age: 21, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10015, name: '王五15', role: '开发工程师', sex: '女', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10016, name: '赵六16', role: '测试工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10017, name: '张三17', role: '开发工程师', sex: '男', age: 28, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10018, name: '李四18', role: '产品经理', sex: '女', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10019, name: '王五19', role: '设计师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10021, name: '张三21', role: '设计师', sex: '男', age: 51, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10022, name: '李四22', role: '产品经理', sex: '女', age: 64, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '王五23', role: '产品经理', sex: '男', age: 67, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10024, name: '赵六24', role: '开发工程师', sex: '女', age: 45, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '张三25', role: '产品经理', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10025, name: '王五23', role: '开发工程师', sex: '男', age: 59, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10026, name: '李四26', role: '设计师', sex: '女', age: 53, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10027, name: '王五27', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10028, name: '赵六28', role: '设计师', sex: '男', age: 30, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10029, name: '张三29', role: '测试工程师', sex: '男', age: 25, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+
+  ganttOptions.loading = true
+  const searchConfs = queryFilterConfs.value
+  setTimeout(() => {
+    const { pageSize, currentPage } = pageVO
+    const result = searchConfs.length
+      ? mockList.filter(item => {
+        return searchConfs.every(fItem => {
+          const cellValue = item[fItem.field]
+          return fItem.vals.some(val => `${cellValue}`.indexOf(val) > -1)
+        })
+      })
+      : mockList
+    pageVO.total = result.length
+    ganttOptions.data = result.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ganttOptions.loading = false
+  }, 300)
+}
+
+const ganttEvents: VxeGanttListeners = {
+  pageChange ({ currentPage, pageSize }) {
+    pageVO.currentPage = currentPage
+    pageVO.pageSize = pageSize
+    loadList()
+  },
+  filterChange ({ filterList }) {
+    const searchConfs = filterList.map(item => {
+      return {
+        field: item.field,
+        vals: item.values
+      }
+    })
+    queryFilterConfs.value = searchConfs
+    pageVO.currentPage = 1
+    loadList()
+  },
+  clearAllFilter () {
+    queryFilterConfs.value = []
+    pageVO.currentPage = 1
+    loadList()
+  }
+}
+
+loadList()
+</script>
+```
+
+#### 树结构
+
+**树结构筛选**：通过 `sort-config`.`isDeep`=true 设置深层筛选，树结构会同时对每个层级的子节点进行筛选，如果父节点被匹配则子节点也被匹配
+
+**注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  filterConfig: {
+    // 是否允许同时筛选子孙节点
+    isDeep: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    {
+      field: 'type',
+      title: '类型',
+      filters: [
+        { label: 'mp3', value: 'mp3' },
+        { label: 'mp4', value: 'mp4' },
+        { label: 'html', value: 'html' },
+        { label: 'js', value: 'js' },
+        { label: 'css', value: 'css' }
+      ]
+    },
+    {
+      field: 'date',
+      title: '日期',
+      filters: [
+        { label: '2020-08-22', value: '2020-08-22' },
+        { label: '2021-06-11', value: '2021-06-11' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'css', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'js', size: 256, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'js', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'js', size: 25, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23666, parentId: null, name: '张三9', type: 'css', size: 4086, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'html', size: 256, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'css', size: 224, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**树结构**：通过 `filter-config`.`isDeep`=false 设置只筛选第一级节点
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  filterConfig: {
+    // 是否允许同时筛选子孙节点
+    isDeep: false
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    {
+      field: 'type',
+      title: '类型',
+      filters: [
+        { label: 'mp3', value: 'mp3' },
+        { label: 'mp4', value: 'mp4' },
+        { label: 'html', value: 'html' },
+        { label: 'js', value: 'js' },
+        { label: 'css', value: 'css' }
+      ]
+    },
+    {
+      field: 'date',
+      title: '日期',
+      filters: [
+        { label: '2020-08-22', value: '2020-08-22' },
+        { label: '2021-06-11', value: '2021-06-11' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'css', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'js', size: 256, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'js', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'js', size: 25, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23666, parentId: null, name: '张三9', type: 'css', size: 4086, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'html', size: 256, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'css', size: 224, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**树结构**：如果需要对每个层级的子节点进行筛选，通过设置 `filter-config`.`isEvery` 则会对每一级节点进行筛选，该模式下如果不存在子级，则父级就转为普通节点，不可展开。
+
+**注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 500,
+  filterConfig: {
+    // 是否允许同时筛选子孙节点
+    isDeep: true,
+    // 是否精确筛选到每一行，默认情况下是父级被匹配到则所有子级也被匹配；如果传 true 则会对每一行进行筛选
+    isEvery: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 300, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    {
+      field: 'type',
+      title: '类型',
+      filters: [
+        { label: 'mp3', value: 'mp3' },
+        { label: 'mp4', value: 'mp4' },
+        { label: 'html', value: 'html' },
+        { label: 'js', value: 'js' },
+        { label: 'css', value: 'css' }
+      ]
+    },
+    {
+      field: 'date',
+      title: '日期',
+      filters: [
+        { label: '2020-08-22', value: '2020-08-22' },
+        { label: '2021-06-11', value: '2021-06-11' }
+      ]
+    }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10050, parentId: null, name: 'Abc2', type: 'css', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'js', size: 256, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 20045, parentId: 24300, name: 'Abc4', type: 'html', size: 600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'js', size: 0, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24330, parentId: 10053, name: 'Abc6', type: 'js', size: 25, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 22200, parentId: 10053, name: 'Abc8', type: 'js', size: 1024, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23666, parentId: null, name: '张三9', type: 'css', size: 4086, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23677, parentId: 23666, name: 'Abc10', type: 'js', size: 7226, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'html', size: 8340, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23672, parentId: 23677, name: 'Abc12', type: 'css', size: 512, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'html', size: 256, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'mp3', size: 10240, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 23682, parentId: 23688, name: 'Abc15', type: 'js', size: 4086, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24555, parentId: null, name: 'Abc16', type: 'css', size: 224, date: '2020-08-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24566, parentId: 24555, name: 'Abc17', type: 'html', size: 1024, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 9600, date: '2021-06-11', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 手动弹出
+
+**手动触发弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
+
+**补充说明**：如果是有筛选图标按钮，则弹出面板先对于筛选图标按钮居中，否则相对于单元格居中
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="filterConfig.showIcon"></vxe-switch>
+    <vxe-button @click="openFilters('name')">弹出 name</vxe-button>
+    <vxe-button @click="openFilters('role')">弹出 role</vxe-button>
+    <vxe-button @click="closeFilters()">关闭筛选</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeTablePropTypes } from 'vxe-table'
+
+import { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const filterConfig = reactive<VxeTablePropTypes.FilterConfig<RowVO>>({
+  showIcon: true
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig,
+  columns: [
+    { type: 'seq', width: 70 },
+    {
+      field: 'name',
+      title: '姓名',
+      minWidth: 400,
+      filters: [
+        { label: '开发工程师', value: '李四2' },
+        { label: '王五3', value: '王五3' }
+      ]
+    },
+    {
+      field: 'role',
+      title: '岗位',
+      minWidth: 200,
+      filters: [
+        { label: '开发工程师', value: '开发工程师' },
+        { label: '测试工程师', value: '测试工程师' },
+        { label: '产品经理', value: '产品经理' },
+        { label: '设计师', value: '设计师' }
+      ]
+    },
+    { field: 'sex', title: '性别', width: 200 },
+    { field: 'age', title: '年龄', width: 300 },
+    { field: 'attr1', title: 'Attr1', width: 400 },
+    { field: 'attr2', title: 'Attr2', width: 400 },
+    { field: 'address', title: '地址', width: 400 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, num: '3.8', num2: '3.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, num: '511', num2: '511', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, num: '12.8', num2: '12.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, num: '103', num2: '103', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, num: '56', num2: '56', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, num: '49', num2: '49', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, num: '400.9', num2: '400.9', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const openFilters = (field: string) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 打开筛选
+    $gantt.openFilter(field)
+  }
+}
+
+const closeFilters = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 关闭筛选
+    $gantt.closeFilter()
+  }
+}
+</script>
+```
+
+#### 手动筛选
+
+**手动调用筛选**：手动操作本地筛选，调用 `setFilter` 或 `setFilterByEvent` 方法
+
+**注意事项**：需要注意调用 `setFilter` 方法是不会触发任何事件的
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="changeFilters()">只修改 role 条件</vxe-button>
+    <vxe-button @click="handleFilters()">修改并触发 role 筛选</vxe-button>
+    <vxe-button @click="clearFilterEvent">清除筛选</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+import { VxeButtonEvents } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'role',
+      title: '岗位',
+      filters: [
+        { label: '开发工程师', value: '开发工程师' },
+        { label: '测试工程师', value: '测试工程师' },
+        { label: '产品经理', value: '产品经理' },
+        { label: '设计师', value: '设计师' }
+      ]
+    },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, num: '3.8', num2: '3.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, num: '511', num2: '511', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, num: '12.8', num2: '12.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, num: '103', num2: '103', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, num: '56', num2: '56', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, num: '49', num2: '49', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, num: '400.9', num2: '400.9', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const changeFilters = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 修改筛选选项，调用该方法不会触发任何事件
+    $gantt.setFilter('role', [
+      { label: '开发工程师', value: '开发工程师', checked: false },
+      { label: '测试工程师', value: '测试工程师', checked: true },
+      { label: '产品经理', value: '产品经理', checked: false },
+      { label: '设计师', value: '设计师', checked: false }
+    ])
+  }
+}
+
+const handleFilters = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 修改筛选选项，如果传 true，则自动更新本地筛选，调用该方法不会触发任何事件；如果需要自动触发事件，需要调用 setFilterByEvent 方法
+    $gantt.setFilter('role', [
+      { label: '开发工程师', value: '开发工程师', checked: false },
+      { label: '测试工程师', value: '测试工程师', checked: true },
+      { label: '产品经理', value: '产品经理', checked: false },
+      { label: '设计师', value: '设计师', checked: false }
+    ], true)
+  }
+}
+
+const clearFilterEvent: VxeButtonEvents.Click = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 清除筛选状态，调用该方法不会触发任何事件，如果是本地筛选，会自动更新数据；如果需要自动触发事件，需要调用 clearFilterByEvent 方法
+    $gantt.clearFilter()
+  }
+}
+</script>
+```
+
+**手动筛选**：实现多列的服务端筛选，通过 `filter-config`.`remote` 配合 `filter-change` 和 `clear-all-filter` 事件实现
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="changeFilters()">只修改 role 条件</vxe-button>
+    <vxe-button @click="handleFilters">修改并触发 role 筛选</vxe-button>
+    <vxe-button @click="handleClearEvent">清除筛选</vxe-button>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeTableDefines } from 'vxe-table'
+
+import { VxeGanttInstance, VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+import { VxeButtonEvents } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  loading: false,
+  height: 300,
+  filterConfig: {
+    remote: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'role',
+      title: '岗位',
+      filters: [
+        { label: '开发工程师', value: '开发工程师' },
+        { label: '测试工程师', value: '测试工程师' },
+        { label: '产品经理', value: '产品经理' },
+        { label: '设计师', value: '设计师' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+const findList = (filterList?: VxeTableDefines.FilterCheckedParams<RowVO>[]) => {
+  ganttOptions.loading = true
+  // 模拟接口
+  return new Promise<RowVO[]>(resolve => {
+    setTimeout(() => {
+      ganttOptions.loading = false
+      const mockList = [
+        { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, num: '3.8', num2: '3.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, num: '511', num2: '511', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, num: '12.8', num2: '12.8', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 23, num: '103', num2: '103', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10005, name: '张三5', role: '开发工程师', sex: '女', age: 30, num: '56', num2: '56', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 21, num: '49', num2: '49', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 29, num: '400.9', num2: '400.9', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+        { id: 10008, name: '赵六8', role: '开发工程师', sex: '男', age: 35, num: '5000', num2: '5000', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+      ]
+      if (filterList && filterList.length) {
+        const queryFilerMaps = {
+          role: [] as string[],
+          sex: [] as string[]
+        }
+        filterList.forEach(item => {
+          if (queryFilerMaps[item.field]) {
+            queryFilerMaps[item.field] = item.values
+          }
+        })
+        const rest = mockList.filter(item => {
+          const { role: roleValues, sex: sexValues } = queryFilerMaps
+          return roleValues.includes(item.role) && (!sexValues.length || sexValues.includes(item.sex))
+        })
+        ganttOptions.data = rest
+        resolve(rest)
+      } else {
+        ganttOptions.data = mockList
+        resolve(mockList)
+      }
+    }, 300)
+  })
+}
+
+const ganttEvents: VxeGanttListeners = {
+  filterChange ({ filterList }) {
+    findList(filterList)
+  },
+  clearAllFilter ({ filterList }) {
+    findList(filterList)
+  }
+}
+
+const changeFilters = () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 修改筛选选项，调用该方法不会触发任何事件
+    $gantt.setFilter('role', [
+      { label: '开发工程师', value: '开发工程师', checked: false },
+      { label: '测试工程师', value: '测试工程师', checked: true },
+      { label: '产品经理', value: '产品经理', checked: false },
+      { label: '设计师', value: '设计师', checked: false }
+    ])
+  }
+}
+
+const handleFilters: VxeButtonEvents.Click = ({ $event }) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 修改筛选选项，传 true 则自动触发远程筛选 filter-change 事件
+    $gantt.setFilterByEvent($event, 'role', [
+      { label: '开发工程师', value: '开发工程师', checked: false },
+      { label: '测试工程师', value: '测试工程师', checked: true },
+      { label: '产品经理', value: '产品经理', checked: false },
+      { label: '设计师', value: '设计师', checked: false }
+    ])
+  }
+}
+
+const handleClearEvent: VxeButtonEvents.Click = ({ $event }) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    // 多列筛选模式，清除筛选，调用该方法会自动触发 clear-all-filter 事件
+    $gantt.clearFilterByEvent($event)
+  }
+}
+
+findList()
+</script>
+```
+
+#### 浮动筛选
+
+##### VxeInput
+
+**vxe-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'role', title: '岗位', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'age', title: '年龄' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### VxeNumberInput
+
+**vxe-number-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  num1: number | null
+  num2: number | null
+  num3: number | null
+  num4: number | null
+  num5: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'age', title: '整数', filterRender: { name: 'VxeNumberInput', props: { type: 'integer', clearable: true } } },
+    { field: 'num1', title: '数值', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', num1: 5.66, num2: 10000000, num3: 10000000, num4: 10000000, num5: 1000, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', num1: -2.33, num2: -20000, num3: -20000, num4: -20000, num5: 0.1, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', num1: 2.33, num2: null, num3: null, num4: null, num5: 500.2, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', num1: 0, num2: 0, num3: 0, num4: 0, num5: 90.6847, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### VxeSelect
+
+**vxe-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const sexListFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    multiple: true,
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '下拉单选', width: 200, filterRender: sexFilterRender },
+    { field: 'sexList', title: '下拉多选', width: 200, filterRender: sexListFilterRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### VxeDatePicker
+
+**vxe-date-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date1: string
+  date2: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'date1', title: '日期单选', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } },
+    { field: 'date2', title: '日期多选', filterRender: { name: 'VxeDatePicker', props: { multiple: true, clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date1: '2025-10-01', date2: '2027-01-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date1: '2025-10-02', date2: '2026-11-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date1: '2025-10-05', date2: '2026-12-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date1: '2025-10-14', date2: '2026-11-22', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date1: '2025-09-01', date2: '2027-02-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date1: '2025-08-15', date2: '2027-01-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date1: '2025-11-12', date2: '2026-10-11', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date1: '2025-11-27', date2: '2027-05-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date1: '2025-10-18', date2: '2027-02-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date1: '2025-10-25', date2: '2026-12-26', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### VxeDateRangePicker
+
+**vxe-date-range-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'date', title: '日期范围选择', width: 300, filterRender: { name: 'VxeDateRangePicker', props: { clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### VxeTreeSelect
+
+**vxe-tree-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  region: string
+  regionList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const regionFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeTreeSelect',
+  props: {
+    showRadio: true,
+    clearable: true
+  },
+  options: []
+})
+
+const regionCellRRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'FormatTreeSelect',
+  options: []
+})
+
+const regionListFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeTreeSelect',
+  props: {
+    multiple: true,
+    showCheckbox: true,
+    clearable: true
+  },
+  options: []
+})
+
+const regionListCellRRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'FormatTreeSelect',
+  options: []
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'region', title: '下拉树单选', width: 200, filterRender: regionFilterRender, cellRender: regionCellRRender },
+    { field: 'regionList', title: '下拉树多选', width: 200, filterRender: regionListFilterRender, cellRender: regionListCellRRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', region: '1-1', regionList: ['1-1', '1-2'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', region: '1', regionList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', region: '2-2', regionList: ['2-2'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const loadOptions = () => {
+  const regioData = [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+  regionFilterRender.options = regioData
+  regionCellRRender.options = regioData
+  regionListFilterRender.options = regioData
+  regionListCellRRender.options = regioData
+}
+
+loadOptions()
+</script>
+```
+
+##### 显示图标
+
+**显示图标**：通过 `filter-config`.`showIcon` 来设置是否显示筛选图标
+
+```vue
+<template>
+  <div>
+    显示图标按钮：<vxe-switch v-model="ganttOptions.filterConfig.showIcon"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes, VxeWithRequired } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'filterConfig'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig: {
+    showIcon: true
+  },
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'sex', title: '性别', filterRender: sexFilterRender },
+    { field: 'age', title: '年龄', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } },
+    { field: 'date', title: '日期', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 显示位置
+
+**显示位置**：通过 `floating-filter-config`.`position` 来设置显示位置，支持显示表头的上方或下方
+
+```vue
+<template>
+  <div>
+    显示位置：
+    <vxe-radio-group v-model="ganttOptions.floatingFilterConfig.position">
+      <vxe-radio-button checked-value="top" content="顶部"></vxe-radio-button>
+      <vxe-radio-button checked-value="bottom" content="底部"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes, VxeWithRequired } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'floatingFilterConfig'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true,
+    position: 'top'
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'sex', title: '性别', filterRender: sexFilterRender },
+    { field: 'age', title: '年龄', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } },
+    { field: 'date', title: '日期', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 完整筛选
+
+**完整筛选**：通过 `floating-filter-config`.`enabled` 来启用浮动筛选,再对指定列设置 `floating-filters` 来开启筛选渲染
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig: {
+    showIcon: true
+  },
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'sex', title: '性别', filterRender: sexFilterRender },
+    { field: 'age', title: '年龄', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } },
+    { field: 'date', title: '日期', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 分组表头
+
+**分组表头场景下使用浮动筛选**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
+
+```vue
+<template>
+  <div>
+    显示图标按钮：<vxe-switch v-model="filterConfig.showIcon"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeTablePropTypes, VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  props: {
+    clearable: true
+  },
+  options: [
+    { label: '男', value: '男' },
+    { label: '女', value: '女' }
+  ]
+})
+
+const roleFilterRender = reactive({
+  name: 'VxeInput'
+})
+
+const filterConfig = reactive<VxeTablePropTypes.FilterConfig<RowVO>>({
+  showIcon: true
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 600,
+  filterConfig,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    {
+      title: '分组1',
+      children: [
+        { field: 'sex', title: '性别', filterRender: sexFilterRender }
+      ]
+    },
+    {
+      title: '分组3',
+      children: [
+        { field: 'role', title: '岗位', filterRender: roleFilterRender },
+        {
+          title: '分组2',
+          children: [
+            { field: 'age', title: '年龄', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } },
+            { field: 'date', title: '日期', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } }
+          ]
+        }
+      ]
+    }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 服务端筛选
+
+**服务端筛选**：配置 `filter-config`.`remote` 和 `filter-change` 与 `clear-all-filter` 事件，实现服务端筛选
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: string
+  num2: string
+  date: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+interface QueryFilterConf {
+  field: string
+  vals: string[]
+}
+
+const queryFilterConfs = ref<QueryFilterConf[]>([])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  loading: false,
+  height: 400,
+  columnConfig: {
+    resizable: true
+  },
+  filterConfig: {
+    remote: true
+  },
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    {
+      field: 'sex',
+      title: '性别',
+      filterRender: {
+        name: 'VxeSelect',
+        props: {
+          clearable: true
+        },
+        options: [
+          { label: '男', value: '1' },
+          { label: '女', value: '0' }
+        ]
+      },
+      cellRender: {
+        name: 'FormatSelect',
+        options: [
+          { label: '男', value: '1' },
+          { label: '女', value: '0' }
+        ]
+      }
+    },
+    { field: 'age', title: '年龄', filterRender: { name: 'VxeNumberInput', props: { clearable: true } } },
+    { field: 'date', title: '日期', filterRender: { name: 'VxeDatePicker', props: { clearable: true } } }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  const mockList: RowVO[] = [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '1', age: 28, num: '3.8', num2: '3.8', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '0', age: 22, num: '511', num2: '511', date: '2026-10-01', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '1', age: 32, num: '12.8', num2: '12.8', date: '2026-10-10', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '0', age: 23, num: '103', num2: '103', date: '2026-10-10', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '0', age: 30, num: '56', num2: '56', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '0', age: 21, num: '49', num2: '49', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '1', age: 29, num: '400.9', num2: '400.9', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '1', age: 48, num: '5000', num2: '5000', date: '2026-10-18', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-10', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10010, name: '李四10', role: '开发工程师', sex: '0', age: 29, num: '5000', num2: '5000', date: '2026-12-18', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10011, name: '王五11', role: '开发工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10012, name: '赵六12', role: '测试工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10013, name: '张三13', role: '开发工程师', sex: '1', age: 23, num: '5000', num2: '5000', date: '2026-12-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10014, name: '李四14', role: '开发工程师', sex: '0', age: 21, num: '5000', num2: '5000', date: '2026-12-18', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10015, name: '王五15', role: '开发工程师', sex: '0', age: 35, num: '5000', num2: '5000', date: '2026-12-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10016, name: '赵六16', role: '测试工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-20', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10017, name: '张三17', role: '开发工程师', sex: '1', age: 28, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10018, name: '李四18', role: '产品经理', sex: '0', age: 35, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10019, name: '王五19', role: '设计师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10020, name: '赵六20', role: '开发工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-12-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10021, name: '张三21', role: '设计师', sex: '1', age: 51, num: '5000', num2: '5000', date: '2026-10-20', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10022, name: '李四22', role: '产品经理', sex: '0', age: 64, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '王五23', role: '产品经理', sex: '1', age: 67, num: '5000', num2: '5000', date: '2026-09-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10024, name: '赵六24', role: '开发工程师', sex: '0', age: 45, num: '5000', num2: '5000', date: '2026-09-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10023, name: '张三25', role: '产品经理', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10025, name: '王五23', role: '开发工程师', sex: '1', age: 59, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10026, name: '李四26', role: '设计师', sex: '0', age: 53, num: '5000', num2: '5000', date: '2026-06-24', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10027, name: '王五27', role: '开发工程师', sex: '1', age: 35, num: '5000', num2: '5000', date: '2026-06-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10028, name: '赵六28', role: '设计师', sex: '1', age: 30, num: '5000', num2: '5000', date: '2026-06-24', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10029, name: '张三29', role: '测试工程师', sex: '1', age: 25, num: '5000', num2: '5000', date: '2026-10-01', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+
+  ganttOptions.loading = true
+  const searchConfs = queryFilterConfs.value
+  setTimeout(() => {
+    ganttOptions.loading = false
+    const result = searchConfs.length
+      ? mockList.filter(item => {
+        return searchConfs.every(fItem => {
+          const cellValue = item[fItem.field]
+          return fItem.vals.some(val => `${cellValue}`.indexOf(val) > -1)
+        })
+      })
+      : mockList
+    ganttOptions.data = result
+    ganttOptions.loading = false
+  }, 300)
+}
+
+const ganttEvents: VxeGanttListeners = {
+  filterChange ({ filterList }) {
+    const searchConfs = filterList.map(item => {
+      return {
+        field: item.field,
+        vals: item.datas
+      }
+    })
+    queryFilterConfs.value = searchConfs
+    loadList()
+  },
+  clearAllFilter () {
+    queryFilterConfs.value = []
+    loadList()
+  }
+}
+
+loadList()
+</script>
+```
+
+##### 自定义样式
+
+**自定义样式**：通过 `floating-filter-config`.`cellClassName` 来给筛选控件添加 class 修改样式
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true,
+    cellClassName: 'my-table-floating-cell-wrapper'
+  },
+  columns: [
+    { field: 'name', title: '姓名', filterRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+
+<style lang="scss">
+.my-table-floating-cell-wrapper {
+  background-color: #dfcfaf;
+}
+</style>
+```
+
+##### 自定义插槽模板
+
+**自定义插槽模板**：通过插槽自定义筛选面板的内容模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #nameFilter="{ option }">
+        <vxe-input v-model="option.data" clearable @change="updateNameFilterStatus(option)"></vxe-input>
+      </template>
+
+      <template #nameFloatingFilter="{ option, column }">
+        <vxe-input v-model="option.data" clearable @change="changeNameFilter(option, column)"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  filterConfig: {
+    showIcon: true
+  },
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}`.indexOf(option.data) > -1
+        }
+        return true
+      },
+      slots: {
+        filter: 'nameFilter',
+        floatingFilter: 'nameFloatingFilter'
+      }
+    },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, date: '2025-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, date: '2025-10-02', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, date: '2025-10-05', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, date: '2025-10-14', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, date: '2025-09-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, date: '2025-08-15', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, date: '2025-11-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, date: '2025-11-27', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, date: '2025-10-18', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '开发工程师', sex: '女', age: 24, date: '2025-10-25', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const updateNameFilterStatus = (option) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+
+const changeNameFilter = XEUtils.debounce((option, column) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+    $gantt.saveFilter(column) // $table.saveFilterByEvent(new Event('keydown'), column)
+  }
+}, 500, { leading: false, trailing: true })
+</script>
+```
+
+#### 挂载到 body 中
+
+**挂载到 body 中**：通过 `filter-config`.`transfer` 将元素挂载到 body 中，可以实现筛选面板自适应转向
+
+**小提示**：筛选面板默认为表格内展示，最大高度无法超出表格，只有设置 `filter-config`.`transfer` 后才能超出表格
+
+```vue
+<template>
+  <div>
+    挂载到 body 中：<vxe-switch v-model="ganttOptions.filterConfig.transfer"></vxe-switch>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeWithRequired } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'filterConfig'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  filterConfig: {
+    transfer: true
+  },
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' },
+        { label: '李四6', value: '李四6' },
+        { label: '王五7', value: '王五7' },
+        { label: '赵六8', value: '赵六8' },
+        { label: '张三9', value: '张三9' },
+        { label: '李四10', value: '李四10' },
+        { label: '王五11', value: '王五11' },
+        { label: '赵六12', value: '赵六12' },
+        { label: '张三13', value: '张三13' },
+        { label: '李四14', value: '李四14' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '测试工程师', sex: '女', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100011, name: '赵六12', role: '产品经理', sex: '女', age: 37, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100012, name: '赵六12', role: '开发工程师', sex: '男', age: 44, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100013, name: '张三13', role: '开发工程师', sex: '女', age: 33, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100014, name: '李四14', role: '产品经理', sex: '男', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100015, name: '王五15', role: '测试工程师', sex: '女', age: 39, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100016, name: '赵六16', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100017, name: '张三17', role: '测试工程师', sex: '女', age: 42, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100018, name: '李四18', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100019, name: '王五19', role: '产品经理', sex: '女', age: 51, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100020, name: '赵六20', role: '开发工程师', sex: '女', age: 49, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 最大高度
+
+**最大高度**：通过 `filter-config`.`maxHeight` 设置筛选面板的最大高度，默认不超过表格高度
+
+**小提示**：筛选面板默认为表格内展示，最大高度无法超出表格，即使设置 `filter-config`.`maxHeight` 也不支持超出表格显示。 如果是 `filter-config`.`transfer` 布局，筛选面板高度可以超出表格，从而实现更大的筛选面板展示方式。
+
+```vue
+<template>
+  <div>
+    最大高度：
+    <vxe-radio-group v-model="ganttOptions.filterConfig.maxHeight">
+      <vxe-radio-button :checked-value="200" content="200px"></vxe-radio-button>
+      <vxe-radio-button :checked-value="300" content="300px"></vxe-radio-button>
+      <vxe-radio-button :checked-value="500" content="500px"></vxe-radio-button>
+    </vxe-radio-group>
+    挂载到 body 中：<vxe-switch v-model="ganttOptions.filterConfig.transfer"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeWithRequired } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'filterConfig'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  filterConfig: {
+    maxHeight: 200
+  },
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { label: '张三1', value: '张三1' },
+        { label: '李四2', value: '李四2' },
+        { label: '王五3', value: '王五3' },
+        { label: '赵六4', value: '赵六4' },
+        { label: '张三5', value: '张三5' },
+        { label: '李四6', value: '李四6' },
+        { label: '王五7', value: '王五7' },
+        { label: '赵六8', value: '赵六8' },
+        { label: '张三9', value: '张三9' },
+        { label: '李四10', value: '李四10' },
+        { label: '王五11', value: '王五11' },
+        { label: '赵六12', value: '赵六12' },
+        { label: '张三13', value: '张三13' },
+        { label: '李四14', value: '李四14' }
+      ]
+    },
+    {
+      field: 'sex',
+      title: '性别',
+      filterMultiple: false,
+      filters: [
+        { label: '男', value: '男' },
+        { label: '女', value: '女' }
+      ]
+    },
+    {
+      field: 'age',
+      title: '年龄',
+      filters: [
+        { label: '28', value: 28 },
+        { label: '22', value: 22 },
+        { label: '38', value: 38 }
+      ]
+    },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '女', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '男', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '男', age: 54, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', sex: '男', age: 44, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '测试工程师', sex: '男', age: 52, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '产品经理', sex: '女', age: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '产品经理', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '测试工程师', sex: '女', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100011, name: '赵六12', role: '产品经理', sex: '女', age: 37, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100012, name: '赵六12', role: '开发工程师', sex: '男', age: 44, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100013, name: '张三13', role: '开发工程师', sex: '女', age: 33, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100014, name: '李四14', role: '产品经理', sex: '男', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100015, name: '王五15', role: '测试工程师', sex: '女', age: 39, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100016, name: '赵六16', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100017, name: '张三17', role: '测试工程师', sex: '女', age: 42, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100018, name: '李四18', role: '开发工程师', sex: '男', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100019, name: '王五19', role: '产品经理', sex: '女', age: 51, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100020, name: '赵六20', role: '开发工程师', sex: '女', age: 49, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 自定义插槽模板
+
+##### 自定义筛选内容模板
+
+**筛选模板**：筛选模板，使用插槽 `filter` 来自定义模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #name_filter="{ column }">
+        <vxe-input v-for="(option, index) in column.filters" :key="index" v-model="option.data" @change="changeNameFilterEvent(option)"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: number
+  address: string,
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, cellValue }) {
+        return `${cellValue}`.toLowerCase().indexOf(`${option.data || ''}`.toLowerCase()) > -1
+      },
+      slots: {
+        filter: 'name_filter'
+      }
+    },
+    { field: 'sex', title: '性别' },
+    { field: 'num', title: '数量' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, num: 234, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '1', age: 22, num: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '0', age: 32, num: 12, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const changeNameFilterEvent = (option: any) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+**自定义筛选内容模板**：使用 JSX `filter` 来自定义模板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  num: number
+  address: string,
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, cellValue }) {
+        return option.data === cellValue
+      },
+      slots: {
+        filter ({ column }) {
+          return column.filters.map((option, index) => {
+            return <vxe-input v-model={option.data} key={index} onChange={() => changeNameFilterEvent(option)}></vxe-input>
+          })
+        }
+      }
+    },
+    { field: 'sex', title: '性别' },
+    { field: 'num', title: '数量' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, num: 234, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '1', age: 22, num: 34, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '0', age: 32, num: 12, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const changeNameFilterEvent = (option: any) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+### 38. 筛选 - 渲染 - 配置式
+
+#### VxeInput
+
+**vxe-input**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeInput'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    { field: 'name', title: '姓名', filters: [{ data: '' }], filterRender: nameFilterRender },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeNumberInput
+
+**vxe-number-input**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ageFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeNumberInput'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄', filters: [{ data: '' }], filterRender: ageFilterRender },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeSelect
+
+**vxe-select**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const sexFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeSelect',
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别', filters: [{ data: '' }], filterRender: sexFilterRender },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeDatePicker
+
+**vxe-date-picker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  start: string
+  end: string
+  progress: number
+}
+
+const dateFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'VxeDatePicker'
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'date', title: '日期', filters: [{ data: '' }], filterRender: dateFilterRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, date: '2024-10-01', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, date: '2024-08-12', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, date: '2024-10-07', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, date: '2024-11-05', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+### 39. 筛选 - 渲染 - 插槽式
+
+#### VxeInput
+
+**vxe-input**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #filter_name="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <vxe-input v-model="option.data" @change="changeNameFilter(option)"></vxe-input>
+        </div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    {
+      field: 'name',
+      title: '姓名',
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}`.indexOf(option.data) > -1
+        }
+        return true
+      },
+      slots: {
+        filter: 'filter_name'
+      }
+    },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const changeNameFilter = (option: any) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+#### VxeSelect
+
+**vxe-select**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
+
+```vue
+<template>
+  <div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #filter_sex="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <vxe-select v-model="option.data" :options="sexOptions" @change="changeSexFilter(option)"></vxe-select>
+        </div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttInstance, VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const sexOptions = ref([
+  { label: '女', value: '女' },
+  { label: '男', value: '男' }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  columns: [
+    { field: 'id', title: 'ID' },
+    { field: 'name', title: '姓名' },
+    {
+      field: 'sex',
+      title: '性别',
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      slots: {
+        filter: 'filter_sex'
+      }
+    },
+    { field: 'age', title: '年龄' },
+    { field: 'address', title: '地址' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const changeSexFilter = (option: any) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+### 40. 可编辑 - 渲染 - 配置式
+
+#### input 原生-输入框
+
+**input**：使用原生 input 渲染编辑框，渲染性能最优
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  time: string
+  month: string
+  week: string
+  color: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO>>({
+  name: 'input',
+  events: {
+    input (cellParams, event: InputEvent) {
+      const { row, column } = cellParams
+      const inputEl = event.currentTarget as HTMLInputElement
+      console.log('input', row, column.field, 'value=', inputEl.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: nameEditRender },
+    { field: 'age', title: '数字', width: 200, editRender: { name: 'input', attrs: { type: 'number' } } },
+    { field: 'date', title: '日期', width: 200, editRender: { name: 'input', attrs: { type: 'date' } } },
+    { field: 'month', title: '月份', width: 200, editRender: { name: 'input', attrs: { type: 'month' } } },
+    { field: 'week', title: '周', width: 200, editRender: { name: 'input', attrs: { type: 'week' } } },
+    { field: 'time', title: '时间', width: 200, editRender: { name: 'input', attrs: { type: 'time' } } },
+    { field: 'color', title: '颜色', width: 200, editRender: { name: 'input', attrs: { type: 'color' } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, date: '', time: '', month: '', week: '', color: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, date: '', time: '', month: '', week: '', color: '', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, date: '2024-06-06', time: '10:30', month: '2024-06', week: '', color: '#571414', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### select 原生-下拉框
+
+**select**：使用原生 select 渲染下拉编辑框
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'select',
+  options: []
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'input' } },
+    { field: 'sex', title: '下拉框', width: 200, editRender: sexEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], type: '', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+// 模拟后端接口
+const loadSexList = () => {
+  setTimeout(() => {
+    sexEditRender.options = [
+      { label: '', value: '' },
+      { label: '女', value: '女' },
+      { label: '男', value: '男' }
+    ]
+  }, 300)
+}
+
+loadSexList()
+</script>
+```
+
+**分组选项**：通过编辑渲染的 options 配置分组选项，实现分组下拉框
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const typeEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'select',
+  optionGroups: [
+    {
+      label: '',
+      value: '0',
+      options: [
+        { label: '', value: '' }
+      ]
+    },
+    {
+      label: '分类1',
+      value: '1',
+      options: [
+        { label: '跑步', value: '1-1' },
+        { label: '游泳', value: '1-2' }
+      ]
+    },
+    {
+      label: '分类2',
+      value: '2',
+      options: [
+        { label: '爬山', value: '2-1' },
+        { label: '徒步', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'input' } },
+    { field: 'sex', title: '性别', width: 200, editRender: { name: 'input' } },
+    { field: 'type', title: '下拉框分组', width: 200, editRender: typeEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], type: '', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeInput 单行输入框
+
+**文本输入框**：查看 `input` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+import { VxeInputProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeInputProps>>({
+  name: 'VxeInput'
+})
+
+const roleEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeInputProps>>({
+  name: 'VxeInput',
+  props: {
+    clearable: true,
+    showWordCount: true
+  },
+  events: {
+    input (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('input', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'role', title: '岗位', editRender: roleEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeNumberInput 数值输入
+
+**数值输入框**：查看 `number-input` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  num: number | null
+  float: number | null
+  integer: number | null
+  money: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput' } },
+    { field: 'num', title: '数字', width: 180, editRender: { name: 'VxeNumberInput' } },
+    { field: 'integer', title: '整数', width: 180, editRender: { name: 'VxeNumberInput', props: { type: 'integer' } } },
+    { field: 'float', title: '小数', width: 180, editRender: { name: 'VxeNumberInput', props: { type: 'float' } } },
+    { field: 'money', title: '金额', align: 'right', width: 180, editRender: { name: 'VxeNumberInput', props: { type: 'amount', align: 'right', showCurrency: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', num: null, integer: null, float: null, money: 10000, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', num: 22, integer: 23, float: 22.35, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', num: 32, integer: null, float: null, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**显示中文金额**：通过 props.type='amount' 及中文金额格式化，在单元格中显示中文大写金额
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeNumberInputProps } from 'vxe-pc-ui'
+import { amountToChinese } from './demo2.util'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  num: number | null
+  float: number | null
+  integer: number | null
+  money: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const moneyEditRender = reactive< VxeColumnPropTypes.EditRender<RowVO, VxeNumberInputProps>>({
+  name: 'VxeNumberInput',
+  props: {
+    type: 'amount',
+    showCurrency: true,
+    showTooltip: true,
+    tooltipConfig: {
+      contentMethod ({ value, label }) {
+        return value ? `${label}\n${amountToChinese(value)}` : ''
+      }
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput' } },
+    { field: 'float', title: '显示浮动标签', width: 180, editRender: { name: 'VxeNumberInput', props: { type: 'amount', floatContent: '万', showCurrency: true } } },
+    { field: 'money', title: '显示中文金额', width: 180, editRender: moneyEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', num: null, integer: null, float: null, money: 10000, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', num: 22, integer: 23, float: 22.35, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', num: 32, integer: null, float: null, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeIconPicker 图标选择
+
+**图标选择**：查看 `icon-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  icon1: string
+  icon2: string
+  start: string
+  end: string
+  progress: number
+}
+
+const icon2EditRender = reactive<VxeColumnPropTypes.EditRender<RowVO>>({
+  name: 'VxeIconPicker',
+  options: [
+    'home', 'company', 'comment', 'setting', 'send', 'envelope', 'envelope-open', 'bell', 'search', 'print', 'pc', 'goods', 'chart-line', 'edit', 'delete', 'save', 'sunny', 'rmb', 'usd', 'user'
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'icon1', title: '图标1', width: 100, editRender: { name: 'VxeIconPicker' } },
+    { field: 'icon2', title: '图标2', width: 100, editRender: icon2EditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', icon1: '', icon2: 'vxe-icon-home', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', icon1: 'vxe-icon-home', icon2: '', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeColorPicker 颜色选择
+
+**颜色选择**：查看 `color-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  color1: string
+  color2: string
+  start: string
+  end: string
+  progress: number
+}
+
+const color2EditRender = reactive<VxeColumnPropTypes.EditRender<RowVO>>({
+  name: 'VxeColorPicker',
+  options: [
+    '#DC143C', '#FF1493', '#FF00FF', '#9932CC', '#6A5ACD', '#0000FF', '#00008B', '#778899', '#1E90FF', '#00BFFF', '#5F9EA0', '#00FFFF', '#008080', '#7FFFAA', '#3CB371', '#FFFF00', '#808000', '#EEE8AA', '#FFD700', '#FFA500'
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput', props: { clearable: true } } },
+    { field: 'color1', title: '颜色1', width: 100, editRender: { name: 'VxeColorPicker' } },
+    { field: 'color2', title: '颜色2', width: 100, editRender: color2EditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', color1: '', color2: '#FF00FF', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', color1: '#409eff', color2: '', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeDatePicker 日期选择
+
+**日期选择**：查看 `date-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  date: string
+  time: string
+  year: string
+  quarter: string
+  month: string
+  week: string
+  datetime: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput' } },
+    { field: 'date', title: '日期', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'date' } } },
+    { field: 'datetime', title: '日期带时间', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'datetime' } } },
+    { field: 'time', title: '时间', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'time' } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', date: '2024-06-06', time: '10:30', year: '2024', quarter: '2024-01-01', month: '2024-06', week: '2024-06-03', datetime: '2024-06-06 10:30:45', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**更多类型**：通过 props.type 设置周、年份、季度、月份等更多日期类型
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  date: string
+  time: string
+  year: string
+  quarter: string
+  month: string
+  week: string
+  datetime: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput' } },
+    { field: 'week', title: '周', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'week' } } },
+    { field: 'year', title: '年份', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'year' } } },
+    { field: 'quarter', title: '季度', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'quarter' } } },
+    { field: 'month', title: '月份', width: 180, editRender: { name: 'VxeDatePicker', props: { type: 'month' } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', date: '2024-06-06', time: '10:30', year: '2024', quarter: '2024-01-01', month: '2024-06', week: '2024-06-03', datetime: '2024-06-06 10:30:45', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeDateRangePicker 日期范围选择
+
+**日期范围选择**：查看 `date-range-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  startDate: string
+  endDate: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { name: 'VxeInput' } },
+    { field: '_startAndEnd', title: '日期范围', width: 320, editRender: { name: 'VxeDateRangePicker', startField: 'startDate', endField: 'endDate', props: { type: 'date', clearable: true } } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', startDate: '', endDate: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', startDate: '2025-09-01', endDate: '2025-10-10', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', startDate: '2024-06-06', endDate: '2024-08-06', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeSelect 下拉选择
+
+**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ],
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams.value)
+    }
+  }
+})
+
+const sexListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  props: {
+    multiple: true,
+    filterable: true
+  },
+  options: [],
+  optionProps: {
+    label: 'name',
+    value: 'code'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '下拉单选', width: 200, editRender: sexEditRender },
+    { field: 'sexList', title: '下拉多选', width: 200, editRender: sexListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], type: '', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+// 模拟后端接口
+const loadSexList = () => {
+  setTimeout(() => {
+    sexListEditRender.options = [
+      { name: '女', code: '女' },
+      { name: '男', code: '男' }
+    ]
+  }, 300)
+}
+
+loadSexList()
+</script>
+```
+
+**分组选项**：通过 `select` 组件渲染编辑下拉框，支持分组选项
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const typeEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  optionGroups: [
+    {
+      label: '分类1',
+      value: '1',
+      options: [
+        { label: '跑步', value: '1-1' },
+        { label: '游泳', value: '1-2' }
+      ]
+    },
+    {
+      label: '分类2',
+      value: '2',
+      options: [
+        { label: '爬山', value: '2-1' },
+        { label: '徒步', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const typeListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  props: {
+    multiple: true
+  },
+  optionGroups: [
+    {
+      label: '分类1',
+      value: '1',
+      options: [
+        { label: '跑步', value: '1-1' },
+        { label: '游泳', value: '1-2' }
+      ]
+    },
+    {
+      label: '分类2',
+      value: '2',
+      options: [
+        { label: '爬山', value: '2-1' },
+        { label: '徒步', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'type', title: '下拉分组单选', width: 200, editRender: typeEditRender },
+    { field: 'typeList', title: '下拉分组多选', width: 200, editRender: typeListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], type: '', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**超大量选项列表**：通过 `select` 组件渲染编辑下拉框，支持超大量选项列表
+
+**补充说明**：支持流畅渲染百万级超大量选项列表
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const roleEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  props: {
+    filterable: true
+  },
+  options: []
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 300,
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'type', title: '类型', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'role', title: '大数据量选项', width: 200, editRender: roleEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '开发工程师', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', sex: '男', sexList: ['男'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', sexList: ['男', '女'], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', sex: '女', sexList: [], type: '', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+// 模拟后端接口
+const loadSexList = () => {
+  setTimeout(() => {
+    const list: any[] = []
+    for (let i = 0; i < 10000; i++) {
+      list.push({
+        value: `role${i}`,
+        label: `角色${i}`
+      })
+    }
+    roleEditRender.options = list
+  }, 100)
+}
+
+loadSexList()
+</script>
+```
+
+#### VxeTreeSelect 下拉树选择
+
+**下拉树选择器**：查看 `tree-select` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTreeSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  region: string
+  regionList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const regionEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeTreeSelectProps>>({
+  name: 'VxeTreeSelect',
+  props: {
+    showRadio: true
+  },
+  options: [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const regionListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeTreeSelectProps>>({
+  name: 'VxeTreeSelect',
+  props: {
+    multiple: true,
+    showCheckbox: true
+  },
+  options: [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'region', title: '下拉树单选', width: 200, editRender: regionEditRender },
+    { field: 'regionList', title: '下拉树多选', width: 200, editRender: regionListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', region: '2-1', regionList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeCascader 级联选择
+
+**级联选择**：查看 `cascader` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeCascaderProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  region: string
+  regionList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const regionEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeCascaderProps>>({
+  name: 'VxeCascader',
+  props: {
+    showRadio: true
+  },
+  options: [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const regionListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeCascaderProps>>({
+  name: 'VxeCascader',
+  props: {
+    multiple: true,
+    showCheckbox: true
+  },
+  options: [
+    {
+      label: '广东省',
+      value: '1',
+      children: [
+        { label: '深圳市', value: '1-1' },
+        { label: '广州市', value: '1-2' }
+      ]
+    },
+    {
+      label: '北京',
+      value: '2',
+      children: [
+        { label: '东城区', value: '2-1' },
+        { label: '西城区', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'region', title: '级联选择单选', width: 200, editRender: regionEditRender },
+    { field: 'regionList', title: '级联选择多选', width: 200, editRender: regionListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', region: '2-1', regionList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeTableSelect 下拉表格选择
+
+**下拉表格选择器**：查看 `table-select` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTableSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  currUser: number | null
+  currUserList: number[]
+  start: string
+  end: string
+  progress: number
+}
+
+const currUserEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeTableSelectProps>>({
+  name: 'VxeTableSelect',
+  props: {
+    columns: [
+      { field: 'label', title: '姓名' },
+      { field: 'role', title: '岗位' },
+      { field: 'sex', title: '性别' },
+      { field: 'address', title: '地址' }
+    ]
+  },
+  options: [
+    { value: 10001, label: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { value: 10002, label: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { value: 10003, label: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { value: 10004, label: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+
+const currUserListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeTableSelectProps>>({
+  name: 'VxeTableSelect',
+  props: {
+    multiple: true,
+    columns: [
+      { field: 'label', title: '姓名' },
+      { field: 'role', title: '岗位' },
+      { field: 'sex', title: '性别' },
+      { field: 'address', title: '地址' }
+    ]
+  },
+  options: [
+    { value: 10001, label: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+    { value: 10002, label: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+    { value: 10003, label: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+    { value: 10004, label: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'currUser', title: '下拉表格单选', width: 200, editRender: currUserEditRender },
+    { field: 'currUserList', title: '下拉表格多选', width: 200, editRender: currUserListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', currUser: null, currUserList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', currUser: 10002, currUserList: [10001], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', currUser: null, currUserList: [10001, 10004], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 启用与关闭
+
+**启用编辑**：通过 `editRender`.`enabled` 方式禁用控件，实现表格编辑中对列的权限控制
+
+```vue
+<template>
+  <div>
+    name编辑：<vxe-switch v-model="nameEditRender.enabled"></vxe-switch>
+    sex编辑：<vxe-switch v-model="sexEditRender.enabled"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeInput',
+  enabled: true
+})
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeSelect',
+  enabled: true,
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+})
+
+const ageEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeNumberInput',
+  props: {
+    type: 'integer'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'sex', title: '性别', editRender: sexEditRender },
+    { field: 'age', title: '年龄', editRender: ageEditRender },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**启用与关闭**：通过 `edit-config`.`enabled` 整个表格禁用编剧
+
+```vue
+<template>
+  <div>
+    全表编辑：<vxe-switch v-model="editConfig.enabled"></vxe-switch>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeTablePropTypes, VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const editConfig = reactive<VxeTablePropTypes.EditConfig<RowVO>>({
+  trigger: 'click',
+  mode: 'cell',
+  enabled: true
+})
+
+const nameEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeInput'
+})
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeSelect',
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+})
+
+const ageEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'VxeNumberInput',
+  props: {
+    type: 'integer'
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig,
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'sex', title: '性别', editRender: sexEditRender },
+    { field: 'age', title: '年龄', editRender: ageEditRender },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### 禁用编辑
+
+**禁用编辑**：通过 disabled 方式禁用控件，实现行编辑中对列的权限控制
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive({
+  name: 'VxeInput',
+  props: {
+    disabled: false
+  }
+})
+
+const sexEditRender = reactive({
+  name: 'VxeInput',
+  props: {
+    disabled: false
+  }
+})
+
+const ageEditRender = reactive({
+  name: 'VxeNumberInput',
+  props: {
+    type: 'integer',
+    disabled: false
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'sex', title: '性别', editRender: sexEditRender },
+    { field: 'age', title: '年龄', editRender: ageEditRender },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editActivated ({ row }) {
+  // name 为 'x' 开头的列禁止编辑
+    nameEditRender.props.disabled = (row.name || '').indexOf('x') === 0
+    // age 小于 27 的列禁止编辑
+    ageEditRender.props.disabled = row.age < 27
+    // sex 值编辑为 1 的列禁止编辑
+    sexEditRender.props.disabled = row.sex === '女'
+  }
+}
+</script>
+```
+
+**行模式**：行模式下通过编辑渲染的 disabled 属性禁用控件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive({
+  name: 'VxeInput',
+  props: {
+    disabled: false
+  }
+})
+
+const sexEditRender = reactive({
+  name: 'VxeInput',
+  props: {
+    disabled: false
+  }
+})
+
+const ageEditRender = reactive({
+  name: 'VxeNumberInput',
+  props: {
+    type: 'integer',
+    disabled: false
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'sex', title: '性别', editRender: sexEditRender },
+    { field: 'age', title: '年龄', editRender: ageEditRender },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editActivated ({ row }) {
+  // name 为 'x' 开头的列禁止编辑
+    nameEditRender.props.disabled = (row.name || '').indexOf('x') === 0
+    // age 小于 27 的列禁止编辑
+    ageEditRender.props.disabled = row.age < 27
+    // sex 值编辑为 1 的列禁止编辑
+    sexEditRender.props.disabled = row.sex === '女'
+  }
+}
+</script>
+```
+
+#### 切换编辑与只读
+
+**切换编辑与只读**：通过 `edit-config`.`enabled` 控制是否开启编辑模式
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="toggleReadonly">切换</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeColumnPropTypes, VxeWithRequired } from 'vxe-table'
+
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeSelectProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  start: string
+  end: string
+  progress: number
+}
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+})
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'editConfig'>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    enabled: true,
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', width: 200, editRender: sexEditRender },
+    { field: 'age', title: '年龄', minWidth: 200, editRender: { name: 'VxeNumberInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: 'role2', sex: '', age: 24, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: 'role10', sex: '女', age: 24, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: 'role200', sex: '男', age: 24, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const toggleReadonly = () => {
+  ganttOptions.editConfig.enabled = !ganttOptions.editConfig.enabled
+}
+</script>
+```
+
+#### 阻止激活编辑
+
+**阻止激活编辑**：设置 `edit-config` 的 `beforeEditMethod` 方法判断单元格是否禁用，例如：限制第二行不允许编辑
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell',
+    beforeEditMethod ({ rowIndex }) {
+      if (rowIndex === 1) {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', editRender: { name: 'VxeInput' } },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editDisabled () {
+    VxeUI.modal.message({
+      content: '禁止编辑',
+      status: 'error'
+    })
+  }
+}
+</script>
+```
+
+**行模式**：行模式下同样通过 `edit-config`.`beforeEditMethod` 阻止激活编辑
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    beforeEditMethod ({ rowIndex }) {
+      if (rowIndex === 1) {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', editRender: { name: 'VxeInput' } },
+    { field: 'address', title: '地址', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editDisabled () {
+    VxeUI.modal.message({
+      content: '禁止编辑',
+      status: 'error'
+    })
+  }
+}
+</script>
+```
+
+#### 事件监听
+
+**事件监听**：使用渲染器时，事件由 `edit-render`.events 传入，如果渲染器有实现对应的事件则有效，否则无效
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+import { VxeSelectProps, VxeNumberInputProps } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const nameEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO>>({
+  name: 'input',
+  events: {
+    input (cellParams) {
+      const { row, column } = cellParams
+      console.log('name', row[column.field])
+    }
+  }
+})
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  options: [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ],
+  events: {
+    change (cellParams) {
+      const { row, column } = cellParams
+      console.log('sex', row[column.field])
+    }
+  }
+})
+
+const ageEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeNumberInputProps>>({
+  name: 'VxeNumberInput',
+  events: {
+    change (cellParams) {
+      const { row, column } = cellParams
+      console.log('age', row[column.field])
+    }
+  }
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: nameEditRender },
+    { field: 'sex', title: '性别', editRender: sexEditRender },
+    { field: 'age', title: '年龄', editRender: ageEditRender }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editActivated ({ column }) {
+    console.log(`激活编辑 field=${column.field}`)
+  },
+  editClosed ({ column, row }) {
+    console.log(`编辑结束 field=${column.field} 值=${row[column.field]}`)
+  }
+}
+</script>
+```
+
+#### 自定义渲染器
+
+##### 实现输入框渲染器
+
+**实现输入框渲染器**：通过 `renderer-config` 定义局部渲染器，也可以 全局定义 可复用渲染器
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import { VxeTablePropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+import { VxeInput } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const rendererConfig: VxeTablePropTypes.RendererConfig = {
+  // 定义一个输入框渲染器
+  myInput: {
+    // 激活编辑时是否自动聚焦
+    tableAutoFocus: true,
+    // 可编辑激活模板
+    renderTableEdit (renderOpts, renderParams) {
+      const { props = {} } = renderOpts
+      const { row, column } = renderParams
+      return <VxeInput v-model={row[column.field]} clearable={props.clearable} />
+    },
+    // 可编辑显示模板
+    renderTableCell (renderOpts, renderParams) {
+      const { row, column } = renderParams
+      return <span>内容：{ row[column.field] }</span>
+    }
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rendererConfig,
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: { name: 'myInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'myInput', props: { clearable: true } } },
+    { field: 'age', title: '年龄', editRender: { name: 'myInput', props: { clearable: true } } },
+    { field: 'address', title: '地址', editRender: { name: 'myInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+##### 渲染器组合使用
+
+**渲染器组合使用**：一般场景下 `edit-render` 编辑表格渲染器和查看表格 `cell-render` 渲染器都是单独使用，也可以灵活搭配组合使用，各自负责对应的功能；例如一个用于渲染器编辑状态单元格，一个用于渲染查看状态单元格
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { reactive } from 'vue'
+import { VxeTablePropTypes } from 'vxe-table'
+
+import { VxeGanttProps } from 'vxe-gantt'
+import { VxeInput } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const rendererConfig: VxeTablePropTypes.RendererConfig = {
+  // 定义一个输入框渲染器
+  myInput: {
+    // 激活编辑时是否自动聚焦
+    tableAutoFocus: true,
+    // 可编辑激活模板
+    renderTableEdit (renderOpts, renderParams) {
+      const { props = {} } = renderOpts
+      const { row, column } = renderParams
+      return <VxeInput v-model={row[column.field]} clearable={props.clearable} />
+    },
+    // 可编辑显示模板
+    renderTableCell (renderOpts, renderParams) {
+      const { row, column } = renderParams
+      return <span>{ row[column.field] }</span>
+    }
+  },
+  // 定义一个查看染器1
+  myLabel1: {
+    // 默认显示模板
+    renderTableDefault (renderOpts, renderParams) {
+      const { row, column } = renderParams
+      const cellValue = row[column.field]
+      return <span style="color: red;">{ cellValue }</span>
+    }
+  },
+  // 定义一个查看染器2
+  myLabel2: {
+    // 默认显示模板
+    renderTableDefault (renderOpts, renderParams) {
+      const { row, column } = renderParams
+      const cellValue = row[column.field]
+      return <span style="color: blue;">{ cellValue }</span>
+    }
+  }
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rendererConfig,
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: { name: 'myInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'myInput', props: { clearable: true } } },
+    { field: 'age', title: '年龄', editRender: { name: 'myInput', props: { clearable: true } }, cellRender: { name: 'myLabel1' } },
+    { field: 'address', title: '地址', editRender: { name: 'myInput' }, cellRender: { name: 'myLabel2' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+### 41. 可编辑 - 渲染 - 插槽式
+
+#### input 原生-输入框
+
+**input**：在编辑插槽中使用原生 input 渲染输入框
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <input v-model="row.name" style="width: 100%">
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_num="{ row }">
+        <input v-model="row.num" type="number">
+      </template>
+
+      <template #edit_date="{ row }">
+        <input v-model="row.date" type="date">
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  num: string
+  float: string
+  integer: string
+  date: string
+  time: string
+  year: string
+  quarter: string
+  month: string
+  week: string
+  datetime: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'num', title: '数字', width: 180, editRender: {}, slots: { edit: 'edit_num' } },
+    { field: 'date', title: '日期', width: 180, editRender: {}, slots: { edit: 'edit_date' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', num: '', integer: '', float: '', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', num: '22', integer: '23', float: '22.35', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', num: '32', integer: '', float: '', date: '2024-06-06', time: '10:30:45', year: '2024', quarter: '2024-01-01', month: '2024-06', week: '2024-06-03', datetime: '2024-06-06 10:30:45', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### select 原生-下拉框
+
+**select**：在编辑插槽中使用原生 select 渲染下拉框
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <input v-model="row.name" style="width: 100%">
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <select v-model="row.sex" style="width: 100%">
+          <option v-for="item in sexOptions" :key="item.value" :value="item.value">{{ item.label }}</option>
+        </select>
+      </template>
+      <template #default_sex="{ row }">
+        <span>{{ formatSexLabel([row.sex]) }}</span>
+      </template>
+
+      <template #edit_type="{ row }">
+        <select v-model="row.type" style="width: 100%">
+          <optgroup v-for="item in typeOptions" :key="item.value" :label="item.label">
+            <option v-for="child in item.options" :key="child.value" :value="child.value">{{ child.label }}</option>
+          </optgroup>
+        </select>
+      </template>
+      <template #default_type="{ row }">
+        <span>{{ formatTypeLabel([row.type]) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const sexOptions = ref<VxeSelectPropTypes.Options>([])
+
+const typeOptions = ref([
+  {
+    label: '',
+    value: '0',
+    options: [
+      { label: '', value: '' }
+    ]
+  },
+  {
+    label: '分类1',
+    value: '1',
+    options: [
+      { label: '跑步', value: '1-1' },
+      { label: '游泳', value: '1-2' }
+    ]
+  },
+  {
+    label: '分类2',
+    value: '2',
+    options: [
+      { label: '爬山', value: '2-1' },
+      { label: '徒步', value: '2-2' }
+    ]
+  }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'sex', title: '下拉框', width: 200, editRender: {}, slots: { edit: 'edit_sex', default: 'default_sex' } },
+    { field: 'type', title: '下拉框分组', width: 200, editRender: {}, slots: { edit: 'edit_type', default: 'default_type' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: 'role2', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: 'role10', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: 'role200', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const formatSexLabel = (sexList: string[]) => {
+  if (sexList) {
+    return sexList.map(sex => {
+      const item = sexOptions.value.find(item => item.value === sex)
+      return item ? item.label : sex
+    }).join(',')
+  }
+  return ''
+}
+
+const formatTypeLabel = (typeList: string[]) => {
+  if (typeList) {
+    return typeList.map(type => {
+      for (let i = 0; i < typeOptions.value.length; i++) {
+        const group = typeOptions.value[i]
+        if (group.options) {
+          for (let j = 0; j < group.options.length; j++) {
+            const item = group.options[j]
+            if (item.value === type) {
+              return item.label
+            }
+          }
+        }
+      }
+      return type
+    }).join(',')
+  }
+  return ''
+}
+
+// 模拟后端接口
+setTimeout(() => {
+  sexOptions.value = [
+    { label: '', value: '' },
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+}, 300)
+</script>
+```
+
+#### VxeButton 按钮
+
+**按钮**：查看 `button` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name" clearable></vxe-input>
+      </template>
+
+      <template #action="{ row }">
+        <vxe-button mode="text" status="primary" @click="approveRow(row)">通过</vxe-button>
+        <vxe-button mode="text" status="error" @click="rejectionRow(row)">驳回</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'action', title: '操作', width: 180, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const approveRow = (row: RowVO) => {
+  VxeUI.modal.message({
+    content: `通过审批：${row.name}`,
+    status: 'success'
+  })
+}
+
+const rejectionRow = (row: RowVO) => {
+  VxeUI.modal.message({
+    content: `驳回审批：${row.name}`,
+    status: 'error'
+  })
+}
+</script>
+```
+
+#### VxeInput 单行输入框
+
+**文本输入框**：查看 `input` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_role="{ row, column }">
+        <vxe-input v-model="row.role" clearable show-word-count @input="roleInput($event, row, column)"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'role', title: '岗位', editRender: {}, slots: { edit: 'edit_role' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '女', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const roleInput = (eventParams, row, column) => {
+  console.log('input', row, column.field, eventParams.value)
+}
+</script>
+```
+
+#### VxeNumberInput 数值输入
+
+**数值输入**：查看 `number-input` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_num="{ row }">
+        <vxe-number-input v-model="row.num"></vxe-number-input>
+      </template>
+
+      <template #edit_integer="{ row }">
+        <vxe-number-input v-model="row.integer" type="integer"></vxe-number-input>
+      </template>
+
+      <template #edit_float="{ row }">
+        <vxe-number-input v-model="row.float" type="float"></vxe-number-input>
+      </template>
+
+      <template #edit_money="{ row }">
+        <vxe-number-input v-model="row.money" type="amount" align="right" float-content="万" show-currency></vxe-number-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  num: number | null
+  float: number | null
+  integer: number | null
+  money: number | null
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name' } },
+    { field: 'num', title: '数字', width: 180, editRender: {}, slots: { edit: 'edit_num' } },
+    { field: 'integer', title: '整数', width: 180, editRender: {}, slots: { edit: 'edit_integer' } },
+    { field: 'float', title: '小数', width: 180, editRender: {}, slots: { edit: 'edit_float' } },
+    { field: 'money', title: '金额', align: 'right', width: 180, editRender: {}, slots: { edit: 'edit_money' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', num: null, integer: null, float: null, money: 10000, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', num: 22, integer: 23, float: 22.35, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', num: 32, integer: null, float: null, money: null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeIconPicker 图标选择
+
+**图标选择**：查看 `icon-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #icon_edit="{ row }">
+        <vxe-icon-picker v-model="row.icon"></vxe-icon-picker>
+      </template>
+      <template #icon_default="{ row }">
+        <i :class="row.icon"></i>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  icon: string
+  iconList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'icon', title: '图标', width: 100, editRender: {}, slots: { edit: 'icon_edit', default: 'icon_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', icon: '', iconList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', icon: 'vxe-icon-home', iconList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeDatePicker 日期选择
+
+**日期选择**：查看 `date-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_date="{ row }">
+        <vxe-date-picker v-model="row.date"></vxe-date-picker>
+      </template>
+
+      <template #edit_year="{ row }">
+        <vxe-date-picker v-model="row.year" type="year"></vxe-date-picker>
+      </template>
+
+      <template #edit_quarter="{ row }">
+        <vxe-date-picker v-model="row.quarter" type="quarter"></vxe-date-picker>
+      </template>
+      <template #default_quarter="{ row }">
+        <span>{{ formatQuarterLabel(row.quarter) }}</span>
+      </template>
+
+      <template #edit_month="{ row }">
+        <vxe-date-picker v-model="row.month" type="month"></vxe-date-picker>
+      </template>
+
+      <template #edit_week="{ row }">
+        <vxe-date-picker v-model="row.week" type="week"></vxe-date-picker>
+      </template>
+      <template #default_week="{ row }">
+        <span>{{ formatWeekLabel(row.week) }}</span>
+      </template>
+
+      <template #edit_time="{ row }">
+        <vxe-date-picker v-model="row.time" type="time"></vxe-date-picker>
+      </template>
+
+      <template #edit_datetime="{ row }">
+        <vxe-date-picker v-model="row.datetime" type="datetime"></vxe-date-picker>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  date: string
+  time: string
+  year: string
+  quarter: string
+  month: string
+  week: string
+  datetime: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'date', title: '日期', width: 180, editRender: {}, slots: { edit: 'edit_date' } },
+    { field: 'year', title: '年份', width: 180, editRender: {}, slots: { edit: 'edit_year' } },
+    { field: 'quarter', title: '季度', width: 180, editRender: {}, slots: { edit: 'edit_quarter', default: 'default_quarter' } },
+    { field: 'month', title: '月份', width: 180, editRender: {}, slots: { edit: 'edit_month' } },
+    { field: 'week', title: '周', width: 180, editRender: {}, slots: { edit: 'edit_week', default: 'default_week' } },
+    { field: 'time', title: '时间', width: 180, editRender: {}, slots: { edit: 'edit_time' } },
+    { field: 'datetime', title: '日期带时间', width: 180, editRender: {}, slots: { edit: 'edit_datetime' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', date: '', time: '', year: '', quarter: '', month: '', week: '', datetime: '', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', date: '2024-06-06', time: '10:30:45', year: '2024', quarter: '2024-01-01', month: '2024-06', week: '2024-06-03', datetime: '2024-06-06 10:30:45', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const formatQuarterLabel = (date: string) => {
+  if (date) {
+    return XEUtils.toDateString(date, 'yyyy 年第 q 季度')
+  }
+  return ''
+}
+
+const formatWeekLabel = (date: string) => {
+  if (date) {
+    return XEUtils.toDateString(date, 'yyyy 年第 WW 周')
+  }
+  return ''
+}
+</script>
+```
+
+#### VxeDateRangePicker 日期范围选择
+
+**日期范围选择**：查看 `date-range-picker` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_start_and_end="{ row }">
+        <vxe-date-range-picker v-model:start-value="row.startDate" v-model:end-value="row.endDate"></vxe-date-range-picker>
+      </template>
+      <template #default_start_and_end="{ row }">
+        <span>{{ row.startDate }} ~ {{ row.endDate }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  startDate: string
+  endDate: string
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 180, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'startAndEnd', title: '日期范围', width: 320, editRender: {}, slots: { default: 'default_start_and_end', edit: 'edit_start_and_end' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', startDate: '', endDate: '', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', startDate: '2025-09-01', endDate: '2025-10-10', address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', startDate: '2024-06-06', endDate: '2024-08-06', address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeSelect 下拉选择
+
+**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <vxe-select v-model="row.sex" :options="sexOptions"></vxe-select>
+      </template>
+      <template #default_sex="{ row }">
+        <span>{{ formatSexLabel([row.sex]) }}</span>
+      </template>
+
+      <template #edit_sexList="{ row }">
+        <vxe-select v-model="row.sexList" :options="sexOptions" multiple></vxe-select>
+      </template>
+      <template #default_sexList="{ row }">
+        <span>{{ formatSexLabel(row.sexList) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeSelectPropTypes } from 'vxe-pc-ui'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const sexOptions = ref<VxeSelectPropTypes.Options>([])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'sex', title: '下拉框', width: 200, editRender: {}, slots: { edit: 'edit_sex', default: 'default_sex' } },
+    { field: 'sexList', title: '下拉框多选', width: 200, editRender: {}, slots: { edit: 'edit_sexList', default: 'default_sexList' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: 'role2', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: 'role10', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: 'role200', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const formatSexLabel = (sexList: string[]) => {
+  if (sexList) {
+    return sexList.map(sex => {
+      const item = sexOptions.value.find(item => item.value === sex)
+      return item ? item.label : sex
+    }).join(',')
+  }
+  return ''
+}
+
+// 模拟后端接口
+setTimeout(() => {
+  sexOptions.value = [
+    { label: '女', value: '女' },
+    { label: '男', value: '男' }
+  ]
+}, 300)
+</script>
+```
+
+**下拉分组选项**：在编辑插槽中使用 `select` 组件实现下拉分组选项
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_type="{ row }">
+        <vxe-select v-model="row.type" :option-groups="typeOptions"></vxe-select>
+      </template>
+      <template #default_type="{ row }">
+        <span>{{ formatTypeLabel([row.type]) }}</span>
+      </template>
+
+      <template #edit_typeList="{ row }">
+        <vxe-select v-model="row.typeList" :option-groups="typeOptions" multiple></vxe-select>
+      </template>
+      <template #default_typeList="{ row }">
+        <span>{{ formatTypeLabel(row.typeList) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const typeOptions = ref([
+  {
+    label: '分类1',
+    value: '1',
+    options: [
+      { label: '跑步', value: '1-1' },
+      { label: '游泳', value: '1-2' }
+    ]
+  },
+  {
+    label: '分类2',
+    value: '2',
+    options: [
+      { label: '爬山', value: '2-1' },
+      { label: '徒步', value: '2-2' }
+    ]
+  }
+])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'type', title: '下拉框分组', width: 200, editRender: {}, slots: { edit: 'edit_type', default: 'default_type' } },
+    { field: 'typeList', title: '下拉框分组多选', width: 200, editRender: {}, slots: { edit: 'edit_typeList', default: 'default_typeList' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: 'role2', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: 'role10', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: 'role200', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const formatTypeLabel = (typeList: string[]) => {
+  if (typeList) {
+    return typeList.map(type => {
+      for (let i = 0; i < typeOptions.value.length; i++) {
+        const group = typeOptions.value[i]
+        if (group.options) {
+          for (let j = 0; j < group.options.length; j++) {
+            const item = group.options[j]
+            if (item.value === type) {
+              return item.label
+            }
+          }
+        }
+      }
+      return type
+    }).join(',')
+  }
+  return ''
+}
+</script>
+```
+
+**下拉大数据量选项**：在编辑插槽中使用 `select` 组件实现大数据量下拉选项
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_role="{ row }">
+        <vxe-select v-model="row.role" :options="roleOptions" filterable></vxe-select>
+      </template>
+      <template #default_role="{ row }">
+        <span>{{ formatRoleLabel(row.role) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const roleOptions = ref<any[]>([])
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'role', title: '大数据量选项', width: 200, editRender: {}, slots: { edit: 'edit_role', default: 'default_role' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: 'role2', sex: '', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: 'role10', sex: '女', sexList: ['男', '女'], type: '2-1', typeList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: 'role200', sex: '男', sexList: [], type: '', typeList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const formatRoleLabel = (role: string) => {
+  const item = roleOptions.value.find(item => item.value === role)
+  return item ? item.label : role
+}
+
+// 模拟后端接口
+setTimeout(() => {
+  const list: any[] = []
+  for (let i = 0; i < 10000; i++) {
+    list.push({
+      value: `role${i}`,
+      label: `角色${i}`
+    })
+  }
+  roleOptions.value = list
+}, 100)
+</script>
+```
+
+#### VxeTreeSelect 下拉树选择
+
+**下拉树选择器**：查看 `tree-select` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #region_edit="{ row }">
+        <vxe-tree-select v-model="row.region" :options="regionOptions" show-radio></vxe-tree-select>
+      </template>
+      <template #region_default="{ row }">
+        <span>{{ formatRegionLabel(row.region) }}</span>
+      </template>
+      <template #regionList_edit="{ row }">
+        <vxe-tree-select v-model="row.regionList" :options="regionListOptions" multiple show-checkbox></vxe-tree-select>
+      </template>
+      <template #regionList_default="{ row }">
+        <span>{{ formatRegionListLabel(row.regionList) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTreeSelectPropTypes } from 'vxe-pc-ui'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  region: string
+  regionList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const regionOptions = ref<VxeTreeSelectPropTypes.Options>([
+  {
+    label: '广东省',
+    value: '1',
+    children: [
+      { label: '深圳市', value: '1-1' },
+      { label: '广州市', value: '1-2' }
+    ]
+  },
+  {
+    label: '北京',
+    value: '2',
+    children: [
+      { label: '东城区', value: '2-1' },
+      { label: '西城区', value: '2-2' }
+    ]
+  }
+])
+const formatRegionLabel = (val: string) => {
+  const rest = XEUtils.findTree(regionOptions.value, item => item.value === val, { children: 'children' })
+  return rest ? rest.item.label : val
+}
+
+const regionListOptions = ref<VxeTreeSelectPropTypes.Options>([
+  {
+    label: '广东省',
+    value: '1',
+    children: [
+      { label: '深圳市', value: '1-1' },
+      { label: '广州市', value: '1-2' }
+    ]
+  },
+  {
+    label: '北京',
+    value: '2',
+    children: [
+      { label: '东城区', value: '2-1' },
+      { label: '西城区', value: '2-2' }
+    ]
+  }
+])
+const formatRegionListLabel = (vals: string[]) => {
+  if (vals) {
+    return vals.map(val => {
+      const rest = XEUtils.findTree(regionListOptions.value, item => item.value === val, { children: 'children' })
+      return rest ? rest.item.label : val
+    }).join(',')
+  }
+  return ''
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'region', title: '下拉树单选', width: 200, editRender: {}, slots: { edit: 'region_edit', default: 'region_default' } },
+    { field: 'regionList', title: '下拉树多选', width: 200, editRender: {}, slots: { edit: 'regionList_edit', default: 'regionList_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', region: '2-1', regionList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeCascader 级联选择
+
+**级联选择**：查看 `cascader` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #region_edit="{ row }">
+        <vxe-cascader v-model="row.region" :options="regionOptions" show-radio></vxe-cascader>
+      </template>
+      <template #region_default="{ row }">
+        <span>{{ formatRegionLabel(row.region) }}</span>
+      </template>
+      <template #regionList_edit="{ row }">
+        <vxe-cascader v-model="row.regionList" :options="regionListOptions" multiple show-checkbox></vxe-cascader>
+      </template>
+      <template #regionList_default="{ row }">
+        <span>{{ formatRegionListLabel(row.regionList) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeCascaderPropTypes } from 'vxe-pc-ui'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  region: string
+  regionList: string[]
+  start: string
+  end: string
+  progress: number
+}
+
+const regionOptions = ref<VxeCascaderPropTypes.Options>([
+  {
+    label: '广东省',
+    value: '1',
+    children: [
+      { label: '深圳市', value: '1-1' },
+      { label: '广州市', value: '1-2' }
+    ]
+  },
+  {
+    label: '北京',
+    value: '2',
+    children: [
+      { label: '东城区', value: '2-1' },
+      { label: '西城区', value: '2-2' }
+    ]
+  }
+])
+const formatRegionLabel = (val: string) => {
+  const rest = XEUtils.findTree(regionOptions.value, item => item.value === val, { children: 'children' })
+  return rest ? rest.item.label : val
+}
+
+const regionListOptions = ref<VxeCascaderPropTypes.Options>([
+  {
+    label: '广东省',
+    value: '1',
+    children: [
+      { label: '深圳市', value: '1-1' },
+      { label: '广州市', value: '1-2' }
+    ]
+  },
+  {
+    label: '北京',
+    value: '2',
+    children: [
+      { label: '东城区', value: '2-1' },
+      { label: '西城区', value: '2-2' }
+    ]
+  }
+])
+const formatRegionListLabel = (vals: string[]) => {
+  if (vals) {
+    return vals.map(val => {
+      const rest = XEUtils.findTree(regionListOptions.value, item => item.value === val, { children: 'children' })
+      return rest ? rest.item.label : val
+    }).join(',')
+  }
+  return ''
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'region', title: '级联选择单选', width: 200, editRender: {}, slots: { edit: 'region_edit', default: 'region_default' } },
+    { field: 'regionList', title: '级联选择多选', width: 200, editRender: {}, slots: { edit: 'regionList_edit', default: 'regionList_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', region: '2-1', regionList: ['1-2', '2-1'], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', region: '', regionList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxeTableSelect 下拉表格选择
+
+**下拉表格选择器**：查看 `table-select` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #currUser_edit="{ row }">
+        <vxe-table-select v-model="row.currUser" :options="currUserOptions" :columns="currUserColumns"></vxe-table-select>
+      </template>
+      <template #currUser_default="{ row }">
+        <span>{{ formatCurrUserLabel(row.currUser) }}</span>
+      </template>
+
+      <template #currUserList_edit="{ row }">
+        <vxe-table-select v-model="row.currUserList" :options="currUserListOptions" :columns="currUserListColumns" multiple></vxe-table-select>
+      </template>
+      <template #currUserList_default="{ row }">
+        <span>{{ formatCurrUserListLabel(row.currUserList) }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+import type { VxeTableSelectPropTypes } from 'vxe-pc-ui'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  currUser: number | null
+  currUserList: number[]
+  start: string
+  end: string
+  progress: number
+}
+
+const currUserColumns = ref<VxeTableSelectPropTypes.Columns>([
+  { field: 'label', title: '姓名' },
+  { field: 'role', title: '岗位' },
+  { field: 'sex', title: '性别' },
+  { field: 'address', title: '地址' }
+])
+const currUserOptions = ref<VxeTableSelectPropTypes.Options>([
+  { value: 10001, label: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+  { value: 10002, label: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+  { value: 10003, label: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+  { value: 10004, label: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+])
+const formatCurrUserLabel = (val: string) => {
+  const item = currUserOptions.value.find(item => item.value === val)
+  return item ? item.label : val
+}
+
+const currUserListColumns = ref<VxeTableSelectPropTypes.Columns>([
+  { field: 'label', title: '姓名' },
+  { field: 'role', title: '岗位' },
+  { field: 'sex', title: '性别' },
+  { field: 'address', title: '地址' }
+])
+const currUserListOptions = ref<VxeTableSelectPropTypes.Options>([
+  { value: 10001, label: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+  { value: 10002, label: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+  { value: 10003, label: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' },
+  { value: 10004, label: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区' }
+])
+const formatCurrUserListLabel = (vals: string[]) => {
+  if (vals) {
+    return vals.map(val => {
+      const item = currUserListOptions.value.find(item => item.value === val)
+      return item ? item.label : val
+    }).join(',')
+  }
+  return ''
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'currUser', title: '下拉树单选', width: 200, editRender: {}, slots: { edit: 'currUser_edit', default: 'currUser_default' } },
+    { field: 'currUserList', title: '下拉树多选', width: 200, editRender: {}, slots: { edit: 'currUserList_edit', default: 'currUserList_default' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', currUser: null, currUserList: [], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', currUser: 10002, currUserList: [10001], start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', currUser: null, currUserList: [10001, 10004], start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+#### VxePulldown 下拉容器
+
+**下拉容器**：查看 `pulldown` 文档 API
+
+**注意事项**：需要注意，示例中的组件是全局安装的，非全局需自行导入对应的组件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #userNameEdit="{ row }">
+        <DemoUserSelectPulldown v-model="row.userName" />
+      </template>
+      <template #userNameDefault="{ row }">
+        <vxe-icon name="user"></vxe-icon>
+        <span>{{ row.userName }}</span>
+      </template>
+
+      <template #roleEdit="{ row }">
+        <DemoRoleSelectPulldown v-model="row.role" />
+      </template>
+      <template #roleDefault="{ row }">
+        <vxe-icon name="company"></vxe-icon>
+        <span>{{ row.role }}</span>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+// import DemoUserSelectPulldown from './DemoUserSelectPulldown.vue'
+// import DemoRoleSelectPulldown from './DemoRoleSelectPulldown.vue'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  userName: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'userName', title: '下拉列表', width: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'userNameEdit', default: 'userNameDefault' } },
+    { field: 'role', title: '下拉表格', width: 200, editRender: { autoFocus: 'input' }, slots: { edit: 'roleEdit', default: 'roleDefault' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', userName: 'test6', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', userName: 'test1', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', userName: 'test5', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '测试工程师', userName: 'test5', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '开发工程师', userName: 'test2', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '开发工程师', userName: 'test1', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', userName: 'test7', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '开发工程师', userName: 'test5', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+辅助组件 `DemoUserSelectPulldown.vue`：
+
+```vue
+<template>
+  <vxe-pulldown v-model="showPopup" class="user-select-pulldown" :popup-config="{ trigger: 'manual' }" show-popup-shadow>
+    <template #default>
+      <vxe-input :model-value="modelValue" prefix-icon="vxe-icon-user" @focus="focusEvent"></vxe-input>
+    </template>
+    <template #dropdown>
+      <ul class="user-list">
+        <li v-for="(item, index) in userList" :key="index" class="user-item" @click="selectUser(item)">
+          <vxe-icon name="user"></vxe-icon>
+          <span>{{ item.label }}</span>
+        </li>
+      </ul>
+    </template>
+  </vxe-pulldown>
+</template>
+
+<script lang="ts" setup>
+import { ref, nextTick } from 'vue'
+
+defineProps({
+  modelValue: {
+    type: String,
+    default: ''
+  }
+})
+
+const emit = defineEmits([
+  'update:modelValue'
+])
+
+const showPopup = ref(false)
+
+const userList = ref([
+  { label: 'test1', value: 'test1' },
+  { label: 'test2', value: 'test2' },
+  { label: 'test3', value: 'test3' },
+  { label: 'test4', value: 'test4' },
+  { label: 'test5', value: 'test5' },
+  { label: 'test6', value: 'test6' },
+  { label: 'test7', value: 'test7' },
+  { label: 'test8', value: 'test8' },
+  { label: 'test9', value: 'test9' },
+  { label: 'test10', value: 'test10' },
+  { label: 'test11', value: 'test11' },
+  { label: 'test12', value: 'test12' },
+  { label: 'test13', value: 'test13' }
+])
+
+const focusEvent = () => {
+  nextTick(() => {
+    showPopup.value = true
+  })
+}
+
+const selectUser = (item: any) => {
+  showPopup.value = false
+  emit('update:modelValue', item.value)
+}
+</script>
+
+<style lang="scss" scoped>
+.user-select-pulldown {
+  width: 100%;
+}
+.user-list {
+  height: 200px;
+  overflow: auto;
+  .user-item {
+    line-height: 28px;
+    padding: 0 8px;
+    cursor: pointer;
+    &:hover {
+      color: #409eff;
+    }
+  }
+}
+</style>
+```
+
+辅助组件 `DemoRoleSelectPulldown.vue`：
+
+```vue
+<template>
+  <vxe-pulldown v-model="showPopup" class="role-select-pulldown" :popup-config="{ trigger: 'manual' }" show-popup-shadow>
+    <template #default>
+      <vxe-input :model-value="modelValue" prefix-icon="vxe-icon-company" @focus="focusEvent"></vxe-input>
+    </template>
+    <template #dropdown>
+      <div class="dropdown-table-body">
+        <vxe-grid v-bind="gridOptions" @cell-click="cellClickEvent"></vxe-grid>
+      </div>
+    </template>
+  </vxe-pulldown>
+</template>
+
+<script lang="ts" setup>
+import { nextTick, ref, reactive } from 'vue'
+import { VxeGridProps, VxeGridEvents } from 'vxe-table'
+
+interface RowVO {
+  name: string
+  role: string
+  sex: string
+}
+
+defineProps({
+  modelValue: {
+    type: String,
+    default: ''
+  }
+})
+
+const emit = defineEmits([
+  'update:modelValue'
+])
+
+const showPopup = ref(false)
+
+const mockList: RowVO[] = [
+  { name: '张三1', role: '开发工程师', sex: '男' },
+  { name: '李四2', role: '测试工程师', sex: '女' },
+  { name: '王五3', role: '产品经理', sex: '男' },
+  { name: '王五43', role: '设计师', sex: '女' },
+  { name: '赵六512', role: '开发工程师', sex: '男' },
+  { name: '张三61', role: '开发工程师', sex: '男' },
+  { name: '王五71', role: '设计师', sex: '女' },
+  { name: '李四58', role: '开发工程师', sex: '男' },
+  { name: '张三77', role: '测试工程师', sex: '女' },
+  { name: '赵六916', role: '开发工程师', sex: '男' },
+  { name: '赵六28', role: '测试工程师', sex: '女' },
+  { name: '张三121', role: '开发工程师', sex: '男' },
+  { name: '李四834', role: '产品经理', sex: '女' },
+  { name: '赵六316', role: '开发工程师', sex: '女' },
+  { name: '张三97', role: '产品经理', sex: '男' },
+  { name: '张三41', role: '开发工程师', sex: '女' },
+  { name: '王五27', role: '产品经理', sex: '男' },
+  { name: '李四3218', role: '产品经理', sex: '女' }
+]
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  autoResize: true,
+  loading: false,
+  height: 300,
+  rowConfig: {
+    isHover: true
+  },
+  columns: [
+    { field: 'name', title: '姓名' },
+    { field: 'role', title: '岗位' },
+    { field: 'sex', title: '性别' }
+  ],
+  data: mockList
+})
+
+const cellClickEvent: VxeGridEvents.CellClick<RowVO> = ({ row }) => {
+  emit('update:modelValue', row.role)
+  showPopup.value = false
+}
+
+const focusEvent = () => {
+  nextTick(() => {
+    showPopup.value = true
+  })
+}
+</script>
+
+<style lang="scss" scoped>
+.role-select-pulldown {
+  width: 100%;
+}
+.dropdown-table-body {
+  width: 320px;
+}
+</style>
+```
+
+#### VxeModal 弹窗
+
+**弹窗**：查看 `modal` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name" clearable></vxe-input>
+      </template>
+
+      <template #edit_productName="{ row }">
+        <vxe-input v-model="row.productName" clearable></vxe-input>
+      </template>
+
+      <template #edit_productPrice="{ row }">
+        <vxe-number-input v-model="row.productPrice" type="integer"></vxe-number-input>
+      </template>
+
+      <template #action="{ row }">
+        <vxe-button mode="text" status="primary" @click="selectEvent(row)">关联订单</vxe-button>
+      </template>
+    </vxe-gantt>
+
+    <vxe-modal
+      v-model="showPopup"
+      resize
+      show-footer
+      show-confirm-button
+      show-cancel-button
+      show-maximize
+      title="关联订单"
+      height="400"
+      width="800"
+      @show="showSubEvent"
+      @confirm="confirmSubEvent"
+    >
+      <vxe-grid ref="productGridRef" v-bind="productGridOptions"></vxe-grid>
+    </vxe-modal>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridProps, VxeGridInstance } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  productId: number | null
+  productName: string
+  productPrice: number| null
+  start: string
+  end: string
+  progress: number
+}
+
+interface ProductVO {
+  id: number
+  name: string
+  price: number
+}
+
+const productGridRef = ref<VxeGridInstance<ProductVO>>()
+
+const showPopup = ref(false)
+const selectRow = ref<RowVO | null>(null)
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '采购人员', minWidth: 200, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'productName', title: '商品名称', minWidth: 200, editRender: {}, slots: { edit: 'edit_productName' } },
+    { field: 'productPrice', title: '商品价格', width: 120, editRender: {}, slots: { edit: 'edit_productPrice' } },
+    { title: '操作', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, productId: null, name: '张三', productName: '', productPrice: null, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, productId: 1002, name: '李四', productName: 'Vxe 企业版授权', productPrice: 12499, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, productId: null, name: '王五', productName: '', productPrice: null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const productGridOptions = reactive<VxeGridProps<ProductVO>>({
+  border: true,
+  height: '100%',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'radio', width: 60 },
+    { field: 'name', title: '姓名' },
+    { field: 'price', title: '价格' }
+  ],
+  data: [
+    { id: 1001, name: 'Vxe 企业版授权', price: 12499 },
+    { id: 1002, name: 'Vxe 高级筛选扩展', price: 1099 },
+    { id: 1003, name: 'Vxe 零代码平台', price: 16888 }
+  ]
+})
+
+const selectEvent = (row: RowVO) => {
+  showPopup.value = true
+  selectRow.value = row
+}
+
+const showSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    if (row && row.productId) {
+      const productRow = $productGrid.getRowById(row.productId)
+      $productGrid.setRadioRow(productRow)
+    } else {
+      $productGrid.clearRadioRow()
+    }
+  }
+}
+
+const confirmSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    const selectProduct = $productGrid.getRadioRecord()
+    if (row && selectProduct) {
+      row.productId = selectProduct.id
+      row.productName = selectProduct.name
+      row.productPrice = selectProduct.price
+    }
+  }
+}
+</script>
+```
+
+#### VxeDrawer 抽屉
+
+**抽屉**：查看 `drawer` 文档 API
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name" clearable></vxe-input>
+      </template>
+
+      <template #edit_productName="{ row }">
+        <vxe-input v-model="row.productName" clearable></vxe-input>
+      </template>
+
+      <template #edit_productPrice="{ row }">
+        <vxe-number-input v-model="row.productPrice" type="integer"></vxe-number-input>
+      </template>
+
+      <template #action="{ row }">
+        <vxe-button mode="text" status="primary" @click="selectEvent(row)">关联订单</vxe-button>
+      </template>
+    </vxe-gantt>
+
+    <vxe-drawer
+      v-model="showPopup"
+      show-footer
+      show-confirm-button
+      show-cancel-button
+      title="关联订单"
+      width="800"
+      @show="showSubEvent"
+      @confirm="confirmSubEvent"
+    >
+      <vxe-grid ref="productGridRef" v-bind="productGridOptions"></vxe-grid>
+    </vxe-drawer>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridProps, VxeGridInstance } from 'vxe-table'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  productId: number | null
+  productName: string
+  productPrice: number| null
+  start: string
+  end: string
+  progress: number
+}
+
+interface ProductVO {
+  id: number
+  name: string
+  price: number
+}
+
+const productGridRef = ref<VxeGridInstance<ProductVO>>()
+
+const showPopup = ref(false)
+const selectRow = ref<RowVO | null>(null)
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '采购人员', minWidth: 200, editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'productName', title: '商品名称', minWidth: 200, editRender: {}, slots: { edit: 'edit_productName' } },
+    { field: 'productPrice', title: '商品价格', width: 120, editRender: {}, slots: { edit: 'edit_productPrice' } },
+    { title: '操作', width: 200, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, productId: null, name: '张三', productName: '', productPrice: null, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, productId: 1002, name: '李四', productName: 'Vxe 企业版授权', productPrice: 12499, start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, productId: null, name: '王五', productName: '', productPrice: null, start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const productGridOptions = reactive<VxeGridProps<ProductVO>>({
+  border: true,
+  height: '100%',
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'radio', width: 60 },
+    { field: 'name', title: '姓名' },
+    { field: 'price', title: '价格' }
+  ],
+  data: [
+    { id: 1001, name: 'Vxe 企业版授权', price: 12499 },
+    { id: 1002, name: 'Vxe 高级筛选扩展', price: 1099 },
+    { id: 1003, name: 'Vxe 零代码平台', price: 16888 }
+  ]
+})
+
+const selectEvent = (row: RowVO) => {
+  showPopup.value = true
+  selectRow.value = row
+}
+
+const showSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    if (row && row.productId) {
+      const productRow = $productGrid.getRowById(row.productId)
+      $productGrid.setRadioRow(productRow)
+    } else {
+      $productGrid.clearRadioRow()
+    }
+  }
+}
+
+const confirmSubEvent = () => {
+  const $productGrid = productGridRef.value
+  if ($productGrid) {
+    const row = selectRow.value
+    const selectProduct = $productGrid.getRadioRecord()
+    if (row && selectProduct) {
+      row.productId = selectProduct.id
+      row.productName = selectProduct.name
+      row.productPrice = selectProduct.price
+    }
+  }
+}
+</script>
+```
+
+#### 阻止激活编辑
+
+**阻止激活编辑**：设置 `edit-config` 的 `beforeEditMethod` 方法判断单元格是否禁用，例如：限制第二行不允许编辑
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <vxe-input v-model="row.sex"></vxe-input>
+      </template>
+
+      <template #edit_age="{ row }">
+        <vxe-input v-model="row.age"></vxe-input>
+      </template>
+
+      <template #edit_address="{ row }">
+        <vxe-input v-model="row.address"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell',
+    beforeEditMethod ({ rowIndex }) {
+      if (rowIndex === 1) {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'sex', title: '性别', editRender: {}, slots: { edit: 'edit_sex' } },
+    { field: 'age', title: '年龄', editRender: {}, slots: { edit: 'edit_age' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'edit_address' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editDisabled () {
+    VxeUI.modal.message({
+      content: '禁止编辑',
+      status: 'error'
+    })
+  }
+}
+</script>
+```
+
+**行模式**：行模式下同样通过 `edit-config`.`beforeEditMethod` 阻止激活编辑
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <vxe-input v-model="row.sex"></vxe-input>
+      </template>
+
+      <template #edit_age="{ row }">
+        <vxe-input v-model="row.age"></vxe-input>
+      </template>
+
+      <template #edit_address="{ row }">
+        <vxe-input v-model="row.address"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeUI } from 'vxe-table'
+
+import { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    beforeEditMethod ({ rowIndex }) {
+      if (rowIndex === 1) {
+        return false
+      }
+      return true
+    }
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'sex', title: '性别', editRender: {}, slots: { edit: 'edit_sex' } },
+    { field: 'age', title: '年龄', editRender: {}, slots: { edit: 'edit_age' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'edit_address' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  editDisabled () {
+    VxeUI.modal.message({
+      content: '禁止编辑',
+      status: 'error'
+    })
+  }
+}
+</script>
+```
+
+#### 禁用编辑
+
+**禁用编辑**：通过 disabled 方式禁用控件，实现行编辑中对列的权限控制
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name" :disabled="(row.name || '').indexOf('x') === 0"></vxe-input>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <vxe-input v-model="row.sex"></vxe-input>
+      </template>
+
+      <template #edit_age="{ row }">
+        <vxe-input v-model="row.age" :disabled="row.age < 27"></vxe-input>
+      </template>
+
+      <template #edit_address="{ row }">
+        <vxe-input v-model="row.address" :disabled="row.sex === '女'"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'sex', title: '性别', editRender: {}, slots: { edit: 'edit_sex' } },
+    { field: 'age', title: '年龄', editRender: {}, slots: { edit: 'edit_age' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'edit_address' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+**行模式**：行模式下在编辑插槽中通过 disabled 属性禁用控件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions">
+      <template #edit_name="{ row }">
+        <vxe-input v-model="row.name" :disabled="(row.name || '').indexOf('x') === 0"></vxe-input>
+      </template>
+
+      <template #edit_sex="{ row }">
+        <vxe-input v-model="row.sex"></vxe-input>
+      </template>
+
+      <template #edit_age="{ row }">
+        <vxe-input v-model="row.age" :disabled="row.age < 27"></vxe-input>
+      </template>
+
+      <template #edit_address="{ row }">
+        <vxe-input v-model="row.address" :disabled="row.sex === '女'"></vxe-input>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'seq', width: 50 },
+    { field: 'name', title: '姓名', editRender: {}, slots: { edit: 'edit_name' } },
+    { field: 'sex', title: '性别', editRender: {}, slots: { edit: 'edit_sex' } },
+    { field: 'age', title: '年龄', editRender: {}, slots: { edit: 'edit_age' } },
+    { field: 'address', title: '地址', editRender: {}, slots: { edit: 'edit_address' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', nickname: 'T1', role: '开发工程师', sex: '男', age: 28, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', nickname: 'T2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: 'x1111', nickname: 'T3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', nickname: 'T4', role: '设计师', sex: '女', age: 23, address: '深圳市南山区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', nickname: 'T5', role: '开发工程师', sex: '女', age: 30, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+</script>
+```
+
+### 42. 事件监听
+
+#### 准备就绪
+
+**准备就绪**：可以通过 `ready` 在表格准备就绪后调用相关的方法
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { type: 'checkbox', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  ready ({ $gantt }) {
+    console.log('ready 表格准备就绪')
+    $gantt.setCheckboxRowByKey('10002', true)
+  }
+}
+</script>
+```
+
+#### 数据加载事件
+
+**数据渲染事件**：可以通过 `data-change`、`init-rendered`、`data-rendered` 等监听数据变化事件
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadList(3)">加载3条</vxe-button>
+    <vxe-button status="primary" @click="loadList(0)">加载0条</vxe-button>
+
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const allList: RowVO[] = [
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+]
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: allList
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  ready () {
+    console.log('ready 表格准备就绪')
+  },
+  dataChange () {
+    console.log('data-change 数据列表发生改变')
+  },
+  initRendered () {
+    console.log('init-rendered 数据列表被赋值并首次渲染完成')
+  },
+  dataRendered () {
+    console.log('data-rendered 数据列表被赋值并渲染完成')
+  }
+}
+
+const loadList = (size: number) => {
+  ganttOptions.data = allList.slice(0, size)
+}
+</script>
+```
+
+#### 点击/双击事件
+
+**点击事件**：可以通过 `cell-click`、`cell-dblclick` 监听单元格的点击、行点击事件，双击事件等事件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  cellClick ({ row, column }) {
+    console.log(`单击行：${row.id} 单击列：${column.title}`)
+  },
+  cellDblclick ({ row, column }) {
+    console.log(`双击行：${row.id} 双击列：${column.title}`)
+  }
+}
+</script>
+```
+
+#### 滚动事件
+
+**滚动事件**：可以通过 `scroll` 监听滚动条事件
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions" v-on="ganttEvents"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps, VxeGanttListeners } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 480
+    }
+  },
+  height: 400,
+  rowConfig: {
+    keyField: 'id'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', minWidth: 400 },
+    { field: 'role', title: '岗位', minWidth: 300 },
+    { field: 'sex', title: '性别', width: 200 },
+    { field: 'age', title: '年龄', width: 200 },
+    { field: 'address', title: '地址', minWidth: 500 }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 54, address: '广州市天河区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '女', age: 49, address: 'tyui', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10005, name: '张三5', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10006, name: '李四6', role: '设计师', sex: '女', age: 46, address: 'asd', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10007, name: '王五7', role: '产品经理', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10008, name: '赵六8', role: '设计师', sex: '女', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 10009, name: '张三9', role: '开发工程师', sex: '女', age: 38, address: 'ghj', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100010, name: '李四10', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100011, name: '张三1', role: '设计师', sex: '女', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100012, name: '赵六12', role: '产品经理', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100013, name: '张三13', role: '测试工程师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100014, name: '李四14', role: '设计师', sex: '女', age: 46, address: '456', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100015, name: '王五15', role: '设计师', sex: '女', age: 24, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100016, name: '赵六16', role: '产品经理', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100017, name: '张三17', role: '开发工程师', sex: '男', age: 44, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100018, name: '李四18', role: '开发工程师', sex: '男', age: 32, address: 'test gh', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100019, name: '王五19', role: '开发工程师', sex: '男', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100020, name: '赵六20', role: '产品经理', sex: '男', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100020, name: '赵六20', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100021, name: '张三21', role: '测试工程师', sex: '男', age: 42, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100022, name: '李四22', role: '开发工程师', sex: '男', age: 28, address: 'test hjk', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100023, name: '王五23', role: '产品经理', sex: '男', age: 28, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100024, name: '赵六24', role: '开发工程师', sex: '男', age: 28, address: 'test fdfg', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100025, name: '张三25', role: '产品经理', sex: '男', age: 28, address: 'test asd', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100026, name: '李四26', role: '测试工程师', sex: '男', age: 39, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100027, name: '王五27', role: '开发工程师', sex: '男', age: 28, address: 'test hjk', start: '2024-03-01', end: '2024-03-05', progress: 50 },
+    { id: 100028, name: '赵六28', role: '测试工程师', sex: '男', age: 46, address: '上海市浦东新区', start: '2024-03-01', end: '2024-03-05', progress: 50 }
+  ]
+})
+
+const ganttEvents: VxeGanttListeners<RowVO> = {
+  scroll ({ direction, isLeft, isRight, isTop, isBottom }) {
+    console.log(`方向 ${direction}`)
+    if (isLeft) {
+      console.log('触碰到左侧')
+    }
+    if (isRight) {
+      console.log('触碰到右侧')
+    }
+    if (isTop) {
+      console.log('触碰到顶部')
+    }
+    if (isBottom) {
+      console.log('触碰到底部')
+    }
+  }
+}
 </script>
 ```
 

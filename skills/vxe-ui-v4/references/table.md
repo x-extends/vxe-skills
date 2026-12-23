@@ -53,7 +53,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 基础
 
-**基础使用**：通过 data 设置数据源
+**基础使用**：通过 `data` 设置数据源，配合 `field` 定义列字段即可渲染基础表格
 
 ```vue
 <template>
@@ -92,7 +92,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 尺寸大小
 
-**大小尺寸**：设置大小为 xlarge
+**大小尺寸**：通过设置 `size`="xlarge" 调整表格为超大尺寸
 
 ```vue
 <template>
@@ -139,7 +139,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**大小为 large**：设置大小为 large
+**大小为 large**：通过设置 `size`="large" 调整表格为大尺寸
 
 ```vue
 <template>
@@ -186,7 +186,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**默认大小**：默认大小
+**默认大小**：不设置 `size` 时使用默认尺寸
 
 ```vue
 <template>
@@ -232,7 +232,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**大小为 medium**：设置大小为 medium
+**大小为 medium**：通过设置 `size`="medium" 调整表格为中等尺寸
 
 ```vue
 <template>
@@ -279,7 +279,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**大小为 small**：设置大小为 small
+**大小为 small**：通过设置 `size`="small" 调整表格为小尺寸
 
 ```vue
 <template>
@@ -326,7 +326,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**大小为 mini**：设置大小为 mini
+**大小为 mini**：通过设置 `size`="mini" 调整表格为迷你尺寸
 
 ```vue
 <template>
@@ -472,7 +472,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 数据类型
 
-**标准结构**：使用对象数组形式
+**标准结构**：标准数据格式为对象数组，每行一个对象，通过 `field` 指定字段名取值
 
 ```vue
 <template>
@@ -512,7 +512,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**深层结构**：可用于带有复杂层级的场景
+**深层结构**：通过 userInfo.name、other[0].sex 等路径读取深层字段，适用于数据嵌套层级较深的场景
 
 **数据类型注意事项**：需要注意字段名的 "." 关键字，该关键字用于层深层结构的数据，层级越深越影响性能，具体取决于数据量大小
 
@@ -679,7 +679,7 @@ const footerData = ref<VxeTablePropTypes.FooterData>([
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-data` 传入数组，数组中的每个对象对应一行表尾数据
 
 ```vue
 <template>
@@ -831,7 +831,7 @@ setTimeout(() => {
 </script>
 ```
 
-**出现滚动条**：出现滚动条
+**出现滚动条**：数据为空且表格出现滚动条时，空状态内容依然会在表格可见区域内正常显示
 
 ```vue
 <template>
@@ -1124,7 +1124,7 @@ const footerData = ref<VxeTablePropTypes.FooterData>([
 
 ##### 圆角
 
-**圆角边框**：通过设置 `round` 参数
+**圆角边框**：通过设置 `round` 开启圆角边框，需配合 `border` 使用
 
 ```vue
 <template>
@@ -1163,7 +1163,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**出现滚动条**：出现滚动条时
+**出现滚动条**：开启圆角边框并出现滚动条时的效果，原生滚动条样式受浏览器支持限制，可通过样式自行修改
 
 **原生滚动条的样式受限于浏览器支持情况**：原生滚动条的样式受限于浏览器支持情况，可以自行通过样式去修改
 
@@ -1558,7 +1558,7 @@ const changeNameWidth = (width: number) => {
 </script>
 ```
 
-**百分比**：设置百分比
+**百分比**：列宽支持百分比设置，例如 `width`="30%"，列会按容器宽度比例分配
 
 ```vue
 <template>
@@ -2620,7 +2620,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**头部**：显示/隐藏头部
+**头部**：通过动态修改 `show-header` 控制表头的显示或隐藏
 
 ```vue
 <template>
@@ -2979,7 +2979,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**横向滚动条**：横向滚动条
+**横向滚动条**：列宽拖动调整后超出容器宽度时会出现横向滚动条
 
 ```vue
 <template>
@@ -3062,7 +3062,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**最小高与最大高**：也可以同时设置最小高与最大高
+**最小高与最大高**：同时设置 `min-height` 与 `max-height`，表格会随数据量在最小高度与最大高度之间自适应
 
 ```vue
 <template>
@@ -3498,7 +3498,7 @@ const footerData = ref<VxeTablePropTypes.FooterData>([
 </script>
 ```
 
-**自适应页签高度**：自适应页签高度
+**自适应页签高度**：在页签组件中通过设置 `height`="100%" 让表格自动铺满页签容器，页签高度变化时表格高度也会随之自适应
 
 ```vue
 <template>
@@ -3750,7 +3750,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**冻结分组表头**：冻结分组表头
+**冻结分组表头**：通过给分组内所有列设置 `fixed` 实现冻结分组表头，冻结分组时需按组整体设置
 
 **冻结分组**：冻结分组时，必须按照每一组进行冻结
 
@@ -4082,7 +4082,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**分组表头与固定列**：分组表头与固定列
+**分组表头与固定列**：通过 `fixed` 将分组列头整组固定在左右两侧，示例可切换各分组列的冻结位置
 
 ```vue
 <template>
@@ -4466,7 +4466,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**加载中图标及文字**：修改加载中图标及文字
+**加载中图标及文字**：通过 `loading-config` 的 icon、text 自定义加载中的图标和提示文字
 
 ```vue
 <template>
@@ -4519,7 +4519,7 @@ setTimeout(() => {
 </script>
 ```
 
-**加载中插槽**：自定义加载中插槽
+**加载中插槽**：通过 #loading 插槽自定义加载中的展示内容
 
 ```vue
 <template>
@@ -5107,7 +5107,7 @@ const radioChangeEvent: VxeTableEvents.RadioChange<RowVO> = ({ newValue, oldValu
 </script>
 ```
 
-**两种方式混合使用**：两种方式混合使用
+**两种方式混合使用**：单选框列可通过 type="radio" 结合 `radio-config`.`labelField` 在单选框内直接显示字段内容，并配合 `row-config`.`isCurrent` 高亮当前行
 
 ```vue
 <template>
@@ -5462,7 +5462,7 @@ const clearSelectEvent = () => {
 </script>
 ```
 
-**多选可单选同时使用**：多选可单选同时使用
+**多选可单选同时使用**：在同一表格中同时使用 type="checkbox" 与 type="radio" 两种列类型
 
 ```vue
 <template>
@@ -5760,7 +5760,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 完整案例
 
-**完整示例**：完整示例
+**完整示例**：综合演示常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
 
 ```vue
 <template>
@@ -6056,7 +6056,7 @@ const saveMergeData = () => {
 
 ##### 表尾合并
 
-**表尾合并行或列**：合并列
+**表尾合并行或列**：通过 `merge-footer-items` 设置表尾合并项，支持按列合并表尾单元格
 
 ```vue
 <template>
@@ -6131,7 +6131,7 @@ const setMerge2 = () => {
 </script>
 ```
 
-**合并行**：合并行
+**合并行**：通过 `merge-footer-items` 设置表尾合并项，支持按行合并表尾单元格
 
 ```vue
 <template>
@@ -6509,7 +6509,7 @@ const footerData = ref<VxeTablePropTypes.FooterData>([
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-data` 传入多行数据，数组中的每个对象对应一行表尾
 
 ```vue
 <template>
@@ -6653,7 +6653,7 @@ const footerMethod: VxeTablePropTypes.FooterMethod<RowVO> = ({ columns }) => {
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-method` 返回二维数组，支持多行表尾数据
 
 ```vue
 <template>
@@ -6863,7 +6863,7 @@ VxeUI.formats.add('formatFootAmount', {
 
 ##### 自定义插槽模板
 
-**自定义插槽模板**：通过插槽自定义表尾内容
+**自定义插槽模板**：通过列插槽 #footer 自定义表尾单元格内容
 
 ```vue
 <template>
@@ -8091,7 +8091,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**升降序限制**：设置只能升序和倒序
+**升降序限制**：通过 `sort-config`.`orders`=['desc', 'asc'] 设置只能降序和升序
 
 ```vue
 <template>
@@ -8481,7 +8481,7 @@ findList()
 
 ##### 手动操作排序
 
-**手动操作排序**：手动操作本地排序
+**手动操作排序**：通过调用 `setSort` 等方法手动操作本地排序
 
 **注意调用 方法是不会触发任何事件**：需要注意调用 `setSort` 方法是不会触发任何事件的
 
@@ -8908,7 +8908,7 @@ const resizableConfig = reactive<VxeTablePropTypes.ResizableConfig>({
 
 ##### 分组列头
 
-**分组表头列宽拖动**：分组表头拖动
+**分组表头列宽拖动**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
 
 ```vue
 <template>
@@ -8956,7 +8956,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**左右冻结列的分组表头拖动**：左右冻结列的分组表头拖动
+**左右冻结列的分组表头拖动**：同时设置左右冻结列与分组表头时，分组表头同样支持拖动调整列宽
 
 ```vue
 <template>
@@ -9851,7 +9851,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 冻结列
 
-**冻结列**：冻结列场景下仍可拖拽调整行高
+**冻结列**：冻结列场景下仍可拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -9903,7 +9903,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 树结构
 
-**树结构**：树结构表格中支持拖拽调整行高
+**树结构**：树结构表格中支持拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -10170,7 +10170,7 @@ const resultEvent = () => {
 </script>
 ```
 
-**多个触发按钮**：还可以同时配置多个触发按钮
+**多个触发按钮**：除了拖拽按钮外，还可以同时配置多个列作为拖拽触发按钮
 
 ```vue
 <template>
@@ -10220,7 +10220,7 @@ const rowConfig = reactive<VxeTablePropTypes.RowConfig<RowVO>>({
 
 ##### 冻结列
 
-**冻结列**：冻结列场景下仍可拖拽调整行顺序
+**冻结列**：冻结列场景下仍可拖拽调整行顺序，示例通过 `drag-sort` 指定可拖拽的列
 
 ```vue
 <template>
@@ -10277,7 +10277,7 @@ const columnConfig = reactive<VxeTablePropTypes.ColumnConfig<RowVO>>({
 </script>
 ```
 
-**拖拽按钮冻结在在左侧**：拖拽按钮冻结在在左侧
+**拖拽按钮冻结在左侧**：将拖拽列固定在左侧，拖拽按钮随列一并冻结在左侧
 
 ```vue
 <template>
@@ -10334,7 +10334,7 @@ const columnConfig = reactive<VxeTablePropTypes.ColumnConfig<RowVO>>({
 </script>
 ```
 
-**拖拽按钮冻结在在右侧**：拖拽按钮冻结在在右侧
+**拖拽按钮冻结在右侧**：将拖拽列固定在右侧，拖拽按钮随列一并冻结在右侧
 
 ```vue
 <template>
@@ -10564,7 +10564,7 @@ const rowDragConfig = reactive<VxeTablePropTypes.RowDragConfig<RowVO>>({
 </script>
 ```
 
-**拖拽整行**：拖拽整行
+**拖拽整行**：通过 `row-drag-config`.`trigger`='row' 设置触发方式为整行拖拽
 
 ```vue
 <template>
@@ -12082,7 +12082,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 手动弹出
 
-**手动触发弹出**：手动触发弹出筛选面板
+**手动触发弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
 
 **筛选面板定位**：如果是有筛选图标按钮，则弹出面板先对于筛选图标按钮居中，否则相对于单元格居中
 
@@ -12427,7 +12427,7 @@ findList()
 
 ###### VxeInput
 
-**vxe-input**：文本输入框
+**vxe-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -12487,7 +12487,7 @@ const tableData = ref([
 
 ###### VxeNumberInput
 
-**vxe-number-input**：数值输入框
+**vxe-number-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -12547,7 +12547,7 @@ const tableData = ref([
 
 ###### VxeSelect
 
-**vxe-select**：下拉框
+**vxe-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -12611,7 +12611,7 @@ const tableData = ref([
 
 ###### VxeDatePicker
 
-**vxe-date-picker**：日期选择
+**vxe-date-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -13593,7 +13593,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**边框**：边框
+**边框**：通过 `border` 为展开行表格添加边框
 
 ```vue
 <template>
@@ -13686,7 +13686,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**内间距**：通过样式设置内间距
+**内间距**：不使用内置内间距时，可以在展开内容插槽中通过样式自定义内间距
 
 ```vue
 <template>
@@ -13736,7 +13736,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 自定义图标
 
-**自定义图标**：支持局部替换图标或者全局替换
+**自定义图标**：通过 `expand-config` 的 iconOpen、iconClose 自定义展开/收起图标，支持局部替换或全局替换
 
 ```vue
 <template>
@@ -13906,7 +13906,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 触发方式
 
-**触发方式**：默认点击按钮触发
+**触发方式**：默认点击展开按钮触发，通过 `expand-config`.`trigger` 可配置其他触发方式
 
 ```vue
 <template>
@@ -13952,7 +13952,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**点击单元格触发**：点击单元格触发
+**点击单元格触发**：通过 `expand-config`.`trigger`='cell' 设置点击单元格触发展开
 
 ```vue
 <template>
@@ -14004,7 +14004,7 @@ const expandConfig = reactive<VxeTablePropTypes.ExpandConfig<RowVO>>({
 </script>
 ```
 
-**点击行触发**：点击行触发
+**点击行触发**：通过 `expand-config`.`trigger`='row' 设置点击行触发展开
 
 ```vue
 <template>
@@ -14056,7 +14056,7 @@ const expandConfig = reactive<VxeTablePropTypes.ExpandConfig<RowVO>>({
 </script>
 ```
 
-**手动触发**：手动触发，只能通过函数式调用
+**手动触发**：设置 `expand-config`.`trigger`='manual' 后只能通过函数式方法手动触发展开
 
 ```vue
 <template>
@@ -15181,7 +15181,7 @@ const contextMenuClickEvent: VxeTableEvents.MenuClick<RowVO> = ({ menu }) => {
 
 ##### 权限码
 
-**权限码**：会根据权限自动隐藏
+**权限码**：给菜单项配置 permissionCode 权限码后，会根据当前用户权限自动隐藏或禁用无权限的菜单项
 
 **查看 全局权限控制**：查看全局权限控制
 
@@ -16247,7 +16247,7 @@ onMounted(() => {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -16421,6 +16421,243 @@ const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
 const customConfig = reactive<VxeTablePropTypes.CustomConfig>({
   mode: 'drawer'
 })
+
+onMounted(() => {
+  const $table = tableRef.value
+  const $toolbar = toolbarRef.value
+  if ($table && $toolbar) {
+    $table.connect($toolbar)
+  }
+})
+</script>
+```
+
+##### 弹出层展示模式
+
+**弹出层展示模式**：在表格设置高度或最小高度的情况下个性化设置弹出层默认内部模式（自适应表格高度），表格多高就最大多高；未设置高度情况下默认外部模式（不跟随表格高度）
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-toolbar ref="toolbarRef" custom></vxe-toolbar>
+    <vxe-table
+      ref="tableRef"
+      border
+      :height="height"
+      :row-config="rowConfig"
+      :column-config="columnConfig"
+      :data="tableData"
+    >
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名"></vxe-column>
+      <vxe-column field="role" title="岗位"></vxe-column>
+      <vxe-column field="sex" title="性别"></vxe-column>
+      <vxe-column field="age" title="年龄"></vxe-column>
+      <vxe-column field="attr1" title="Attr1"></vxe-column>
+      <vxe-column field="attr2" title="Attr2"></vxe-column>
+      <vxe-column field="attr3" title="Attr3"></vxe-column>
+      <vxe-column field="attr4" title="Attr4"></vxe-column>
+      <vxe-column field="address" title="地址"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { onMounted, ref, reactive } from 'vue'
+import type { VxeTablePropTypes, VxeToolbarInstance, VxeTableInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const height = ref('')
+const rowConfig = reactive<VxeTablePropTypes.RowConfig>({
+  keyField: 'id'
+})
+const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
+  resizable: true
+})
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' }
+])
+
+const toolbarRef = ref<VxeToolbarInstance>()
+const tableRef = ref<VxeTableInstance>()
+
+onMounted(() => {
+  const $table = tableRef.value
+  const $toolbar = toolbarRef.value
+  if ($table && $toolbar) {
+    $table.connect($toolbar)
+  }
+})
+</script>
+```
+
+**弹出层展示模式**：强制渲染弹出层为内部模式，可以通过 `custom-config`.`popupOptions`.`mode` 来强制指定内部和外部展示
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-radio-group v-model="customConfig.popupOptions.mode">
+      <vxe-radio-button checked-value="inside" content="内部"></vxe-radio-button>
+      <vxe-radio-button checked-value="outside" content="外部"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-toolbar ref="toolbarRef" custom></vxe-toolbar>
+    <vxe-table
+      ref="tableRef"
+      border
+      :height="height"
+      :row-config="rowConfig"
+      :column-config="columnConfig"
+      :custom-config="customConfig"
+      :data="tableData"
+    >
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名"></vxe-column>
+      <vxe-column field="role" title="岗位"></vxe-column>
+      <vxe-column field="sex" title="性别"></vxe-column>
+      <vxe-column field="age" title="年龄"></vxe-column>
+      <vxe-column field="attr1" title="Attr1"></vxe-column>
+      <vxe-column field="attr2" title="Attr2"></vxe-column>
+      <vxe-column field="attr3" title="Attr3"></vxe-column>
+      <vxe-column field="attr4" title="Attr4"></vxe-column>
+      <vxe-column field="address" title="地址"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { onMounted, ref, reactive } from 'vue'
+import type { VxeTablePropTypes, VxeToolbarInstance, VxeTableInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const height = ref('')
+const rowConfig = reactive<VxeTablePropTypes.RowConfig>({
+  keyField: 'id'
+})
+const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
+  resizable: true
+})
+const customConfig = reactive<VxeTablePropTypes.CustomConfig<RowVO> & Required<Pick<VxeTablePropTypes.CustomConfig, 'popupOptions'>>>({
+  popupOptions: {
+    mode: 'inside'
+  }
+})
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' }
+])
+
+const toolbarRef = ref<VxeToolbarInstance>()
+const tableRef = ref<VxeTableInstance>()
+
+onMounted(() => {
+  const $table = tableRef.value
+  const $toolbar = toolbarRef.value
+  if ($table && $toolbar) {
+    $table.connect($toolbar)
+  }
+})
+</script>
+```
+
+**弹出层展示模式**：强制渲染弹出层为外部模式，可以通过 `custom-config`.`popupOptions`.`transfer` 来设置
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="height">
+      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
+      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-toolbar ref="toolbarRef" custom></vxe-toolbar>
+    <vxe-table
+      ref="tableRef"
+      border
+      :height="height"
+      :row-config="rowConfig"
+      :column-config="columnConfig"
+      :custom-config="customConfig"
+      :data="tableData"
+    >
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名"></vxe-column>
+      <vxe-column field="role" title="岗位"></vxe-column>
+      <vxe-column field="sex" title="性别"></vxe-column>
+      <vxe-column field="age" title="年龄"></vxe-column>
+      <vxe-column field="attr1" title="Attr1"></vxe-column>
+      <vxe-column field="attr2" title="Attr2"></vxe-column>
+      <vxe-column field="attr3" title="Attr3"></vxe-column>
+      <vxe-column field="attr4" title="Attr4"></vxe-column>
+      <vxe-column field="address" title="地址"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { onMounted, ref, reactive } from 'vue'
+import type { VxeTablePropTypes, VxeToolbarInstance, VxeTableInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const height = ref('')
+const rowConfig = reactive<VxeTablePropTypes.RowConfig>({
+  keyField: 'id'
+})
+const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
+  resizable: true
+})
+const customConfig = reactive<VxeTablePropTypes.CustomConfig>({
+  popupOptions: {
+    transfer: true
+  }
+})
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' }
+])
+
+const toolbarRef = ref<VxeToolbarInstance>()
+const tableRef = ref<VxeTableInstance>()
 
 onMounted(() => {
   const $table = tableRef.value
@@ -16703,7 +16940,7 @@ onMounted(() => {
 
 ##### 允许调整列显示隐藏
 
-**调整列显示隐藏**：允许调整列显示隐藏
+**调整列显示隐藏**：通过 `custom-config`.`allowVisible` 允许在个性化面板中调整列的显示与隐藏
 
 ```vue
 <template>
@@ -16763,7 +17000,7 @@ onMounted(() => {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -16886,7 +17123,7 @@ onMounted(() => {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -16949,7 +17186,7 @@ onMounted(() => {
 
 ##### 允许调整列宽
 
-**调整列宽**：允许调整列宽，仅支持弹窗模式
+**调整列宽**：通过 `custom-config`.`allowResizable` 允许在个性化面板中调整列宽，仅支持弹窗模式
 
 ```vue
 <template>
@@ -17092,7 +17329,7 @@ onMounted(() => {
 </script>
 ```
 
-**分组列头和平级拖拽**：分组列头和平级拖拽
+**分组列头和平级拖拽**：通过 `custom-config`.`allowSort` 启用列顺序拖拽，支持分组列头及平级列拖拽
 
 **允许拖拽列顺序注意事项**：分组列头的子列拖拽只对 `custom-config`.`immediate` 有效
 
@@ -17187,7 +17424,7 @@ onMounted(() => {
 </script>
 ```
 
-**分组列头和跨级拖拽**：分组列头和跨级拖拽
+**分组列头和跨级拖拽**：通过 `custom-config`.`allowSort` 启用列顺序拖拽，支持分组列头及跨级拖拽
 
 **允许拖拽列顺序注意事项**：分组列头的子列拖拽只对 `custom-config`.`immediate` 有效
 
@@ -17285,7 +17522,7 @@ onMounted(() => {
 
 ##### 冻结列最大数量限制
 
-**冻结列最大数量限制**：默认最大只能冻结4列
+**冻结列最大数量限制**：默认最多只能冻结 4 列，超过数量将无法继续冻结
 
 ```vue
 <template>
@@ -17462,7 +17699,7 @@ const closeCustomEvent = () => {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -17522,7 +17759,7 @@ const openCustomEvent = () => {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -17636,7 +17873,7 @@ onMounted(() => {
 </script>
 ```
 
-**右上角**：右上角
+**右上角**：通过 `custom-config`.`placement`='top-right' 将个性化面板显示在右上角
 
 ```vue
 <template>
@@ -17688,7 +17925,7 @@ onMounted(() => {
 </script>
 ```
 
-**左下角**：左下角
+**左下角**：通过 `custom-config`.`placement`='bottom-left' 将个性化面板显示在左下角
 
 ```vue
 <template>
@@ -17740,7 +17977,7 @@ onMounted(() => {
 </script>
 ```
 
-**右下角**：右下角
+**右下角**：通过 `custom-config`.`placement`='bottom-right' 将个性化面板显示在右下角
 
 ```vue
 <template>
@@ -18016,7 +18253,7 @@ onMounted(() => {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -18498,7 +18735,7 @@ const findCustomSetting = (id: string) => {
         } else {
           resolve({})
         }
-      } catch (e) {
+      } catch {
         resolve({})
       }
     }, 500)
@@ -18969,7 +19206,7 @@ const clearExpandEvent = () => {
 </script>
 ```
 
-**树层级列表**：树层级列表，带有树层级的结构
+**树层级列表**：树数据采用 children 嵌套的树层级列表结构，通过 `tree-config` 与列 `tree-node` 开启树表格
 
 ```vue
 <template>
@@ -19510,7 +19747,7 @@ const treeConfig = reactive<VxeTablePropTypes.TreeConfig<RowVO>>({
 
 ##### 序号模式
 
-**序号**：树形结构默认的序号是按层级的
+**序号**：树形结构默认的序号是按层级显示的，如 1、1.1、1.2
 
 ```vue
 <template>
@@ -19807,7 +20044,7 @@ const clearExpandEvent = () => {
 </script>
 ```
 
-**更多自定义**：更多自定义
+**更多自定义**：通过自定义单元格插槽渲染树节点图标，可完全自定义展开/收起图标的样式
 
 ```vue
 <template>
@@ -20042,7 +20279,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**单选框与连接线**：单选框与连接线
+**单选框与连接线**：树节点使用单选列并与连接线同时展示的效果
 
 ```vue
 <template>
@@ -20120,7 +20357,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**复选框与连接线**：复选框与连接线
+**复选框与连接线**：复选框列与树节点连接线同时使用
 
 ```vue
 <template>
@@ -20200,7 +20437,7 @@ const tableData = ref<RowVO[]>([
 
 ###### 节点缩进
 
-**节点缩进**：通过 css 变量来全局设置
+**节点缩进**：通过 CSS 变量 --vxe-ui-table-tree-node-indent 全局设置树节点缩进
 
 ```vue
 <template>
@@ -20457,7 +20694,7 @@ const tableData = ref<RowVO[]>([
 
 ###### 线颜色
 
-**线颜色**：通过 css 变量来全局设置
+**线颜色**：通过 CSS 变量 --vxe-ui-table-tree-node-line-color 全局设置树节点连接线颜色
 
 ```vue
 <template>
@@ -21175,7 +21412,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**两种方式同时使用**：当然也可以两种方式同时使用
+**两种方式同时使用**：同时使用 radio 列与 row-config.isCurrent 两种方式，并可通过 `radio-config`.`trigger`='row' 设置点击行选中
 
 ```vue
 <template>
@@ -21255,7 +21492,7 @@ const clearCurrentRowEvent = () => {
 
 ##### 复选框
 
-**多选树表格**：多选树表格
+**多选树表格**：树结构表格结合复选框实现多选，勾选父节点会自动关联子节点
 
 ```vue
 <template>
@@ -21447,7 +21684,7 @@ const tableData = ref<RowVO[]>([
 
 ##### 树形排序
 
-**树结构排序**：树结构排序
+**树结构排序**：树结构表格支持列头排序，排序后保持树层级结构
 
 ```vue
 <template>
@@ -21501,7 +21738,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**树结构**：树结构，服务端排序
+**树结构**：树结构表格结合 `sort-config`.`remote` 实现服务端排序
 
 ```vue
 <template>
@@ -21586,7 +21823,7 @@ findList()
 
 ##### 树形筛选
 
-**树结构筛选**：树结构筛选
+**树结构筛选**：树结构表格支持列头筛选，筛选后保留匹配节点的树层级
 
 ```vue
 <template>
@@ -21659,7 +21896,7 @@ setTimeout(() => {
 
 ##### 冻结列
 
-**树表格**：树表格，冻结列
+**树表格**：树结构表格结合冻结列使用，横向滚动时固定列保持可见
 
 ```vue
 <template>
@@ -21758,7 +21995,7 @@ const clearExpandEvent = () => {
 
 ##### 右键菜单
 
-**右键菜单操作**：右键菜单操作
+**右键菜单操作**：通过 `menu-config` 在树结构表格中使用右键菜单操作
 
             | Arrow Up ↑ | 移动到上一个菜单选项 |
             | Arrow Down ↓ | 移动到下一个菜单选项 |
@@ -22119,7 +22356,7 @@ setTimeout(() => {
 
 ##### 懒加载 - 可编辑
 
-**可编辑树表格的懒加载**：可编辑树表格的懒加载
+**可编辑树表格的懒加载**：树结构表格开启编辑与 `tree-config` 的 lazy 懒加载，可在节点下插入子节点并编辑
 
 ```vue
 <template>
@@ -22233,7 +22470,7 @@ const getUpdateEvent = () => {
 
 ##### 同时使用展开行
 
-**树表格与展开行同时使用**：树表格与展开行同时使用
+**树表格与展开行同时使用**：树表格与展开行同时使用时，可分别展开树节点与展开行内容
 
 ```vue
 <template>
@@ -23357,7 +23594,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**上传图片**：上传图片
+**上传图片**：通过 cell-render 使用 `upload` 组件渲染图片列表与图片上传
 
 ```vue
 <template>
@@ -24751,7 +24988,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**虚拟滚动**：虚拟滚动，大数据量使用
+**虚拟滚动**：开启 `virtual-y-config` 虚拟滚动，适用于大数据量下的全部单元格可编辑场景
 
 ```vue
 <template>
@@ -25362,11 +25599,11 @@ setTimeout(() => {
 
 ##### 编辑状态
 
-**编辑状态**：设置 `keep-source` 开启保持原始值状态和 `edit-config`.`showStatus` 和 `edit-render` | `cell-render` 开启编辑状态显示功能 对于某些需要局部保存的场景，可以在数据保存完成后调用 `reloadRow` 方法加载行数据并恢复到初始状态
+**编辑状态**：开启 `keep-source` 保存原始数据，并设置 `edit-config`.`showStatus` 显示单元格或行的编辑状态标记。 不管是否使用自定义模板，列只要配置了 `edit-render` 或 `cell-render`，默认都会自动监听数据变化并更新编辑状态。 局部保存成功后，可以调用 `reloadRow` 重新加载该行数据，将编辑状态恢复为初始状态。
 
-**小提示**：如果使用自定义模板，列设置 `edit-render` | `cell-render` 并开启 `edit-config`.`showStatus` 后再配合 `updateStatus` 方法使用，在对应单元格的值发生改变时调用更新状态。 需要注意 `reloadRow`仅用于编辑场景。对于新增的临时数据是无效的，如果是新增的场景直接更新数据即可。
+**小提示**：示例中点击「修改 nickname（无效）」不会改变编辑状态，因为 nickname 未配置 `edit-render` 或 `cell-render`，也未加入脏数据检查字段。 使用自定义模板并开启校验时，需要在值发生变化后调用 `updateStatus` 手动更新校验状态；如果列未配置 `edit-render` 或 `cell-render`，但又希望监听其数据变化，可以通过 `edit-dirty-config` 指定需要监听的字段。
 
-**无效场景**：需要注意 `reloadRow`仅用于编辑场景。对于新增的临时数据是无效的，如果是新增的场景直接更新数据即可。
+**无效场景**：`reloadRow` 仅适用于已存在的编辑行，对新增的临时行无效；新增场景直接更新本地数据即可。
 
 ```vue
 <template>
@@ -25556,7 +25793,7 @@ const getUpdateEvent = () => {
 </script>
 ```
 
-**编辑状态**：当列 `edit-render` | `cell-render` 字段之外的列字段被修改时，默认是不会改变单元格或行编辑状态的，需要通过 `edit-dirty-config`.`extraFields` 或者 `edit-dirty-config`.`includeFields`,`edit-dirty-config`.`excludeFields` 来指定或排查字段
+**编辑状态**：默认情况下，只有配置了 `edit-render` 或 `cell-render` 的字段会自动监听数据变化并参与脏数据检查；修改其他字段（如 nickname）不会更新编辑状态。 示例通过 `edit-dirty-config`.`extraFields` 将 nickname 加入检查，使该字段修改后也能触发编辑状态；也可使用 `edit-dirty-config`.`includeFields` 指定检查范围，或使用 `edit-dirty-config`.`excludeFields` 排除字段。
 
 ```vue
 <template>
@@ -25925,7 +26162,7 @@ const getInsertEvent = () => {
 </script>
 ```
 
-**树节点插入临时数据**：树节点插入临时数据
+**树节点插入临时数据**：树结构下支持插入临时数据，包括顶部、尾部及指定节点位置的插入
 
 **小提示**：平级结构：全功能支持 层级结构：仅支持部分功能，仅支持第一级插入
 
@@ -26185,7 +26422,7 @@ const getRemoveEvent = () => {
 </script>
 ```
 
-**树节点移除临时数据**：树节点移除临时数据
+**树节点移除临时数据**：树结构下支持移除临时数据节点，通过 `remove` 方法移除
 
 ```vue
 <template>
@@ -26405,7 +26642,7 @@ const getPendingEvent = () => {
 </script>
 ```
 
-**树节点标记为待删除状态**：树节点标记为待删除状态
+**树节点标记为待删除状态**：树结构下支持将节点标记为待删除状态，并通过 `getPendingRecords` 获取
 
 ```vue
 <template>
@@ -27134,7 +27371,7 @@ const getRemoveEvent = () => {
 </script>
 ```
 
-**删除**：树节点同步移除数据
+**删除**：树结构下直接移除原数据，节点及其子节点会同步从数据源中移除
 
 **放弃内部 CRUD 管理器**：放弃内部 CRUD 管理器，自行操作数据源，CRUD 管理器 内部的相关方法不可使用
 
@@ -27833,7 +28070,7 @@ const fullValidEvent = async () => {
 
 ##### 树结构
 
-**树结构编辑**：树结构表格中支持单元格编辑
+**树结构编辑**：树结构表格中支持单元格编辑，并通过 CRUD 管理器管理新增、删除、修改
 
 **开启 模式后可支持插入子节点**：开启 `transform` 模式后可支持插入子节点
 
@@ -28203,7 +28440,7 @@ const rowspanMethod: VxeTablePropTypes.SpanMethod<RowVO> = ({ row, _rowIndex, co
 
 ##### 使用右键菜单
 
-**右键菜单增删改查**：通过右键菜单增删改查
+**右键菜单增删改查**：通过 `menu-config` 自定义右键菜单，实现增删改查操作
 
 ```vue
 <template>
@@ -28604,7 +28841,7 @@ const getInsertEvent = () => {
 
 ##### 实现弹窗编辑表单
 
-**实现弹窗编辑**：与弹窗组件配合使用
+**实现弹窗编辑**：表格不直接编辑，点击新增或编辑时弹出窗口表单进行编辑（与 `modal` 组件配合使用）
 
 ```vue
 <template>
@@ -28874,7 +29111,7 @@ const confirmSubEvent = () => {
 
 ##### 实现抽屉编辑表单
 
-**实现抽屉编辑**：与抽屉组件配合使用
+**实现抽屉编辑**：表格不直接编辑，点击新增或编辑时弹出抽屉表单进行编辑（与 `drawer` 组件配合使用）
 
 ```vue
 <template>
@@ -29139,7 +29376,7 @@ const confirmSubEvent = () => {
 
 ##### 实现每行独立下拉选项
 
-**实现每一行下拉框不同选项**：根据行数据动态设置下拉框选项
+**实现每一行下拉框不同选项**：在编辑插槽中根据当前行数据动态生成下拉选项，实现每行不同的下拉列表
 
 ```vue
 <template>
@@ -29244,7 +29481,7 @@ const formatSexLabel = (role: string, roleOptions: any) => {
 
 ##### 实现每行唯一下拉选项
 
-**简单的唯一下拉选项列表**：实现简单的唯一下拉选项列表
+**简单的唯一下拉选项列表**：在编辑插槽中通过禁用已被其他行选择的选项，实现下拉选项的唯一性
 
 ```vue
 <template>
@@ -29536,7 +29773,7 @@ const disabledEndTimeMethod = ({ date }: any, row: RowVO) => {
 
 ##### 实现多列下拉联动
 
-**简单的级联下拉选项列表**：实现简单的级联下拉选项列表
+**简单的级联下拉选项列表**：在单元格编辑插槽中通过下拉选择实现级联选项列表，根据前一列的值动态加载后一列的选项
 
 ```vue
 <template>
@@ -30118,7 +30355,7 @@ const handleSave = (row: RowVO) => {
 
 ##### input 原生-输入框
 
-**input**：原生输入框，渲染性能最优
+**input**：使用原生 input 渲染编辑框，渲染性能最优
 
 ```vue
 <template>
@@ -30180,7 +30417,7 @@ const nameEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO>>({
 
 ##### select 原生-下拉框
 
-**select**：原生下拉框
+**select**：使用原生 select 渲染下拉编辑框
 
 ```vue
 <template>
@@ -30647,7 +30884,7 @@ setTimeout(() => {
 </script>
 ```
 
-**分组选项**：分组选项
+**分组选项**：通过 `select` 组件渲染编辑下拉框，支持分组选项
 
 ```vue
 <template>
@@ -30736,7 +30973,7 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
-**超大量选项列表**：超大量选项列表
+**超大量选项列表**：通过 `select` 组件渲染编辑下拉框，支持超大量选项列表
 
 **流畅渲染百万级超大量选项列表**：支持流畅渲染百万级超大量选项列表
 
@@ -31130,7 +31367,7 @@ const sexEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectPro
     { label: '男', value: '男' }
   ],
   events: {
-    change (cellParams, targetParams) {
+    change (cellParams) {
       const { row, column } = cellParams
       console.log('sex', row[column.field])
     }
@@ -31672,7 +31909,7 @@ setTimeout(() => {
 </script>
 ```
 
-**下拉分组选项**：下拉分组选项
+**下拉分组选项**：在 #edit 插槽中使用 `select` 组件实现下拉分组选项
 
 ```vue
 <template>
@@ -31773,7 +32010,7 @@ const formatTypeLabel = (typeList: string[]) => {
 </script>
 ```
 
-**下拉大数据量选项**：下拉大数据量选项
+**下拉大数据量选项**：在 #edit 插槽中使用 `select` 组件实现大数据量下拉选项
 
 ```vue
 <template>
@@ -32277,7 +32514,10 @@ const tableData = ref<RowVO[]>([
 import { ref, nextTick } from 'vue'
 
 defineProps({
-  modelValue: String
+  modelValue: {
+    type: String,
+    default: ''
+  }
 })
 
 const emit = defineEmits([
@@ -32360,7 +32600,10 @@ interface RowVO {
 }
 
 defineProps({
-  modelValue: String
+  modelValue: {
+    type: String,
+    default: ''
+  }
 })
 
 const emit = defineEmits([
@@ -32693,7 +32936,7 @@ const confirmSubEvent = () => {
 
 ##### 校验规则配置
 
-**校验规则配置**：单元格编辑的校验
+**校验规则配置**：单元格编辑场景下通过 `edit-rules` 配置校验规则
 
 ```vue
 <template>
@@ -32834,7 +33077,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**行编辑的校验**：行编辑的校验
+**行编辑的校验**：行编辑场景下通过 `edit-rules` 配置校验规则
 
 ```vue
 <template>
@@ -33119,7 +33362,7 @@ const fullValidEvent = async () => {
 
 ##### 正则校验规则
 
-**正则校验**：支持配置正则表达式进行校验
+**正则校验**：在 `edit-rules` 中通过 pattern 配置正则表达式进行校验
 
 ```vue
 <template>
@@ -33426,7 +33669,7 @@ const fullValidEvent = async () => {
 
 ##### 校验模式
 
-**单个错误提示模式**：校验失败时只显示单个错误提示
+**单个错误提示模式**：校验失败时只显示单个错误提示，为默认校验模式
 
 ```vue
 <template>
@@ -34218,7 +34461,7 @@ const sexOptions = ref([
 </style>
 ```
 
-**分组列**：分组列
+**分组列**：分组列头使用 #header 插槽自定义表头内容
 
 ```vue
 <template>
@@ -34418,7 +34661,7 @@ const sexOptions = ref([
 </script>
 ```
 
-**分组列**：分组列
+**分组列**：分组列头使用 #title 插槽自定义标题内容
 
 ```vue
 <template>
@@ -34823,7 +35066,7 @@ const toggleCheckboxEvent = (row: RowVO) => {
 </script>
 ```
 
-**放弃自带功能**：放弃自带功能，自定义实现
+**放弃自带功能**：放弃内置复选框功能，通过插槽自行实现勾选逻辑
 
 ```vue
 <template>
@@ -36845,7 +37088,7 @@ const importEvent = () => {
 
 ##### 打印表格
 
-**打印表格**：打印当前表格内容
+**打印表格**：通过调用 `print` 方法打印当前表格内容
 
 ```vue
 <template>
@@ -38604,7 +38847,7 @@ loadList()
 
 ##### 使用分组表头
 
-**分组表头**：分组表头与纵向虚拟滚动
+**分组表头**：通过 `virtual-y-config` 开启纵向虚拟滚动，支持分组表头
 
 ```vue
 <template>
@@ -38944,7 +39187,7 @@ loadList()
 
 ##### 树形 + 纵向和横向
 
-**树结构**：同时纵向与横向虚拟滚动。
+**树结构**：同时开启纵向与横向虚拟滚动，支持树结构层级数据
 
 **虚拟滚动仅支持 模式**：虚拟滚动仅支持 `transform` 模式
 
@@ -39102,7 +39345,7 @@ loadList()
 
 ##### 可编辑 + 横向
 
-**可编辑**：虚拟滚动场景下支持单元格编辑
+**可编辑**：开启虚拟滚动后支持单元格编辑，可切换不同数据量并增删行
 
 ```vue
 <template>
@@ -39233,7 +39476,7 @@ loadList(500)
 
 ##### 可编辑 + 纵向和横向
 
-**可编辑表格**：同时纵向与横向虚拟滚动。
+**可编辑表格**：同时开启纵向与横向虚拟滚动，并支持单元格编辑与增删行
 
 **同时纵向与横向虚拟滚动**：如果列较多的情况下 table 的性能很差的，应该使用最高性能的 grid 如果同时加载超大量行与列，需要大内存与更长的预加载时间
 
@@ -39385,7 +39628,7 @@ onMounted(() => {
 
 ##### 实现表格搜索
 
-**实现表格搜索功能**：通过搜索条件过滤表格数据
+**实现表格搜索功能**：通过输入关键字过滤表格数据并高亮匹配内容，示例使用节流函数控制搜索频率
 
 ```vue
 <template>
@@ -39479,7 +39722,7 @@ handleSearch()
 
 ##### 实现树形表格搜索
 
-**实现树形表格搜索功能**：使用带层级的树结构
+**实现树形表格搜索功能**：通过搜索条件过滤树结构数据并高亮匹配内容，搜索后自动展开所有树节点
 
 ```vue
 <template>
@@ -39600,7 +39843,7 @@ handleSearch()
 </style>
 ```
 
-**深度搜索每一项**：深度搜索每一项
+**深度搜索每一项**：使用 searchTree 的 isEvery: true 深度搜索每一项数据，并保留匹配项的完整子级结构
 
 ```vue
 <template>
@@ -40715,7 +40958,7 @@ const tableData3 = ref<RowVO[]>([
 
 ##### 实现折叠列
 
-**实现折叠列**：实现折叠列
+**实现折叠列**：通过自定义分组表头插槽结合 showColumn、hideColumn 方法实现折叠列效果
 
 ```vue
 <template>

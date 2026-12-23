@@ -89,7 +89,7 @@ export default {
 </script>
 ```
 
-**动态列控制**：动态列控制
+**动态列控制**：通过动态修改 `columns` 控制列的显示与隐藏
 
 ```vue
 <template>
@@ -139,7 +139,7 @@ export default {
 
 #### 尺寸大小
 
-**大小尺寸**：设置大小为 xlarge
+**大小尺寸**：通过设置 `size`="xlarge" 调整表格为超大尺寸
 
 ```vue
 <template>
@@ -194,7 +194,7 @@ export default {
 </script>
 ```
 
-**设置大小为 large**：设置大小为 large
+**设置大小为 large**：通过设置 `size`="large" 调整表格为大尺寸
 
 ```vue
 <template>
@@ -249,7 +249,7 @@ export default {
 </script>
 ```
 
-**默认大小**：默认大小
+**默认大小**：不设置 `size` 时使用默认尺寸
 
 ```vue
 <template>
@@ -303,7 +303,7 @@ export default {
 </script>
 ```
 
-**设置大小为 medium**：设置大小为 medium
+**设置大小为 medium**：通过设置 `size`="medium" 调整表格为中等尺寸
 
 ```vue
 <template>
@@ -358,7 +358,7 @@ export default {
 </script>
 ```
 
-**设置大小为 small**：设置大小为 small
+**设置大小为 small**：通过设置 `size`="small" 调整表格为小尺寸
 
 ```vue
 <template>
@@ -413,7 +413,7 @@ export default {
 </script>
 ```
 
-**设置大小为 mini**：设置大小为 mini
+**设置大小为 mini**：通过设置 `size`="mini" 调整表格为迷你尺寸
 
 ```vue
 <template>
@@ -554,7 +554,7 @@ export default {
 
 #### 数据类型
 
-**标准结构**：使用对象数组形式
+**标准结构**：标准数据格式为对象数组，每行一个对象，通过 `field` 指定字段名取值
 
 ```vue
 <template>
@@ -596,7 +596,7 @@ export default {
 </script>
 ```
 
-**深层结构**：可用于带有复杂结构的场景
+**深层结构**：通过 userInfo.name、other[0].sex 等路径读取深层字段，适用于数据嵌套层级较深的场景
 
 **注意事项**：需要注意字段名的 "." 关键字，该关键字用于层深层结构的数据，层级越深越影响性能，具体取决于数据量大小
 
@@ -933,7 +933,7 @@ export default {
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-data` 传入数组，数组中的每个对象对应一行表尾数据
 
 ```vue
 <template>
@@ -1050,7 +1050,7 @@ export default {
 </script>
 ```
 
-**出现滚动条**：出现滚动条
+**出现滚动条**：数据为空且表格出现滚动条时，空状态内容依然会在表格可见区域内正常显示
 
 ```vue
 <template>
@@ -1364,7 +1364,7 @@ export default {
 </script>
 ```
 
-**出现滚动条时**：出现滚动条时
+**出现滚动条时**：开启圆角边框并出现滚动条时的效果，原生滚动条样式受浏览器支持限制，可通过样式自行修改
 
 **注意事项**：原生滚动条的样式受限于浏览器支持情况，可以自行通过样式去修改
 
@@ -1732,7 +1732,7 @@ export default {
 </script>
 ```
 
-**设置百分比**：设置百分比
+**设置百分比**：列宽支持百分比设置，例如 `width`="30%"，列会按容器宽度比例分配
 
 ```vue
 <template>
@@ -2839,7 +2839,7 @@ export default {
 </script>
 ```
 
-**显示/隐藏头部**：显示/隐藏头部
+**显示/隐藏头部**：通过动态修改 `show-header` 控制表头的显示或隐藏
 
 ```vue
 <template>
@@ -3165,7 +3165,7 @@ export default {
 </script>
 ```
 
-**横向滚动条**：横向滚动条
+**横向滚动条**：列宽拖动调整后超出容器宽度时会出现横向滚动条
 
 ```vue
 <template>
@@ -3246,7 +3246,7 @@ export default {
 </script>
 ```
 
-**纵向滚动条**：纵向滚动条
+**纵向滚动条**：行高拖动调整后超出容器高度时会出现纵向滚动条
 
 ```vue
 <template>
@@ -3331,7 +3331,7 @@ export default {
 </script>
 ```
 
-**也可以同时设置最小高与最大高**：也可以同时设置最小高与最大高
+**也可以同时设置最小高与最大高**：同时设置 `min-height` 与 `max-height`，表格会随数据量在最小高度与最大高度之间自适应
 
 ```vue
 <template>
@@ -3749,7 +3749,7 @@ export default {
 </script>
 ```
 
-**自适应页签高度**：自适应页签高度
+**自适应页签高度**：在页签组件中通过设置 `height`="100%" 让表格自动铺满页签容器，页签高度变化时表格高度也会随之自适应
 
 ```vue
 <template>
@@ -3974,7 +3974,7 @@ export default {
 </script>
 ```
 
-**冻结分组表头**：冻结分组表头
+**冻结分组表头**：通过给分组内所有列设置 `fixed` 实现冻结分组表头，冻结分组时需按组整体设置
 
 **注意事项**：冻结分组时，必须按照每一组进行冻结
 
@@ -4321,7 +4321,7 @@ export default {
 </script>
 ```
 
-**分组表头与固定列**：分组表头与固定列
+**分组表头与固定列**：通过 `fixed` 将分组列头整组固定在左右两侧，示例可切换各分组列的冻结位置
 
 ```vue
 <template>
@@ -4727,7 +4727,7 @@ export default {
 </script>
 ```
 
-**修改加载中图标及文字**：修改加载中图标及文字
+**修改加载中图标及文字**：通过 `loading-config` 的 icon、text 自定义加载中的图标和提示文字
 
 ```vue
 <template>
@@ -4780,7 +4780,7 @@ export default {
 </script>
 ```
 
-**自定义加载中插槽**：自定义加载中插槽
+**自定义加载中插槽**：通过 #loading 插槽自定义加载中的展示内容
 
 ```vue
 <template>
@@ -5257,7 +5257,7 @@ export default {
 </script>
 ```
 
-**两种方式混合使用**：两种方式混合使用
+**两种方式混合使用**：单选框列可通过 type="radio" 结合 `radio-config`.`labelField` 在单选框内直接显示字段内容，并配合 `row-config`.`isCurrent` 高亮当前行
 
 ```vue
 <template>
@@ -5594,7 +5594,7 @@ export default {
 </script>
 ```
 
-**多选可单选同时使用**：多选可单选同时使用
+**多选可单选同时使用**：在同一表格中同时使用 type="checkbox" 与 type="radio" 两种列类型
 
 ```vue
 <template>
@@ -5897,7 +5897,7 @@ export default {
 </script>
 ```
 
-**增加、删除列配置**：增加、删除列配置
+**增加、删除列配置**：动态向 `columns` 中增加或删除列配置
 
 ```vue
 <template>
@@ -6020,7 +6020,7 @@ export default {
 
 #### 完整案例
 
-**完整示例**：完整示例
+**完整示例**：综合演示常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
 
 ```vue
 <template>
@@ -6473,7 +6473,7 @@ export default {
 </script>
 ```
 
-**也可以单独设置上下左右的边距**：也可以单独设置上下左右的边距
+**也可以单独设置上下左右的边距**：通过 `cell-config`.`padding` 单独设置上下左右的边距
 
 **注意事项**：当单元格高度被修改低于标准行高时，需要去掉内边距的场景就可以用到
 
@@ -7318,7 +7318,7 @@ export default {
 
 #### 表尾合并
 
-**表尾合并行或列**：合并列
+**表尾合并行或列**：通过 `merge-footer-items` 设置表尾合并项，支持按列合并表尾单元格
 
 ```vue
 <template>
@@ -7382,7 +7382,7 @@ export default {
 </script>
 ```
 
-**合并行**：合并行
+**合并行**：通过 `merge-footer-items` 设置表尾合并项，支持按行合并表尾单元格
 
 ```vue
 <template>
@@ -8277,7 +8277,7 @@ export default {
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-data` 传入多行数据，数组中的每个对象对应一行表尾
 
 ```vue
 <template>
@@ -8411,7 +8411,7 @@ export default {
 </script>
 ```
 
-**多行表尾数据**：多行表尾数据
+**多行表尾数据**：通过 `footer-method` 返回二维数组，支持多行表尾数据
 
 ```vue
 <template>
@@ -8588,7 +8588,7 @@ export default {
 
 #### 自定义插槽模板
 
-**通过插槽自定义表尾内容**：通过插槽自定义表尾内容
+**通过插槽自定义表尾内容**：通过列插槽 #footer 自定义表尾单元格内容
 
 ```vue
 <template>
@@ -9331,7 +9331,7 @@ export default {
 </script>
 ```
 
-**树结构复选框的禁用**：树结构复选框的禁用
+**树结构复选框的禁用**：树结构下通过 `checkMethod` 禁用部分节点的复选框
 
 **注意事项**：需要注意当树形结构禁用复选框时，如果被禁用了父节点，那么就会失去联动能力
 
@@ -9716,9 +9716,9 @@ export default {
 </script>
 ```
 
-**分页保留选中状态**：给分页的复选项赋值，支持给未知数据赋值，比如第二页之后的数据
+**分页保留选中状态**：给分页的复选项赋值，支持给未知数据赋值，比如第二页之后的数据，可以调用 `setCheckboxRowByKey` 按主键设置勾选状态
 
-**小提示**：未知数据只有主键，不存在具体数据，只有当加载过才会自动转成实际行数据
+**小提示**：当调用 `setCheckboxRowByKey` 设置未加载的数据时，由于未知数据只有主键、不存在具体数据，通过 `getCheckboxReserveRecords` 获取的数据也只有主键，例如 { id: 10006 }；只有当对应数据加载过之后，才会自动转换成实际行数据
 
 ```vue
 <template>
@@ -9836,7 +9836,7 @@ export default {
 
 #### 分页显示保留选中状态
 
-**分页显示保留选中状态**：启用保留选中状态后默认是每页独立状态显示，可以通过 `checkbox-config`.`showReserveStatus` 启用，当存在保留记录时，则未勾选当前页数据也会显示未半选状态
+**分页显示保留选中状态**：启用保留选中状态后，默认是每页独立状态显示，可以通过 `checkbox-config`.`showReserveStatus` 启用；启用后，当数据存在保留记录时，即使当前页未勾选也会显示保留选中状态
 
 ```vue
 <template>
@@ -10088,7 +10088,7 @@ export default {
 </script>
 ```
 
-**树表格**：树表格
+**树表格**：树表格场景下通过 `checkbox-config`.`isShiftKey` 启用批量范围选择
 
 ```vue
 <template>
@@ -10780,7 +10780,7 @@ export default {
 </script>
 ```
 
-**升降序限制**：设置只能升序和倒序
+**升降序限制**：通过 `sort-config`.`orders`=['desc', 'asc'] 设置只能降序和升序
 
 ```vue
 <template>
@@ -11354,7 +11354,7 @@ export default {
 
 #### 手动操作排序
 
-**手动操作本地排序**：手动操作本地排序
+**手动操作本地排序**：通过调用 `setSort` 等方法手动操作本地排序
 
 **注意事项**：需要注意调用 `setSort` 方法是不会触发任何事件的
 
@@ -12004,7 +12004,7 @@ export default {
 
 #### 分组列头
 
-**分组表头列宽拖动**：分组表头拖动
+**分组表头列宽拖动**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
 
 ```vue
 <template>
@@ -12063,7 +12063,7 @@ export default {
 </script>
 ```
 
-**左右冻结列的分组表头拖动**：左右冻结列的分组表头拖动
+**左右冻结列的分组表头拖动**：同时设置左右冻结列与分组表头时，分组表头同样支持拖动调整列宽
 
 ```vue
 <template>
@@ -12657,7 +12657,7 @@ export default {
 
 #### 自定义图标
 
-**自定义图标**：通过 `row-drag-config`.`icon`设置自定义图标
+**自定义图标**：通过 `column-drag-config`.`icon` 设置自定义图标
 
 ```vue
 <template>
@@ -12702,7 +12702,7 @@ export default {
 </script>
 ```
 
-**自定义插槽模板**：自定义插槽模板
+**自定义插槽模板**：通过 #columnDragIcon 插槽自定义列拖拽按钮模板
 
 ```vue
 <template>
@@ -13630,7 +13630,7 @@ export default {
 
 ##### 分组个性化设置
 
-**自定义列**：分组列头
+**自定义列**：通过 `column-config`.`drag` 启用列头拖拽排序，支持分组列头的同级与跨级拖拽
 
 ```vue
 <template>
@@ -14523,7 +14523,7 @@ export default {
 
 #### 冻结列
 
-**冻结列场景下仍可拖拽调整行高**：冻结列场景下仍可拖拽调整行高
+**冻结列场景下仍可拖拽调整行高**：冻结列场景下仍可拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -14569,7 +14569,7 @@ export default {
 
 #### 树结构
 
-**树结构表格中支持拖拽调整行高**：树结构表格中支持拖拽调整行高
+**树结构表格中支持拖拽调整行高**：树结构表格中支持拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -15123,7 +15123,7 @@ export default {
 </script>
 ```
 
-**还可以同时配置多个触发按钮**：还可以同时配置多个触发按钮
+**还可以同时配置多个触发按钮**：除了拖拽按钮外，还可以同时配置多个列作为拖拽触发按钮
 
 ```vue
 <template>
@@ -15220,7 +15220,7 @@ export default {
 </script>
 ```
 
-**拖拽按钮冻结在在左侧**：拖拽按钮冻结在在左侧
+**拖拽按钮冻结在左侧**：将拖拽列固定在左侧，拖拽按钮随列一并冻结在左侧
 
 ```vue
 <template>
@@ -15277,7 +15277,7 @@ export default {
 </script>
 ```
 
-**拖拽按钮冻结在在右侧**：拖拽按钮冻结在在右侧
+**拖拽按钮冻结在右侧**：将拖拽列固定在右侧，拖拽按钮随列一并冻结在右侧
 
 ```vue
 <template>
@@ -15378,7 +15378,7 @@ export default {
 </script>
 ```
 
-**自定义插槽模板**：自定义插槽模板
+**自定义插槽模板**：通过 #rowDragIcon 插槽自定义拖拽按钮模板
 
 ```vue
 <template>
@@ -15516,7 +15516,7 @@ export default {
 </script>
 ```
 
-**拖拽整行**：拖拽整行
+**拖拽整行**：通过 `row-drag-config`.`trigger`='row' 设置触发方式为整行拖拽
 
 ```vue
 <template>
@@ -17725,7 +17725,7 @@ export default {
 
 ##### 单选框
 
-**行分组场景下使用单选框选择**：行分组场景下使用单选框选择
+**行分组场景下使用单选框选择**：通过配置列 `type`='radio' 在行分组场景下使用单选框选择
 
 ```vue
 <template>
@@ -17917,7 +17917,7 @@ export default {
 
 ##### 复选框
 
-**行分组场景下使用复选框选择**：行分组场景下使用复选框选择
+**行分组场景下使用复选框选择**：通过配置列 `type`='checkbox' 在行分组场景下使用复选框选择
 
 ```vue
 <template>
@@ -18650,7 +18650,7 @@ export default {
 </script>
 ```
 
-**点击行触发**：点击行触发
+**点击行触发**：通过 `aggregate-config`.`trigger`='row' 设置点击行触发分组展开或收起
 
 ```vue
 <template>
@@ -18710,7 +18710,7 @@ export default {
 
 #### 冻结列
 
-**使用冻结列**：使用冻结列
+**使用冻结列**：行分组与冻结列同时使用，左侧冻结分组姓名列，右侧冻结地址列
 
 ```vue
 <template>
@@ -18883,7 +18883,7 @@ export default {
 
 #### 分组筛选
 
-**筛选**：使用分组筛选
+**筛选**：行分组场景下同时使用列筛选功能
 
 ```vue
 <template>
@@ -18983,7 +18983,7 @@ export default {
 
 #### 同时使用展开行
 
-**展开行**：提示开启展开行
+**展开行**：行分组场景下同时使用展开行，通过展开列展示分组内每一行的详细内容
 
 ```vue
 <template>
@@ -19455,7 +19455,7 @@ export default {
 </script>
 ```
 
-**表尾合计**：合并为一组，实现表头合计
+**表尾合计**：将所有数据合并为一组，通过分组行的统计值实现合计展示
 
 ```vue
 <template>
@@ -19599,7 +19599,7 @@ export default {
 </script>
 ```
 
-**显示分组统计**：显示分组统计
+**显示分组统计**：通过 `aggregate-config`.`showTotal` 显示分组统计，并通过 contentMethod、totalMethod 自定义分组内容与统计内容
 
 ```vue
 <template>
@@ -19961,7 +19961,7 @@ export default {
 
 #### 实现产品分组列表
 
-**根据产品大类进行分组展示**：根据产品大类进行分组展示
+**根据产品大类进行分组展示**：通过 `aggregate-config` 根据产品大类进行分组展示，并自定义分组内容
 
 ```vue
 <template>
@@ -20385,7 +20385,7 @@ export default {
 </script>
 ```
 
-**边框**：边框
+**边框**：开启表格边框，展示带边框的展开行效果
 
 ```vue
 <template>
@@ -20480,7 +20480,7 @@ export default {
 </script>
 ```
 
-**通过样式设置内间距**：通过样式设置内间距
+**通过样式设置内间距**：直接在展开内容模板中通过样式设置内间距
 
 ```vue
 <template>
@@ -20581,7 +20581,7 @@ export default {
 
 #### 自定义图标
 
-**自定义图标**：支持局部替换图标或者全局替换
+**自定义图标**：通过 `expand-config`.`iconOpen` 和 `iconClose` 自定义展开、收起的图标
 
 ```vue
 <template>
@@ -20639,7 +20639,7 @@ export default {
 
 #### 触发方式
 
-**触发方式**：默认点击按钮触发
+**触发方式**：默认通过点击展开列中的图标按钮触发展开行
 
 ```vue
 <template>
@@ -20682,7 +20682,7 @@ export default {
 </script>
 ```
 
-**点击单元格触发**：点击单元格触发
+**点击单元格触发**：通过 `expand-config`.`trigger`='cell' 设置点击单元格触发
 
 ```vue
 <template>
@@ -20728,7 +20728,7 @@ export default {
 </script>
 ```
 
-**点击行触发**：点击行触发
+**点击行触发**：通过 `expand-config`.`trigger`='row' 设置点击行触发
 
 ```vue
 <template>
@@ -20774,7 +20774,7 @@ export default {
 </script>
 ```
 
-**手动触发**：手动触发，只能通过函数式调用
+**手动触发**：通过 `expand-config`.`trigger`='manual' 设置手动触发，只能通过函数式调用 `toggleRowExpand` 等方法
 
 ```vue
 <template>
@@ -21191,7 +21191,7 @@ export default {
 
 **展开模式**：内嵌模式，通过 `expand-config`.`mode` 设置，如果存在冻结列，拖动横向滚动条时内容也会随着滚动
 
-**注意事项**：内嵌模式不支持虚拟滚动
+**注意事项**：内嵌模式（`expand-config`.`mode`='inside'）不支持虚拟滚动
 
 ```vue
 <template>
@@ -21579,7 +21579,7 @@ export default {
 </style>
 ```
 
-**滚动条**：滚动条
+**滚动条**：父表格设置高度后出现纵向滚动条，展开行中嵌套子表格
 
 ```vue
 <template>
@@ -21705,7 +21705,7 @@ export default {
 </style>
 ```
 
-**固定列**：固定列
+**固定列**：展开行中嵌套子表格，并将序号列、展开列冻结在左侧，地址列冻结在右侧
 
 ```vue
 <template>
@@ -23595,7 +23595,7 @@ export default {
 
 #### 手动弹出
 
-**手动触发弹出**：手动触发弹出筛选面板
+**手动触发弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
 
 **补充说明**：如果是有筛选图标按钮，则弹出面板先对于筛选图标按钮居中，否则相对于单元格居中
 
@@ -23920,7 +23920,7 @@ export default {
 
 ##### VxeInput
 
-**vxe-input**：文本输入框
+**vxe-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -23967,7 +23967,7 @@ export default {
 
 ##### VxeNumberInput
 
-**vxe-number-input**：数值输入框
+**vxe-number-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -24008,7 +24008,7 @@ export default {
 
 ##### VxeSelect
 
-**vxe-select**：下拉框
+**vxe-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -24076,7 +24076,7 @@ export default {
 
 ##### VxeDatePicker
 
-**vxe-date-picker**：日期选择
+**vxe-date-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -24123,7 +24123,7 @@ export default {
 
 ##### VxeDateRangePicker
 
-**vxe-date-range-picker**：日期范围选择
+**vxe-date-range-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -24169,7 +24169,7 @@ export default {
 
 ##### VxeTreeSelect
 
-**vxe-tree-select**：下拉树选择器
+**vxe-tree-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -24455,7 +24455,7 @@ export default {
 
 ##### 分组表头
 
-**分组表头场景下使用浮动筛选**：分组表头场景下使用浮动筛选
+**分组表头场景下使用浮动筛选**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
 
 ```vue
 <template>
@@ -25141,7 +25141,7 @@ export default {
 
 #### VxeInput
 
-**vxe-input**：文本输入框
+**vxe-input**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -25184,7 +25184,7 @@ export default {
 
 #### VxeNumberInput
 
-**vxe-number-input**：数值输入框
+**vxe-number-input**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -25227,7 +25227,7 @@ export default {
 
 #### VxeSelect
 
-**vxe-select**：下拉框
+**vxe-select**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -25274,7 +25274,7 @@ export default {
 
 #### VxeDatePicker
 
-**vxe-date-picker**：日期选择
+**vxe-date-picker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -25319,7 +25319,7 @@ export default {
 
 #### VxeInput
 
-**vxe-input**：文本输入框
+**vxe-input**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -25385,7 +25385,7 @@ export default {
 
 #### VxeSelect
 
-**vxe-select**：下拉框
+**vxe-select**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -25751,7 +25751,7 @@ export default {
 </script>
 ```
 
-**使用 svg 图标**：使用 svg 图标
+**使用 svg 图标**：通过 `prefix-config`.`icon` 使用 SVG 渲染自定义图标
 
 ```vue
 <template>
@@ -26015,7 +26015,7 @@ export default {
 </script>
 ```
 
-**使用 svg 图标**：使用 svg 图标
+**使用 svg 图标**：通过 `suffix-config`.`icon` 使用 SVG 渲染自定义图标
 
 ```vue
 <template>
@@ -27181,7 +27181,7 @@ export default {
 
 #### 自定义项插槽模板
 
-**自定义项模板**：通过插槽自定义实现表单组件
+**自定义项模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
 
 ```vue
 <template>
@@ -27504,7 +27504,7 @@ export default {
 
 #### 刷新列表
 
-**刷新列表**：刷新列表
+**刷新列表**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code refresh 刷新列表
 
 **补充说明**：内置 code 功能：refresh 刷新
 
@@ -27612,7 +27612,7 @@ export default {
 
 #### 打印功能
 
-**打印**：打印
+**打印**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code print、open_print 实现打印与高级打印
 
 **补充说明**：内置 code 功能：print、open_print 打印
 
@@ -27684,7 +27684,7 @@ export default {
 
 #### 最大化显示
 
-**最大化**：最大化
+**最大化**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化表格
 
 **补充说明**：内置 code 功能：zoom 最大化
 
@@ -27752,7 +27752,7 @@ export default {
 
 #### 导入数据
 
-**导入数据**：导入数据
+**导入数据**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code import、open_import 实现导入与高级导入
 
 **补充说明**：内置 code 功能：import、open_import 打印
 
@@ -27822,7 +27822,7 @@ export default {
 
 #### 导出数据
 
-**导出数据**：导出数据
+**导出数据**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code export、open_export 实现导出与高级导出
 
 **补充说明**：内置 code 功能：export、open_export 导出
 
@@ -28290,7 +28290,7 @@ export default {
 </script>
 ```
 
-**自定义功能顺序、按钮样式等**：自定义功能顺序、按钮样式等
+**自定义功能顺序、按钮样式等**：通过 `toolbar-config` 自定义工具栏按钮和工具的顺序、图标及样式
 
 ```vue
 <template>
@@ -29606,7 +29606,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -29655,7 +29655,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -29804,7 +29804,7 @@ export default {
 </script>
 ```
 
-**是否允许调整列宽**：是否允许调整列宽
+**是否允许调整列宽**：通过列配置 `resizable` 单独控制每一列是否允许在个性化面板中调整列宽
 
 ```vue
 <template>
@@ -29907,7 +29907,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -30219,7 +30219,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -30408,7 +30408,7 @@ export default {
 </script>
 ```
 
-**分组列头和平级拖拽**：分组列头和平级拖拽
+**分组列头和平级拖拽**：通过 `custom-config`.`allowSort` 启用列顺序拖拽，支持分组列头及平级列拖拽
 
 **注意事项**：分组列头的子列拖拽只对 `custom-config`.`immediate` 有效
 
@@ -30500,7 +30500,7 @@ export default {
 </script>
 ```
 
-**分组列头和跨级拖拽**：分组列头和跨级拖拽
+**分组列头和跨级拖拽**：通过 `custom-config`.`allowSort` 启用列顺序拖拽，支持分组列头及跨级拖拽
 
 **注意事项**：分组列头的子列拖拽只对 `custom-config`.`immediate` 有效
 
@@ -30595,7 +30595,7 @@ export default {
 
 #### 冻结列最大数量限制
 
-**默认最大只能冻结4列**：默认最大只能冻结4列
+**默认最大只能冻结4列**：默认最多只能冻结 4 列，超过数量将无法继续冻结
 
 ```vue
 <template>
@@ -30858,7 +30858,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -30913,7 +30913,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -31013,7 +31013,7 @@ export default {
 </script>
 ```
 
-**右上角**：右上角
+**右上角**：通过 `custom-config`.`placement`='top-right' 将个性化面板显示在右上角
 
 ```vue
 <template>
@@ -31056,7 +31056,7 @@ export default {
 </script>
 ```
 
-**左下角**：左下角
+**左下角**：通过 `custom-config`.`placement`='bottom-left' 将个性化面板显示在左下角
 
 ```vue
 <template>
@@ -31099,7 +31099,7 @@ export default {
 </script>
 ```
 
-**右下角**：右下角
+**右下角**：通过 `custom-config`.`placement`='bottom-right' 将个性化面板显示在右下角
 
 ```vue
 <template>
@@ -31509,7 +31509,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -32290,7 +32290,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -32340,7 +32340,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -32441,7 +32441,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -32491,7 +32491,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -32601,7 +32601,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -32660,7 +32660,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -32794,7 +32794,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -32868,7 +32868,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -32995,7 +32995,7 @@ export default {
 </script>
 ```
 
-**弹窗模式**：弹窗模式
+**弹窗模式**：通过 `custom-config`.`mode`='modal' 以弹窗模式打开个性化设置
 
 ```vue
 <template>
@@ -33047,7 +33047,7 @@ export default {
 </script>
 ```
 
-**抽屉模式**：抽屉模式
+**抽屉模式**：通过 `custom-config`.`mode`='drawer' 以抽屉模式打开个性化设置
 
 ```vue
 <template>
@@ -34580,7 +34580,7 @@ export default {
 </script>
 ```
 
-**树层级列表**：树层级列表，带有树层级的结构
+**树层级列表**：树层级列表，数据本身已带有树层级结构，无需开启 `transform`，通过 `tree-config` 和列 `tree-node` 属性即可开启树表格
 
 ```vue
 <template>
@@ -35106,7 +35106,7 @@ export default {
 
 #### 序号模式
 
-**序号**：树形结构默认的序号是按层级的
+**序号**：树形结构默认的序号显示模式为层级序号，即按树节点的层级依次编号
 
 ```vue
 <template>
@@ -35539,7 +35539,7 @@ export default {
 </script>
 ```
 
-**单选框与连接线**：单选框与连接线
+**单选框与连接线**：开启树节点连接线，同时配置单选框列进行选择
 
 ```vue
 <template>
@@ -35605,7 +35605,7 @@ export default {
 </script>
 ```
 
-**复选框与连接线**：复选框与连接线
+**复选框与连接线**：开启树节点连接线，同时配置复选框列进行选择
 
 ```vue
 <template>
@@ -35671,7 +35671,7 @@ export default {
 </script>
 ```
 
-**筛选与排序**：筛选与排序
+**筛选与排序**：开启树节点连接线，同时使用列筛选和排序功能
 
 ```vue
 <template>
@@ -35749,7 +35749,7 @@ export default {
 
 ##### 节点缩进
 
-**通过 css 变量来全局设置**：通过 css 变量来全局设置
+**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-indent 全局设置树节点缩进
 
 ```vue
 <template>
@@ -35900,7 +35900,7 @@ export default {
 
 ##### 线宽度
 
-**通过 css 变量来全局设置**：通过 css 变量来全局设置
+**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-line-width 全局设置树节点连接线宽度
 
 ```vue
 <template>
@@ -36051,7 +36051,7 @@ export default {
 
 ##### 线颜色
 
-**通过 css 变量来全局设置**：通过 css 变量来全局设置
+**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-line-color 全局设置树节点连接线颜色
 
 ```vue
 <template>
@@ -36651,7 +36651,7 @@ export default {
 
 #### 单选框
 
-**树结构场景下使用单选框选择**：树结构场景下使用单选框选择
+**树结构场景下使用单选框选择**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
 
 ```vue
 <template>
@@ -36757,7 +36757,7 @@ export default {
 </script>
 ```
 
-**两种方式同时使用**：当然也可以两种方式同时使用
+**两种方式同时使用**：单选框和复选框两种选择方式也可以同时使用
 
 ```vue
 <template>
@@ -36831,7 +36831,7 @@ export default {
 
 ##### 基础
 
-**复选框**：树结构场景下使用复选框选择
+**复选框**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
 
 ```vue
 <template>
@@ -37126,7 +37126,7 @@ export default {
 
 #### 排序
 
-**使用树深层排序**：使用树深层排序
+**使用树深层排序**：树表格按列排序时，支持对深层树节点进行排序
 
 ```vue
 <template>
@@ -37179,7 +37179,7 @@ export default {
 </script>
 ```
 
-**树结构**：树结构，服务端排序
+**树结构**：树结构场景下使用服务端排序，通过 `sort-config`.`remote` 开启
 
 ```vue
 <template>
@@ -37412,7 +37412,7 @@ export default {
 
 #### 冻结列
 
-**使用冻结列**：使用冻结列
+**使用冻结列**：树表格与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
 
 ```vue
 <template>
@@ -37592,7 +37592,7 @@ export default {
 
 #### 同时使用展开行
 
-**树结构与展开行同时使用**：树结构与展开行同时使用
+**树结构与展开行同时使用**：树结构与展开行同时使用，可分别控制树节点和展开行的展开状态
 
 ```vue
 <template>
@@ -37656,7 +37656,7 @@ export default {
 </script>
 ```
 
-**与冻结列同时使用**：与冻结列同时使用
+**与冻结列同时使用**：树结构与展开行同时使用，并将左侧姓名列、展开列和右侧日期列冻结
 
 ```vue
 <template>
@@ -37726,7 +37726,7 @@ export default {
 
 #### 同时使用展开行
 
-**树表格与展开行同时使用**：树表格与展开行同时使用
+**树表格与展开行同时使用**：通过 `tree-config` 开启树表格，同时配置展开列，实现树节点与展开行同时使用
 
 ```vue
 <template>
@@ -38478,7 +38478,7 @@ export default {
 
 #### 懒加载 - 可编辑
 
-**可编辑树表格的懒加载**：可编辑树表格的懒加载
+**可编辑树表格的懒加载**：通过 `tree-config`.`lazy` 开启树节点懒加载，同时在编辑插槽中实现行内编辑
 
 ```vue
 <template>
@@ -38580,7 +38580,7 @@ export default {
 
 #### 右键菜单
 
-**右键菜单操作**：右键菜单操作
+**右键菜单操作**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
 
             | Arrow Up ↑ | 移动到上一个菜单选项 |
             | Arrow Down ↓ | 移动到下一个菜单选项 |
@@ -40278,7 +40278,7 @@ export default {
 </script>
 ```
 
-**上传图片**：上传图片
+**上传图片**：通过 cell-render 使用 `upload` 组件渲染图片列表与图片上传
 
 ```vue
 <template>
@@ -40842,7 +40842,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -40949,7 +40949,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41102,7 +41102,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41220,7 +41220,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41336,7 +41336,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41424,7 +41424,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41567,7 +41567,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41744,7 +41744,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -41931,7 +41931,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -42190,7 +42190,7 @@ export default {
 </script>
 ```
 
-**自定义 JSX 模板**：自定义 JSX 模板
+**自定义 JSX 模板**：在列配置 `slots` 中使用 JSX 方式渲染自定义单元格模板
 
 ```vue
 <template>
@@ -42595,7 +42595,7 @@ export default {
 </script>
 ```
 
-**虚拟滚动**：虚拟滚动，大数据量使用
+**虚拟滚动**：开启 `virtual-y-config` 虚拟滚动，适用于大数据量下的全部单元格可编辑场景
 
 ```vue
 <template>
@@ -42710,7 +42710,7 @@ export default {
 </script>
 ```
 
-**设置表格高度**：设置表格高度
+**设置表格高度**：设置表格高度后，通过 `edit-config`.`trigger`='click' 设置单元格模式单击编辑
 
 ```vue
 <template>
@@ -42799,7 +42799,7 @@ export default {
 </script>
 ```
 
-**设置表格高度**：设置表格高度
+**设置表格高度**：设置表格高度后，通过 `edit-config`.`trigger`='dblclick' 设置单元格模式双击编辑
 
 ```vue
 <template>
@@ -43129,7 +43129,7 @@ export default {
 </script>
 ```
 
-**设置表格高度**：设置表格高度
+**设置表格高度**：设置表格高度，并通过 `edit-config`.`autoClear` 关闭自动清除编辑状态，需要手动调用 `clearEdit` 才能关闭编辑
 
 ```vue
 <template>
@@ -43237,11 +43237,11 @@ export default {
 
 #### 编辑状态
 
-**编辑状态**：设置 `keep-source` 开启保持原始值状态和 `edit-config`.`showStatus` 和 `edit-render` | `cell-render` 开启编辑状态显示功能 对于某些需要局部保存的场景，可以在数据保存完成后调用 `reloadRow` 方法加载行数据并恢复到初始状态
+**编辑状态**：开启 `keep-source` 保存原始数据，并设置 `edit-config`.`showStatus` 显示单元格或行的编辑状态标记。 不管是否使用自定义模板，列只要配置了 `edit-render` 或 `cell-render`，默认都会自动监听数据变化并更新编辑状态。 局部保存成功后，可以调用 `reloadRow` 重新加载该行数据，将编辑状态恢复为初始状态。
 
-**小提示**：如果使用自定义模板，列设置 `edit-render` | `cell-render` 并开启 `edit-config`.`showStatus` 后再配合 `updateStatus` 方法使用，在对应单元格的值发生改变时调用更新状态。 需要注意 `reloadRow`仅用于编辑场景。对于新增的临时数据是无效的，如果是新增的场景直接更新数据即可。
+**小提示**：示例中点击「修改 name」会更新编辑状态并显示「局部保存」按钮；点击「修改 nickname（无效）」不会改变编辑状态，因为 nickname 未配置 `edit-render` 或 `cell-render`，也未加入脏数据检查字段。 使用自定义模板并开启校验时，需要在值发生变化后调用 `updateStatus` 手动更新校验状态；如果列未配置 `edit-render` 或 `cell-render`，但又希望监听其数据变化，可以通过 `edit-dirty-config` 指定需要监听的字段。
 
-**无效场景**：需要注意 `reloadRow`仅用于编辑场景。对于新增的临时数据是无效的，如果是新增的场景直接更新数据即可。
+**无效场景**：`reloadRow` 仅适用于已存在的编辑行，对新增的临时行无效；新增场景直接更新本地数据即可。
 
 ```vue
 <template>
@@ -43364,7 +43364,7 @@ export default {
 </script>
 ```
 
-**编辑状态**：当列 `edit-render` | `cell-render` 字段之外的列字段被修改时，默认是不会改变单元格或行编辑状态的，需要通过 `edit-dirty-config`.`extraFields` 或者 `edit-dirty-config`.`includeFields`,`edit-dirty-config`.`excludeFields` 来指定或排查字段
+**编辑状态**：默认情况下，只有配置了 `edit-render` 或 `cell-render` 的字段会自动监听数据变化并参与脏数据检查；修改其他字段（如示例中的 nickname）不会更新编辑状态。 示例通过 `edit-dirty-config`.`extraFields` 将 nickname 加入检查，使该字段修改后也能触发编辑状态；也可使用 `edit-dirty-config`.`includeFields` 指定检查范围，或使用 `edit-dirty-config`.`excludeFields` 排除字段。
 
 ```vue
 <template>
@@ -43991,7 +43991,7 @@ export default {
 </script>
 ```
 
-**实现异步编辑拦截**：实现异步编辑拦截
+**实现异步编辑拦截**：在单元格点击事件中模拟异步校验，校验不通过时阻止编辑，通过后调用 `setEditCell` 打开编辑
 
 ```vue
 <template>
@@ -44074,7 +44074,7 @@ export default {
 </script>
 ```
 
-**实现异步编辑禁用**：实现异步编辑禁用
+**实现异步编辑禁用**：在单元格点击事件中模拟异步校验，根据结果动态禁用编辑插槽中的输入控件
 
 ```vue
 <template>
@@ -44423,7 +44423,7 @@ export default {
 </script>
 ```
 
-**树节点插入临时数据**：树节点插入临时数据
+**树节点插入临时数据**：树结构下支持插入临时数据，包括顶部、尾部及指定节点位置的插入
 
 **小提示**：平级结构：全功能支持 层级结构：仅支持部分功能，仅支持第一级插入
 
@@ -44673,7 +44673,7 @@ export default {
 </script>
 ```
 
-**树节点移除临时数据**：树节点移除临时数据
+**树节点移除临时数据**：树结构下支持移除临时数据节点，通过 `remove` 方法移除
 
 ```vue
 <template>
@@ -44874,7 +44874,7 @@ export default {
 </script>
 ```
 
-**树节点标记为待删除状态**：树节点标记为待删除状态
+**树节点标记为待删除状态**：树结构下支持将节点标记为待删除状态，并通过 `getPendingRecords` 获取
 
 ```vue
 <template>
@@ -45586,7 +45586,7 @@ export default {
 </script>
 ```
 
-**树节点同步移除数据**：树节点同步移除数据
+**树节点同步移除数据**：树结构下直接移除原数据，节点及其子节点会同步从数据源中移除
 
 **注意事项**：放弃内部 CRUD 管理器，自行操作数据源，CRUD 管理器 内部的相关方法不可使用
 
@@ -46190,7 +46190,7 @@ export default {
 
 #### 标记删除行
 
-**标记为删除行**：标记为删除行
+**标记为删除行**：通过 `setPendingRow` 将行标记为待删除状态，并通过 `getPendingRecords` 获取
 
 ```vue
 <template>
@@ -46712,7 +46712,7 @@ export default {
 
 #### 实现每行独立下拉选项
 
-**实现每一行下拉框不同选项**：根据行数据动态设置下拉框选项
+**实现每一行下拉框不同选项**：在编辑插槽中根据当前行数据动态生成下拉选项，实现每行不同的下拉列表
 
 ```vue
 <template>
@@ -46814,7 +46814,7 @@ export default {
 
 #### 实现每行唯一下拉选项
 
-**简单的唯一下拉选项列表**：实现简单的唯一下拉选项列表
+**简单的唯一下拉选项列表**：在编辑插槽中通过禁用已被其他行选择的选项，实现下拉选项的唯一性
 
 ```vue
 <template>
@@ -46919,7 +46919,7 @@ export default {
 
 #### 实现多列下拉联动
 
-**简单的级联下拉选项列表**：实现简单的级联下拉选项列表
+**简单的级联下拉选项列表**：在单元格编辑插槽中通过下拉选择实现级联选项列表，根据前一列的值动态加载后一列的选项
 
 ```vue
 <template>
@@ -47362,7 +47362,7 @@ export default {
 
 #### 使用右键菜单
 
-**右键菜单增删改查**：通过右键菜单增删改查
+**右键菜单增删改查**：通过 `menu-config` 自定义右键菜单，实现增删改查操作
 
 ```vue
 <template>
@@ -47550,7 +47550,7 @@ export default {
 
 #### 树结构
 
-**树结构编辑**：树结构表格中支持单元格编辑
+**树结构编辑**：树结构表格中支持单元格编辑，并通过 CRUD 管理器管理新增、删除、修改
 
 **开启 模式后可支持插入子节点**：开启 `transform` 模式后可支持插入子节点
 
@@ -48117,7 +48117,7 @@ export default {
 
 #### 实现弹窗编辑表单
 
-**实现弹窗编辑**：与弹窗组件配合使用
+**实现弹窗编辑**：表格不直接编辑，点击新增或编辑时弹出窗口表单进行编辑（与 `modal` 组件配合使用）
 
 ```vue
 <template>
@@ -48342,7 +48342,7 @@ export default {
 
 #### 实现抽屉编辑表单
 
-**实现抽屉编辑**：与抽屉组件配合使用
+**实现抽屉编辑**：表格不直接编辑，点击新增或编辑时弹出抽屉表单进行编辑（与 `drawer` 组件配合使用）
 
 ```vue
 <template>
@@ -48648,7 +48648,7 @@ export default {
 
 #### input 原生-输入框
 
-**input**：原生输入框，渲染性能最优
+**input**：使用原生 input 渲染编辑框，渲染性能最优
 
 ```vue
 <template>
@@ -48706,7 +48706,7 @@ export default {
 
 #### select 原生-下拉框
 
-**select**：原生下拉框
+**select**：使用原生 select 渲染下拉编辑框
 
 ```vue
 <template>
@@ -48773,7 +48773,7 @@ export default {
 </script>
 ```
 
-**分组选项**：分组选项
+**分组选项**：通过编辑渲染的 options 配置分组选项，实现分组下拉框
 
 ```vue
 <template>
@@ -48955,7 +48955,7 @@ export default {
 </script>
 ```
 
-**显示中文金额**：显示中文金额
+**显示中文金额**：通过 props.type='amount' 及中文金额格式化，在单元格中显示中文大写金额
 
 ```vue
 <template>
@@ -49153,7 +49153,7 @@ export default {
 </script>
 ```
 
-**更多类型**：更多类型
+**更多类型**：通过 props.type 设置周、年份、季度、月份等更多日期类型
 
 ```vue
 <template>
@@ -49331,7 +49331,7 @@ export default {
 </script>
 ```
 
-**分组选项**：分组选项
+**分组选项**：通过 `select` 组件渲染编辑下拉框，支持分组选项
 
 ```vue
 <template>
@@ -49426,7 +49426,7 @@ export default {
 </script>
 ```
 
-**超大量选项列表**：超大量选项列表
+**超大量选项列表**：通过 `select` 组件渲染编辑下拉框，支持超大量选项列表
 
 **补充说明**：支持流畅渲染百万级超大量选项列表
 
@@ -49991,7 +49991,7 @@ export default {
 </script>
 ```
 
-**行模式**：行模式
+**行模式**：行模式下通过编辑渲染的 disabled 属性禁用控件
 
 ```vue
 <template>
@@ -50190,7 +50190,7 @@ export default {
 </script>
 ```
 
-**行模式**：行模式
+**行模式**：行模式下同样通过 `edit-config`.`beforeEditMethod` 阻止激活编辑
 
 ```vue
 <template>
@@ -50487,7 +50487,7 @@ export default {
 
 #### input 原生-输入框
 
-**input**：原生输入框
+**input**：在编辑插槽中使用原生 input 渲染输入框
 
 ```vue
 <template>
@@ -50546,7 +50546,7 @@ export default {
 
 #### select 原生-下拉框
 
-**select**：原生下拉框
+**select**：在编辑插槽中使用原生 select 渲染下拉框
 
 ```vue
 <template>
@@ -51175,7 +51175,7 @@ export default {
 </script>
 ```
 
-**下拉分组选项**：下拉分组选项
+**下拉分组选项**：在编辑插槽中使用 `select` 组件实现下拉分组选项
 
 ```vue
 <template>
@@ -51278,7 +51278,7 @@ export default {
 </script>
 ```
 
-**下拉大数据量选项**：下拉大数据量选项
+**下拉大数据量选项**：在编辑插槽中使用 `select` 组件实现大数据量下拉选项
 
 ```vue
 <template>
@@ -52250,7 +52250,7 @@ export default {
 </script>
 ```
 
-**行模式**：行模式
+**行模式**：行模式下同样通过 `edit-config`.`beforeEditMethod` 阻止激活编辑
 
 ```vue
 <template>
@@ -52389,7 +52389,7 @@ export default {
 </script>
 ```
 
-**行模式**：行模式
+**行模式**：行模式下在编辑插槽中通过 disabled 属性禁用控件
 
 ```vue
 <template>
@@ -52454,7 +52454,7 @@ export default {
 
 #### 校验规则配置
 
-**单元格编辑的校验**：单元格编辑的校验
+**单元格编辑的校验**：单元格编辑场景下通过 `edit-rules` 配置校验规则
 
 ```vue
 <template>
@@ -52566,7 +52566,7 @@ export default {
 </script>
 ```
 
-**行编辑的校验**：行编辑的校验
+**行编辑的校验**：行编辑场景下通过 `edit-rules` 配置校验规则
 
 ```vue
 <template>
@@ -52826,7 +52826,7 @@ export default {
 
 #### 正则校验规则
 
-**正则校验**：支持配置正则表达式进行校验
+**正则校验**：在 `edit-rules` 中通过 pattern 配置正则表达式进行校验
 
 ```vue
 <template>
@@ -53206,7 +53206,7 @@ export default {
 </script>
 ```
 
-**单元格编辑**：单元格编辑
+**单元格编辑**：单元格编辑模式下使用自定义校验方法，支持同步或异步校验
 
 ```vue
 <template>
@@ -53316,7 +53316,7 @@ export default {
 
 #### 校验模式
 
-**单个错误提示模式**：校验失败时只显示单个错误提示
+**单个错误提示模式**：校验失败时只显示单个错误提示，为默认校验模式
 
 ```vue
 <template>
@@ -54384,7 +54384,7 @@ export default {
 </script>
 ```
 
-**通过条件控制是否允许编辑**：通过条件控制是否允许编辑
+**通过条件控制是否允许编辑**：放弃内置编辑后，在自定义多行编辑逻辑中通过条件控制是否允许某行编辑
 
 **小提示**：放弃内置的编辑功能后，将不能使用内置的 CRUD 相关的所有方法及数据校验等功能
 
@@ -54596,7 +54596,7 @@ export default {
 </script>
 ```
 
-**通过条件控制是否允许编辑**：通过条件控制是否允许编辑
+**通过条件控制是否允许编辑**：放弃内置编辑后，在自定义编辑逻辑中通过条件控制是否允许某行编辑
 
 **小提示**：放弃内置的编辑功能后，将不能使用内置的 CRUD 相关的所有方法及数据校验等功能
 
@@ -54814,7 +54814,7 @@ export default {
 </script>
 ```
 
-**禁用指定行编辑**：禁用指定行编辑
+**禁用指定行编辑**：通过 `edit-config`.`beforeEditMethod` 禁用指定行的编辑
 
 ```vue
 <template>
@@ -55090,7 +55090,7 @@ export default {
 </script>
 ```
 
-**禁用指定行编辑**：禁用指定行编辑
+**禁用指定行编辑**：禁用指定行编辑，并在自定义编辑插槽中配合 `updateStatus` 实现数据校验
 
 ```vue
 <template>
@@ -55266,7 +55266,7 @@ export default {
 
 ##### 增删改查
 
-**实现增删改查**：实现增删改查功能实现
+**实现增删改查**：开启行编辑并自定义编辑插槽，结合 CRUD 方法实现新增、删除、保存等增删改查功能
 
 ```vue
 <template>
@@ -55503,7 +55503,7 @@ export default {
 
 #### 自定义布局模板
 
-**自定义插槽模板**：使用自定义插槽模板
+**自定义插槽模板**：通过自定义插槽模板自由组合表格各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
 
 **补充说明**：`form`：自定义表单模板 `toolbar`：自定义工具栏模板 `top`：自定义顶部模板 `bottom`：自定义底部模板 `left`：自定义左边模板 `right`：自定义右边模板 `asideLeft`：自定义左侧模板 `asideRight`：自定义右侧模板 `pager`：自定义分页模板
 
@@ -55690,7 +55690,7 @@ export default {
 </script>
 ```
 
-**自定义布局模板**：左右两侧，中间内容区
+**自定义布局模板**：通过 `layouts` 自定义布局，将区域分为左右两侧和中间内容区
 
 ```vue
 <template>
@@ -55782,7 +55782,7 @@ export default {
 </script>
 ```
 
-**去掉左右两侧**：去掉左右两侧
+**去掉左右两侧**：通过 `layouts` 自定义布局，去掉左右两侧区域
 
 ```vue
 <template>
@@ -57150,7 +57150,7 @@ export default {
 </script>
 ```
 
-**自定义复选框模板**：放弃自带功能，自定义实现
+**自定义复选框模板**：放弃内置复选框功能，通过插槽自行实现勾选逻辑
 
 ```vue
 <template>
@@ -60366,7 +60366,7 @@ export default {
 </script>
 ```
 
-**树结构**：树结构
+**树结构**：树结构场景下通过 `export-config`.`settingOptions` 自定义导出设置项
 
 ```vue
 <template>
@@ -61742,7 +61742,7 @@ export default {
 
 #### 打印表格
 
-**打印当前表格内容**：打印当前表格内容
+**打印当前表格内容**：通过调用 `print` 方法打印当前表格内容
 
 ```vue
 <template>
@@ -61791,7 +61791,7 @@ export default {
 </script>
 ```
 
-**打印长列表**：打印长列表
+**打印长列表**：通过调用 `print` 方法打印包含大量数据的长列表
 
 ```vue
 <template>
@@ -66144,7 +66144,7 @@ export default {
 
 #### 使用分组表头
 
-**分组表头**：纵向虚拟滚动
+**分组表头**：通过 `virtual-y-config` 开启纵向虚拟滚动，支持分组表头
 
 ```vue
 <template>
@@ -66219,7 +66219,7 @@ export default {
 </script>
 ```
 
-**横向虚拟滚动**：横向虚拟滚动
+**横向虚拟滚动**：通过 `virtual-x-config` 开启横向虚拟滚动，支持分组表头
 
 **注意事项**：当使用分组表头后，表头是不支持虚拟滚动的，应避免使用大量列头
 
@@ -66395,7 +66395,7 @@ export default {
 
 #### 使用表尾
 
-**显示表尾数据**：虚拟滚动场景下显示表尾数据
+**显示表尾数据**：同时开启纵向与横向虚拟滚动，并通过 `showFooter` 和 `footerData` 显示表尾数据
 
 ```vue
 <template>
@@ -67000,7 +67000,7 @@ export default {
 
 #### 树形 + 纵向和横向
 
-**树结构**：同时纵向与横向虚拟滚动。
+**树结构**：同时开启纵向与横向虚拟滚动，支持树结构层级数据
 
 **注意事项**：虚拟滚动仅支持 `transform` 模式
 
@@ -67142,7 +67142,7 @@ export default {
 
 #### 树拖拽 + 纵向
 
-**拖拽调整树顺序**：拖拽调树顺序与虚拟滚动的使用
+**拖拽调整树顺序**：开启虚拟滚动后，通过行拖拽调整树节点的顺序
 
 **注意事项**：虚拟滚动仅支持 `transform` 模式
 
@@ -67229,7 +67229,7 @@ export default {
 
 #### 展开行
 
-**纵向虚拟滚动和展开行同时使用**：纵向虚拟滚动和展开行同时使用
+**纵向虚拟滚动和展开行同时使用**：通过 `virtual-y-config` 开启纵向虚拟滚动，同时使用展开行
 
 ```vue
 <template>
@@ -67299,7 +67299,7 @@ export default {
 
 #### 展开行 + 复杂子表渲染
 
-**纵向虚拟滚动和展开行与冻结列**：纵向虚拟滚动和展开行与冻结列
+**纵向虚拟滚动和展开行与冻结列**：纵向虚拟滚动、展开行与冻结列同时使用，展开行中嵌套子表格
 
 ```vue
 <template>
@@ -67390,7 +67390,7 @@ export default {
 
 #### 可编辑 + 纵向
 
-**可编辑**：虚拟滚动场景下支持单元格编辑
+**可编辑**：开启虚拟滚动后支持单元格编辑，可切换不同数据量并增删行
 
 ```vue
 <template>
@@ -67512,7 +67512,7 @@ export default {
 
 #### 可编辑 + 纵向和横向
 
-**可编辑表格**：同时纵向与横向虚拟滚动。
+**可编辑表格**：同时开启纵向与横向虚拟滚动，并支持单元格编辑与增删行
 
 **同时纵向与横向虚拟滚动**：如果同时加载超大量行与列，需要大内存与更长的预加载时间
 
@@ -67909,7 +67909,7 @@ export default {
 </script>
 ```
 
-**同时加载表尾数据**：同时加载表尾数据
+**同时加载表尾数据**：列表查询的同时加载表尾数据，接口响应中通过 footerData 字段返回表尾数据
 
 ```vue
 <template>
@@ -68062,7 +68062,7 @@ export default {
 </script>
 ```
 
-**同时加载表尾数据**：同时加载表尾数据
+**同时加载表尾数据**：分页查询的同时加载表尾数据，接口响应中通过 footerData 字段返回表尾数据
 
 ```vue
 <template>
@@ -68273,7 +68273,7 @@ export default {
 </script>
 ```
 
-**直接修改绑定的数据**：直接修改绑定的数据
+**直接修改绑定的数据**：直接修改 `pager-config` 中的 currentPage、pageSize，然后调用 `commitProxy` 重新查询
 
 ```vue
 <template>
@@ -68766,7 +68766,7 @@ export default {
 </script>
 ```
 
-**默认排序**：默认排序
+**默认排序**：通过 `sort-config`.`defaultSort` 设置默认排序字段与排序方式，查询时自动携带排序参数
 
 ```vue
 <template>
@@ -70926,7 +70926,7 @@ export default {
 
 #### 实现表格搜索
 
-**实现表格搜索功能**：通过搜索条件过滤表格数据
+**实现表格搜索功能**：通过输入关键字过滤表格数据并高亮匹配内容，示例使用节流函数控制搜索频率
 
 ```vue
 <template>
@@ -71024,7 +71024,7 @@ export default {
 
 #### 实现树形表格搜索
 
-**实现树形表格搜索功能**：使用带层级的树结构
+**实现树形表格搜索功能**：通过搜索条件过滤树结构数据并高亮匹配内容，搜索后自动展开所有树节点
 
 ```vue
 <template>
@@ -71151,7 +71151,7 @@ export default {
 </style>
 ```
 
-**深度搜索每一项**：深度搜索每一项
+**深度搜索每一项**：使用 searchTree 的 isEvery: true 深度搜索每一项数据，并保留匹配项的完整子级结构
 
 ```vue
 <template>
@@ -71834,7 +71834,7 @@ export default {
 </script>
 ```
 
-**表尾数据**：表尾数据
+**表尾数据**：设置滚动条显示位置的同时，通过 `showFooter` 和 `footerData` 显示表尾数据
 
 ```vue
 <template>
@@ -72007,7 +72007,7 @@ export default {
 </script>
 ```
 
-**配合自动隐藏**：配合自动隐藏
+**配合自动隐藏**：通过 `scrollbar-config`.`fluentOverlay` 启用悬浮叠加滚动条，并结合 `autoHide` 实现自动隐藏
 
 ```vue
 <template>
@@ -73265,7 +73265,7 @@ export default {
 
 #### 实现折叠列
 
-**实现折叠列**：实现折叠列
+**实现折叠列**：通过自定义分组表头插槽结合 showColumn、hideColumn 方法实现折叠列效果
 
 ```vue
 <template>
@@ -73549,7 +73549,7 @@ export default {
 </script>
 ```
 
-**虚拟滚动启用后**：虚拟滚动启用后
+**虚拟滚动启用后**：启用纵向和横向虚拟滚动后，通过 `scrollToRow` 或 `scrollToColumn` 定位到指定行列
 
 ```vue
 <template>
@@ -74037,7 +74037,7 @@ export default {
 
 #### 实现上传文件列表
 
-**实现文件列表**：实现文件列表展示
+**实现文件列表**：通过 VxeUI.readFile 选择本地文件，并在表格中展示文件列表
 
 ```vue
 <template>
@@ -74213,7 +74213,7 @@ export default {
 
 #### 实现动态生成月份表头
 
-**动态生成月份表头**：根据年份动态生成月份表头
+**动态生成月份表头**：通过年份选择器切换年份，动态生成对应年份的月份表头列
 
 ```vue
 <template>
@@ -75311,7 +75311,7 @@ export default {
 
 #### 实现产品对比表
 
-**实现产品参数对比表**：实现产品参数对比表
+**实现产品参数对比表**：通过自定义列插槽与样式实现产品参数对比表
 
 ```vue
 <template>

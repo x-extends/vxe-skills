@@ -87,7 +87,7 @@ export default {
 
 #### 基础
 
-**基础用法**：通过 `data` 设置列表数据，通过 `row-config`.`contentField` 指定每一行内容需要显示的字段 通过 `height` 设置列表整体高度，通过 `virtual-y-config`.`enabled` 启用纵向虚拟滚动，只渲染可视区域的行，数据量大时也能保持流畅滚动
+**基础**：通过 `data` 设置列表数据，通过 `row-config`.`contentField` 指定每一行内容需要显示的字段 通过 `height` 设置列表整体高度，通过 `virtual-y-config`.`enabled` 启用纵向虚拟滚动，只渲染可视区域的行，数据量大时也能保持流畅滚动
 
             | Arrow Up ↑ | 匀速向上滚动数据 |
             | Arrow Down ↓ | 匀速向下滚动数据 |
@@ -218,7 +218,7 @@ export default {
 
 #### 高度
 
-**响应式高度**：通过 `height` 设置列表整体高度，支持数字与字符串格式，示例中通过单选按钮动态切换高度，变化后列表会自动重新计算可视渲染区域来适配新的高度
+**高度**：通过 `height` 设置列表整体高度，支持数字与字符串格式，示例中通过单选按钮动态切换高度，变化后列表会自动重新计算可视渲染区域来适配新的高度
 
 ```vue
 <template>
@@ -343,9 +343,73 @@ export default {
 </script>
 ```
 
+**属性监听**：通过设置 `sync-resize`，可以在属性值变化时手动触发列表重新计算高度，示例中先切换父容器高度，再点击按钮改变属性值触发重算
+
+```vue
+<template>
+  <div>
+    <div style="margin-bottom: 8px">
+      <vxe-radio-group v-model="containerHeight">
+        <vxe-radio-button :checked-value="200" content="200px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="400" content="400px"></vxe-radio-button>
+        <vxe-radio-button :checked-value="600" content="600px"></vxe-radio-button>
+      </vxe-radio-group>
+      <vxe-button status="primary" @click="resizeEvent">触发重算</vxe-button>
+    </div>
+    <div :style="{ height: containerHeight + 'px' }">
+      <vxe-list v-bind="listOptions" :sync-resize="syncResize"></vxe-list>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const listOptions = {
+      height: '100%',
+      rowConfig: { keyField: 'id', contentField: 'label', isHover: true },
+      virtualYConfig: { enabled: true },
+      data: [
+        { id: '10000001', label: '100数据1' },
+        { id: '10000002', label: '100数据2' },
+        { id: '10000003', label: '100数据3' },
+        { id: '10000004', label: '100数据4' },
+        { id: '10000005', label: '100数据5' },
+        { id: '10000006', label: '100数据6' },
+        { id: '10000007', label: '100数据7' },
+        { id: '10000008', label: '100数据8' },
+        { id: '10000009', label: '100数据9' },
+        { id: '10000010', label: '100数据10' },
+        { id: '10000011', label: '100数据11' },
+        { id: '10000012', label: '100数据12' },
+        { id: '10000013', label: '100数据13' },
+        { id: '10000014', label: '100数据14' },
+        { id: '10000015', label: '100数据15' },
+        { id: '10000016', label: '100数据16' },
+        { id: '10000017', label: '100数据17' },
+        { id: '10000018', label: '100数据18' },
+        { id: '10000019', label: '100数据19' },
+        { id: '10000020', label: '100数据20' }
+      ]
+    }
+    return {
+      containerHeight: 400,
+      syncResize: 1,
+      listOptions
+    }
+  },
+  methods: {
+    resizeEvent() {
+      this.syncResize++
+    }
+  }
+}
+</script>
+```
+
 #### 行高度
 
-**设置列表项高度**：通过 `row-config`.`height` 设置列表每一项的高度，支持数字与字符串格式，示例中通过单选按钮动态切换行高，方便对比不同高度下的显示效果
+**行高度**：通过 `row-config`.`height` 设置列表每一项的高度，支持数字与字符串格式，示例中通过单选按钮动态切换行高，方便对比不同高度下的显示效果
 
 ```vue
 <template>
@@ -542,7 +606,7 @@ export default {
 
 #### 内边距
 
-**显示内边距**：开启 `row-config`.`padding` 后，列表项会显示内边距，内容不再紧贴边缘，行与行之间的布局更宽松
+**内边距**：开启 `row-config`.`padding` 后，列表项会显示内边距，内容不再紧贴边缘，行与行之间的布局更宽松
 
 ```vue
 <template>
@@ -607,7 +671,7 @@ export default {
 
 #### 高亮行
 
-**鼠标悬浮高亮行**：开启 `row-config`.`isHover` 后，当鼠标移到列表项上时会高亮显示当前行，便于区分正在悬浮查看的行
+**高亮行**：开启 `row-config`.`isHover` 后，当鼠标移到列表项上时会高亮显示当前行，便于区分正在悬浮查看的行
 
 ```vue
 <template>
@@ -772,6 +836,185 @@ export default {
 </script>
 ```
 
+#### 加载数据
+
+**加载数据**：数据是双向同步的，修改 `data` 就可以自动刷新
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadList1Event">修改1</vxe-button>
+    <vxe-button status="primary" @click="loadList2Event">修改2</vxe-button>
+    <vxe-button status="primary" @click="loadList3Event">修改3</vxe-button>
+
+    <vxe-list v-bind="listOptions"></vxe-list>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const listOptions = {
+      height: 400,
+      rowConfig: {
+        contentField: 'label'
+      },
+      virtualYConfig: {
+        enabled: true
+      },
+      data: []
+    }
+    return {
+      listOptions
+    }
+  },
+  methods: {
+    loadList1Event() {
+      this.listOptions.data = [
+        { id: '10008', label: '数据10008' },
+        { id: '10009', label: '数据10009' },
+        { id: '10010', label: '数据10010' },
+        { id: '10011', label: '数据10011' },
+        { id: '10012', label: '数据10012' }
+      ]
+    },
+    loadList2Event() {
+      this.listOptions.data = [
+        { id: '10003', label: '数据10003' },
+        { id: '10004', label: '数据10004' },
+        { id: '10005', label: '数据10005' },
+        { id: '10006', label: '数据10006' },
+        { id: '10007', label: '数据10007' },
+        { id: '10008', label: '数据10008' },
+        { id: '10009', label: '数据10009' },
+        { id: '10010', label: '数据10010' },
+        { id: '10011', label: '数据10011' },
+        { id: '10012', label: '数据10012' },
+        { id: '10013', label: '数据10013' }
+      ]
+    },
+    loadList3Event() {
+      this.listOptions.data = [
+        { id: '10001', label: '数据10001' },
+        { id: '10002', label: '数据10002' },
+        { id: '10003', label: '数据10003' },
+        { id: '10004', label: '数据10004' },
+        { id: '10005', label: '数据10005' },
+        { id: '10006', label: '数据10006' },
+        { id: '10007', label: '数据10007' },
+        { id: '10008', label: '数据10008' },
+        { id: '10009', label: '数据10009' },
+        { id: '10010', label: '数据10010' },
+        { id: '10011', label: '数据10011' },
+        { id: '10012', label: '数据10012' },
+        { id: '10013', label: '数据10013' },
+        { id: '10014', label: '数据10014' },
+        { id: '10015', label: '数据10015' },
+        { id: '10016', label: '数据10016' },
+        { id: '10017', label: '数据10017' },
+        { id: '10018', label: '数据10018' },
+        { id: '10019', label: '数据10019' },
+        { id: '10020', label: '数据10020' }
+      ]
+    }
+  }
+}
+</script>
+```
+
+**加载数据**：除了修改 `data` 之外，还可以通过调用 `loadData``reloadData` 方法刷新数据
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="loadList1Event">修改1</vxe-button>
+    <vxe-button status="primary" @click="loadList2Event">修改2</vxe-button>
+    <vxe-button status="primary" @click="loadList3Event">修改3</vxe-button>
+
+    <vxe-list ref="listRef" v-bind="listOptions"></vxe-list>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const listOptions = {
+      height: 400,
+      rowConfig: {
+        contentField: 'label'
+      },
+      virtualYConfig: {
+        enabled: true
+      },
+      data: []
+    }
+    return {
+      listOptions
+    }
+  },
+  methods: {
+    loadList1Event() {
+      const $list = this.$refs.listRef
+      if ($list) {
+        $list.loadData([
+          { id: '10008', label: '数据10008' },
+          { id: '10009', label: '数据10009' },
+          { id: '10010', label: '数据10010' },
+          { id: '10011', label: '数据10011' },
+          { id: '10012', label: '数据10012' }
+        ])
+      }
+    },
+    loadList2Event() {
+      const $list = this.$refs.listRef
+      if ($list) {
+        $list.loadData([
+          { id: '10003', label: '数据10003' },
+          { id: '10004', label: '数据10004' },
+          { id: '10005', label: '数据10005' },
+          { id: '10006', label: '数据10006' },
+          { id: '10007', label: '数据10007' },
+          { id: '10008', label: '数据10008' },
+          { id: '10009', label: '数据10009' },
+          { id: '10010', label: '数据10010' },
+          { id: '10011', label: '数据10011' },
+          { id: '10012', label: '数据10012' },
+          { id: '10013', label: '数据10013' }
+        ])
+      }
+    },
+    loadList3Event() {
+      const $list = this.$refs.listRef
+      if ($list) {
+        $list.reloadData([
+          { id: '10001', label: '数据10001' },
+          { id: '10002', label: '数据10002' },
+          { id: '10003', label: '数据10003' },
+          { id: '10004', label: '数据10004' },
+          { id: '10005', label: '数据10005' },
+          { id: '10006', label: '数据10006' },
+          { id: '10007', label: '数据10007' },
+          { id: '10008', label: '数据10008' },
+          { id: '10009', label: '数据10009' },
+          { id: '10010', label: '数据10010' },
+          { id: '10011', label: '数据10011' },
+          { id: '10012', label: '数据10012' },
+          { id: '10013', label: '数据10013' },
+          { id: '10014', label: '数据10014' },
+          { id: '10015', label: '数据10015' },
+          { id: '10016', label: '数据10016' },
+          { id: '10017', label: '数据10017' },
+          { id: '10018', label: '数据10018' },
+          { id: '10019', label: '数据10019' },
+          { id: '10020', label: '数据10020' }
+        ])
+      }
+    }
+  }
+}
+</script>
+```
+
 #### 自定义类名
 
 **自定义类名**：通过 `class-name` 为列表容器设置自定义类名，示例中通过 CSS 为容器添加边框和背景色
@@ -830,7 +1073,7 @@ export default {
 
 #### 事件监听
 
-**行事件**：点击行会触发 `row-click` 事件，双击行会触发 `row-dblclick` 事件，示例中点击后弹出提示信息
+**事件监听**：点击行会触发 `row-click` 事件，双击行会触发 `row-dblclick` 事件，示例中点击后弹出提示信息
 
 ```vue
 <template>
@@ -985,7 +1228,7 @@ export default {
 
 #### 禁用
 
-**禁止行被选中**：通过 `row-config`.`currentMethod` 自定义行是否允许成为当前行，示例中只有主键为 10004、10005 的行允许被选中
+**禁用**：通过 `row-config`.`currentMethod` 自定义行是否允许成为当前行，示例中只有主键为 10004、10005 的行允许被选中
 
 ```vue
 <template>
@@ -1054,7 +1297,7 @@ export default {
 
 #### 事件监听
 
-**当前行事件**：切换当前行时会触发 `current-change` 事件，示例中切换后弹出提示信息
+**事件监听**：切换当前行时会触发 `current-change` 事件，示例中切换后弹出提示信息
 
 ```vue
 <template>
@@ -1352,9 +1595,9 @@ export default {
 </script>
 ```
 
-#### 高亮选中节点
+#### 高亮选择行
 
-**高亮选中行**：开启 `radio-config`.`highlight` 后，当前选中的行会高亮显示，便于识别选中的行
+**高亮选择行**：开启 `radio-config`.`highlight` 后，当前选中的行会高亮显示，便于识别选中的行
 
 ```vue
 <template>
@@ -1422,7 +1665,7 @@ export default {
 
 #### 触发方法
 
-**触发方式**：设置 `radio-config`.`trigger` 为 row 后，点击整行即可选中该行，无需精确点击单选框，示例中同时开启了 `row-config`.`isHover` 便于区分悬浮的行
+**触发方法**：设置 `radio-config`.`trigger` 为 row 后，点击整行即可选中该行，无需精确点击单选框，示例中同时开启了 `row-config`.`isHover` 便于区分悬浮的行
 
 ```vue
 <template>
@@ -1493,7 +1736,7 @@ export default {
 
 #### 是否禁用
 
-**禁用选择**：开启 `show-radio`，通过 `radio-config`.`checkMethod` 自定义单选框是否允许被选择，示例中只有主键为 10004、10005 的行允许被选择
+**是否禁用**：开启 `show-radio`，通过 `radio-config`.`checkMethod` 自定义单选框是否允许被选择，示例中只有主键为 10004、10005 的行允许被选择
 
 ```vue
 <template>
@@ -1563,7 +1806,7 @@ export default {
 
 #### 是否隐藏
 
-**显示隐藏单选框**：开启 `show-radio`，通过 `radio-config`.`visibleMethod` 自定义单选框是否显示，示例中只有主键为 10004、10005 的行显示单选框
+**是否隐藏**：开启 `show-radio`，通过 `radio-config`.`visibleMethod` 自定义单选框是否显示，示例中只有主键为 10004、10005 的行显示单选框
 
 ```vue
 <template>
@@ -1633,7 +1876,7 @@ export default {
 
 #### 事件监听
 
-**单选事件**：切换单选框时会触发 `radio-change` 事件，示例中切换后弹出提示信息
+**事件监听**：切换单选框时会触发 `radio-change` 事件，示例中切换后弹出提示信息
 
 ```vue
 <template>
@@ -1954,9 +2197,9 @@ export default {
 </script>
 ```
 
-#### 高亮选中节点
+#### 高亮选择行
 
-**高亮选中行**：开启 `checkbox-config`.`highlight` 后，选中的行会高亮显示，便于识别选中的行
+**高亮选择行**：开启 `checkbox-config`.`highlight` 后，选中的行会高亮显示，便于识别选中的行
 
 ```vue
 <template>
@@ -2024,7 +2267,7 @@ export default {
 
 #### 触发方法
 
-**触发方式**：设置 `checkbox-config`.`trigger` 为 row 后，点击整行即可选中该行，无需精确点击复选框，示例中同时开启了 `row-config`.`isHover` 便于区分悬浮的行
+**触发方法**：设置 `checkbox-config`.`trigger` 为 row 后，点击整行即可选中该行，无需精确点击复选框，示例中同时开启了 `row-config`.`isHover` 便于区分悬浮的行
 
 ```vue
 <template>
@@ -2095,7 +2338,7 @@ export default {
 
 #### 是否禁用
 
-**禁用选择**：开启 `show-checkbox`，通过 `checkbox-config`.`checkMethod` 自定义复选框是否允许被选择，示例中只有主键为 10004、10005 的行允许被选择
+**是否禁用**：开启 `show-checkbox`，通过 `checkbox-config`.`checkMethod` 自定义复选框是否允许被选择，示例中只有主键为 10004、10005 的行允许被选择
 
 ```vue
 <template>
@@ -2165,7 +2408,7 @@ export default {
 
 #### 是否隐藏
 
-**显示隐藏复选框**：开启 `show-checkbox`，通过 `checkbox-config`.`visibleMethod` 自定义复选框是否显示，示例中只有主键为 10004、10005 的行显示复选框
+**是否隐藏**：开启 `show-checkbox`，通过 `checkbox-config`.`visibleMethod` 自定义复选框是否显示，示例中只有主键为 10004、10005 的行显示复选框
 
 ```vue
 <template>
@@ -2235,7 +2478,7 @@ export default {
 
 #### 事件监听
 
-**复选框事件**：勾选行会触发 `checkbox-change` 事件，全选或取消全选会触发 `checkbox-all` 事件，示例中触发后弹出提示信息
+**事件监听**：勾选行会触发 `checkbox-change` 事件，全选或取消全选会触发 `checkbox-all` 事件，示例中触发后弹出提示信息
 
 ```vue
 <template>
@@ -2297,7 +2540,7 @@ export default {
 
 #### 配置菜单
 
-**右键菜单**：通过 `menu-config`.`options` 配置右键菜单，点击菜单项会触发 `menu-click` 事件，示例中点击菜单项后弹出提示信息
+**配置菜单**：通过 `menu-config`.`options` 配置右键菜单，点击菜单项会触发 `menu-click` 事件，示例中点击菜单项后弹出提示信息
 
 ```vue
 <template>
@@ -2394,9 +2637,9 @@ export default {
 </script>
 ```
 
-#### 前缀与后缀
+#### 前缀与后缀图标
 
-**前缀图标**：通过菜单项的 `menu-config`.`options` 配置项中的 prefixIcon 设置前缀图标，示例中为各菜单项设置了前缀图标，后缀图标可通过 suffixIcon 设置
+**前缀与后缀图标**：通过菜单项的 `menu-config`.`options` 配置项中的 prefixIcon 设置前缀图标，示例中为各菜单项设置了前缀图标，后缀图标可通过 suffixIcon 设置
 
 ```vue
 <template>
@@ -2694,7 +2937,7 @@ export default {
 </script>
 ```
 
-#### 异步加载中
+#### 加载中
 
 **加载中**：通过菜单项的 `menu-config`.`options` 配置项中的 loading 设置是否加载中，示例中通过 `menu-config`.`visibleMethod` 模拟异步加载，先显示加载状态，300 毫秒后隐藏对应的菜单项
 
@@ -2945,7 +3188,7 @@ export default {
 
 #### 事件监听
 
-**右键行事件**：右键点击行会触发 `row-menu` 事件，示例中弹出提示信息
+**事件监听**：右键点击行会触发 `row-menu` 事件，示例中弹出提示信息
 
 ```vue
 <template>
@@ -3008,9 +3251,9 @@ export default {
 
 ### 6. 拖拽
 
-#### 拖拽调整节点顺序
+#### 拖拽调整行顺序
 
-**拖拽**：通过设置 `drag-config` 启用行拖拽排序功能，示例中点击顶部的获取数据按钮，拖拽调整顺序后可以在控制台查看排序后的数据
+**拖拽调整行顺序**：通过设置 `drag-config` 启用行拖拽排序功能，示例中点击顶部的获取数据按钮，拖拽调整顺序后可以在控制台查看排序后的数据
 
 **主键要求**：启用拖拽排序必须通过 `row-config`.`keyField` 设置唯一主键，并开启 `row-config`.`useKey`
 
@@ -3968,7 +4211,7 @@ export default {
 
 #### 新增行
 
-**插入行**：通过调用 `insert`、`insertAt`、`insertNextAt` 方法新增临时行，示例中 insert 在顶部插入，insertAt 在底部或当前行位置插入，insertNextAt 在当前行的下一行插入，点击获取新增按钮查看新增的行数
+**新增行**：通过调用 `insert`、`insertAt`、`insertNextAt` 方法新增临时行，示例中 insert 在顶部插入，insertAt 在底部或当前行位置插入，insertNextAt 在当前行的下一行插入，点击获取新增按钮查看新增的行数
 
 ```vue
 <template>
@@ -4332,7 +4575,7 @@ export default {
 
 ##### 使用滚动条
 
-**原生滚动条**：不开启 `use-scrollbar` 时使用原生滚动条，示例中列表项宽度超出容器宽度，可以体验原生滚动条的横向滚动效果
+**使用滚动条**：不开启 `use-scrollbar` 时使用原生滚动条，示例中列表项宽度超出容器宽度，可以体验原生滚动条的横向滚动效果
 
 ```vue
 <template>
@@ -4412,7 +4655,7 @@ export default {
 
 ##### 使用滚动条
 
-**虚拟滚动条**：默认使用原生滚动条，开启 `use-scrollbar` 后会使用虚拟滚动条，滚动条的样式与行为可以通过 scrollbar-config 进一步调整
+**使用滚动条**：默认使用原生滚动条，开启 `use-scrollbar` 后会使用虚拟滚动条，滚动条的样式与行为可以通过 scrollbar-config 进一步调整
 
 ```vue
 <template>
@@ -4661,7 +4904,7 @@ export default {
 
 ##### 滚动条颜色
 
-**滚动条背景色**：可以通过 CSS 变量修改滚动条背景色，示例中在列表容器上设置 --vxe-ui-scrollbar-track-background-color、--vxe-ui-scrollbar-thumb-background-color 等变量，通过取色器动态调整轨道背景色与滑块背景色
+**滚动条颜色**：可以通过 CSS 变量修改滚动条背景色，示例中在列表容器上设置 --vxe-ui-scrollbar-track-background-color、--vxe-ui-scrollbar-thumb-background-color 等变量，通过取色器动态调整轨道背景色与滑块背景色
 
 ```vue
 <template>
@@ -4977,7 +5220,7 @@ export default {
 
 ##### 悬浮滚动条
 
-**悬浮滚动条**：开启 `scrollbar-config`.`fluent-overlay` 后会使用悬浮叠加滚动条，默认显示为细线，鼠标悬浮到滚动条上时滑块变宽，示例中通过开关动态切换自动隐藏
+**悬浮滚动条**：开启 `scrollbar-config`.`fluentOverlay` 后会使用悬浮叠加滚动条，默认显示为细线，鼠标悬浮到滚动条上时滑块变宽，示例中通过开关动态切换自动隐藏
 
 ```vue
 <template>
@@ -5223,9 +5466,70 @@ export default {
 </script>
 ```
 
+#### 滚动到指定位置
+
+**滚动到指定位置**：可以通过调用 `scrollTo` 方法将滚动条滚动到指定的像素位置，示例中通过按钮滚动到列表的顶部、中间和底部
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="scrollEvent('top')">滚动到顶部</vxe-button>
+    <vxe-button @click="scrollEvent('middle')">滚动到中间</vxe-button>
+    <vxe-button @click="scrollEvent('bottom')">滚动到底部</vxe-button>
+
+    <vxe-list ref="listRef" v-bind="listOptions"></vxe-list>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const listOptions = {
+      height: 400,
+      rowConfig: {
+        contentField: 'name',
+        height: 30
+      },
+      virtualYConfig: {
+        enabled: true
+      },
+      data: []
+    }
+    return {
+      listOptions
+    }
+  },
+  created() {
+    this.loadList()
+  },
+  methods: {
+    loadList() {
+      fetch('/resource/json/provinces_list.json')
+        .then((res) => res.json())
+        .then((data) => {
+          this.listOptions.data = data
+        })
+    },
+    scrollEvent(position) {
+      const $list = this.$refs.listRef
+      if ($list) {
+        if (position === 'middle') {
+          $list.scrollTo(0, Math.floor(this.listOptions.data.length / 2) * 30)
+        } else if (position === 'bottom') {
+          $list.scrollTo(0, this.listOptions.data.length * 30)
+        } else {
+          $list.scrollTo(0, 0)
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
 #### 事件监听
 
-**滚动事件**：滚动列表时会触发 `scroll` 事件，示例中在控制台输出滚动位置
+**事件监听**：滚动列表时会触发 `scroll` 事件，示例中在控制台输出滚动位置
 
 ```vue
 <template>
@@ -5278,7 +5582,7 @@ export default {
 
 ### 10. 自定义插槽模板
 
-#### 自定义内顶部插槽模板
+#### 自定义顶部插槽模板
 
 **自定义顶部插槽模板**：通过 header 插槽自定义列表顶部内容，示例中在列表顶部放置了一条公告栏
 
@@ -5502,7 +5806,7 @@ export default {
 </style>
 ```
 
-#### 自定义列表插槽模板
+#### 自定义默认插槽模板
 
 **自定义默认插槽模板**：通过 default 插槽自定义列表内容的渲染方式，插槽参数 items 为当前可视区域的行数据，结合虚拟滚动只渲染可视区域的行，示例中自定义了每一行的头像、标题与描述
 
@@ -5745,7 +6049,7 @@ export default {
 
 #### 纵向虚拟列表
 
-**实现大量数据虚拟列表**：将大数组按需切割成可视区 items 条数进行渲染，拥有最高性能的虚拟列表渲染能力，使渲染性能大幅提升。示例中开启 `virtual-y-config`.`enabled` 并将 `virtual-y-config`.`gt` 设置为 0 表示总是启用虚拟滚动，`virtual-y-config`.`sItem` 指定列表项的选择器，可以点击按钮加载不同数量的数据对比渲染耗时
+**纵向虚拟列表**：将大数组按需切割成可视区 items 条数进行渲染，拥有最高性能的虚拟列表渲染能力，使渲染性能大幅提升。示例中开启 `virtual-y-config`.`enabled` 并将 `virtual-y-config`.`gt` 设置为 0 表示总是启用虚拟滚动，`virtual-y-config`.`sItem` 指定列表项的选择器，可以点击按钮加载不同数量的数据对比渲染耗时
 
 ```vue
 <template>

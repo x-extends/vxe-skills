@@ -59,7 +59,7 @@ const val4 = ref('2026-08-15')
 
 #### 绑定值格式
 
-**绑定值**：绑定值，默认 string 类型
+**绑定值格式**：绑定值，默认 string 类型
 
 ```vue
 <template>
@@ -149,7 +149,7 @@ const val2 = ref('01/01/2025')
 
 #### 显示值格式
 
-**显示格式**：通过 `label-format`="dd/MM/yyyy" 设置自定义显示的格式
+**显示值格式**：通过 `label-format`="dd/MM/yyyy" 设置自定义显示的格式
 
 ```vue
 <template>
@@ -222,7 +222,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -284,6 +284,8 @@ const val1 = ref('2025-10-01')
 
 **禁用输入**：通过设置 `editable` 设置是否允许输入日期
 
+**小提示**：该参数是禁止在输入框手动输入日期，并非只读效果
+
 ```vue
 <template>
   <div>
@@ -298,6 +300,30 @@ import { ref } from 'vue'
 
 const isEditable = ref(false)
 const val1 = ref()
+</script>
+```
+
+**同步关闭下拉面板**：如果希望同时关闭下拉面板选择，可以通过 `popup-config`.`enabled` 来关闭日期面板
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="isEditable"></vxe-switch>
+
+    <vxe-date-picker v-model="val1" :editable="isEditable" :popup-config="popupConfig"></vxe-date-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeDatePickerPropTypes } from 'vxe-pc-ui'
+
+const isEditable = ref(false)
+const val1 = ref()
+
+const popupConfig = reactive<VxeDatePickerPropTypes.PopupConfig>({
+  enabled: false
+})
 </script>
 ```
 
@@ -337,7 +363,7 @@ const val1 = ref('')
 
 #### 自动关闭
 
-**显示确认按钮**：通过设置 `auto-close` 日期面板是否自动关闭，关闭后可以通过点击确认按钮关闭日期面板
+**自动关闭**：通过设置 `auto-close` 日期面板是否自动关闭，关闭后可以通过点击确认按钮关闭日期面板
 
 ```vue
 <template>
@@ -582,7 +608,7 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -673,7 +699,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -739,9 +765,9 @@ const endVal = ref('')
 </script>
 ```
 
-#### 限制指定日期
+#### 禁用指定日期
 
-**禁用指定日期**：通过设置 `disabled-method` 限制指定额任意日期
+**禁用指定日期**：通过设置 `disabled-method` 限制指定日期范围外的任意日期
 
 ```vue
 <template>
@@ -789,9 +815,9 @@ const disabledDateMethod: VxeDatePickerPropTypes.DisabledMethod = (params) => {
 </script>
 ```
 
-#### 前缀图标
+#### 自定义前缀图标
 
-**自定义前缀图标**：通过自定义插槽实现前缀图标，可按需替换默认渲染内容
+**自定义前缀图标**：通过 `prefix-icon` 设置前缀图标
 
 ```vue
 <template>
@@ -827,9 +853,9 @@ const val1 = ref('')
 </script>
 ```
 
-#### 后缀图标
+#### 自定义后缀图标
 
-**自定义后缀图标**：通过自定义插槽实现后缀图标，可按需替换默认渲染内容
+**自定义后缀图标**：通过 `suffix-icon` 设置后缀图标
 
 ```vue
 <template>
@@ -883,7 +909,7 @@ const val1 = ref('')
 </script>
 ```
 
-#### 面板的触发方式
+#### 触发方式
 
 **触发方式**：通过设置 `popup-config`.`trigger` 设置下拉面板的触发方式
 
@@ -965,7 +991,7 @@ const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => 
 
 #### 农历及节假日
 
-**农历及节假日**：可以很简单的实现农历节日已经对应时间的节假日信息
+**农历及节假日**：可以很简单的实现农历节日以及对应时间的节假日信息
 
 ```vue
 <template>
@@ -1046,7 +1072,7 @@ const festivalCalendarMethod: VxeDatePickerPropTypes.FestivalMethod = (params) =
 
 ##### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1098,7 +1124,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1150,7 +1176,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1204,7 +1230,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1284,7 +1310,7 @@ const val4 = ref('')
 
 #### 绑定值格式
 
-**绑定值**：时间类型，设置 `type`=time，默认是 string 类型
+**绑定值格式**：时间类型，设置 `type`=time，默认是 string 类型
 
 ```vue
 <template>
@@ -1356,7 +1382,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -1392,7 +1418,7 @@ const val1 = ref('')
 
 #### 自定义格式
 
-**自定义格式化**：显示时分，通过 `value-format` 指定格式化
+**自定义格式**：显示时分，通过 `value-format` 指定格式化
 
 ```vue
 <template>
@@ -1651,7 +1677,7 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
 
 #### 快捷按钮
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -1734,7 +1760,7 @@ const timeConfig = reactive<VxeDatePickerPropTypes.TimeConfig>({
 
 #### 自定义时间选项
 
-**自定义小时选项**：通过 `time-config`.`hours` 自定义小时选项列表
+**自定义时间选项**：通过 `time-config`.`hours` 自定义小时选项列表
 
 ```vue
 <template>
@@ -1824,7 +1850,7 @@ const timeConfig = reactive<VxeDatePickerPropTypes.TimeConfig>({
 
 ##### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1858,7 +1884,7 @@ const selectNowEvent = () => {
 
 ##### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1892,7 +1918,7 @@ const selectNowEvent = () => {
 
 ##### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1928,7 +1954,7 @@ const selectNowEvent = () => {
 
 ##### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1966,7 +1992,7 @@ const selectNowEvent = () => {
 
 #### 绑定值格式
 
-**绑定值**：日期带时间类型，设置 `type`=datetime，默认是 string 类型
+**绑定值格式**：日期带时间类型，设置 `type`=datetime，默认是 string 类型
 
 ```vue
 <template>
@@ -2056,7 +2082,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -2090,7 +2116,7 @@ const val1 = ref('')
 </script>
 ```
 
-#### 禁止输入
+#### 禁用输入
 
 **禁用输入**：通过设置 `editable` 设置是否允许输入日期
 
@@ -2445,7 +2471,7 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -2536,7 +2562,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -2637,7 +2663,7 @@ const timeConfig = reactive<VxeDatePickerPropTypes.TimeConfig>({
 
 #### 自定义时间选项
 
-**自定义小时选项**：通过 `time-config`.`hours` 自定义小时选项列表
+**自定义时间选项**：通过 `time-config`.`hours` 自定义小时选项列表
 
 ```vue
 <template>
@@ -2775,7 +2801,7 @@ const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => 
 
 #### 农历及节假日
 
-**农历及节假日**：可以很简单的实现农历节日已经对应时间的节假日信息
+**农历及节假日**：可以很简单的实现农历节日以及对应时间的节假日信息
 
 ```vue
 <template>
@@ -2856,7 +2882,7 @@ const festivalCalendarMethod: VxeDatePickerPropTypes.FestivalMethod = (params) =
 
 ##### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -2908,7 +2934,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -2960,7 +2986,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3014,7 +3040,7 @@ const selectNextDayEvent = () => {
 
 ##### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3070,7 +3096,7 @@ const selectNextDayEvent = () => {
 
 #### 绑定值格式
 
-**绑定值**：月类型，设置 `type`=week，默认是 string 类型
+**绑定值格式**：周类型，设置 `type`=week，默认是 string 类型
 
 ```vue
 <template>
@@ -3142,7 +3168,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -3346,7 +3372,7 @@ const val1 = ref('')
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -3437,7 +3463,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -3505,7 +3531,7 @@ const val1 = ref('')
 
 ##### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3557,7 +3583,7 @@ const selectNextWeekEvent = () => {
 
 ##### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3609,7 +3635,7 @@ const selectNextWeekEvent = () => {
 
 ##### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3663,7 +3689,7 @@ const selectNextWeekEvent = () => {
 
 ##### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -3719,7 +3745,7 @@ const selectNextWeekEvent = () => {
 
 #### 绑定值格式
 
-**绑定值**：月类型，设置 `type`=month，默认是 string 类型
+**绑定值格式**：月类型，设置 `type`=month，默认是 string 类型
 
 ```vue
 <template>
@@ -3791,7 +3817,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -4054,7 +4080,7 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -4145,7 +4171,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -4213,7 +4239,7 @@ const val1 = ref('')
 
 #### 绑定值格式
 
-**绑定值**：季度类型，设置 `type`=quarter，默认是 string 类型
+**绑定值格式**：季度类型，设置 `type`=quarter，默认是 string 类型
 
 ```vue
 <template>
@@ -4285,7 +4311,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -4339,7 +4365,7 @@ const val1 = ref('')
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -4430,7 +4456,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -4498,7 +4524,7 @@ const val1 = ref('')
 
 #### 绑定值格式
 
-**绑定值**：年类型，设置 `type`=year，默认是 string 类型
+**绑定值格式**：年类型，设置 `type`=year，默认是 string 类型
 
 ```vue
 <template>
@@ -4570,7 +4596,7 @@ const val1 = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -4833,7 +4859,7 @@ const maskedConfig = reactive<VxeDatePickerPropTypes.MaskedConfig>({
 
 ##### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -4924,7 +4950,7 @@ const shortcutConfig = reactive<VxeDatePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 自定义按钮
+##### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -4992,7 +5018,7 @@ const val1 = ref('')
 
 #### 实现日期带小圆点
 
-**小圆点**：可以用于标注出某个日期的行程记录等
+**实现日期带小圆点**：可以用于标注出某个日期的行程记录等
 
 ```vue
 <template>
@@ -5042,7 +5068,7 @@ const festivalNoticeMethod: VxeDatePickerPropTypes.FestivalMethod = (params) => 
 
 #### 实现农历及节假日
 
-**实现农历及节假日**：可以很简单的实现农历节日已经对应时间的节假日信息
+**实现农历及节假日**：可以很简单的实现农历节日以及对应时间的节假日信息
 
 ```vue
 <template>
@@ -5256,7 +5282,7 @@ const endDate = ref('01/12/2025')
 
 ##### 绑定值类型
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值类型**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -5328,7 +5354,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -5408,7 +5434,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -5499,7 +5525,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -5549,9 +5575,9 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-##### 限制指定日期
+##### 禁用指定日期
 
-**禁用指定日期**：通过设置 `disabled-method` 限制指定额任意日期
+**禁用指定日期**：通过设置 `disabled-method` 限制指定日期范围外的任意日期
 
 ```vue
 <template>
@@ -5599,9 +5625,9 @@ const disabledDateMethod: VxeDatePickerPropTypes.DisabledMethod = (params) => {
 </script>
 ```
 
-##### 前缀图标
+##### 自定义前缀图标
 
-**自定义前缀图标**：通过自定义插槽实现前缀图标，可按需替换默认渲染内容
+**自定义前缀图标**：通过 `prefix-icon` 设置前缀图标
 
 ```vue
 <template>
@@ -5639,9 +5665,9 @@ const endDate = ref('')
 </script>
 ```
 
-##### 后缀图标
+##### 自定义后缀图标
 
-**自定义后缀图标**：通过自定义插槽实现后缀图标，可按需替换默认渲染内容
+**自定义后缀图标**：通过 `suffix-icon` 设置后缀图标
 
 ```vue
 <template>
@@ -5736,7 +5762,7 @@ const endDate = ref('')
 </script>
 ```
 
-##### 面板的触发方式
+##### 触发方式
 
 **触发方式**：通过设置 `popup-config`.`trigger` 设置下拉面板的触发方式
 
@@ -5789,7 +5815,7 @@ const endDate = ref('')
 
 ###### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -5827,7 +5853,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -5865,7 +5891,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -5905,7 +5931,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -5971,7 +5997,7 @@ const val4 = ref('')
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -6043,7 +6069,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -6081,7 +6107,7 @@ const endDate = ref('')
 
 ##### 自定义格式
 
-**自定义格式化**：显示时分，通过 `value-format` 指定格式化
+**自定义格式**：显示时分，通过 `value-format` 指定格式化
 
 ```vue
 <template>
@@ -6117,7 +6143,7 @@ const endDate = ref('')
 
 ##### 快捷按钮
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -6258,7 +6284,7 @@ const timeConfig = reactive<VxeDateRangePickerPropTypes.TimeConfig>({
 
 ##### 自定义时间选项
 
-**自定义小时选项**：通过 `time-config`.`hours` 自定义小时选项列表
+**自定义时间选项**：通过 `time-config`.`hours` 自定义小时选项列表
 
 ```vue
 <template>
@@ -6352,7 +6378,7 @@ const timeConfig = reactive<VxeDateRangePickerPropTypes.TimeConfig>({
 
 ###### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -6388,7 +6414,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -6424,7 +6450,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -6462,7 +6488,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -6502,7 +6528,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -6593,7 +6619,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -6650,7 +6676,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -6741,7 +6767,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -6916,7 +6942,7 @@ const timeConfig = reactive<VxeDateRangePickerPropTypes.TimeConfig>({
 
 ##### 自定义时间选项
 
-**自定义小时选项**：通过 `time-config`.`hours` 自定义小时选项列表
+**自定义时间选项**：通过 `time-config`.`hours` 自定义小时选项列表
 
 ```vue
 <template>
@@ -7029,7 +7055,7 @@ const endDate = ref('')
 
 ###### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7067,7 +7093,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7105,7 +7131,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7145,7 +7171,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7187,7 +7213,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -7278,7 +7304,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -7439,7 +7465,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -7527,7 +7553,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -7592,7 +7618,7 @@ const endDate = ref('')
 
 ###### 自定义顶部模板
 
-**自定义底部插槽模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
+**自定义顶部模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7629,7 +7655,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义底部模板
 
-**自定义顶部插槽模板**：通过自定义插槽实现顶部内容，可按需替换默认渲染内容
+**自定义底部模板**：通过自定义插槽实现底部内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7666,7 +7692,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义左侧模板
 
-**自定义左侧插槽模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
+**自定义左侧模板**：通过自定义插槽实现左侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7705,7 +7731,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ###### 自定义右侧模板
 
-**自定义右侧插槽模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
+**自定义右侧模板**：通过自定义插槽实现右侧内容，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -7746,7 +7772,7 @@ const selectLastRangeDate = (offsetNum: number) => {
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -7818,7 +7844,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -7839,7 +7865,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -7930,7 +7956,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -7984,7 +8010,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -8056,7 +8082,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -8077,7 +8103,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -8165,7 +8191,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -8211,7 +8237,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 
 ##### 绑定值格式
 
-**绑定值**：绑定值，绑定的2个值用逗号分隔
+**绑定值格式**：绑定值，绑定的2个值用逗号分隔
 
 **字符串类型**：默认是根据绑定值自动识别，如果需要固定类型，通过 `value-type`='string' 设置
 
@@ -8283,7 +8309,7 @@ const endDate = ref('')
 </script>
 ```
 
-**清除按钮**：清除按钮，通过 show-clear-button 启用或关闭
+**清除按钮**：清除按钮，通过 `show-clear-button` 启用或关闭
 
 ```vue
 <template>
@@ -8304,7 +8330,7 @@ const endDate = ref('')
 
 ###### 内置 Code
 
-**快捷按钮**：通过 `shortcut-config`.`options` 配置快捷按钮
+**内置 Code**：通过 `shortcut-config`.`options` 配置快捷按钮
 
 **快捷按钮指令**：通过 `code` 可以使用内置功能，也可以通过 自定义快捷按钮指令 自定义 code
 
@@ -8395,7 +8421,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 </script>
 ```
 
-###### 自定义按钮
+###### 自定义快捷按钮
 
 **自定义快捷按钮**：通过 `shortcut-config`.`clickMethod` 自定义处理方法
 
@@ -8449,7 +8475,7 @@ const shortcutConfig = reactive<VxeDateRangePickerPropTypes.ShortcutConfig>({
 
 ##### 实现日期带小圆点
 
-**小圆点**：可以用于标注出某个日期的行程记录等
+**实现日期带小圆点**：可以用于标注出某个日期的行程记录等
 
 ```vue
 <template>
@@ -8500,7 +8526,7 @@ const festivalNoticeMethod: VxeDateRangePickerPropTypes.FestivalMethod = (params
 
 ##### 实现农历及节假日
 
-**实现农历及节假日**：可以很简单的实现农历节日已经对应时间的节假日信息
+**实现农历及节假日**：可以很简单的实现农历节日以及对应时间的节假日信息
 
 ```vue
 <template>

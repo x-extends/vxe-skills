@@ -27,7 +27,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 ### 1. 图标列表
 
-**字体图标**：支持通过组件方式渲染，也支持直接使用 class 方式
+**图标列表**：支持通过组件方式渲染，也支持直接使用 class 方式
 
 ```vue
 <template>
@@ -59,7 +59,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 ### 3. 效果
 
-**效果**：演示 `icon` 的效果
+**效果**：通过 `roll` 设置旋转效果
 
 ```vue
 <template>
@@ -71,7 +71,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写图标代码。当用户要求使�
 
 ### 4. 状态颜色
 
-**状态颜色**：演示 `icon` 的状态颜色
+**状态颜色**：通过 `status` 设置状态颜色
 
 ```vue
 <template>

@@ -90,7 +90,7 @@ const val4 = ref(false)
 
 ### 2. 自定义弹出方向
 
-**抽屉**：演示 `drawer` 的抽屉
+**自定义弹出方向**：演示 `drawer` 的抽屉
 
 ```vue
 <template>
@@ -289,7 +289,7 @@ const isTitleBg = ref(true)
 </script>
 ```
 
-### 7. 内边距
+### 7. 设置内边距
 
 **设置内边距**：通过设置 padding 取消内边距
 
@@ -430,7 +430,7 @@ const myConten2 = computed(() => {
 </script>
 ```
 
-### 10. 点击遮罩层关闭
+### 10. 点击遮罩层自动关闭
 
 **点击遮罩层自动关闭**：通过 `mask-closable` 设置点击遮罩关闭
 
@@ -479,7 +479,7 @@ const showDrawer4 = ref(false)
 
 ### 11. 操作按钮
 
-**显示操作按钮**：显示确认按钮
+**操作按钮**：显示确认按钮
 
 ```vue
 <template>
@@ -596,7 +596,7 @@ const showPopup = ref(false)
 
 ### 14. 同时弹出多个抽屉
 
-**多抽屉**：通过 `mask` 关闭遮罩层和 `lock-view` 设置不锁视图可以实现同一时刻弹出多个抽屉
+**同时弹出多个抽屉**：通过 `mask` 关闭遮罩层和 `lock-view` 设置不锁视图可以实现同一时刻弹出多个抽屉
 
 ```vue
 <template>
@@ -748,7 +748,7 @@ const openEvent = () => {
 </script>
 ```
 
-### 17. 拦截关闭
+### 17. 拦截抽屉关闭
 
 **拦截抽屉关闭**：通过设置 `before-hide-method` 阻止抽屉关闭，支持异步，比如在某个异步操作未完成时，禁止关闭抽屉。
 
@@ -889,7 +889,7 @@ const openEvent = () => {
 </script>
 ```
 
-**自定义 JSX 模板**：通过自定义插槽实现JSX 模板，可按需替换默认渲染内容
+**自定义 JSX 模板**：通过自定义插槽实现 JSX 模板，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -924,7 +924,7 @@ const openSlotDrawer = () => {
 
 ### 19. 完整插槽模板
 
-**布局模板**：自定义插槽模板，可以非常灵活的自定义各种模板
+**完整插槽模板**：自定义插槽模板，可以非常灵活的自定义各种模板
 
 ```vue
 <template>
@@ -973,7 +973,7 @@ const openEvent = () => {
 </script>
 ```
 
-**自定义 JSX 模板**：通过自定义插槽实现JSX 模板，可按需替换默认渲染内容
+**自定义 JSX 模板**：通过自定义插槽实现 JSX 模板，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -1189,7 +1189,7 @@ const openEvent = () => {
 
 #### 使用滚动条
 
-**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+**使用滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
 
 ```vue
 <template>

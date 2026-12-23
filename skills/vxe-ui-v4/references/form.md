@@ -57,7 +57,7 @@ const submitEvent: VxeFormEvents.Submit = () => {
 
 #### 基础功能
 
-**基础使用**：启用 `item-render` 之后，才能启用自动重置功能，否则可以在 `reset` 事件中自行去重置数据，同时还需要调用 `updateStatus` 方法更新表单状态
+**基础功能**：启用 `item-render` 之后，才能启用自动重置功能，否则可以在 `reset` 事件中自行去重置数据，同时还需要调用 `updateStatus` 方法更新表单状态
 
 ```vue
 <template>
@@ -139,7 +139,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 #### 尺寸大小
 
-**表单**：尺寸设置
+**尺寸大小**：尺寸设置
 
 ```vue
 <template>
@@ -314,7 +314,7 @@ const formData6 = reactive<FormDataVO>({
 
 #### 数据类型
 
-**标准结构**：使用对象形式
+**数据类型**：使用对象形式
 
 ```vue
 <template>
@@ -1787,7 +1787,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 #### 标题前缀图标
 
-**标题前缀提示**：通过 `title-prefix` 设置标题后缀提示
+**标题前缀图标**：通过 `title-prefix` 设置标题后缀提示
 
 ```vue
 <template>
@@ -1862,7 +1862,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 #### 标题后缀图标
 
-**标题后缀提示**：通过 `title-suffix` 设置标题后缀提示
+**标题后缀图标**：通过 `title-suffix` 设置标题后缀提示
 
 ```vue
 <template>
@@ -2099,7 +2099,7 @@ const formData = ref<FormDataVO>({
 
 #### 格式化内容
 
-**局部格式化**：局部自定义 `formatter` 格式化内容
+**格式化内容**：局部自定义 `formatter` 格式化内容
 
 **注意事项**：`formatter` 只会在指定的 `field` 值发生改变时触发格式化，如果想要多字段关联变化请使用 自定义模板
 
@@ -2213,7 +2213,7 @@ const formData = ref<FormDataVO>({
 import { VxeUI } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
-// 式化日期，默认 yyyy-MM-dd HH:mm:ss
+// 格式化日期，默认 yyyy-MM-dd HH:mm:ss
 VxeUI.formats.add('formatDate', {
   formItemFormatMethod ({ itemValue }, format?: string) {
     return XEUtils.toDateString(itemValue, format || 'yyyy-MM-dd HH:mm:ss')
@@ -2875,9 +2875,91 @@ const resetEvent: VxeFormEvents.Reset = () => {
 </script>
 ```
 
+**自定义显示与隐藏**：通过 `visibleMethod` 自定义表单项是否显示，当需要进行判断逻辑时就非常有用了
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      ref="formRef"
+      :data="formData"
+      @submit="submitEvent"
+      @reset="resetEvent"
+    >
+      <vxe-form-item title="名称" field="name" span="24" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.name" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="性别" field="sex" span="12" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.sex" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="年龄" field="age" span="12" :visible-method="visibleMethod" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.age" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="地址" field="address" span="24" :item-render="{}">
+        <template #default="params">
+          <vxe-textarea v-model="formData.address" @change="changeEvent(params)"></vxe-textarea>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24" :item-render="{}">
+        <template #default>
+          <vxe-button type="submit" status="primary" content="提交"></vxe-button>
+          <vxe-button type="reset" content="重置"></vxe-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI, VxeFormInstance, VxeFormEvents } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  sex: string
+  age: string
+  address: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formData = ref<FormDataVO>({
+  name: '',
+  sex: '',
+  age: '',
+  address: ''
+})
+
+const visibleMethod = (params: any) => {
+  return !!params.data.name
+}
+
+const changeEvent = (params: any) => {
+  const $form = formRef.value
+  if ($form) {
+    $form.updateStatus(params)
+  }
+}
+
+const submitEvent: VxeFormEvents.Submit = () => {
+  VxeUI.modal.message({ content: '保存成功', status: 'success' })
+}
+
+const resetEvent: VxeFormEvents.Reset = () => {
+  VxeUI.modal.message({ content: '重置事件', status: 'info' })
+}
+</script>
+```
+
 #### 权限码
 
-**表单权限**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
+**权限码**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
 
 **权限控制**：查看全局权限控制
 
@@ -3053,7 +3135,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 展开与收起
 
-**折叠表单**：当表单很多的时候，不希望默认显示全部，这个时候就可以开启表单折叠功能。通过设置 `folding` 为可折叠表单项与 `collapse-node` 设置折叠表单项，就可以自动启用表单项的折叠功能
+**展开与收起**：当表单很多的时候，不希望默认显示全部，这个时候就可以开启表单折叠功能。通过设置 `folding` 为可折叠表单项与 `collapse-node` 设置折叠表单项，就可以自动启用表单项的折叠功能
 
 ```vue
 <template>
@@ -3153,6 +3235,112 @@ const changeEvent = (params: any) => {
 
 const submitEvent: VxeFormEvents.Submit = () => {
   VxeUI.modal.message({ content: '保存成功', status: 'success' })
+}
+</script>
+```
+
+**手动展开与收起**：通过设置 `collapseStatus` 为 false，调用 `toggleCollapse` 方法手动控制展开与收起
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      ref="formRef"
+      title-colon
+      title-width="100"
+      title-align="right"
+      :data="formData"
+      :collapse-status="false"
+    >
+      <vxe-form-item title="名称" field="name" span="12" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.name" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="昵称" field="nickname" span="12" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.nickname" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="角色" field="role" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.role" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="性别" field="sex" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.sex" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="年龄" field="age" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.age" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="大小" field="num" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.num" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="创建时间" field="createDate" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.createDate" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="更新时间" field="updateDate" span="12" folding :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.updateDate" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24" :item-render="{}">
+        <template #default>
+          <vxe-button status="primary" content="展开与收起" @click="toggleCollapseEvent"></vxe-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeFormInstance } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+  nickname: string
+  sex: string
+  age: string
+  num: string
+  createDate: string
+  updateDate: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formData = ref<FormDataVO>({
+  name: 'test1',
+  role: '',
+  nickname: 'Testing',
+  sex: '',
+  age: '',
+  num: '',
+  createDate: '',
+  updateDate: ''
+})
+
+const changeEvent = (params: any) => {
+  const $form = formRef.value
+  if ($form) {
+    $form.updateStatus(params)
+  }
+}
+
+const toggleCollapseEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.toggleCollapse()
+  }
 }
 </script>
 ```
@@ -3536,7 +3724,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 字符串校验规则
 
-**字符串校验**：支持字符串类型的校验，可用于校验字符串的长度
+**字符串校验规则**：支持字符串类型的校验，可用于校验字符串的长度
 
 ```vue
 <template>
@@ -3611,7 +3799,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 数值校验规则
 
-**数值校验**：支持数值类型的校验，可用于校验数值的最小值与最大值
+**数值校验规则**：支持数值类型的校验，可用于校验数值的最小值与最大值
 
 ```vue
 <template>
@@ -3686,7 +3874,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 正则校验规则
 
-**正则校验**：支持配置正则表达式进行校验
+**正则校验规则**：支持配置正则表达式进行校验
 
 ```vue
 <template>
@@ -3761,7 +3949,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 数组校验规则
 
-**数组校验**：支持同步/支持数组类型的校验，可以用于校验数组的长度
+**数组校验规则**：支持同步/支持数组类型的校验，可以用于校验数组的长度
 
 ```vue
 <template>
@@ -3842,7 +4030,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 多关联字段校验规则
 
-**校验关联字段**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `rules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
+**多关联字段校验规则**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `rules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
 
 ```vue
 <template>
@@ -3900,7 +4088,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 自定义校验规则
 
-**自定义校验**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。如果是异步时，并发校验的先后顺序是不确定的
+**自定义校验规则**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。如果是异步时，并发校验的先后顺序是不确定的
 
 ```vue
 <template>
@@ -4467,7 +4655,7 @@ const resetEvent: VxeFormEvents.Reset = () => {
 
 ##### 手动调用
 
-**手动调用校验**：通过调用 `validate` 方法手动校验，校验失败会返回错误字段信息，校验成功则不返回值
+**手动调用**：通过调用 `validate` 方法手动校验，校验失败会返回错误字段信息，校验成功则不返回值
 
 ```vue
 <template>
@@ -4678,11 +4866,120 @@ const resetEvent = () => {
 </script>
 ```
 
+**清除校验结果**：通过调用 `clearValidate` 方法清除校验结果
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="submitEvent">校验</vxe-button>
+    <vxe-button @click="resetEvent">重置</vxe-button>
+    <vxe-button @click="clearValidateEvent">清除校验</vxe-button>
+
+    <vxe-form
+      ref="formRef"
+      :data="formData"
+      :rules="formRules"
+    >
+      <vxe-form-item title="名称" field="name" span="12" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.name" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="角色" field="role" span="12" :item-render="{}">
+        <template #default="params">
+          <vxe-input v-model="formData.role" @change="changeEvent(params)"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-group title="分组" span="24" vertical>
+        <vxe-form-item title="备注" field="remark" span="12" :item-render="{}">
+          <template #default="params">
+            <vxe-input v-model="formData.remark" @change="changeEvent(params)"></vxe-input>
+          </template>
+        </vxe-form-item>
+        <vxe-form-item title="地址" field="address" span="12" :item-render="{}">
+          <template #default="params">
+            <vxe-textarea v-model="formData.address" @change="changeEvent(params)"></vxe-textarea>
+          </template>
+        </vxe-form-item>
+      </vxe-form-group>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUI, VxeFormInstance, VxeFormPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+  remark: string
+  address: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formData = ref<FormDataVO>({
+  name: '',
+  role: '',
+  remark: '',
+  address: ''
+})
+
+const formRules = ref<VxeFormPropTypes.Rules<FormDataVO>>({
+  name: [
+    { required: true, content: '必须填写' }
+  ],
+  role: [
+    { required: true, content: '必须填写' }
+  ],
+  remark: [
+    { required: true, content: '必须填写' }
+  ],
+  address: [
+    { required: true, content: '必须填写' }
+  ]
+})
+
+const changeEvent = (params: any) => {
+  const $form = formRef.value
+  if ($form) {
+    $form.updateStatus(params)
+  }
+}
+
+const submitEvent = async () => {
+  const $form = formRef.value
+  if ($form) {
+    const errMaps = await $form.validate()
+    if (!errMaps) {
+      VxeUI.modal.message({ content: '验证成功', status: 'success' })
+    }
+  }
+}
+
+const resetEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.reset()
+    VxeUI.modal.message({ content: '重置事件', status: 'info' })
+  }
+}
+
+const clearValidateEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.clearValidate()
+  }
+}
+</script>
+```
+
 #### 渲染 - 配置式
 
 ##### input 原生-输入框
 
-**input**：原生输入框
+**input 原生-输入框**：原生输入框
 
 ```vue
 <template>
@@ -4746,7 +5043,7 @@ const actionItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
 
 ##### textarea 原生-文本域
 
-**textarea**：原生文本域
+**textarea 原生-文本域**：原生文本域
 
 ```vue
 <template>
@@ -4788,7 +5085,7 @@ const formData = ref<FormDataVO>({
 
 ##### select 原生-下拉框
 
-**select**：原生下拉框
+**select 原生-下拉框**：原生下拉框
 
 ```vue
 <template>
@@ -4869,7 +5166,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeButtonGroup 按钮组
 
-**vxe-button-group**：按钮组
+**VxeButtonGroup 按钮组**：按钮组
 
 ```vue
 <template>
@@ -4923,7 +5220,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeInput 单行输入框
 
-**vxe-input**：输入框
+**VxeInput 单行输入框**：输入框
 
 ```vue
 <template>
@@ -4986,7 +5283,7 @@ const roleItemRender = reactive<VxeFormItemPropTypes.ItemRender<FormDataVO>>({
 
 ##### VxeNumberInput 数值输入框
 
-**vxe-number-input**：数值输入
+**VxeNumberInput 数值输入框**：数值输入
 
 ```vue
 <template>
@@ -5039,7 +5336,7 @@ const actionItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
 
 ##### VxeTextarea 文本域
 
-**vxe-textarea**：文本域
+**VxeTextarea 文本域**：文本域
 
 ```vue
 <template>
@@ -5081,7 +5378,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSelect 下拉框
 
-**vxe-select**：下拉框
+**VxeSelect 下拉框**：下拉框
 
 ```vue
 <template>
@@ -5193,7 +5490,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeDatePicker 日期选择
 
-**vxe-date-picker**：日期输入
+**VxeDatePicker 日期选择**：日期输入
 
 ```vue
 <template>
@@ -5255,7 +5552,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeDateRangePicker 日期范围选择
 
-**vxe-date-range-picker**：日期范围输入
+**VxeDateRangePicker 日期范围选择**：日期范围输入
 
 ```vue
 <template>
@@ -5307,7 +5604,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -5405,7 +5702,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeTreeSelect 下拉树选择
 
-**下拉树选择器**：通过 `item-render` 设置自定义渲染
+**VxeTreeSelect 下拉树选择**：通过 `item-render` 设置自定义渲染
 
 ```vue
 <template>
@@ -5503,7 +5800,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeTableSelect 下拉表格选择
 
-**下拉表格选择器**：通过 `item-render` 设置自定义渲染
+**VxeTableSelect 下拉表格选择**：通过 `item-render` 设置自定义渲染
 
 ```vue
 <template>
@@ -5587,7 +5884,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSwitch 开关
 
-**vxe-switch**：开关
+**VxeSwitch 开关**：开关
 
 ```vue
 <template>
@@ -5632,7 +5929,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeRadioGroup 单选组
 
-**vxe-radio-group**：单选组
+**VxeRadioGroup 单选组**：单选组
 
 ```vue
 <template>
@@ -5703,7 +6000,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeCheckboxGroup 复选组
 
-**vxe-checkbox-group**：复选组
+**VxeCheckboxGroup 复选组**：复选组
 
 ```vue
 <template>
@@ -5757,7 +6054,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeRate 评分
 
-**评分**：通过 `item-render` 设置自定义渲染
+**VxeRate 评分**：通过 `item-render` 设置自定义渲染
 
 ```vue
 <template>
@@ -5797,7 +6094,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSlider 滑块
 
-**滑动输入**：通过 `item-render` 设置自定义渲染
+**VxeSlider 滑块**：通过 `item-render` 设置自定义渲染
 
 ```vue
 <template>
@@ -5837,7 +6134,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeUpload 上传
 
-**vxe-upload**：上传文件
+**VxeUpload 上传**：上传文件
 
 **注意事项**：建议将上传方法配置成全局的，这样就可以实现全配置化
 
@@ -6465,7 +6762,7 @@ const toggleDisabled = () => {
 
 ##### 实现联动禁用
 
-**联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
+**实现联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
 
 ```vue
 <template>
@@ -6577,7 +6874,7 @@ const formData = reactive<FormDataVO>({
 
 ##### VxeButton 按钮
 
-**vxe-button**：按钮
+**VxeButton 按钮**：按钮
 
 ```vue
 <template>
@@ -6626,7 +6923,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeInput 单行输入框
 
-**vxe-input**：输入框
+**VxeInput 单行输入框**：输入框
 
 ```vue
 <template>
@@ -6682,7 +6979,7 @@ const roleInput = (eventParams, item) => {
 
 ##### VxeNumberInput 数值输入框
 
-**vxe-number-input**：数值输入
+**VxeNumberInput 数值输入框**：数值输入
 
 ```vue
 <template>
@@ -6751,7 +7048,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeTextarea 文本域
 
-**vxe-textarea**：文本域
+**VxeTextarea 文本域**：文本域
 
 ```vue
 <template>
@@ -6801,7 +7098,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSelect 下拉框
 
-**vxe-select**：下拉框
+**VxeSelect 下拉框**：下拉框
 
 ```vue
 <template>
@@ -6894,7 +7191,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeDatePicker 日期选择
 
-**vxe-date-picker**：日期选择
+**VxeDatePicker 日期选择**：日期选择
 
 ```vue
 <template>
@@ -6994,7 +7291,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeDateRangePicker 日期范围选择
 
-**vxe-date-range-picker**：日期范围选择
+**VxeDateRangePicker 日期范围选择**：日期范围选择
 
 ```vue
 <template>
@@ -7062,7 +7359,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -7136,7 +7433,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeTreeSelect 下拉树选择
 
-**下拉树选择**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -7210,7 +7507,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSwitch 开关
 
-**vxe-switch**：开关
+**VxeSwitch 开关**：开关
 
 ```vue
 <template>
@@ -7267,7 +7564,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeRadioGroup 单选组
 
-**vxe-radio-group**：单选组
+**VxeRadioGroup 单选组**：单选组
 
 ```vue
 <template>
@@ -7340,7 +7637,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeCheckboxGroup 复选组
 
-**vxe-checkbox-group**：复选组
+**VxeCheckboxGroup 复选组**：复选组
 
 ```vue
 <template>
@@ -7398,7 +7695,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeRate 评分
 
-**评分**：演示 `form` 的评分
+**VxeRate 评分**：演示 `form` 的评分
 
 ```vue
 <template>
@@ -7446,7 +7743,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeSlider 滑块
 
-**滑动输入**：演示 `form` 的滑动输入
+**VxeSlider 滑块**：演示 `form` 的滑动输入
 
 ```vue
 <template>
@@ -7494,7 +7791,7 @@ const formData = ref<FormDataVO>({
 
 ##### VxeUpload 上传
 
-**vxe-upload**：上传文件
+**VxeUpload 上传**：上传文件
 
 **注意事项**：建议将上传方法配置成全局的，这样就可以实现全配置化
 
@@ -8246,7 +8543,7 @@ const formData = ref<FormDataVO>({
 
 #### 基础功能
 
-**配置式表单**：适合用于低代码平台，纯 JSON 生成表单
+**基础功能**：适合用于低代码平台，纯 JSON 生成表单
 
 ```vue
 <template>
@@ -8307,7 +8604,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 #### 数据类型
 
-**标准结构**：使用对象形式
+**数据类型**：使用对象形式
 
 ```vue
 <template>
@@ -9481,7 +9778,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 #### 标题前缀图标
 
-**标题前缀提示**：通过 `title-prefix` 设置标题后缀提示
+**标题前缀图标**：通过 `title-prefix` 设置标题后缀提示
 
 ```vue
 <template>
@@ -9540,7 +9837,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 #### 标题后缀图标
 
-**标题后缀提示**：通过 `title-suffix` 设置标题后缀提示
+**标题后缀图标**：通过 `title-suffix` 设置标题后缀提示
 
 ```vue
 <template>
@@ -9813,7 +10110,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 #### 格式化内容
 
-**局部格式化**：局部自定义 `formatter` 格式化内容
+**格式化内容**：局部自定义 `formatter` 格式化内容
 
 **注意事项**：`formatter` 只会在指定的 `field` 值发生改变时触发格式化，如果想要多字段关联变化请使用 自定义模板
 
@@ -9952,7 +10249,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 import { VxeUI } from 'vxe-pc-ui'
 import XEUtils from 'xe-utils'
 
-// 式化日期，默认 yyyy-MM-dd HH:mm:ss
+// 格式化日期，默认 yyyy-MM-dd HH:mm:ss
 VxeUI.formats.add('formatDate', {
   formItemFormatMethod ({ itemValue }, format?: string) {
     return XEUtils.toDateString(itemValue, format || 'yyyy-MM-dd HH:mm:ss')
@@ -10445,9 +10742,67 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 </script>
 ```
 
+**自定义显示与隐藏**：通过 `visibleMethod` 自定义表单项是否显示，当需要进行判断逻辑时就非常有用了
+
+```vue
+<template>
+  <div>
+    <vxe-form ref="formRef" v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeFormInstance, VxeFormProps, VxeFormEvents } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  sex: string
+  age: string
+  address: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  data: {
+    name: '',
+    sex: '',
+    age: '',
+    address: ''
+  },
+  items: [
+    { field: 'name', title: '名称', span: 24, itemRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', span: 12, visibleMethod ({ data }) { return !!data.name }, itemRender: { name: 'VxeInput' } },
+    { field: 'address', title: '地址', span: 24, itemRender: { name: 'VxeTextarea' } },
+    {
+      align: 'center',
+      span: 24,
+      itemRender: {
+        name: 'VxeButtonGroup',
+        options: [
+          { type: 'submit', content: '提交', status: 'primary' },
+          { type: 'reset', content: '重置' }
+        ]
+      }
+    }
+  ]
+})
+
+const submitEvent: VxeFormEvents.Submit = () => {
+  VxeUI.modal.message({ content: '保存成功', status: 'success' })
+}
+
+const resetEvent: VxeFormEvents.Reset = () => {
+  VxeUI.modal.message({ content: '重置事件', status: 'info' })
+}
+</script>
+```
+
 #### 权限码
 
-**表单权限**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
+**权限码**：通过给右键菜单选项配置 `permissionCode` 权限码后，会根据权限来自动隐藏
 
 **权限控制**：查看全局权限控制
 
@@ -10697,7 +11052,7 @@ const handleResetEvent = () => {
 
 ##### 展开与收起
 
-**折叠表单**：当表单很多的时候，不希望默认显示全部，这个时候就可以开启表单折叠功能。通过设置 `folding` 为可折叠表单项与 `collapse-node` 设置折叠表单项，就可以自动启用表单项的折叠功能
+**展开与收起**：当表单很多的时候，不希望默认显示全部，这个时候就可以开启表单折叠功能。通过设置 `folding` 为可折叠表单项与 `collapse-node` 设置折叠表单项，就可以自动启用表单项的折叠功能
 
 ```vue
 <template>
@@ -10764,6 +11119,74 @@ const formEvents: VxeFormListeners<FormDataVO> = {
     VxeUI.modal.message({ content: '搜索', status: 'success' })
   }
 }
+</script>
+```
+
+**手动展开与收起**：通过设置 `collapseStatus` 为 false，调用 `toggleCollapse` 方法手动控制展开与收起
+
+```vue
+<template>
+  <div>
+    <vxe-form ref="formRef" v-bind="formOptions"></vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeFormInstance, VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+  nickname: string
+  sex: string
+  age: string
+  num: string
+  createDate: string
+  updateDate: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 100,
+  titleColon: true,
+  titleAlign: 'right',
+  collapseStatus: false,
+  data: {
+    name: 'test1',
+    role: '',
+    nickname: 'Testing',
+    sex: '',
+    age: '',
+    num: '',
+    createDate: '',
+    updateDate: ''
+  },
+  items: [
+    { field: 'name', title: '名称', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'nickname', title: '昵称', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'role', title: '角色', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    { field: 'num', title: '大小', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    { field: 'createDate', title: '创建时间', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    { field: 'updateDate', title: '更新时间', span: 12, folding: true, itemRender: { name: 'VxeInput' } },
+    {
+      align: 'center',
+      span: 24,
+      itemRender: {
+        name: 'VxeButton',
+        props: { content: '展开与收起', status: 'primary' },
+        events: {
+          click (params) {
+            params.$form.toggleCollapse()
+          }
+        }
+      }
+    }
+  ]
+})
 </script>
 ```
 
@@ -11063,7 +11486,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 字符串校验规则
 
-**字符串校验**：支持字符串类型的校验，可用于校验字符串的长度
+**字符串校验规则**：支持字符串类型的校验，可用于校验字符串的长度
 
 ```vue
 <template>
@@ -11123,7 +11546,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 数值校验规则
 
-**数值校验**：支持数值类型的校验，可用于校验数值的最小值与最大值
+**数值校验规则**：支持数值类型的校验，可用于校验数值的最小值与最大值
 
 ```vue
 <template>
@@ -11183,7 +11606,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 正则校验规则
 
-**正则校验**：支持配置正则表达式进行校验
+**正则校验规则**：支持配置正则表达式进行校验
 
 ```vue
 <template>
@@ -11243,7 +11666,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 数组校验规则
 
-**数组校验**：支持同步/支持数组类型的校验，可以用于校验数组的长度
+**数组校验规则**：支持同步/支持数组类型的校验，可以用于校验数组的长度
 
 ```vue
 <template>
@@ -11315,7 +11738,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 多关联字段校验规则
 
-**校验关联字段**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `rules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
+**多关联字段校验规则**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `rules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
 
 ```vue
 <template>
@@ -11377,7 +11800,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 自定义校验规则
 
-**自定义校验**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。如果是异步时，并发校验的先后顺序是不确定的
+**自定义校验规则**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。如果是异步时，并发校验的先后顺序是不确定的
 
 ```vue
 <template>
@@ -12026,7 +12449,7 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 
 ##### 手动调用
 
-**手动调用校验**：通过调用 `validate` 方法手动校验，校验失败会返回错误字段信息，校验成功则不返回值
+**手动调用**：通过调用 `validate` 方法手动校验，校验失败会返回错误字段信息，校验成功则不返回值
 
 ```vue
 <template>
@@ -12195,11 +12618,113 @@ const resetEvent = () => {
 </script>
 ```
 
+**校验指定字段**：通过调用 `validateField` 校验指定的字段，通过调用 `clearValidate` 清除校验结果
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="submitEvent">校验</vxe-button>
+    <vxe-button @click="resetEvent">重置</vxe-button>
+    <vxe-button @click="validateFieldEvent">校验名称</vxe-button>
+    <vxe-button @click="clearValidateEvent">清除校验</vxe-button>
+
+    <vxe-form ref="formRef" v-bind="formOptions"></vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeFormInstance, VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+  remark: string
+  address: string
+}
+
+const formRef = ref<VxeFormInstance<FormDataVO>>()
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  data: {
+    name: '',
+    role: '',
+    remark: '',
+    address: ''
+  },
+  rules: {
+    name: [
+      { required: true, content: '必须填写' }
+    ],
+    role: [
+      { required: true, content: '必须填写' }
+    ],
+    remark: [
+      { required: true, content: '必须填写' }
+    ],
+    address: [
+      { required: true, content: '必须填写' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '名称', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'role', title: '角色', span: 12, itemRender: { name: 'VxeInput' } },
+    {
+      title: '分组',
+      span: 24,
+      vertical: true,
+      children: [
+        { field: 'remark', title: '备注', span: 12, itemRender: { name: 'VxeInput' } },
+        { field: 'address', title: '地址', span: 12, itemRender: { name: 'VxeTextarea' } }
+      ]
+    }
+  ]
+})
+
+const submitEvent = async () => {
+  const $form = formRef.value
+  if ($form) {
+    const errMaps = await $form.validate()
+    if (!errMaps) {
+      VxeUI.modal.message({ content: '验证成功', status: 'success' })
+    }
+  }
+}
+
+const resetEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.reset()
+    VxeUI.modal.message({ content: '重置事件', status: 'info' })
+  }
+}
+
+const validateFieldEvent = async () => {
+  const $form = formRef.value
+  if ($form) {
+    const errMap = await $form.validateField('name')
+    if (errMap) {
+      VxeUI.modal.message({ content: '校验不通过！', status: 'error' })
+    } else {
+      VxeUI.modal.message({ content: '校验成功！', status: 'success' })
+    }
+  }
+}
+
+const clearValidateEvent = () => {
+  const $form = formRef.value
+  if ($form) {
+    $form.clearValidate()
+  }
+}
+</script>
+```
+
 #### 渲染 - 配置式
 
 ##### input 原生-输入框
 
-**input**：原生输入框
+**input 原生-输入框**：原生输入框
 
 ```vue
 <template>
@@ -12261,7 +12786,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### textarea 原生-文本域
 
-**textarea**：原生文本域
+**textarea 原生-文本域**：原生文本域
 
 ```vue
 <template>
@@ -12305,7 +12830,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### select 原生-下拉框
 
-**select**：原生下拉框
+**select 原生-下拉框**：原生下拉框
 
 ```vue
 <template>
@@ -12382,7 +12907,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeInput 单行输入框
 
-**vxe-input**：输入框
+**VxeInput 单行输入框**：输入框
 
 ```vue
 <template>
@@ -12446,7 +12971,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeButtonGroup 按钮组
 
-**vxe-button-group**：按钮组
+**VxeButtonGroup 按钮组**：按钮组
 
 ```vue
 <template>
@@ -12495,7 +13020,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeTextarea 文本域
 
-**文本域**：查看 `textarea` 文档 API
+**VxeTextarea 文本域**：查看 `textarea` 文档 API
 
 ```vue
 <template>
@@ -12539,7 +13064,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeNumberInput 数值输入
 
-**vxe-number-input**：数值输入
+**VxeNumberInput 数值输入**：数值输入
 
 ```vue
 <template>
@@ -12592,7 +13117,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeSelect 下拉框
 
-**下拉框**：查看 `select` 文档 API
+**VxeSelect 下拉框**：查看 `select` 文档 API
 
 ```vue
 <template>
@@ -12713,7 +13238,7 @@ setTimeout(() => {
 
 ##### VxeDatePicker 日期选择
 
-**vxe-date-picker**：日期选择
+**VxeDatePicker 日期选择**：日期选择
 
 ```vue
 <template>
@@ -12777,7 +13302,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeDateRangePicker 日期范围选择
 
-**vxe-date-range-picker**：日期范围选择
+**VxeDateRangePicker 日期范围选择**：日期范围选择
 
 ```vue
 <template>
@@ -12831,7 +13356,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -12930,7 +13455,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeTreeSelect 下拉树选择
 
-**下拉树选择**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -13029,7 +13554,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeTableSelect 下拉表格选择
 
-**下拉树选择**：演示 `form` 的下拉树选择
+**VxeTableSelect 下拉表格选择**：演示 `form` 的下拉树选择
 
 ```vue
 <template>
@@ -13114,7 +13639,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeSwitch 开关
 
-**vxe-switch**：开关
+**VxeSwitch 开关**：开关
 
 ```vue
 <template>
@@ -13164,7 +13689,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeRadioGroup 单选组件
 
-**vxe-radio-group**：单选组
+**VxeRadioGroup 单选组件**：单选组
 
 ```vue
 <template>
@@ -13239,7 +13764,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeCheckboxGroup 复选组
 
-**vxe-checkbox-group**：复选组
+**VxeCheckboxGroup 复选组**：复选组
 
 ```vue
 <template>
@@ -13297,7 +13822,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeRate 评分
 
-**评分**：演示 `form` 的评分
+**VxeRate 评分**：演示 `form` 的评分
 
 ```vue
 <template>
@@ -13340,9 +13865,9 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 </script>
 ```
 
-##### VxeRate 滑块
+##### VxeSlider 滑块
 
-**滑动输入**：演示 `form` 的滑动输入
+**VxeSlider 滑块**：演示 `form` 的滑动输入
 
 ```vue
 <template>
@@ -13387,7 +13912,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeImage 图片
 
-**vxe-image**：查看图片
+**VxeImage 图片**：查看图片
 
 ```vue
 <template>
@@ -13432,7 +13957,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeImageGroup 图片组
 
-**vxe-group**：查看图片组
+**VxeImageGroup 图片组**：查看图片组
 
 ```vue
 <template>
@@ -13484,7 +14009,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeUpload 上传
 
-**vxe-upload**：上传文件
+**VxeUpload 上传**：上传文件
 
 **注意事项**：建议将上传方法配置成全局的，这样就可以实现全配置化
 
@@ -14155,7 +14680,7 @@ const toggleBackground = () => {
 
 ##### 实现联动禁用
 
-**联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
+**实现联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
 
 ```vue
 <template>
@@ -14268,7 +14793,7 @@ const formOptions = reactive<VxeWithRequired<VxeFormProps<FormDataVO>, 'data'>>(
 
 ##### VxeButton 按钮
 
-**vxe-button**：按钮
+**VxeButton 按钮**：按钮
 
 ```vue
 <template>
@@ -14313,7 +14838,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeInput 单行输入框
 
-**vxe-input**：输入框
+**VxeInput 单行输入框**：输入框
 
 ```vue
 <template>
@@ -14371,7 +14896,7 @@ const roleInput = (eventParams, item) => {
 
 ##### VxeTextarea 文本域
 
-**vxe-textarea**：文本域
+**VxeTextarea 文本域**：文本域
 
 ```vue
 <template>
@@ -14423,7 +14948,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeNumberInput 数值输入
 
-**vxe-number-input**：数值输入
+**VxeNumberInput 数值输入**：数值输入
 
 ```vue
 <template>
@@ -14492,7 +15017,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeSelect 下拉框
 
-**vxe-select**：下拉框
+**VxeSelect 下拉框**：下拉框
 
 ```vue
 <template>
@@ -14585,7 +15110,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeDatePicker 日期选择
 
-**vxe-date-picker**：日期选择
+**VxeDatePicker 日期选择**：日期选择
 
 ```vue
 <template>
@@ -14675,7 +15200,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeDateRangePicker 日期范围选择
 
-**vxe-date-range-picker**：日期范围选择
+**VxeDateRangePicker 日期范围选择**：日期范围选择
 
 ```vue
 <template>
@@ -14745,7 +15270,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -14819,7 +15344,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeTreeSelect 下拉树选择
 
-**vxe-tree-select**：下拉树
+**VxeTreeSelect 下拉树选择**：下拉树
 
 ```vue
 <template>
@@ -14893,7 +15418,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeSwitch 开关
 
-**vxe-switch**：开关
+**VxeSwitch 开关**：开关
 
 ```vue
 <template>
@@ -14952,7 +15477,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeRadioGroup 单选组
 
-**vxe-radio-group**：单选组
+**VxeRadioGroup 单选组**：单选组
 
 ```vue
 <template>
@@ -15027,7 +15552,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeCheckboxGroup 复选组
 
-**vxe-checkbox-group**：复选组
+**VxeCheckboxGroup 复选组**：复选组
 
 ```vue
 <template>
@@ -15087,7 +15612,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeRate 评分
 
-**评分**：演示 `form` 的评分
+**VxeRate 评分**：演示 `form` 的评分
 
 ```vue
 <template>
@@ -15135,9 +15660,9 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 </script>
 ```
 
-##### VxeRate 滑块
+##### VxeSlider 滑块
 
-**滑动输入**：演示 `form` 的滑动输入
+**VxeSlider 滑块**：演示 `form` 的滑动输入
 
 ```vue
 <template>
@@ -15187,7 +15712,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeImage 图片
 
-**vxe-image**：查看图片
+**VxeImage 图片**：查看图片
 
 ```vue
 <template>
@@ -15240,7 +15765,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeImageGroup 图片组
 
-**vxe-group**：查看图片组
+**VxeImageGroup 图片组**：查看图片组
 
 ```vue
 <template>
@@ -15300,7 +15825,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### VxeUpload 上传
 
-**vxe-upload**：上传文件
+**VxeUpload 上传**：上传文件
 
 **注意事项**：建议将上传方法配置成全局的，这样就可以实现全配置化
 
@@ -15837,7 +16362,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 
 ##### 自定义内容模板
 
-**自定义模板**：通过自定义插槽实现模板，可按需替换默认渲染内容
+**自定义内容模板**：通过自定义插槽实现模板，可按需替换默认渲染内容
 
 ```vue
 <template>
