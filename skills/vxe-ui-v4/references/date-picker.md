@@ -8721,7 +8721,7 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
 
 ### vxe-date-picker Slots
 
@@ -8903,7 +8903,7 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
 
 ### vxe-date-range-picker Slots
 

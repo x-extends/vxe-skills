@@ -498,10 +498,11 @@ const val6 = ref('')
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |  |
 | float-content | string |  |  | 4.17.23 | 在上方显示浮动标签 |  |
 | float-align | string | center | left,right,center | 4.17.26 | 对齐方式 |  |
-| autocomplete | string | off |  |  | 原生 autocomplete 属性 |  |
-| maxlength | string \| number |  |  |  | 最大长度 | ❌ 已废弃 |
+| autocomplete | string | off |  |  | 已废弃，请使用 auto-complete | ❌ 已废弃 |
+| auto-complete | string | off |  |  |  |  |
+| maxlength | string \| number |  |  |  | 已废弃，请使用 max-length | ❌ 已废弃 |
 | max-length | string \| number |  |  | 4.1.0 | 最大长度 |  |
-| multiple | boolean | false |  |  | 只对 type=date,week,month,quarter,year 有效，是否启用多选 | ❌ 已废弃 |
+| multiple | boolean | false |  |  | 已废弃，请使用组件 vxe-date-picker 对应 multiple | ❌ 已废弃 |
 | readonly | boolean | false |  |  | 只读查看模式，该模式下会渲染成文本 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | class-name | string |  |  |  | 附加 className |  |
@@ -515,25 +516,25 @@ const val6 = ref('')
 | suffix-config.icon | string |  |  |  | 图标 |  |
 | suffix-config.content | string |  |  |  | 文本 |  |
 | suffix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
-| min | string \| number |  |  |  | 只对 type=number,integer,float,amount 有效，最小值 | ❌ 已废弃 |
-| max | string \| number |  |  |  | 只对 type=number,integer,float,amount 有效，最大值 | ❌ 已废弃 |
-| step | number \| string | 1 |  |  | 只对 type=number,integer,float,amount 有效，数字间隔 | ❌ 已废弃 |
-| digits | number \| string | 默认 2，继承 setConfig.input.digits |  |  | 只对 type=float,amount 有效，小数位数 | ❌ 已废弃 |
+| min | string \| number |  |  |  | 已废弃，请使用组件 vxe-number-input 对应 min | ❌ 已废弃 |
+| max | string \| number |  |  |  | 已废弃，请使用组件 vxe-number-input 对应 max | ❌ 已废弃 |
+| step | number \| string | 1 |  |  | 已废弃，请使用组件 vxe-number-input 对应 step | ❌ 已废弃 |
+| digits | number \| string | 默认 2，继承 setConfig.input.digits |  |  | 已废弃，请使用组件 vxe-number-input 对应 digits | ❌ 已废弃 |
 | align | string | left | left, center, right |  | 内容对齐方式 |  |
-| exponential | boolean | 默认 false，继承 setConfig.input.exponential |  |  | 只对 type=number,integer,float,amount 有效，数值是否允许输入科学计数 | ❌ 已废弃 |
-| controls | boolean | 默认 true，继承 setConfig.input.controls |  |  | 只对 type=number,integer,float,amount 有效，是否显示控制按钮 | ❌ 已废弃 |
+| exponential | boolean | 默认 false，继承 setConfig.input.exponential |  |  | 已废弃，请使用组件 vxe-number-input 对应 exponential | ❌ 已废弃 |
+| controls | boolean | 默认 true，继承 setConfig.input.controls |  |  | 已废弃，请使用组件 vxe-number-input 对应 controls | ❌ 已废弃 |
 | show-word-count | boolean | false |  |  | 只对 type=text,search 有效，是否显示字数统计 |  |
 | count-method | boolean | false |  |  | 只对 showWordCount 有效，自定义字数计算方法 |  |
-| start-date | number \| string \| Date | 默认 new Date(1900, 0, 1)，继承 setConfig.input.startDate |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，设置面板起始日期 | ❌ 已废弃 |
-| end-date | number \| string \| Date | 默认 new Date(2100, 0, 1)，继承 setConfig.input.endDate |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，设置面板结束日期 | ❌ 已废弃 |
-| start-week | number \| string |  | 0, 1, 2, 3, 4, 5, 6 |  | 即将废弃，请使用 start-day | ❌ 已废弃 |
-| start-day | number \| string | 默认 1，继承 setConfig.input.startDay | 0, 1, 2, 3, 4, 5, 6 |  | 设置每周的起始日期是星期几 | ❌ 已废弃 |
-| select-day | number \| string | 默认 1，继承 setConfig.input.selectDay | 0, 1, 2, 3, 4, 5, 6 |  | 只对 type=week 有效，设置周视图选中后返回星期几 | ❌ 已废弃 |
-| label-format | string | 继承 setConfig.input.labelFormat |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，输入框中显示的日期格式 | ❌ 已废弃 |
-| value-format | string | 继承 setConfig.input.valueFormat |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，绑定值的返回格式，默认返回 Date 类型，如果指定格式则返回字符串 | ❌ 已废弃 |
+| start-date | number \| string \| Date | 默认 new Date(1900, 0, 1)，继承 setConfig.input.startDate |  |  | 已废弃，请使用组件 vxe-date-picker 对应 start-date | ❌ 已废弃 |
+| end-date | number \| string \| Date | 默认 new Date(2100, 0, 1)，继承 setConfig.input.endDate |  |  | 已废弃，请使用组件 vxe-date-picker 对应 end-date | ❌ 已废弃 |
+| start-week | number \| string |  | 0, 1, 2, 3, 4, 5, 6 |  | 已废弃，请使用 start-day | ❌ 已废弃 |
+| start-day | number \| string | 默认 1，继承 setConfig.input.startDay | 0, 1, 2, 3, 4, 5, 6 |  | 已废弃，请使用组件 vxe-date-picker 对应 start-day | ❌ 已废弃 |
+| select-day | number \| string | 默认 1，继承 setConfig.input.selectDay | 0, 1, 2, 3, 4, 5, 6 |  | 已废弃，请使用组件 vxe-date-picker 对应 select-day | ❌ 已废弃 |
+| label-format | string | 继承 setConfig.input.labelFormat |  |  | 已废弃，请使用组件 vxe-date-picker 对应 label-format | ❌ 已废弃 |
+| value-format | string | 继承 setConfig.input.valueFormat |  |  | 已废弃，请使用组件 vxe-date-picker 对应 value-format | ❌ 已废弃 |
 | editable | boolean | 默认 true，继承 setConfig.input.editable |  |  | 是否允许编辑，该模式下会保持输入框样式 |  |
-| disabled-method | ({ date, viewType }) => boolean |  |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，该方法的返回值用来决定该日期是否允许选中 | ❌ 已废弃 |
-| festival-method | ({ date, viewType }) => any |  |  |  | 只对 type=date,datetime,week,month,quarter,year 有效，该方法用于返回对应日期显示的节日 | ❌ 已废弃 |
+| disabled-method | ({ date, viewType }) => boolean |  |  |  | 已废弃，请使用组件 vxe-date-picker 对应 disabled-method | ❌ 已废弃 |
+| festival-method | ({ date, viewType }) => any |  |  |  | 已废弃，请使用组件 vxe-date-picker 对应 festival-method | ❌ 已废弃 |
 | transfer | boolean | 默认 false，继承 setConfig.input.transfer |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | show-tooltip | boolean | false |  | 4.17.25 | 是否在输入时显示工具提示 |  |
 | tooltip-config | VxeInputPropTypes.TooltipConfig |  |  | 4.17.25 | tooltip 配置项 |  |
@@ -566,14 +567,14 @@ const val6 = ref('')
 | blur |  | { value, $event } |  |  | 在输入框失焦时触发该事件 |
 | clear |  | { value, $event } |  |  | 在点击右侧清除按钮时触发该事件 |
 | search-click |  | { value, $event } |  |  | 只对 type=search 有效，在点击右侧搜索按钮时触发该事件 |
-| toggle-visible |  | { value, visible, $event } |  |  | 只对 type=password 有效，在点击右侧切换按钮时触发该事件 |
-| prev-number |  | { value, $event } |  |  | 只对 type=number 有效，在点击右侧向上按钮时触发该事件 |
-| next-number |  | { value, $event } |  |  | 只对 type=number 有效，在点击右侧向下按钮时触发该事件 |
+| toggle-visible |  | { value, visible, $event } |  |  | 已废弃，请使用组件 vxe-password-input 对应 toggle-visible |
+| prev-number |  | { value, $event } |  |  | 已废弃，请使用组件 vxe-number-input 对应 prev-number |
+| next-number |  | { value, $event } |  |  | 已废弃，请使用组件 vxe-number-input 对应 next-number |
 | prefix-click |  | { value, $event } |  |  | 在点击头部图标时触发该事件 |
 | suffix-click |  | { value, $event } |  |  | 在点击尾部图标时触发该事件 |
-| date-prev |  | { viewType, viewDate, value, $event } |  |  | 只对 type=date,datetime,week,month,year 有效，在点击上一个视图按钮时触发该事件 |
-| date-today |  | { value, $event } |  |  | 只对 type=date,datetime,week,month,year 有效，在点击到今天视图按钮时触发该事件 |
-| date-next |  | { viewType, viewDate, value, $event } |  |  | 只对 type=date,datetime,week,month,year 有效，在点击下一个视图按钮时触发该事件 |
+| date-prev |  | { viewType, viewDate, value, $event } |  |  | 已废弃，请使用组件 vxe-date-picker 对应 date-prev |
+| date-today |  | { value, $event } |  |  | 已废弃，请使用组件 vxe-date-picker 对应 date-today |
+| date-next |  | { viewType, viewDate, value, $event } |  |  | 已废弃，请使用组件 vxe-date-picker 对应 date-next |
 
 ### vxe-input Methods
 

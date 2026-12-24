@@ -710,7 +710,7 @@ export default {
 | refresh | boolean | false |  |  | 刷新按钮配置 |  |
 | refresh-options | object | 默认继承 setConfig.toolbar.refreshOptions |  |  | 刷新参数配置项 |  |
 | refresh-options.queryMethod | () => Promise<any> |  |  |  | 查询的方法 |  |
-| refresh-options.query | () => Promise<any> |  |  |  | 查询的方法 | ❌ 已废弃 |
+| refresh-options.query | () => Promise<any> |  |  |  | 已废弃，请使用 queryMethod | ❌ 已废弃 |
 | refresh-options.code | string | reload | query,reload |  | 刷新方式，query仅查询，reload重置并查询 |  |
 | refresh-options.icon | string |  |  |  | 自定义图标 |  |
 | refresh-options.iconLoading | string |  |  |  | 自定义加载中图标 |  |

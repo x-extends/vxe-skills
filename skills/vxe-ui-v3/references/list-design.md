@@ -712,7 +712,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.clipConfig.isColumnIncrement | boolean | false |  | ExtendCellArea@3.0.0 | 是否启用列自增，当粘贴的列数超出表格时自动插入新列（需要注意自增的列自字段是否定义，否则将无法响应） |  |
 | grid-options.clipConfig.includeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于指定哪些列允许被复制粘贴 |  |
 | grid-options.clipConfig.excludeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于排除指定列允许不允许被复制粘贴 |  |
-| grid-options.clipConfig.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 |  |  |
+| grid-options.clipConfig.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 |  | ❌ 已废弃 |
 | grid-options.clipConfig.isCopyToContent | boolean | false |  | ExtendCellArea@3.10.0 |  |  |
 | grid-options.clipConfig.isTrimCopyContent | boolean | false |  | ExtendCellArea@3.10.0 |  |  |
 | grid-options.clipConfig.trailingNewline | boolean | true |  | ExtendCellArea@3.13.2 |  |  |
@@ -750,7 +750,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.fnrConfig.modalOptions.height | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的高度 |  |
 | grid-options.fnrConfig.modalOptions.minHeight | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的最小高度 |  |
 | grid-options.fnrConfig.modalOptions.className | string |  |  | ExtendCellArea@3.5.5 | 设置弹窗的 class |  |
-| grid-options.fnrConfig.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化和最小化按钮 |  |
+| grid-options.fnrConfig.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | grid-options.fnrConfig.modalOptions.showMaximize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化按钮 |  |
 | grid-options.fnrConfig.modalOptions.showMinimize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最小化按钮 |  |
 | grid-options.fnrConfig.modalOptions.mask | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示遮罩层 |  |
@@ -925,7 +925,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.customConfig.modalOptions.height | number \| string | 50% |  |  | 窗口的高度 |  |
 | grid-options.customConfig.modalOptions.minHeight | number \| string |  |  |  | 窗口的最小高度 |  |
 | grid-options.customConfig.modalOptions.className | string |  |  |  | 设置弹窗的 class |  |
-| grid-options.customConfig.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 |  |
+| grid-options.customConfig.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | grid-options.customConfig.modalOptions.showMaximize | boolean | true |  |  | 是否显示窗口最大化按钮 |  |
 | grid-options.customConfig.modalOptions.showMinimize | boolean | true |  |  | 是否显示窗口最小化按钮 |  |
 | grid-options.customConfig.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -1478,15 +1478,16 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.proxyConfig.formOptions |  |  |  | 3.24.1 |  |  |
 | grid-options.proxyConfig.formOptions.formSubmitMode |  | reload | reload,query |  |  |  |
 | grid-options.proxyConfig.props | any |  |  |  | 获取的属性配置 | ❌ 已废弃 |
-| grid-options.proxyConfig.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 |  |
-| grid-options.proxyConfig.props.result | string | result \|\| (({ data }) => {}) |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 |  |
-| grid-options.proxyConfig.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 |  |
-| grid-options.proxyConfig.props.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  |  |
-| grid-options.proxyConfig.props.message | string | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 |  |
+| grid-options.proxyConfig.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| grid-options.proxyConfig.props.result | string | result \|\| (({ data }) => {}) |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| grid-options.proxyConfig.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 | ❌ 已废弃 |
+| grid-options.proxyConfig.props.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  | ❌ 已废弃 |
+| grid-options.proxyConfig.props.message | string | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 | ❌ 已废弃 |
 | grid-options.proxyConfig.response | any |  |  |  | 获取响应的值配置 |  |
 | grid-options.proxyConfig.response.list | string \| ({ data }) => any[] |  |  |  | 响应结果中获取数据列表的属性（不分页场景） |  |
 | grid-options.proxyConfig.response.result | string | result \| ({ data }) => any[] |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性（分页场景） |  |
 | grid-options.proxyConfig.response.total | string | page.total \| ({ data }) => number |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性（分页场景） |  |
+| grid-options.proxyConfig.response.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  |  |
 | grid-options.proxyConfig.response.message | string | message \| ({ data }) => string |  |  | 响应结果中获取提示消息的属性 |  |
 | grid-options.proxyConfig.ajax | any |  |  |  | 代理配置（任何使用 Promise API 的任何库都可以对接数据代理） |  |
 | grid-options.proxyConfig.ajax.beforeQuery | ({ page, sort, sorts, filters, form }) => Promise<boolean> |  |  | 3.22.10 |  |  |

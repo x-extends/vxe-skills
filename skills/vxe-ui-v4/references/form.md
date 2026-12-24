@@ -16785,7 +16785,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | rules.pattern | RegExp \| string |  |  |  | 正则校验 |  |
 | rules.validator | ({ itemValue, rule, rules, data, field }) => Error \| Promise<any> |  |  |  | 自定义校验方法，返回一个 Error 或者 Promise<new Error("提示消息")> |  |
 | rules.message | string |  |  |  | 校验提示内容（支持开启国际化） |  |
-| rules.trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
+| rules.trigger | string |  | change |  | 不建议使用，触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
 | rules.maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |  |
 | prevent-submit | boolean | false |  |  | 是否禁用默认的回车提交方式，禁用后配合 validate() 方法可以更加自由的控制提交逻辑 |  |
 | valid-config | any |  |  |  | 检验配置项 |  |
@@ -16810,7 +16810,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | submit |  | { data, $event } |  |  | 只对 prevent-submit=false 有效，表单提交时会触发该事件 |
 | submit-invalid |  | { data, errMap, $event } |  |  | 只对 prevent-submit=false 有效，表单提交时如果校验不通过会触发该事件 |
 | reset |  | { data, $event } |  |  | 表单重置时会触发该事件 |
-| toggle-collapse |  | { status, data, $event } |  |  | 即将废弃，请使用 collapse |
+| toggle-collapse |  | { status, data, $event } |  |  | 已废弃，请使用 collapse |
 | collapse |  | { status, data, $event } |  | 4.0.29 | 当折叠按钮被手动点击时会触发该事件 |
 
 ### vxe-form Methods
@@ -16826,7 +16826,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | clearValidate(fieldOrItem) | Promise | fieldOrItem?: string \| ItemInfo |  |  | 手动清除校验状态，如果指定 field 则清除指定的项，否则清除整个表单 |
 | updateStatus(slotParams) | Promise | slotParams: { field } |  |  | 更新项状态（当使用自定义渲染时可能会用到） |
 | toggleCollapse() | Promise |  |  |  | 只对 collapse-node 有效，手动切换折叠状态 |
-| getItems() | any[] |  |  |  | 已废弃，被 getFlatItems 替换 |
+| getItems() | any[] |  |  |  | 不建议使用，被 getFlatItems 替换 |
 | getFlatItems() | any[] |  |  | 4.18.10 | 获取扁平化的项列表 |
 | getNestedItems() | any[] |  |  | 4.18.10 | 获取配置项，与 items 一致 |
 | getItemByField() | any[] |  |  | 4.14.0 | 根据列的字段名获取表单项 |
@@ -16860,14 +16860,14 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | collapse-node | boolean | false |  |  | 折叠节点 |  |
 | title-prefix | any |  |  |  | 前缀配置项 |  |
 | title-prefix.content | string |  |  |  | 提示消息（支持开启国际化） |  |
-| title-prefix.message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| title-prefix.message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | title-prefix.enterable | boolean | false |  |  | 只对 message 设置后有效，鼠标是否可进入到 tooltip 中 |  |
 | title-prefix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |  |
 | title-prefix.icon | string |  |  |  | 自定义图标 |  |
 | title-prefix.iconStatus | string |  | info, success, warning, error |  | 图标状态颜色 |  |
 | title-suffix | any |  |  |  | 后缀配置项 |  |
 | title-suffix.content | string |  |  |  | 提示消息（支持开启国际化） |  |
-| title-suffix.message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| title-suffix.message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | title-suffix.enterable | boolean | false |  |  | 只对 message 设置后有效，鼠标是否可进入到 tooltip 中 |  |
 | title-suffix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |  |
 | title-suffix.icon | string |  |  |  | 自定义图标 |  |
@@ -16895,7 +16895,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | rules[].pattern | RegExp \| string |  |  |  | 正则校验 |  |
 | rules[].validator | ({ itemValue, rule, rules, data, field }) => Error \| Promise<any> |  |  |  | 自定义校验方法，返回一个 Error 或者 Promise<new Error("提示消息")> |  |
 | rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |  |
-| rules[].trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
+| rules[].trigger | string |  | change |  | 不建议使用，触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
 | rules[].maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |  |
 | params | any |  |  | 4.6.45 | 额外的参数（可以用来存放一些私有参数） |  |
 
@@ -16937,14 +16937,14 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | collapse-node | boolean | false |  |  | 折叠节点 |  |
 | title-prefix | any |  |  |  | 前缀配置项 |  |
 | title-prefix.content | string |  |  |  | 提示消息（支持开启国际化） |  |
-| title-prefix.message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| title-prefix.message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | title-prefix.enterable | boolean | false |  |  | 只对 message 设置后有效，鼠标是否可进入到 tooltip 中 |  |
 | title-prefix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |  |
 | title-prefix.icon | string |  |  |  | 自定义图标 |  |
 | title-prefix.iconStatus | string |  | info, success, warning, error |  | 图标状态颜色 |  |
 | title-suffix | any |  |  |  | 后缀配置项 |  |
 | title-suffix.content | string |  |  |  | 提示消息（支持开启国际化） |  |
-| title-suffix.message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| title-suffix.message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | title-suffix.enterable | boolean | false |  |  | 只对 message 设置后有效，鼠标是否可进入到 tooltip 中 |  |
 | title-suffix.theme | string | dark | dark, light |  | 只对 message 设置后有效，设置 tooltip 的主题样式 |  |
 | title-suffix.icon | string |  |  |  | 自定义图标 |  |
@@ -16972,7 +16972,7 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 | rules[].pattern | RegExp \| string |  |  |  | 正则校验 |  |
 | rules[].validator | ({ itemValue, rule, rules, data, field }) => Error \| Promise<any> |  |  |  | 自定义校验方法，返回一个 Error 或者 Promise<new Error("提示消息")> |  |
 | rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |  |
-| rules[].trigger | string |  | change |  | 触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
+| rules[].trigger | string |  | change |  | 不建议使用，触发校验方式（如果为空，则为常规校验方式； 如果指定触发方式，则只会在匹配情况下进行校验） | ⚠️不建议使用 |
 | rules[].maxWidth | string \| number |  |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） |  |
 | params | any |  |  | 4.6.45 | 额外的参数（可以用来存放一些私有参数） |  |
 

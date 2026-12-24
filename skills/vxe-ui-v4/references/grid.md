@@ -105153,7 +105153,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | clip-config.isColumnIncrement | boolean | false |  | ExtendCellArea@4.0.0 | 是否启用列自增，当粘贴的列数超出表格时自动插入新列（需要注意自增的列自字段是否定义，否则将无法响应） |  |
 | clip-config.includeFields | string[] |  |  | ExtendCellArea@4.0.0 | 用于指定哪些列允许被复制粘贴 |  |
 | clip-config.excludeFields | string[] |  |  | ExtendCellArea@4.0.0 | 用于排除指定列允许不允许被复制粘贴 |  |
-| clip-config.copyToLabel | boolean | false |  | ExtendCellArea@4.8.3 |  |  |
+| clip-config.copyToLabel | boolean | false |  | ExtendCellArea@4.8.3 |  | ❌ 已废弃 |
 | clip-config.isCopyToContent | boolean | false |  | ExtendCellArea@4.10.0 |  |  |
 | clip-config.isTrimCopyContent | boolean | false |  | ExtendCellArea@4.10.0 |  | ❌ 已废弃 |
 | clip-config.trailingNewline | boolean | true |  | ExtendCellArea@4.13.2 |  |  |
@@ -105191,7 +105191,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | fnr-config.modalOptions.height | number \| string | 400 |  | ExtendCellArea@4.5.5 | 窗口的高度 |  |
 | fnr-config.modalOptions.minHeight | number \| string | 400 |  | ExtendCellArea@4.5.5 | 窗口的最小高度 |  |
 | fnr-config.modalOptions.className | string |  |  | ExtendCellArea@4.5.5 | 设置弹窗的 class |  |
-| fnr-config.modalOptions.showZoom | boolean | true |  | ExtendCellArea@4.5.5 | 是否显示窗口最大化和最小化按钮 |  |
+| fnr-config.modalOptions.showZoom | boolean | true |  | ExtendCellArea@4.5.5 | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | fnr-config.modalOptions.showMaximize | boolean | true |  | ExtendCellArea@4.5.5 | 是否显示窗口最大化按钮 |  |
 | fnr-config.modalOptions.showMinimize | boolean | true |  | ExtendCellArea@4.5.5 | 是否显示窗口最小化按钮 |  |
 | fnr-config.modalOptions.mask | boolean | true |  | ExtendCellArea@4.5.5 | 是否显示遮罩层 |  |
@@ -105366,7 +105366,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | custom-config.modalOptions.height | number \| string | 50% |  |  | 窗口的高度 |  |
 | custom-config.modalOptions.minHeight | number \| string |  |  |  | 窗口的最小高度 |  |
 | custom-config.modalOptions.className | string |  |  |  | 设置弹窗的 class |  |
-| custom-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 |  |
+| custom-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | custom-config.modalOptions.showMaximize | boolean | true |  | 4.0.47 | 是否显示窗口最大化按钮 |  |
 | custom-config.modalOptions.showMinimize | boolean | true |  | 4.0.47 | 是否显示窗口最小化按钮 |  |
 | custom-config.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -105797,7 +105797,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | proxy-config.message | boolean | true |  |  | 已废弃，请使用 proxy-config.showResponseMsg | ❌ 已废弃 |
 | proxy-config.showResponseMsg | boolean | true |  | 4.7.58 | 是否显示内置的消息提示（可以设为 false 关闭内置的消息提示） |  |
 | proxy-config.showLoading | boolean | true |  | 4.14.0 | 是否显示加载中 |  |
-| proxy-config.showActiveMsg | boolean | true |  | 4.7.58 | 是否显示内置的操作提示 | ❌ 已废弃 |
+| proxy-config.showActiveMsg | boolean | true |  | 4.7.58 | 已废弃，请使用 showActionMsg | ❌ 已废弃 |
 | proxy-config.showActionMsg | boolean | true |  | 4.14.3 | 是否显示内置的消息提示（可以设为 false 关闭内置的消息提示） |  |
 | proxy-config.seq | boolean | false |  |  | 存在 type=seq 列时有效，是否代理动态序号（根据分页动态变化） |  |
 | proxy-config.sort | boolean | false |  |  | 是否代理排序 |  |
@@ -105805,16 +105805,17 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | proxy-config.form | boolean | false |  |  | 是否代理表单 |  |
 | proxy-config.formOptions |  |  |  | 4.22.1 | 代理表单参数 |  |
 | proxy-config.formOptions.formSubmitMode |  | reload | reload,query |  | 代理表单提交模式，支持 reload 和 query 方式提交 |  |
-| proxy-config.props | any |  |  |  | 获取的属性配置 | ❌ 已废弃 |
-| proxy-config.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 |  |
-| proxy-config.props.result | string \|\| (({ data }) => {}) | result |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 |  |
-| proxy-config.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 |  |
-| proxy-config.props.footerData | string \| (({ data }) => {}) | footerData |  | 4.17.21 | 只对 pager-config 配置了有效，响应结果中获取表尾数据（表尾数据场景） |  |
-| proxy-config.props.message | string \|\| (({ data }) => {}) | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 |  |
+| proxy-config.props | any |  |  |  | 已废弃，请使用 proxy-config.response | ❌ 已废弃 |
+| proxy-config.props.list | string \|\| (({ data }) => {}) |  |  |  | 已废弃，请使用 proxy-config.response.list | ❌ 已废弃 |
+| proxy-config.props.result | string \|\| (({ data }) => {}) | result |  |  | 已废弃，请使用 proxy-config.response.result | ❌ 已废弃 |
+| proxy-config.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 已废弃，请使用 proxy-config.response.total | ❌ 已废弃 |
+| proxy-config.props.footerData | string \| (({ data }) => {}) | footerData |  | 4.17.21 | 已废弃，请使用 proxy-config.response.footerData | ❌ 已废弃 |
+| proxy-config.props.message | string \|\| (({ data }) => {}) | message |  |  | 已废弃，请使用 proxy-config.response.message | ❌ 已废弃 |
 | proxy-config.response | any |  |  | 4.6.13 | 获取响应的值配置 |  |
 | proxy-config.response.list | string \| ({ data }) => any[] |  |  |  | 响应结果中获取数据列表的属性（不分页场景） |  |
 | proxy-config.response.result | string | result \| ({ data }) => any[] |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性（分页场景） |  |
 | proxy-config.response.total | string | page.total \| ({ data }) => number |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性（分页场景） |  |
+| proxy-config.response.footerData | string \| (({ data }) => {}) | footerData |  | 4.17.21 | 只对 pager-config 配置了有效，响应结果中获取表尾数据（表尾数据场景） |  |
 | proxy-config.response.message | string | message \| ({ data }) => string |  |  | 响应结果中获取提示消息的属性 |  |
 | proxy-config.ajax | any |  |  |  | 代理配置（任何使用 Promise API 的任何库都可以对接数据代理） |  |
 | proxy-config.ajax.beforeQuery | ({ page, sort, sorts, filters, form }) => Promise<boolean> |  |  | 4.20.10 | 查询列表数据之前方法，可以返回 false 阻止本次操作 |  |
@@ -105988,7 +105989,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | form-submit |  | { data, $event } |  |  | 只对 form-config 配置时有效，表单提交时会触发该事件 |
 | form-submit-invalid |  | { data, errMap, $event } |  |  | 只对 form-config 配置时有效，表单提交时如果校验不通过会触发该事件 |
 | form-reset |  | { data, $event } |  |  | 只对 form-config 配置时有效，表单重置时会触发该事件 |
-| form-toggle-collapse |  | { status, data, $event } |  |  | 即将废弃，请使用 form-collapse |
+| form-toggle-collapse |  | { status, data, $event } |  |  | 已废弃，请使用 form-collapse |
 | form-collapse |  | { status, data, $event } |  |  | 只对 form-config 配置时有效，当折叠按钮被手动点击时会触发该事件 |
 | proxy-query |  | { status, isReload, isInited } |  | 4.3.10 | 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件 |
 | proxy-delete |  | { status } |  | 4.3.10 | 只对 proxy-config.ajax.delete 配置时有效，当手动点击删除时会触发该事件 |

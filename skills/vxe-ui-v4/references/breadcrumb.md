@@ -50,6 +50,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写面包屑导航代码。当用户�
 </template>
 ```
 
+### 2. 分隔符
+
 **分隔符**：通过 `separator` 自定义分隔符
 
 ```vue
@@ -66,7 +68,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写面包屑导航代码。当用户�
 </template>
 ```
 
-**点击事件**：点击条目会触发 `click` 事件，示例中点击后弹出提示信息
+### 3. 事件监听
+
+**事件监听**：点击条目会触发 `click` 事件，示例中点击后弹出提示信息
 
 ```vue
 <template>
@@ -90,6 +94,8 @@ const clickBreadcrumb = (params: VxeBreadcrumbDefines.ClickEventParams) => {
 </script>
 ```
 
+### 4. 路由链接
+
 **路由链接**：通过 `router-link` 配置路由链接，点击条目跳转到对应页面
 
 ```vue
@@ -105,6 +111,8 @@ const clickBreadcrumb = (params: VxeBreadcrumbDefines.ClickEventParams) => {
   </div>
 </template>
 ```
+
+### 5. 自定义内容
 
 **自定义内容**：通过默认插槽自定义条目内容
 
@@ -127,7 +135,7 @@ const clickBreadcrumb = (params: VxeBreadcrumbDefines.ClickEventParams) => {
 </template>
 ```
 
-### 2. 配置式
+### 6. 配置式
 
 **配置式**：通过 `options` 配置面包屑条目
 

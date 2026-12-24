@@ -51738,22 +51738,22 @@ export default {
 | header-cell-class-name | string \| (({ rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给表头的单元格附加 className |  |
 | footer-row-class-name | string \| (({ rowIndex, _rowIndex, $rowIndex }) => any) |  |  |  | 给表尾的行附加 className |  |
 | footer-cell-class-name | string \| (({ rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给表尾的单元格附加 className |  |
-| cell-style | any \| (({ row, rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给单元格附加样式 | ⚠️不建议使用 |
-| header-cell-style | any \| (({ $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给表头单元格附加样式 | ⚠️不建议使用 |
-| footer-cell-style | any \| (({ $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给表尾单元格附加样式 | ⚠️不建议使用 |
-| row-style | any \| (({ row, rowIndex, _rowIndex, $rowIndex }) => any) |  |  |  | 给行附加样式，也可以是函数 | ⚠️不建议使用 |
-| header-row-style | any \| (({ rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 给表头行附加样式 | ⚠️不建议使用 |
-| footer-row-style | any \| (({ rowIndex, _rowIndex, $rowIndex }) => any) |  |  |  | 给表尾行附加样式 | ⚠️不建议使用 |
+| cell-style | any \| (({ row, rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 不建议使用，给单元格附加样式 | ⚠️不建议使用 |
+| header-cell-style | any \| (({ $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 不建议使用，给表头单元格附加样式 | ⚠️不建议使用 |
+| footer-cell-style | any \| (({ $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 不建议使用，给表尾单元格附加样式 | ⚠️不建议使用 |
+| row-style | any \| (({ row, rowIndex, _rowIndex, $rowIndex }) => any) |  |  |  | 不建议使用，给行附加样式，也可以是函数 | ⚠️不建议使用 |
+| header-row-style | any \| (({ rowIndex, _rowIndex, $rowIndex, column, columnIndex, _columnIndex, $columnIndex }) => any) |  |  |  | 不建议使用，给表头行附加样式 | ⚠️不建议使用 |
+| footer-row-style | any \| (({ rowIndex, _rowIndex, $rowIndex }) => any) |  |  |  | 不建议使用，给表尾行附加样式 | ⚠️不建议使用 |
 | show-footer | boolean | false |  |  | 是否显示表尾 |  |
 | footer-data | any[] |  |  |  | 表尾数据 |  |
-| footer-method | ({ columns, data }) => any[][] |  |  |  | 表尾的数据获取方法，返回一个二维数组 | ⚠️不建议使用 |
+| footer-method | ({ columns, data }) => any[][] |  |  |  | 不建议使用，表尾的数据获取方法，返回一个二维数组 | ⚠️不建议使用 |
 | show-custom-header | boolean | false |  | 3.18.2 | 用于分组表头，显示为自定义列头，配合 mergeHeaderCells 灵活实现自定义合并 |  |
 | merge-cells | Array<{ row: number, col: number, rowspan: number, colspan: number }> |  |  |  | 临时合并指定的单元格 (不能用于展开行，不建议用于固定列、树形结构) |  |
 | merge-header-cells | Array<{ row: number, col: number, rowspan: number, colspan: number }> |  |  | 3.18.2 | 临时合并指定的表头单元格 |  |
 | merge-footer-cells | Array<{ row: number, col: number, rowspan: number, colspan: number }> |  |  | 3.18.2 | 临时合并指定的表尾单元格 |  |
 | merge-footer-items | Array<{ row: number, col: number, rowspan: number, colspan: number }> |  |  |  | 临时合并表尾 (不能用于展开行，不建议用于固定列、树形结构) |  |
-| span-method | ({ row, rowIndex, $rowIndex, _rowIndex, column, columnIndex, $columnIndex, _columnIndex, data }) => { rowspan: number, colspan: number} | { rowspan: 1, colspan: 1} |  |  | 自定义当前合并函数，该函数只用于合并已渲染的单元格，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列） | ⚠️不建议使用 |
-| footer-span-method | ({ $rowIndex, column, columnIndex, $columnIndex, _columnIndex, data }) => { rowspan: number, colspan: number} | { rowspan: 1, colspan: 1} |  |  | 表尾合并行或列，该函数只用于合并已渲染的单元格，返回计算后的值 （如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列） | ⚠️不建议使用 |
+| span-method | ({ row, rowIndex, $rowIndex, _rowIndex, column, columnIndex, $columnIndex, _columnIndex, data }) => { rowspan: number, colspan: number} | { rowspan: 1, colspan: 1} |  |  | 不建议使用，自定义当前合并函数，该函数只用于合并已渲染的单元格，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列） | ⚠️不建议使用 |
+| footer-span-method | ({ $rowIndex, column, columnIndex, $columnIndex, _columnIndex, data }) => { rowspan: number, colspan: number} | { rowspan: 1, colspan: 1} |  |  | 不建议使用，表尾合并行或列，该函数只用于合并已渲染的单元格，返回计算后的值 （如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列） | ⚠️不建议使用 |
 | show-overflow | boolean \| string |  | ellipsis（只显示省略号）,title（并且显示为原生 title）,tooltip（并且显示为 tooltip 提示） |  | 设置所有内容过长时显示为省略号（如果是固定列建议设置该值，提升渲染速度） |  |
 | show-header-overflow | boolean \| string |  | ellipsis（只显示省略号）,title（并且显示为原生 title）,tooltip（并且显示为 tooltip 提示） |  | 设置表头所有内容过长时显示为省略号 |  |
 | show-footer-overflow | boolean \| string |  | ellipsis（只显示省略号）,title（并且显示为原生 title）,tooltip（并且显示为 tooltip 提示） |  | 设置表尾所有内容过长时显示为省略号 |  |
@@ -51848,21 +51848,21 @@ export default {
 | aggregate-config.formatValuesMethod | ({ aggValue, groupField, groupColumn, groupValue, aggValue, childCount, children }) => number \| string |  |  | 3.19.22 | 自定义列聚合数据的格式化方法，可以对 calcValuesMethod 的计算结果进行格式化显示 |  |
 | aggregate-config.contentMethod | ({ groupField, groupColumn, groupValue, children }) => number \| string |  |  |  | 自定义分组单元格展示内容 |  |
 | row-group-config | any | 继承 setConfig.table.rowGroupConfig |  | 3.15.6 | 已废弃，请使用 aggregate-config | ❌ 已废弃 |
-| row-group-config.groupFields | string[] |  |  |  | 按指定字段对数据进行分组 | ❌ 已废弃 |
-| row-group-config.padding | boolean | true |  |  | 是否显示边距 | ❌ 已废弃 |
-| row-group-config.accordion | boolean | false |  |  | 对于同一级的节点，每次只能展开一个 | ❌ 已废弃 |
-| row-group-config.rowField | string | id |  |  | 分组节点的字段名 | ❌ 已废弃 |
-| row-group-config.mode | string | default | default,column | 3.15.33 | 分组列展示方式 | ❌ 已废弃 |
-| row-group-config.trigger | string | default | default,cell,row,manual |  | 触发方式 | ❌ 已废弃 |
-| row-group-config.indent | number |  |  |  | 分组节点的缩进 | ❌ 已废弃 |
-| row-group-config.showIcon | boolean | true |  |  | 是否显示展开图标按钮 | ❌ 已废弃 |
-| row-group-config.showTotal | boolean | false |  |  | 是否显示分组的统计 | ❌ 已废弃 |
-| row-group-config.totalMethod | ({ groupField, groupColumn, groupValue, childCount, children }) => string |  |  |  | 自定义分组的统计的方法 | ❌ 已废弃 |
-| row-group-config.countFields | string[] |  |  | 3.15.33 | 指定需要显示合计的字段 | ❌ 已废弃 |
-| row-group-config.countMethod | ({ groupField, groupColumn, groupValue, childCount, children }) => string |  |  | 3.15.33 | 已废弃，请使用 calcValuesMethod | ❌ 已废弃 |
-| row-group-config.contentMethod | ({ groupField, groupColumn, groupValue, children }) => string |  |  |  | 自定义分组单元格展示内容 | ❌ 已废弃 |
-| resize-config | Object | 继承 setConfig.table.resizeConfig |  |  | 响应式布局配置项 | ⚠️不建议使用 |
-| resize-config.refreshDelay | number | 250 |  |  | 只对 auto-resize 有效，刷新延时，当父容器发生变化时，至少多少毫秒刷新布局 | ⚠️不建议使用 |
+| row-group-config.groupFields | string[] |  |  |  | 已废弃，请使用 aggregate-config | ❌ 已废弃 |
+| row-group-config.padding | boolean | true |  |  | 已废弃，请使用 aggregate-config.padding | ❌ 已废弃 |
+| row-group-config.accordion | boolean | false |  |  | 已废弃，请使用 aggregate-config.accordion | ❌ 已废弃 |
+| row-group-config.rowField | string | id |  |  | 已废弃，请使用 aggregate-config.rowField | ❌ 已废弃 |
+| row-group-config.mode | string | default | default,column | 3.15.33 | 已废弃，请使用 aggregate-config.mode | ❌ 已废弃 |
+| row-group-config.trigger | string | default | default,cell,row,manual |  | 已废弃，请使用 aggregate-config.trigger | ❌ 已废弃 |
+| row-group-config.indent | number |  |  |  | 已废弃，请使用 aggregate-config.indent | ❌ 已废弃 |
+| row-group-config.showIcon | boolean | true |  |  | 已废弃，请使用 aggregate-config.showIcon | ❌ 已废弃 |
+| row-group-config.showTotal | boolean | false |  |  | 已废弃，请使用 aggregate-config.showTotal | ❌ 已废弃 |
+| row-group-config.totalMethod | ({ groupField, groupColumn, groupValue, childCount, children }) => string |  |  |  | 已废弃，请使用 aggregate-config.totalMethod | ❌ 已废弃 |
+| row-group-config.countFields | string[] |  |  | 3.15.33 | 已废弃，请使用 aggregate-config.countFields | ❌ 已废弃 |
+| row-group-config.countMethod | ({ groupField, groupColumn, groupValue, childCount, children }) => string |  |  | 3.15.33 | 已废弃，请使用 aggregate-config.calcValuesMethod | ❌ 已废弃 |
+| row-group-config.contentMethod | ({ groupField, groupColumn, groupValue, children }) => string |  |  |  | 已废弃，请使用 aggregate-config.contentMethod | ❌ 已废弃 |
+| resize-config | Object | 继承 setConfig.table.resizeConfig |  |  | 不建议使用，响应式布局配置项 | ⚠️不建议使用 |
+| resize-config.refreshDelay | number | 250 |  |  | 不建议使用，只对 auto-resize 有效，刷新延时，当父容器发生变化时，至少多少毫秒刷新布局 | ⚠️不建议使用 |
 | resizable-config | Object | 继承 setConfig.table.resizableConfig |  |  | 列宽拖动配置项 |  |
 | resizable-config.dragMode | string | auto | auto,fixed | 3.11.16 | 列宽拖拽模式，支持自适应和固定模式 |  |
 | resizable-config.isAllRowDrag | boolean | false |  | 3.12.10 | 所有单元格默认允许拖拽调整行高 |  |
@@ -52364,7 +52364,7 @@ export default {
 | clip-config.isColumnIncrement | boolean | false |  | ExtendCellArea@3.0.0 | 是否启用列自增，当粘贴的列数超出表格时自动插入新列（需要注意自增的列自字段是否定义，否则将无法响应） |  |
 | clip-config.includeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于指定哪些列允许被复制粘贴 |  |
 | clip-config.excludeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于排除指定列允许不允许被复制粘贴 |  |
-| clip-config.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 | 已废弃，请使用 isCopyToContent |  |
+| clip-config.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 | 已废弃，请使用 isCopyToContent | ❌ 已废弃 |
 | clip-config.isCopyToContent | boolean | false |  | ExtendCellArea@3.10.0 | 用于 isCopy，当复制单元格时，是否为对应格式化后的值 |  |
 | clip-config.isTrimCopyContent | boolean | false |  | ExtendCellArea@3.10.0 | 已废弃，请使用 clip-config.trailingNewline |  |
 | clip-config.trailingNewline | boolean | true |  | ExtendCellArea@3.13.2 | 用于 isCopy，是否给复制到剪贴板的文本的末尾带一个换行符 |  |
@@ -52402,7 +52402,7 @@ export default {
 | fnr-config.modalOptions.height | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的高度 |  |
 | fnr-config.modalOptions.minHeight | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的最小高度 |  |
 | fnr-config.modalOptions.className | string |  |  | ExtendCellArea@3.5.5 | 给窗口附加 className |  |
-| fnr-config.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 不建议使用，被 show-maximize 和 show-minimize 替换 |  |
+| fnr-config.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 不建议使用，被 show-maximize 和 show-minimize 替换 | ⚠️不建议使用 |
 | fnr-config.modalOptions.showMaximize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示最大化按钮 |  |
 | fnr-config.modalOptions.showMinimize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示最小化按钮 |  |
 | fnr-config.modalOptions.mask | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示遮罩层 |  |
@@ -52504,7 +52504,7 @@ export default {
 | valid-config.showErrorBackground | bolean | false |  | 3.20.0 | 是否显示错误单元格背景色 |  |
 | valid-config.msgMode | string | single | single（单个提示），full（全量提示） |  | 校验消息提示方式 |  |
 | valid-config.theme | string | bright | simple（简化样式），bright（高亮样式） | 3.10.7 | 主题色，支持普通样式和高亮样式 |  |
-| valid-config.maxWidth | string \| number | 320 |  |  | 校验提示框的最大宽度 | ⚠️不建议使用 |
+| valid-config.maxWidth | string \| number | 320 |  |  | 不建议使用，校验提示框的最大宽度 | ⚠️不建议使用 |
 | valid-config.className | string \| ((params) => {}) |  |  |  | 给校验提示框附加 class |  |
 | edit-rules | { [field: string]: VxeTableDefines.ValidatorRule[] } |  |  |  | 校验规则配置项 |  |
 | edit-rules.field | string |  |  | 3.20.0 | 指定字段，但需要进行多字段复杂校验时可能会用到 |  |
@@ -52515,8 +52515,8 @@ export default {
 | edit-rules.pattern | RegExp \| string |  |  |  | 正则校验 |  |
 | edit-rules.validator | ({ cellValue, rule, rules, row, rowIndex，column, columnIndex }) => Error \| Promise<any> |  |  |  | 自定义校验方法，返回一个 Error 或者 Promise<new Error("提示消息")> |  |
 | edit-rules.message | string |  |  |  | 校验提示内容（支持开启国际化） |  |
-| edit-rules.trigger | string |  | blur,change,manual |  | 触发校验方式（如果为空，则正常校验；如果为manual，则永远不会被自动触发；除非明确知道自定义目标的触发方式，否则设置后将导致不会被触发） | ⚠️不建议使用 |
-| edit-rules.maxWidth | number | 320 |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） | ⚠️不建议使用 |
+| edit-rules.trigger | string |  | blur,change,manual |  | 不建议使用，触发校验方式（如果为空，则正常校验；如果为manual，则永远不会被自动触发；除非明确知道自定义目标的触发方式，否则设置后将导致不会被触发） | ⚠️不建议使用 |
+| edit-rules.maxWidth | number | 320 |  |  | 不建议使用，提示框的最大宽度（对于某些特殊场景可能会用到） | ⚠️不建议使用 |
 | empty-text | string |  |  |  | 空数据时显示的内容 |  |
 | empty-render | any | 继承 setConfig.table.emptyRender |  |  | 空内容渲染配置项，empty-render 的优先级大于 empty-text |  |
 | empty-render.name | string |  |  |  | 渲染器名称 |  |
@@ -52540,7 +52540,7 @@ export default {
 | custom-config.storeOptions.aggGroup | boolean | false |  | ExtendPivotTable@3.0.0 | 保存列的聚合分组状态 |  |
 | custom-config.storeOptions.aggFunc | boolean | false |  | ExtendPivotTable@3.0.0 | 保存列聚合函数状态 |  |
 | custom-config.mode | string | default | default,modal,drawer |  | 操作模式，simple简化模式；popup 弹窗模式（只对 trigger=click 有效） |  |
-| custom-config.trigger | string | click | manual,click,hover |  | 触发方式 | ⚠️不建议使用 |
+| custom-config.trigger | string | click | manual,click,hover |  | 不建议使用，触发方式 | ⚠️不建议使用 |
 | custom-config.immediate | boolean | false |  |  | 是否实时同步操作 |  |
 | custom-config.showFooter | boolean | true |  |  | 是否显示底部操作按钮 |  |
 | custom-config.icon | string |  |  |  | 自定义图标 |  |
@@ -52577,7 +52577,7 @@ export default {
 | custom-config.modalOptions.height | number \| string | 50% |  |  | 高度 |  |
 | custom-config.modalOptions.minHeight | number \| string |  |  |  | 最小高度 |  |
 | custom-config.modalOptions.className | string |  |  |  | 给弹窗添加 class |  |
-| custom-config.modalOptions.showZoom | boolean | true |  |  | 不建议使用，被 show-maximize 和 show-minimize 替换 |  |
+| custom-config.modalOptions.showZoom | boolean | true |  |  | 不建议使用，被 show-maximize 和 show-minimize 替换 | ⚠️不建议使用 |
 | custom-config.modalOptions.showMaximize | boolean | true |  |  | 是否显示最大化按钮 |  |
 | custom-config.modalOptions.showMinimize | boolean | true |  |  | 是否显示最小化按钮 |  |
 | custom-config.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -52604,20 +52604,20 @@ export default {
 | custom-config.slots.footer |  | { columns, isCustomStatus, isAllChecked, isAllIndeterminate } |  |  | 自定义尾部插槽 |  |
 | custom-config.slots.default |  | { columns, isCustomStatus, isAllChecked, isAllIndeterminate } |  |  | 自定义面板默认插槽 |  |
 | scroll-x | any | 继承 setConfig.table.scrollX |  |  | 已废弃，请使用 virtual-x-config | ❌ 已废弃 |
-| scroll-x.enabled | boolean | false |  |  | 是否启用 |  |
-| scroll-x.gt | number | 24 |  |  | 指定大于指定列时自动启动横向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false |  |
-| scroll-x.oSize | number | 0 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数） |  |
-| scroll-x.immediate | boolean | false |  | 3.11.6 | 是否开启强制实时渲染，默认是自动优化 |  |
-| scroll-x.scrollToLeftOnChange | boolean | false |  |  | 当数据源被更改时，自动将横向滚动条滚动到左侧 |  |
-| scroll-x.threshold | number | 1 |  | 3.10.10 | 滚动到边界触发的阈值会触发 scroll-boundary 事 |  |
+| scroll-x.enabled | boolean | false |  |  | 已废弃，请使用 virtual-x-config.enabled |  |
+| scroll-x.gt | number | 24 |  |  | 已废弃，请使用 virtual-x-config.gt |  |
+| scroll-x.oSize | number | 0 |  |  | 已废弃，请使用 virtual-x-config.oSize |  |
+| scroll-x.immediate | boolean | false |  | 3.11.6 | 已废弃，请使用 virtual-x-config.immediate |  |
+| scroll-x.scrollToLeftOnChange | boolean | false |  |  | 已废弃，请使用 virtual-x-config.scrollToLeftOnChange |  |
+| scroll-x.threshold | number | 1 |  | 3.10.10 | 已废弃，请使用 virtual-x-config.threshold |  |
 | scroll-y | any | 继承 setConfig.table.scrollY |  |  | 已废弃，请使用 virtual-y-config | ❌ 已废弃 |
-| scroll-y.enabled | boolean | false |  |  | 是否启用 | ❌ 已废弃 |
-| scroll-y.mode | string | default | default,scroll,wheel |  | 滚动模式，会在受支持的场景中使用该模式 | ❌ 已废弃 |
-| scroll-y.gt | number | 100 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） | ❌ 已废弃 |
-| scroll-y.oSize | number | 0 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数） | ❌ 已废弃 |
-| scroll-y.immediate | boolean | false |  | 3.11.6 | 是否开启强制实时渲染，默认是自动优化 | ❌ 已废弃 |
-| scroll-y.scrollToTopOnChange | boolean | false |  |  | 当数据源被更改时，自动将纵向滚动条滚动到顶部 | ❌ 已废弃 |
-| scroll-y.threshold | number | 1 |  | 3.10.10 | 设置纵向滚动条触发边界的阈值，当滚动到边界触发的阈值会触发 scroll-boundary 事件 | ❌ 已废弃 |
+| scroll-y.enabled | boolean | false |  |  | 已废弃，请使用 virtual-y-config.enabled | ❌ 已废弃 |
+| scroll-y.mode | string | default | default,scroll,wheel |  | 已废弃，请使用 virtual-y-config.mode | ❌ 已废弃 |
+| scroll-y.gt | number | 100 |  |  | 已废弃，请使用 virtual-y-config.gt | ❌ 已废弃 |
+| scroll-y.oSize | number | 0 |  |  | 已废弃，请使用 virtual-y-config.oSize | ❌ 已废弃 |
+| scroll-y.immediate | boolean | false |  | 3.11.6 | 已废弃，请使用 virtual-y-config.immediate | ❌ 已废弃 |
+| scroll-y.scrollToTopOnChange | boolean | false |  |  | 已废弃，请使用 virtual-y-config.scrollToLeftOnChange | ❌ 已废弃 |
+| scroll-y.threshold | number | 1 |  | 3.10.10 | 已废弃，请使用 virtual-y-config.threshol | ❌ 已废弃 |
 | virtual-x-config | any | 继承 setConfig.table.virtualXConfig |  | 3.12.10 | 横向虚拟滚动配置项 |  |
 | virtual-x-config.enabled | boolean | false |  |  | 是否启用 |  |
 | virtual-x-config.gt | number | 24 |  |  | 指定大于指定列时自动启动横向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false，支持全局设置 |  |
@@ -52641,20 +52641,20 @@ export default {
 | scrollbar-config.autoHide | boolean | false |  | 3.25.0 | 是否自动隐藏 |  |
 | scrollbar-config.fluentOverlay | boolean | false |  | 3.25.1 | 是否悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽 |  |
 | scrollbar-config.visible | boolean | true |  | 3.25.0 | 是否显示 |  |
-| scrollbar-config.overscrollBehavior | string |  | contain,none | 3.19.0 | 滚动时过度效果；contain‌：限制滚动事件传播，仅当前元素响应边界事件；‌none‌：完全禁用滚动惯性及事件传播 |  |
-| scrollbar-config.x | number |  |  |  | 横向滚动条 | ❌ 已废弃 |
-| scrollbar-config.x.position | string | bottom | top,bottom |  | 滚动条显示位置 | ❌ 已废弃 |
-| scrollbar-config.x.visible | boolean | true |  | 3.18.1 | 滚动条显示方式 | ❌ 已废弃 |
-| scrollbar-config.x.overscrollBehavior | string |  | contain,none | 3.19.0 | 横向滚动条，滚动时过度效果；contain‌：限制滚动事件传播，仅当前元素响应边界事件；‌none‌：完全禁用滚动惯性及事件传播 | ❌ 已废弃 |
+| scrollbar-config.overscrollBehavior | string |  | contain,none | 3.19.0 | 已废弃 |  |
+| scrollbar-config.x | number |  |  |  | 已废弃，请使用 xConfig | ❌ 已废弃 |
+| scrollbar-config.x.position | string | bottom | top,bottom |  | 已废弃，请使用 xConfig.position | ❌ 已废弃 |
+| scrollbar-config.x.visible | boolean | true |  | 3.18.1 | 已废弃，请使用 xConfig.visible | ❌ 已废弃 |
+| scrollbar-config.x.overscrollBehavior | string |  | contain,none | 3.19.0 | 已废弃 | ❌ 已废弃 |
 | scrollbar-config.xConfig | number |  |  |  | 横向滚动条 |  |
 | scrollbar-config.xConfig.height | number |  |  |  |  |  |
 | scrollbar-config.xConfig.position | string | bottom | top,bottom |  | 滚动条显示位置 |  |
 | scrollbar-config.xConfig.visible | boolean | true |  | 3.18.1 |  |  |
 | scrollbar-config.xConfig.autoHide | boolean | false |  | 3.25.0 |  |  |
-| scrollbar-config.y | number | bottom | top,bottom |  | 纵向滚动条 | ❌ 已废弃 |
-| scrollbar-config.y.position | string | right | left,right |  | 滚动条显示位置 | ❌ 已废弃 |
-| scrollbar-config.y.visible | boolean | true |  | 3.18.1 | 滚动条显示方式 | ❌ 已废弃 |
-| scrollbar-config.y.overscrollBehavior | string |  | contain,none | 3.19.0 | 纵向滚动条，滚动时过度效果；contain‌：限制滚动事件传播，仅当前元素响应边界事件；‌none‌：完全禁用滚动惯性及事件传播 | ❌ 已废弃 |
+| scrollbar-config.y | number | bottom | top,bottom |  | 已废弃，请使用 yConfig | ❌ 已废弃 |
+| scrollbar-config.y.position | string | right | left,right |  | 已废弃，请使用 yConfig.position | ❌ 已废弃 |
+| scrollbar-config.y.visible | boolean | true |  | 3.18.1 | 已废弃，请使用 yConfig.visible | ❌ 已废弃 |
+| scrollbar-config.y.overscrollBehavior | string |  | contain,none | 3.19.0 | 已废弃 | ❌ 已废弃 |
 | scrollbar-config.yConfig | number | bottom | top,bottom |  | 纵向滚动条 |  |
 | scrollbar-config.yConfig.position | string | right | left,right |  | 滚动条显示位置 |  |
 | scrollbar-config.yConfig.visible | boolean | true |  | 3.18.1 |  |  |
@@ -52687,9 +52687,9 @@ export default {
 | data-change |  | { visibleData, visibleColumn, $event } |  | 3.18.2 | 当数据被加载时会触发该事件（当需要重新计算表尾数据等场景可能会用到） |
 | footer-data-change |  | { footerData, visibleColumn, $event } |  | 3.18.2 | 当表尾数据被加载时会触发该事件 |
 | context-menu |  | { $event } |  | 3.19.31 | 当右键单击上下文菜单时 contextmenu 会触发该事件 |
-| keydown-start |  | { $event } |  |  | 当表格被激活且键盘被按下开始时会触发的事件 |
+| keydown-start |  | { $event } |  |  | 不建议使用，当表格被激活且键盘被按下开始时会触发的事件 |
 | keydown |  | { $event } |  |  | 当表格被激活且键盘被按下时会触发的事件 |
-| keydown-end |  | { $event } |  |  | 当表格被激活且键盘被按下结束时会触发的事件 |
+| keydown-end |  | { $event } |  |  | 不建议使用，当表格被激活且键盘被按下结束时会触发的事件 |
 | current-change |  | { newValue, oldValue, row, $event } |  |  | 已废弃，请使用 current-row-change |
 | current-row-change |  | { newValue, oldValue, row, $event } |  | 3.15.0 | 只对 row-config.isCurrent 有效，当前行选中状态发生变化时触发的事件 |
 | current-row-disabled |  | { row, $event } |  | 3.15.0 | 只对 current-row-config.beforeSelectMethod 有效，当前列选中状态发生变化时触发的事件 |
@@ -52801,13 +52801,13 @@ export default {
 | getEl() | HTMLDivElement |  |  | 3.13.20 | 获取容器元素 |
 | loadData(data) | Promise<any> | data: array |  |  | 加载数据（对于表格数据需要重载、局部递增场景下可能会用到） |
 | reloadData(data) | Promise<any> | data: array |  |  | 加载数据并清除所有状态（对于表格数据需要重载、局部更新被修改的数据） |
-| updateData() | Promise<any> |  |  |  | 手动处理数据，用于手动排序与筛选（对于手动更改了排序、筛选...等条件后需要重新处理数据时可能会用到） |
+| updateData() | Promise<any> |  |  |  | 不建议使用，手动处理数据，用于手动排序与筛选（对于手动更改了排序、筛选...等条件后需要重新处理数据时可能会用到） |
 | setRow(rows, record) | Promise<any> | rows: Row \| Row[], record: object |  |  | 修改行数据 |
 | reloadRow(rows, record, field) | Promise<any> | rows: Row \| Row[], record: object, field?: string |  |  | 修改行数据并恢复到初始状态，比如编辑之后需要修改成未编辑状态。仅用于修改的数据，对新增的临时数据无效（对于行数据需要局部保存的场景中可能会用到） |
 | reloadRowExpand(row) | Promise<any> | rows: Row |  |  | 重新懒加载展开行，并展开内容 |
-| reloadExpandContent(row) | Promise<any> | rows: Row |  |  | 即将废弃，请使用 reloadRowExpand |
+| reloadExpandContent(row) | Promise<any> | rows: Row |  |  | 已废弃，请使用 reloadRowExpand |
 | reloadTreeExpand(row, autoExpand) | Promise<any> | rows: Row, autoExpand?: boolean |  |  | 重新懒加载树节点，并展开该节点 |
-| reloadTreeChilds(row) | Promise<any> | rows: Row |  |  | 即将废弃，请使用 reloadTreeExpand |
+| reloadTreeChilds(row) | Promise<any> | rows: Row |  |  | 已废弃，请使用 reloadTreeExpand |
 | loadColumn(columns) | Promise<any> | columns: array |  |  | 加载列配置（对于表格列需要重载、局部递增场景下可能会用到） |
 | reloadColumn(columns) | Promise<any> | columns: array |  |  | 加载列配置并恢复到初始状态（对于表格列需要重载、局部递增场景下可能会用到） |
 | refreshColumn() | Promise<any> |  |  |  | 刷新列配置（对于动态修改属性、显示/隐藏列等场景下可能会用到） |
@@ -52899,9 +52899,9 @@ export default {
 | getAggregateRowChildren(row) | any[] | row: any |  | 3.15.44 | 用于数据聚合，获取分组行的子行 |
 | refreshAggregateCalcValues() | Promise<any> |  |  | 3.19.23 | 用于数据聚合，手动刷新聚合函数计算值 |
 | updateCellAreas() |  |  |  | ExtendCellArea@3.0.0 | 如果功能被支持，用于 mouse-config.area，更新已选区域的单元格样式 |
-| getCopyCellArea() | VxeTableExtendCellAreaDefines.MouseCellArea |  |  | ExtendCellArea@3.0.0 | 已废弃，请使用 getCopyCellAreas |
+| getCopyCellArea() | VxeTableExtendCellAreaDefines.MouseCellArea |  |  | ExtendCellArea@3.0.0 | 不建议使用，请使用 getCopyCellAreas |
 | getCopyCellAreas() | VxeTableExtendCellAreaDefines.MouseCellArea[] |  |  | ExtendCellArea@3.7.0 | 用于 mouse-config.area，用于获取标记为复制粘贴的区域 |
-| getScroll() | { virtualX, virtualY, scrollTop, scrollLeft } |  |  |  | 获取表格的滚动状态 |
+| getScroll() | { virtualX, virtualY, scrollTop, scrollLeft } |  |  |  | 已废弃，被 getScrollData 替换 |
 | getScrollData() | { virtualX, virtualY, scrollTop, scrollLeft, scrollbarHeight, scrollbarWidth, scrollHeight, scrollWidth, clientHeight, clientWidth } |  |  | 3.19.1 | 获取表格的滚动元素相关的数据 |
 | isActiveByRow(row) | boolean | row |  |  | 已废弃，请使用 isEditByRow |
 | isEditByRow(row) | boolean | row |  |  | 用于 edit-config，判断行是否为激活编辑状态 |
@@ -53016,7 +53016,7 @@ export default {
 | saveFilterByEvent(event, fieldOrColumn) | Promise<any> | event: Event, fieldOrColumn: string \| ColumnConfig |  | 3.19.0 | 手动确定指定列筛选并触发 filter-change 事件 |
 | saveFilterPanel() | Promise<any> |  |  | 3.11.6 | 用于在自定义面板中使用，手动保存筛选面板条件 |
 | saveFilterPanelByEvent(event) | Promise<any> | event: Event |  | 3.15.18 | 用于在自定义面板中使用，手动确认筛选并触发 filter-change 事件 |
-| resetColumn(options) | Promise<any> | options: boolean \| object |  |  | 手动重置列的显示隐藏、列宽拖动的状态；如果为 true 则重置所有状态（如果已关联工具栏，则会同步更新） |
+| resetColumn(options) | Promise<any> | options: boolean \| object |  |  | 已废弃，被 resetCustom 替换 |
 | resetColumn(options).visible | boolean | true |  |  | 是否重置可视列状态 |
 | resetColumn(options).resizable | boolean | false |  |  | 是否重置列宽拖动状态 |
 | resetColumn(options).fixed | boolean | false |  |  | 是否重置列冻结状态 |
@@ -53325,9 +53325,9 @@ export default {
 | header-export-method | ({ column, options }) => string |  |  |  | 自定义表头单元格数据导出方法，返回自定义的标题 |  |
 | export-method | ({ row, column, options }) => string |  |  |  | 自定义单元格数据导出方法，返回自定义的值 |  |
 | footer-export-method | ({ items, _columnIndex, options }) => string |  |  |  | 自定义表尾单元格数据导出方法，返回自定义的值 |  |
-| title-help | any |  |  |  | 即将废弃，请使用 title.prefix | ❌ 已废弃 |
+| title-help | any |  |  |  | 已废弃，请使用 title.prefix | ❌ 已废弃 |
 | title-help.content | string |  |  |  | 提示消息（支持开启国际化） |  |
-| title-help.message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| title-help.message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | title-help.icon | string |  |  |  | 自定义图标 |  |
 | title-prefix | any |  |  |  | 标题前缀图标配置项 |  |
 | title-prefix.content | string |  |  |  | 提示消息（支持开启国际化） |  |
@@ -53361,8 +53361,8 @@ export default {
 | rules[].pattern | RegExp \| string |  |  |  | 正则校验 |  |
 | rules[].validator | ({ cellValue, rule, rules, row, rowIndex，column, columnIndex }) => Error \| Promise<any> |  |  |  | 自定义校验方法，返回一个 Error 或者 Promise<new Error("提示消息")> |  |
 | rules[].message | string |  |  |  | 校验提示内容（支持开启国际化） |  |
-| rules[].trigger | string |  | blur,change,manual |  | 触发校验方式（如果为空，则正常校验；如果为manual，则永远不会被自动触发；除非明确知道自定义目标的触发方式，否则设置后将导致不会被触发） | ⚠️不建议使用 |
-| rules[].maxWidth | number | 320 |  |  | 提示框的最大宽度（对于某些特殊场景可能会用到） | ⚠️不建议使用 |
+| rules[].trigger | string |  | blur,change,manual |  | 不建议使用，触发校验方式（如果为空，则正常校验；如果为manual，则永远不会被自动触发；除非明确知道自定义目标的触发方式，否则设置后将导致不会被触发） | ⚠️不建议使用 |
+| rules[].maxWidth | number | 320 |  |  | 不建议使用，提示框的最大宽度（对于某些特殊场景可能会用到） | ⚠️不建议使用 |
 | edit-render | any |  |  |  | 可编辑渲染器配置项 |  |
 | edit-render.name | string |  | input, textarea, select, VxeInput, VxeSelect, VxeSwitch, VxeDatePicker, VxeDateRangePicker, VxeNumberInput, VxeTreeSelect, VxeTableSelect, VxeIconPicker, VxeColorPicker |  | 渲染器名称 |  |
 | edit-render.enabled | boolean | true |  |  | 是否启用 |  |
@@ -53373,9 +53373,9 @@ export default {
 | edit-render.optionGroupProps | any | { options, label } |  |  | 下拉分组选项属性参数配置 |  |
 | edit-render.events | any | {row,rowIndex,$rowIndex,column,columnIndex,$columnIndex}, ...[自定义的 arguments] |  |  | 渲染组件的事件（请查看自定义的 Events） |  |
 | edit-render.content | string |  |  |  | 渲染组件的内容（仅用于特殊组件） |  |
-| edit-render.autofocus | String |  |  |  | 如果是自定义渲染可以指定聚焦的选择器，例如 .my-input | ⚠️不建议使用 |
+| edit-render.autofocus | String |  |  |  | 不建议使用，如果是自定义渲染可以指定聚焦的选择器，例如 .my-input | ⚠️不建议使用 |
 | edit-render.autoFocus | boolean \| string |  |  | 3.10.12 | 设置激活编辑之后自动聚焦的元素，如果为 true，则自动匹配，如果为字符串则为 css 选择器 |  |
-| edit-render.autoselect | boolean | false |  |  | 是否在激活编辑之后自动选中输入框内容 | ⚠️不建议使用 |
+| edit-render.autoselect | boolean | false |  |  | 不建议使用，是否在激活编辑之后自动选中输入框内容 | ⚠️不建议使用 |
 | edit-render.autoSelect | boolean | false |  |  | 是否在激活编辑之后自动选中输入框内容 |  |
 | edit-render.defaultValue | any \| ({ column }) => any | null |  |  | 默认值，插入数据时列的默认值（如果是对象类型，一个通过方法来返回值） |  |
 | edit-render.immediate | boolean | false |  |  | 输入值实时同步更新（默认情况下单元格编辑的值只会在被触发时同步，如果需要实时同步可以设置为 true） |  |

@@ -61168,7 +61168,7 @@ const resultEvent2 = () => {
 | clip-config.isColumnIncrement | boolean | false |  |  | 是否启用列自增，当粘贴的列数超出表格时自动插入新列（需要注意自增的列自字段是否定义，否则将无法响应） |  |
 | clip-config.includeFields | string[] |  |  |  | 用于指定哪些列允许被复制粘贴 |  |
 | clip-config.excludeFields | string[] |  |  |  | 用于排除指定列允许不允许被复制粘贴 |  |
-| clip-config.copyToLabel | boolean | false |  |  |  |  |
+| clip-config.copyToLabel | boolean | false |  |  |  | ❌ 已废弃 |
 | clip-config.isCopyToContent | boolean | false |  |  |  |  |
 | clip-config.isTrimCopyContent | boolean | false |  |  |  | ❌ 已废弃 |
 | clip-config.trailingNewline | boolean | true |  |  |  |  |
@@ -61206,7 +61206,7 @@ const resultEvent2 = () => {
 | fnr-config.modalOptions.height | number \| string | 400 |  |  | 窗口的高度 |  |
 | fnr-config.modalOptions.minHeight | number \| string | 400 |  |  | 窗口的最小高度 |  |
 | fnr-config.modalOptions.className | string |  |  |  | 设置弹窗的 class |  |
-| fnr-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 |  |
+| fnr-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | fnr-config.modalOptions.showMaximize | boolean | true |  |  | 是否显示窗口最大化按钮 |  |
 | fnr-config.modalOptions.showMinimize | boolean | true |  |  | 是否显示窗口最小化按钮 |  |
 | fnr-config.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -61381,7 +61381,7 @@ const resultEvent2 = () => {
 | custom-config.modalOptions.height | number \| string | 50% |  |  | 窗口的高度 |  |
 | custom-config.modalOptions.minHeight | number \| string |  |  |  | 窗口的最小高度 |  |
 | custom-config.modalOptions.className | string |  |  |  | 设置弹窗的 class |  |
-| custom-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 |  |
+| custom-config.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | custom-config.modalOptions.showMaximize | boolean | true |  |  | 是否显示窗口最大化按钮 |  |
 | custom-config.modalOptions.showMinimize | boolean | true |  |  | 是否显示窗口最小化按钮 |  |
 | custom-config.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -61806,15 +61806,16 @@ const resultEvent2 = () => {
 | proxy-config.formOptions |  |  |  |  |  |  |
 | proxy-config.formOptions.formSubmitMode |  | reload | reload,query |  |  |  |
 | proxy-config.props | any |  |  |  | 获取的属性配置 | ❌ 已废弃 |
-| proxy-config.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 |  |
-| proxy-config.props.result | string \|\| (({ data }) => {}) | result |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 |  |
-| proxy-config.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 |  |
-| proxy-config.props.footerData | string \| (({ data }) => {}) | footerData |  |  |  |  |
-| proxy-config.props.message | string \|\| (({ data }) => {}) | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 |  |
+| proxy-config.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| proxy-config.props.result | string \|\| (({ data }) => {}) | result |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| proxy-config.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 | ❌ 已废弃 |
+| proxy-config.props.footerData | string \| (({ data }) => {}) | footerData |  |  |  | ❌ 已废弃 |
+| proxy-config.props.message | string \|\| (({ data }) => {}) | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 | ❌ 已废弃 |
 | proxy-config.response | any |  |  |  | 获取响应的值配置 |  |
 | proxy-config.response.list | string \| ({ data }) => any[] |  |  |  | 响应结果中获取数据列表的属性（不分页场景） |  |
 | proxy-config.response.result | string | result \| ({ data }) => any[] |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性（分页场景） |  |
 | proxy-config.response.total | string | page.total \| ({ data }) => number |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性（分页场景） |  |
+| proxy-config.response.footerData | string \| (({ data }) => {}) | footerData |  |  |  |  |
 | proxy-config.response.message | string | message \| ({ data }) => string |  |  | 响应结果中获取提示消息的属性 |  |
 | proxy-config.ajax | any |  |  |  | 代理配置（任何使用 Promise API 的任何库都可以对接数据代理） |  |
 | proxy-config.ajax.beforeQuery | ({ page, sort, sorts, filters, form }) => Promise<boolean> |  |  |  |  |  |

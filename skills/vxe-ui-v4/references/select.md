@@ -2484,10 +2484,10 @@ const selectOptions = reactive<VxeSelectProps>({
 | checkbox-config.showIcon |  | true |  |  | 显示图标 |  |
 | checkbox-config.trigger | string | option | icon,option |  | 触发方式 |  |
 | class-name | string \| (({}) => string) |  |  |  | 给选择器附加 className |  |
-| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className | ⚠️不建议使用 |
+| popup-class-name | string \| (({}) => string) |  |  |  | 不建议使用，请使用 popup-config.className | ⚠️不建议使用 |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | prefix-icon | string |  |  |  | 头部图标 |  |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement | ⚠️不建议使用 |
+| placement | string | bottom | top, bottom |  | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | default-config | VxeSelectPropTypes.DefaultConfig |  |  | 4.10.0 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |  |
 | default-config.selectMode | string |  | all,first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |  |
 | lazy-options | any[] |  |  | 4.9.32 | 当使用远程加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据 |  |
@@ -2520,8 +2520,8 @@ const selectOptions = reactive<VxeSelectProps>({
 | show-close-button | boolean | false |  | 4.14.18 | 是否显示关闭按钮 |  |
 | checked-closable | boolean | false |  | 4.14.18 | 点击全选按钮是否自动关闭下拉面板 |  |
 | clear-closable | boolean | false |  | 4.14.18 | 点击清除按钮是否自动关闭下拉面板 |  |
-| transfer | boolean | 默认 false，继承 setConfig.select.transfer |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| transfer | boolean | 默认 false，继承 setConfig.select.transfer |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| z-index | number |  |  | 4.9.21 | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | popup-config | any |  |  | 4.11.0 | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
@@ -2534,8 +2534,8 @@ const selectOptions = reactive<VxeSelectProps>({
 | popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |  |
 | scroll-y | any |  |  | 4.2.19 | 已废弃，请使用 virtual-y-config | ❌ 已废弃 |
 | scroll-y.enabled | boolean | true |  |  | 已废弃，被 virtual-y-config 替换 | ❌ 已废弃 |
-| scroll-y.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） | ❌ 已废弃 |
-| scroll-y.oSize | number | 2 |  |  | 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数） | ❌ 已废弃 |
+| scroll-y.gt | number | 50 |  |  | 已废弃，请使用 virtual-y-config.gt | ❌ 已废弃 |
+| scroll-y.oSize | number | 2 |  |  | 已废弃，请使用 virtual-y-config.oSize | ❌ 已废弃 |
 | virtual-y-config | any |  |  | 4.4.12 | 纵向滚动配置 |  |
 | virtual-y-config.enabled | boolean | true |  |  | 纵向滚动配置 |  |
 | virtual-y-config.gt | number | 50 |  |  | 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高） |  |

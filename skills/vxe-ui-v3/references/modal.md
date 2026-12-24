@@ -3786,7 +3786,7 @@ export default {
 | icon-status | string |  |  |  | 自定义状态图标 |  |
 | use-html | boolean | false |  | 3.14.10 | 显示为 HTML 标签 |  |
 | content | string |  |  |  | 显示的文本（支持开启国际化） |  |
-| message | string |  |  |  | 请使用 content | ❌ 已废弃 |
+| message | string |  |  |  | 已废弃，请使用 content | ❌ 已废弃 |
 | preload | boolean | false |  | 3.15.3 | 是否预加载 |  |
 | show-cancel-button | boolean | 默认false（如果 type=confirm 则默认 true） |  |  | 是否显示取消按钮 |  |
 | cancel-button-text | string | 取消 |  |  | 只对 type=confirm 有效，取消按钮的文本内容 |  |

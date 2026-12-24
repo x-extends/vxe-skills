@@ -61,7 +61,7 @@ const clickEvent = () => {
 
 ##### 内置控件配置
 
-**表单设计器**：零代码表单设计器，拖拉拽直接生成表单 JSON 数据
+**内置控件配置**：通过 `widgets` 配置内置控件，拖拽设计表单，点击按钮获取表单 JSON 数据
 
 ```vue
 <template>
@@ -99,7 +99,7 @@ const clickEvent = () => {
 
 ##### 自定义控件分组
 
-**自定义左侧控件分组名称**：自定义左侧控件分组名称
+**自定义控件分组**：通过 `widgets`.`customGroup` 自定义左侧控件分组名称
 
 ```vue
 <template>
@@ -155,7 +155,7 @@ const clickEvent = () => {
 
 ##### 显示样式配置
 
-**样式配置**：通过 `show-style-setting` 来启用样式设置面板
+**显示样式配置**：通过 `show-style-setting` 来启用样式设置面板
 
 ```vue
 <template>
@@ -194,7 +194,7 @@ const clickEvent = () => {
 
 #### 右键菜单
 
-##### 生成表单视图
+##### 右键菜单
 
 **右键菜单**：通过 `menu-config`.`options` 来配置右键菜单
 
@@ -273,7 +273,7 @@ nextTick(() => {
 
 ##### 仅移动端
 
-**移动端设计器**：演示 `form-design` 的移动端设计器
+**仅移动端**：通过 `show-pc` 和 `show-mobile` 只显示移动端设计器
 
 ```vue
 <template>
@@ -317,7 +317,7 @@ const clickEvent = () => {
 
 ##### 同时配置 PC 端和移动端
 
-**渲染多端**：渲染多端，一份 JSON 可以渲染多端： PC 端 和 H5 端、小程序
+**同时配置 PC 端和移动端**：通过 `show-mobile` 开启移动端设计器，与 PC 端设计器同时显示
 
 ```vue
 <template>
@@ -363,7 +363,7 @@ const clickEvent = () => {
 
 ##### 生成表单视图
 
-**表单渲染**：表单渲染，将表单设计器的 JSON 传给进去就可以渲染一个表单
+**生成表单视图**：点击按钮，通过 `getConfig` 获取表单设计器的 JSON 数据，传给 vxe-form-view 渲染表单
 
 ```vue
 <template>

@@ -1974,7 +1974,7 @@ const val1 = ref(null)
 | auto-fill | boolean | 默认 true，继承 setConfig.numberInput.autoFill |  | 4.3.43 | 只对 type=float,amount 有效，当输入的小数位数不足时，自动给小数后面补 0 |  |
 | negative | boolean | 默认 true，继承 setConfig.numberInput.negative |  | 4.17.17 | 是否允许输入负数 |  |
 | exponential | boolean | 默认 false，继承 setConfig.numberInput.exponential |  |  | 是否允许输入科学计数 |  |
-| controls | boolean |  |  |  | 是否显示控制按钮 | ❌ 已废弃 |
+| controls | boolean |  |  |  | 已废弃，请使用 control-config | ❌ 已废弃 |
 | control-config | VxeNumberInputPropTypes.ControlConfig |  |  | 4.5.33 | 控制按钮配置项 |  |
 | control-config.enabled | boolean | true |  |  | 是否启用 |  |
 | control-config.showButton | boolean | true |  |  | 是否显示操作按钮 |  |

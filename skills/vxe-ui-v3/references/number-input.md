@@ -2110,7 +2110,7 @@ export default {
 | auto-fill | boolean | 默认 true，继承 setConfig.numberInput.autoFill |  | 3.3.46 | 只对 type=float,amount 有效，当输入的小数位数不足时，自动给小数后面补 0 |  |
 | negative | boolean | 默认 true，继承 setConfig.numberInput.negative |  | 3.17.17 | 是否允许输入负数 |  |
 | exponential | boolean | 默认 false，继承 setConfig.numberInput.exponential |  |  | 是否允许输入科学计数 |  |
-| controls | boolean |  |  |  | 是否显示控制按钮 | ❌ 已废弃 |
+| controls | boolean |  |  |  | 已废弃，请使用 control-config | ❌ 已废弃 |
 | control-config | VxeNumberInputPropTypes.ControlConfig |  |  | 3.5.34 | 控制按钮配置项 |  |
 | control-config.enabled | boolean | true |  |  | 是否启用 |  |
 | control-config.showButton | boolean | true |  |  | 是否显示操作按钮 |  |

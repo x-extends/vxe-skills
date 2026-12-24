@@ -420,7 +420,7 @@ export default {
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |  |
 | class-name | string |  |  |  | 附加 className |  |
 | rows | string \| number |  |  |  | 原生 rows 属性 |  |
-| maxlength | string \| number |  |  |  | 最大长度 | ⚠️不建议使用 |
+| maxlength | string \| number |  |  |  | 不建议使用，最大长度 | ⚠️不建议使用 |
 | max-length | string \| number |  |  |  | 最大长度 |  |
 | readonly | boolean | false |  |  | 只读查看模式，该模式下会渲染成文本 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |

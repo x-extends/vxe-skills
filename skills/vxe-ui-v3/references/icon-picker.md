@@ -721,12 +721,12 @@ export default {
 | icons[].iconRender.props |  |  |  |  | 渲染的参数（请查看对应组件的 Props） |  |
 | icons[].iconRender.events |  |  |  |  | 渲染组件的事件（请查看对应组件的 Events） |  |
 | class-name | string |  |  |  | 附加 className |  |
-| popup-class-name | string |  |  |  | 请使用 popup-config.className |  |
+| popup-class-name | string |  |  |  | 不建议使用，请使用 popup-config.className |  |
 | show-icon-title | boolean | false |  |  | 是否显示图标的标题 |  |
 | readonly | boolean | false |  |  | 是否只读 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement |  |
-| z-index | number |  |  | 3.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| placement | string | bottom | top, bottom |  | 不建议使用，请使用 popup-config.placement |  |
+| z-index | number |  |  | 3.9.21 | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | popup-config | VxeIconPickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |  |
@@ -740,7 +740,7 @@ export default {
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
-| transfer | boolean | false |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
 
 ### vxe-icon-picker Events
 

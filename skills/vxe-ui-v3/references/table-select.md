@@ -2209,7 +2209,7 @@ export default {
 | class-name | string \| (({}) => string) |  |  |  | 附加 className |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | prefix-icon | string |  |  |  | 前缀图标 |  |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement | ⚠️不建议使用 |
+| placement | string | bottom | top, bottom |  | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | filterable | boolean | false |  | 3.20.17 | 是否启用过滤功能 |  |
 | filter-config | object |  |  | 3.20.17 | 搜索配置项 |  |
 | filter-config.clearOnClose | boolean | false |  |  | 是否在关闭下拉面板时自动清空筛选条件 |  |
@@ -2351,7 +2351,7 @@ export default {
 | columns.slots.filter | string \| ((params) => JSX) | {option, column, columnIndex, $columnIndex, fixed} |  |  | 只对 filter-render 启用时有效，自定义筛选模板 |  |
 | columns.slots.edit | string \| ((params) => JSX) | {row, rowIndex, $rowIndex, column, columnIndex, $columnIndex, _columnIndex, fixed} |  |  | 只对 edit-render 启用时有效，自定义可编辑组件模板 |  |
 | columns.slots.valid | string \| ((params) => JSX) | {row, rowIndex, $rowIndex, column, columnIndex, $columnIndex, _columnIndex, rule, content} |  |  | 只对 edit-rules 与 edit-render 启用时有效，自定义校验提示模板 |  |
-| z-index | number |  |  | 3.11.0 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| z-index | number |  |  | 3.11.0 | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | popup-config | any |  |  |  | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |  |
@@ -3148,7 +3148,7 @@ export default {
 | grid-config.clipConfig.isColumnIncrement | boolean | false |  | ExtendCellArea@3.0.0 | 是否启用列自增，当粘贴的列数超出表格时自动插入新列（需要注意自增的列自字段是否定义，否则将无法响应） |  |
 | grid-config.clipConfig.includeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于指定哪些列允许被复制粘贴 |  |
 | grid-config.clipConfig.excludeFields | string[] |  |  | ExtendCellArea@3.0.0 | 用于排除指定列允许不允许被复制粘贴 |  |
-| grid-config.clipConfig.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 |  |  |
+| grid-config.clipConfig.copyToLabel | boolean | false |  | ExtendCellArea@3.8.3 |  | ❌ 已废弃 |
 | grid-config.clipConfig.isCopyToContent | boolean | false |  | ExtendCellArea@3.10.0 |  |  |
 | grid-config.clipConfig.isTrimCopyContent | boolean | false |  | ExtendCellArea@3.10.0 |  |  |
 | grid-config.clipConfig.trailingNewline | boolean | true |  | ExtendCellArea@3.13.2 |  |  |
@@ -3186,7 +3186,7 @@ export default {
 | grid-config.fnrConfig.modalOptions.height | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的高度 |  |
 | grid-config.fnrConfig.modalOptions.minHeight | number \| string | 400 |  | ExtendCellArea@3.5.5 | 窗口的最小高度 |  |
 | grid-config.fnrConfig.modalOptions.className | string |  |  | ExtendCellArea@3.5.5 | 设置弹窗的 class |  |
-| grid-config.fnrConfig.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化和最小化按钮 |  |
+| grid-config.fnrConfig.modalOptions.showZoom | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | grid-config.fnrConfig.modalOptions.showMaximize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最大化按钮 |  |
 | grid-config.fnrConfig.modalOptions.showMinimize | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示窗口最小化按钮 |  |
 | grid-config.fnrConfig.modalOptions.mask | boolean | true |  | ExtendCellArea@3.5.5 | 是否显示遮罩层 |  |
@@ -3361,7 +3361,7 @@ export default {
 | grid-config.customConfig.modalOptions.height | number \| string | 50% |  |  | 窗口的高度 |  |
 | grid-config.customConfig.modalOptions.minHeight | number \| string |  |  |  | 窗口的最小高度 |  |
 | grid-config.customConfig.modalOptions.className | string |  |  |  | 设置弹窗的 class |  |
-| grid-config.customConfig.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 |  |
+| grid-config.customConfig.modalOptions.showZoom | boolean | true |  |  | 是否显示窗口最大化和最小化按钮 | ⚠️不建议使用 |
 | grid-config.customConfig.modalOptions.showMaximize | boolean | true |  |  | 是否显示窗口最大化按钮 |  |
 | grid-config.customConfig.modalOptions.showMinimize | boolean | true |  |  | 是否显示窗口最小化按钮 |  |
 | grid-config.customConfig.modalOptions.mask | boolean | true |  |  | 是否显示遮罩层 |  |
@@ -3914,15 +3914,16 @@ export default {
 | grid-config.proxyConfig.formOptions |  |  |  | 3.24.1 |  |  |
 | grid-config.proxyConfig.formOptions.formSubmitMode |  | reload | reload,query |  |  |  |
 | grid-config.proxyConfig.props | any |  |  |  | 获取的属性配置 | ❌ 已废弃 |
-| grid-config.proxyConfig.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 |  |
-| grid-config.proxyConfig.props.result | string | result \|\| (({ data }) => {}) |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 |  |
-| grid-config.proxyConfig.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 |  |
-| grid-config.proxyConfig.props.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  |  |
-| grid-config.proxyConfig.props.message | string | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 |  |
+| grid-config.proxyConfig.props.list | string \|\| (({ data }) => {}) |  |  |  | 响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| grid-config.proxyConfig.props.result | string | result \|\| (({ data }) => {}) |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性 | ❌ 已废弃 |
+| grid-config.proxyConfig.props.total | string \|\| (({ data }) => {}) | page.total |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性 | ❌ 已废弃 |
+| grid-config.proxyConfig.props.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  | ❌ 已废弃 |
+| grid-config.proxyConfig.props.message | string | message |  |  | 只对 pager-config 配置了有效，响应结果中获取提示消息的属性 | ❌ 已废弃 |
 | grid-config.proxyConfig.response | any |  |  |  | 获取响应的值配置 |  |
 | grid-config.proxyConfig.response.list | string \| ({ data }) => any[] |  |  |  | 响应结果中获取数据列表的属性（不分页场景） |  |
 | grid-config.proxyConfig.response.result | string | result \| ({ data }) => any[] |  |  | 只对 pager-config 配置了有效，响应结果中获取数据列表的属性（分页场景） |  |
 | grid-config.proxyConfig.response.total | string | page.total \| ({ data }) => number |  |  | 只对 pager-config 配置了有效，响应结果中获取分页的属性（分页场景） |  |
+| grid-config.proxyConfig.response.footerData | string \| (({ data }) => {}) | footerData |  | 3.19.21 |  |  |
 | grid-config.proxyConfig.response.message | string | message \| ({ data }) => string |  |  | 响应结果中获取提示消息的属性 |  |
 | grid-config.proxyConfig.ajax | any |  |  |  | 代理配置（任何使用 Promise API 的任何库都可以对接数据代理） |  |
 | grid-config.proxyConfig.ajax.beforeQuery | ({ page, sort, sorts, filters, form }) => Promise<boolean> |  |  | 3.22.10 |  |  |
@@ -3951,7 +3952,7 @@ export default {
 | grid-config.zoomConfig | any | 继承 setConfig.grid.zoomConfig |  |  |  |  |
 | grid-config.zoomConfig.escRestore | boolean | true |  |  | 是否允许通过按下 ESC 键还原 |  |
 | grid-config.layouts | string[][] | 默认 [[Form], [Toolbar, Top, Table, Bottom, Pager]]，继承 setConfig.grid.layouts | Form, Toolbar, Top, Table, Bottom, Pager | 3.12.1 |  |  |
-| transfer | boolean | 默认 false，继承 setConfig.tableSelect.transfer |  |  | 请使用 popup-config.transfer |  |
+| transfer | boolean | 默认 false，继承 setConfig.tableSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer |  |
 
 ### vxe-table-select Events
 

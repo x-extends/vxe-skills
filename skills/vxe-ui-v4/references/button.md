@@ -1468,12 +1468,12 @@ const blurEvent = () => {
 | permission-code | string |  |  | 4.0.40 | 权限码 |  |
 | router-link | {name,query,params} |  |  | 4.0.89 | 对应 vue-router 路由配置 |  |
 | class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
-| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className | ⚠️不建议使用 |
+| popup-class-name | string \| (({}) => string) |  |  |  | 不建议使用，请使用 popup-config.className | ⚠️不建议使用 |
 | loading | boolean | false |  |  | 是否加载中 |  |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement | ⚠️不建议使用 |
+| placement | string | bottom | top, bottom |  | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | destroy-on-close | boolean | false |  |  | 在下拉容器关闭时销毁内容 |  |
 | trigger | string | hover | manual,hover,click | 4.0.79 | 触发方式 |  |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| z-index | number |  |  | 4.9.21 | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | popup-config | VxeButtonPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |  |
 | popup-config.placement | string | bottom | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.zIndex | number, string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
@@ -1483,7 +1483,7 @@ const blurEvent = () => {
 | show-dropdown-icon | boolean | true |  | 4.11.31 | 是否显示下拉按钮的图标 |  |
 | dropdown-open-icon | string |  |  | 4.18.3 | 自定义下拉按钮打开时的图标 |  |
 | dropdown-close-icon | string |  |  | 4.18.3 | 自定义下拉按钮关闭时的图标 |  |
-| transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
 | options | array |  |  | 4.6.6 | 下拉按钮列表 |  |
 | options[].content | string |  |  |  | 内容（支持开启国际化） |  |
 | options[].mode | string |  | text,button |  | 按钮模式，支持文本和按钮 |  |

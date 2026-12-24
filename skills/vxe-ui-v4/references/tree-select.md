@@ -3496,7 +3496,7 @@ loadList()
 | show-clear-button | boolean | false |  | 4.7.6 | 是否显示清除按钮 |  |
 | show-expand-button | boolean | false |  | 4.7.6 | 是否显示展开与收起按钮 |  |
 | class-name | string \| (({}) => string) |  |  |  | 附加 className |  |
-| popup-class-name | string \| (({}) => string) |  |  |  | 请使用 popup-config.className | ⚠️不建议使用 |
+| popup-class-name | string \| (({}) => string) |  |  |  | 不建议使用，请使用 popup-config.className | ⚠️不建议使用 |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | show-radio | boolean | false |  | 4.15.1 | 是否显示单选框 |  |
 | radio-config | object |  |  | 4.15.12 | 单选框配置项 |  |
@@ -3524,7 +3524,7 @@ loadList()
 | show-full-label | boolean | false |  | 4.14.19 | 输入框中是否显示选中值的完整路径 |  |
 | separator | string | / |  | 4.14.19 | 用于分隔选项的字符 |  |
 | prefix-icon | string |  |  |  | 前缀图标 |  |
-| placement | string | bottom | top, bottom |  | 请使用 popup-config.placement | ⚠️不建议使用 |
+| placement | string | bottom | top, bottom |  | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | filterable | boolean | false |  | 4.7.6 | 是否启用过滤功能 |  |
 | filter-config | object |  |  | 4.7.6 | 搜索配置项 |  |
 | filter-config.clearOnClose | boolean | false |  | 4.16.27 | 是否在关闭下拉面板时自动清空筛选条件 |  |
@@ -3535,7 +3535,7 @@ loadList()
 | lazy-options | any[] |  |  | 4.9.32 | 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据 |  |
 | options | any[] |  |  |  | 下拉选项列表 |  |
 | option-props | any | { value, label, children } |  |  | 选项属性参数配置 |  |
-| z-index | number |  |  | 4.9.21 | 请使用 popup-config.placement | ⚠️不建议使用 |
+| z-index | number |  |  | 4.9.21 | 不建议使用，请使用 popup-config.placement | ⚠️不建议使用 |
 | popup-config | any |  |  | 4.7.95 | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
@@ -3716,7 +3716,7 @@ loadList()
 | tree-config.slots.title |  | { node, isExpand } |  | 4.0.60 | 自定义树节点标题的模板 |  |
 | tree-config.slots.icon |  | { node, isExpand } |  | 4.5.19 | 自定义树节点图标模板 |  |
 | tree-config.slots.extra |  | { node, isExpand } |  | 4.0.62 | 自定义树节点右侧模板 |  |
-| transfer | boolean | 默认 false，继承 setConfig.treeSelect.transfer |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
+| transfer | boolean | 默认 false，继承 setConfig.treeSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
 | menu-config | VxeTreeSelectPropTypes.MenuConfig |  |  | 4.12.0 | 右键菜单配置项 |  |
 | menu-config.enabled | boolean | false |  |  | 是否启用 |  |
 | menu-config.options |  |  |  |  |  |  |

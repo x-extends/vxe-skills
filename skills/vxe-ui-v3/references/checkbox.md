@@ -664,7 +664,7 @@ export default {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
-| label | string |  |  |  | 只对 checkbox-group 有效，值 | ❌ 已废弃 |
+| label | string |  |  |  | 已废弃，请使用 checked-value | ❌ 已废弃 |
 | content | string |  |  |  | 内容（支持开启国际化） |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
@@ -720,7 +720,7 @@ export default {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | model-value | any |  |  |  | v-model 绑定值 |  |
-| label | string \| number |  |  |  | 绑定值 | ❌ 已废弃 |
+| label | string \| number |  |  |  | 已废弃，请使用 checked-value | ❌ 已废弃 |
 | checked-value | string \| number |  |  | 3.15.0 | 选中时的值 |  |
 | unchecked-value | string \| number |  |  | 3.15.0 | 未选中时的值 |  |
 | content | string \| number |  |  |  | 显示内容 |  |
