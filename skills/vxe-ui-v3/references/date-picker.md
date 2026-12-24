@@ -9926,8 +9926,8 @@ export default {
 | --- | --- | --- | --- | --- | --- |
 | prefix |  | {} |  |  | 自定义前缀图标插槽模板 |
 | suffix |  | {} |  |  | 自定义后缀图标插槽模板 |
-| header |  | {} |  | 3.3.65 | 自定义自定义头部插槽模板 |
-| footer |  | {} |  | 3.3.65 | 自定义自定义尾部插槽模板 |
+| header |  | {} |  | 3.3.65 | 自定义头部插槽模板 |
+| footer |  | {} |  | 3.3.65 | 自定义尾部插槽模板 |
 | top |  | {} |  | 3.3.65 | 自定义顶部插槽模板 |
 | bottom |  | {} |  | 3.3.65 | 自定义底部插槽模板 |
 | left |  | {} |  | 3.3.65 | 自定义左侧插槽模板 |
@@ -10015,7 +10015,7 @@ export default {
 | default-time | Date \| string \| Date[] \| string[] |  |  | 3.10.22 | 设置日期面板的默认时间 |  |
 | show-clear-button | boolean | true |  |  | 是否显示重置按钮 |  |
 | show-confirm-button | boolean |  |  |  | 是否显示取消按钮 |  |
-| linked-panels | boolean | false |  | 3.14.29 | 是否在两个日期面板之间的联动 |  |
+| linked-panels | boolean | false |  | 3.14.29 | 两个日期面板之间是否联动 |  |
 | time-config | VxeDateRangePickerPropTypes.TimeConfig |  |  | 3.12.18 |  |  |
 | time-config.hours | number[] \| {label, value, disabled}[] |  |  |  |  |  |
 | time-config.minutes | number[] \| {label, value, disabled}[] |  |  |  |  |  |

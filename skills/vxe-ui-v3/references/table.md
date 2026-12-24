@@ -51783,7 +51783,7 @@ export default {
 | current-column-config.trigger | string | default | default,header,cell,manual |  | 触发方式 |  |
 | current-column-config.strict | boolean | true |  | 3.20.0 | 严格模式，选中后不能取消 |  |
 | current-column-config.isFollowSelected | boolean | false |  |  | 只对 mouse-config.selected 启用有效，是否跟随单元格选中而移动高亮列 |  |
-| current-column-config.beforeSelectMethod | ({ selected, column }) => boolean |  |  | 3.15.0 | 是否允许选中当前列的方法，该方法，的返回值用来决定这一列是否可以选中 |  |
+| current-column-config.beforeSelectMethod | ({ selected, column }) => boolean |  |  | 3.15.0 | 是否允许选中当前列的方法，该方法的返回值用来决定这一列是否可以选中 |  |
 | cell-config | any | 继承 setConfig.table.cellConfig |  | 3.10.0 | 单元格配置项 |  |
 | cell-config.padding | boolean | true |  | 3.12.10 | 是否显示间距 |  |
 | cell-config.padding.top | boolean |  |  | 3.23.2 | 上间距 |  |
@@ -51822,7 +51822,7 @@ export default {
 | current-row-config.trigger | string | default | default,row,manual |  | 触发方式 |  |
 | current-row-config.strict | boolean | true |  | 3.20.0 | 严格模式，选中后不能取消 |  |
 | current-row-config.isFollowSelected | boolean | false |  |  | 只对 mouse-config.selected 启用有效，是否跟随单元格选中而移动高亮行 |  |
-| current-row-config.beforeSelectMethod | ({ selected, row }) => boolean |  |  | 3.15.0 | 是否允许选中当前行的方法，该方法，的返回值用来决定这一行是否可以选中 |  |
+| current-row-config.beforeSelectMethod | ({ selected, row }) => boolean |  |  | 3.15.0 | 是否允许选中当前行的方法，该方法的返回值用来决定这一行是否可以选中 |  |
 | aggregate-config | any | 继承 setConfig.table.aggregateConfig |  | 3.15.35 | 数据聚合配置项 |  |
 | aggregate-config.groupFields | string[] |  |  |  | 按指定字段对数据进行分组 |  |
 | aggregate-config.placement | string | left | left,right,top,bottom | 3.21.1 | 显示位置 |  |
@@ -52115,8 +52115,8 @@ export default {
 | radio-config.reserve | boolean | false |  |  | 是否保留勾选状态，例如：数据被刷新或者分页之后还保留之前选中的状态（需要有 row-config.keyField） |  |
 | radio-config.labelField | string |  |  |  | 单选框显示的字段名，可以直接显示在单选框中 |  |
 | radio-config.checkRowKey | string |  |  |  | 默认选中指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
-| radio-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 radio 是否显示 |  |
-| radio-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许选中的方法，该方法，的返回值用来决定这一行的 radio 是否可以选中 |  |
+| radio-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示 |  |
+| radio-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中 |  |
 | radio-config.allowClear | boolean | true |  | 3.12.10 | 只对 allowBtn 有效，是否启用当点击排序图标时，如果与当前一致，则取消排序 |  |
 | radio-config.trigger | string | default | default（默认）, cell（点击单元格触发）, row（点击行触发），manual（手动方式） |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | radio-config.allowBtn | boolean | true |  | 3.12.10 | 是否允许点击排序图标进行操作 |  |
@@ -52131,8 +52131,8 @@ export default {
 | checkbox-config.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | checkbox-config.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
 | checkbox-config.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
-| checkbox-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
-| checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
+| checkbox-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示 |  |
+| checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
 | checkbox-config.trigger | string | default | default（默认）, cell（点击单元格触发）, row（点击行触发），manual（手动方式） |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | checkbox-config.highlight | boolean | false |  |  | 高亮勾选行 |  |
 | checkbox-config.reserve | boolean | false |  |  | 是否保留勾选状态，对于某些场景可能会用到，比如数据被刷新之后还保留之前选中的状态（需要有 row-config.keyField） |  |
@@ -52725,6 +52725,7 @@ export default {
 | resizable-change |  | { $rowIndex, column, columnIndex, $columnIndex, $event } |  |  | 已废弃，使用 column-resizable-change |
 | column-resizable-change |  | { resizeColumn, resizeWidth, $rowIndex, column, columnIndex, $columnIndex, $event } |  | 3.12.10 | 当列宽拖动发生变化时会触发该事件 |
 | row-resizable-change |  | { row, $rowIndex, rowIndex, column, columnIndex, $columnIndex, $event } |  | 3.12.10 | 当行高拖动发生变化时会触发该事件 |
+| toggle-row-group-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  |  | 当行分组展开或收起时会触发该事件 |
 | toggle-row-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  | 3.15.6 | 当行展开或收起时会触发该事件 |
 | toggle-tree-expand |  | { expanded, row, column, columnIndex, $columnIndex, $event } |  |  | 当树节点展开或收起时会触发该事件 |
 | menu-click |  | { menu, type, row, rowIndex, column, columnIndex, $event } |  |  | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
@@ -52780,14 +52781,14 @@ export default {
 | cell-area-arrows-end |  | { rows, cols, targetRows, targetCols, isLeft, isUp, isRight, isDown, $event } |  | ExtendCellArea@3.0.0 | 只对 mouse-config.area 配置时有效，通过 Shift 键向指定方向移动选取区域结束时会触发该事件 |
 | active-cell-change-start |  | { row, column, activeArea, isTab, isEnter, isLeft, isUp, isRight, isDown, $event } |  | ExtendCellArea@3.0.0 | 只对 mouse-config.area 与 keyboard-config.isArrow,isEnter,isTab 配置时有效，通过按键或鼠标切换活动单元格开始时会触发该事件 |
 | active-cell-change-end |  | { row, column, activeArea, beforeActiveArea, isTab, isEnter, isLeft, isUp, isRight, isDown, $event } |  | ExtendCellArea@3.0.0 | 只对 mouse-config.area 与 keyboard-config.isArrow,isEnter,isTab 配置时有效，通过按键或鼠标切换活动单元格结束时会触发该事件 |
-| row-dragstart |  | { row, column, $event } |  | 3.10.2 | 用于 row-config.drag，当行开始拖拽时会触发改事件 |
-| row-dragover |  | { oldRow, targetRow, dragRow, dragPos, $event } |  | 3.10.2 | 用于 row-config.drag，当行拖拽过程中会触发改事件 |
-| row-dragend |  | { newRow, oldRow, dragRow, dragPos, dragToChild, offsetIndex, $event } |  | 3.10.2,3.12.1 | 用于 row-config.drag，当行拖拽结束时会触发改事 |
-| row-remove-dragend |  | { row, $event } |  | 3.18.1 | 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发改事 |
-| row-insert-dragend |  | { newRow, oldRow, dragRow, dragPos, dragToChild, offsetIndex, $event } |  | 3.18.1 | 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发改事 |
-| column-dragstart |  | { column, $event } |  | 3.11.0 | 用于 column-config.drag，当列开始拖拽时会触发改事件 |
-| column-dragover |  | { oldColumn, targetColumn, dragColumn, dragPos, $event } |  | 3.11.0 | 用于 column-config.drag，当列拖拽过程中会触发改事件 |
-| column-dragend |  | { newColumn, oldColumn, dragColumn, dragPos, dragToChild, offsetIndex, $event } |  | 3.11.0,3.12.1 | 用于 column-config.drag，当列拖拽结束时会触发改事件 |
+| row-dragstart |  | { row, column, $event } |  | 3.10.2 | 用于 row-config.drag，当行开始拖拽时会触发该事件 |
+| row-dragover |  | { oldRow, targetRow, dragRow, dragPos, $event } |  | 3.10.2 | 用于 row-config.drag，当行拖拽过程中会触发该事件 |
+| row-dragend |  | { newRow, oldRow, dragRow, dragPos, dragToChild, offsetIndex, $event } |  | 3.10.2,3.12.1 | 用于 row-config.drag，当行拖拽结束时会触发该事件 |
+| row-remove-dragend |  | { row, $event } |  | 3.18.1 | 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发该事件 |
+| row-insert-dragend |  | { newRow, oldRow, dragRow, dragPos, dragToChild, offsetIndex, $event } |  | 3.18.1 | 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发该事件 |
+| column-dragstart |  | { column, $event } |  | 3.11.0 | 用于 column-config.drag，当列开始拖拽时会触发该事件 |
+| column-dragover |  | { oldColumn, targetColumn, dragColumn, dragPos, $event } |  | 3.11.0 | 用于 column-config.drag，当列拖拽过程中会触发该事件 |
+| column-dragend |  | { newColumn, oldColumn, dragColumn, dragPos, dragToChild, offsetIndex, $event } |  | 3.11.0,3.12.1 | 用于 column-config.drag，当列拖拽结束时会触发该事件 |
 | enter-append-row | ({ row, rowIndex, $rowIndex, _rowIndex, column, columnIndex, $columnIndex, _columnIndex }) => boolean |  |  | 3.11.18 | 只对 isEnter=true 有效，当通过回车自动新增行之后触会发该事件 |
 | tab-append-row | ({ row, rowIndex, $rowIndex, _rowIndex, column, columnIndex, $columnIndex, _columnIndex }) => boolean |  |  | 3.20.0 | 只对 isTab=true 有效，当通过Tab键自动新增行之后触会发该事件 |
 | undo |  | {} |  | 3.21.1 | 表格撤销时会触发该事件 |
@@ -53212,7 +53213,7 @@ export default {
 | openPrint(options).excludeFields | string[] |  |  | 3.11.34 | 默认排除不勾选哪些列 |
 | openPrint(options).checkMethod | ({ column }) => boolean |  |  | 3.23.3 | 是否允许列选中的方法，该方法的返回值用来决定这一列的 checkbox 是否可以选中 |
 | openPrint(options).style | string |  |  |  | 只对 type=html 有效，自定义文档的 css 样式信息 |
-| openPrint(options).useStyle | boolean | false |  |  | 只对 type=html,xlsx 有效，支持带样式 |
+| openPrint(options).useStyle | boolean | false |  |  | 是否使用自定义样式 |
 | openPrint(options).params | any |  |  | 3.10.0 | 打印参数 |
 | openPrint(options).widthMode | string | default | default,auto,scale | 3.21.3 | 列宽计算模式 |
 | openPrint(options).content | string |  |  |  | 只对 type=html,xlsx 有效，支持带样式 |
@@ -53311,7 +53312,7 @@ export default {
 | filters[].checked | boolean | false |  |  | 默认是否选中 |  |
 | filters[].resetValue | any |  |  |  | 重置时的默认值 |  |
 | filters[].data | any |  |  |  | 自定义渲染的数据值（当使用自定义模板时可能会用到） |  |
-| floating-filters | boolean | false |  | 3.19.0 | 显示浮动筛选,在表头下放额外的单元格用来渲染筛选 |  |
+| floating-filters | boolean | false |  | 3.19.0 | 显示浮动筛选，在表头下方额外的单元格用来渲染筛选 |  |
 | filter-multiple | boolean | true |  |  | 数据筛选，只对 filters 有效，筛选是否允许多选 |  |
 | filter-method | ({ value, option, cellValue, row, column }) => boolean |  |  |  | 数据筛选，只对 filters 有效，列的筛选方法，该方法的返回值用来决定该行是否显示 |  |
 | filter-reset-method | ({ options, column }) => void |  |  |  | 数据筛选，只对 filters 有效，自定义筛选重置方法 |  |

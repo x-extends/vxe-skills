@@ -599,7 +599,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| target | string |  |  |  | 目标元素,例如 #id |  |
+| target | string |  |  |  | 目标元素，例如 #id |  |
 | size | string |  | primary, success, info, warning, error |  | 尺寸大小 |  |
 | right | string \| number |  |  |  | 坐标样式 right |  |
 | bottom | string \| number |  |  |  | 坐标样式 bottom |  |
@@ -613,7 +613,7 @@ export default {
 | shadow | boolean | true |  | 3.11.42 | 显示阴影 |  |
 | z-index | number | 9 |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
 | threshold | number | 100 |  |  | 滚动高度达到该值后显示回到顶部按钮 |  |
-| position | string | absolute | absolute,fixed |  | 定位类型,如果是页面滚动条建议设置 fixed 模式,如果是页面内的滚动条可以设置 absolute 模式 |  |
+| position | string | absolute | absolute,fixed |  | 定位类型，如果是页面滚动条建议设置 fixed 模式，如果是页面内的滚动条可以设置 absolute 模式 |  |
 
 ### vxe-backtop Slots
 

@@ -1535,7 +1535,7 @@ export default {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | content | string |  |  |  | 内容（支持开启国际化） |  |
-| mode | string | 默认 button，继承 button-group.mode | text,button |  | 按钮模式,支持文本和按钮 |  |
+| mode | string | 默认 button，继承 button-group.mode | text,button |  | 按钮模式，支持文本和按钮 |  |
 | title | string |  |  |  | 标题 |  |
 | type | string |  | submit,reset |  | 原生按钮类型 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
@@ -1571,7 +1571,7 @@ export default {
 | suffix-tooltip.useHTML | boolean | false |  |  | 是否显示为HTML标签（动态渲染任意 HTML 是非常危险的，很容易导致 XSS 攻击，请确保内容是可信的） |  |
 | round | boolean | 默认 false，继承 button-group.round |  |  | 圆角边框 |  |
 | circle | boolean | 默认 false，继承 button-group.circle |  |  | 圆角按钮 |  |
-| status | string | 继承 button-group.status | primary, success, info, warning, error |  | 按钮的图标 |  |
+| status | string | 继承 button-group.status | primary, success, info, warning, error |  | 按钮的状态 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | permission-code | string |  |  |  | 权限码 |  |
 | router-link | {name,query,params} |  |  |  | 对应 vue-router 路由配置 |  |
@@ -1594,7 +1594,7 @@ export default {
 | transfer | boolean | 默认 false，继承 setConfig.button.transfer |  |  | 请使用 popup-config.transfer | ⚠️不建议使用 |
 | options | array |  |  | 3.6.6 | 下拉按钮列表 |  |
 | options[].content | string |  |  |  | 内容（支持开启国际化） |  |
-| options[].mode | string |  | text,button |  | 按钮模式,支持文本和按钮 |  |
+| options[].mode | string |  | text,button |  | 按钮模式，支持文本和按钮 |  |
 | options[].title | string |  |  |  | 标题 |  |
 | options[].type | string |  | submit,reset |  | 原生按钮类型 |  |
 | options[].name | string \| number |  |  |  | 用来标识这一项 |  |
@@ -1636,7 +1636,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| mode | string | button | text,button |  | 按钮模式,支持文本和按钮 |  |
+| mode | string | button | text,button |  | 按钮模式，支持文本和按钮 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | status | string |  | primary, success, info, warning, error |  | 按钮的状态 |  |
 | round | boolean | false |  |  | 圆角边框 |  |

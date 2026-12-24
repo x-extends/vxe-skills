@@ -367,9 +367,9 @@ export default {
 | auto-play | boolean | false |  |  | 是否自动切换 |  |
 | vertical | boolean | false |  |  | 纵向滚动 |  |
 | loop | boolean | true |  |  | 是否循环切换 |  |
-| show-preview | boolean | true |  | 3.21.9 | 是否图片预览 |  |
-| show-print-button | boolean | true |  | 3.21.9 | 是否打印按钮 |  |
-| show-download-button | boolean | true |  | 3.21.9 | 是否下载按钮 |  |
+| show-preview | boolean | true |  | 3.21.9 | 是否开启图片预览 |  |
+| show-print-button | boolean | true |  | 3.21.9 | 是否显示打印按钮 |  |
+| show-download-button | boolean | true |  | 3.21.9 | 是否显示下载按钮 |  |
 
 ### vxe-carousel Events
 

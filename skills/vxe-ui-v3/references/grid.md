@@ -97930,6 +97930,7 @@ export default {
 | resizable-change |  | { $rowIndex, column, columnIndex, $columnIndex, $event } |  |  | 已废弃，使用 column-resizable-change |
 | column-resizable-change |  | { resizeColumn, resizeWidth, $rowIndex, column, columnIndex, $columnIndex, $event } |  | 3.12.10 |  |
 | row-resizable-change |  | { row, $rowIndex, rowIndex, column, columnIndex, $columnIndex, $event } |  | 3.12.10 |  |
+| toggle-row-group-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  |  |  |
 | toggle-row-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  | 3.15.6 |  |
 | toggle-tree-expand |  | { expanded, row, column, columnIndex, $columnIndex, $event } |  |  |  |
 | menu-click |  | { menu, type, row, rowIndex, column, columnIndex, $event } |  |  |  |
@@ -98505,7 +98506,7 @@ export default {
 | endPageByEvent(evnt) | Promise<any> | evnt: Event |  | 3.17.0 | 末页，区别是会触发对应的事件 |
 | getCurrentPage() | number |  |  | 3.19.0 | 获取当前页数 |
 | setCurrentPage(currentPage) | Promise<any> | currentPage: number |  | 3.17.0 | 修改当前页数 |
-| setCurrentPageByEvent(evnt, currentPage) | Promise<any> | evnt: Event, currentPage: number |  | 3.17.0 | 修改每当前页数，区别是会触发对应的事件 |
+| setCurrentPageByEvent(evnt, currentPage) | Promise<any> | evnt: Event, currentPage: number |  | 3.17.0 | 修改当前页数，区别是会触发对应的事件 |
 | getPageSize() | number |  |  | 3.19.0 | 获取每页大小 |
 | setPageSize(pageSize) | Promise<any> | pageSize: number |  | 3.17.0 | 修改每页大小 |
 | setPageSizeByEvent(evnt, pageSize) | Promise<any> | evnt: Event, pageSize: number |  | 3.17.0 | 修改每页大小，区别是会触发对应的事件 |

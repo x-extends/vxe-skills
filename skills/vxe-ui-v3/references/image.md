@@ -376,7 +376,7 @@ export default {
 | --- | --- | --- | --- | --- | --- |
 | click |  | { url, $event } |  |  | 在单击图片时触发该事件 |
 | change |  | { url, activeIndex, $event } |  | 3.7.9 | 当有多种图片在切换图片时会触发该事件 |
-| rotate |  | { url, rotateValue, $event } |  | 3.7.9 | 在图片旋转是会触发该事件 |
+| rotate |  | { url, rotateValue, $event } |  | 3.7.9 | 在图片旋转时会触发该事件 |
 | dragstart |  | { $event } |  | 3.12.26 | 在图片拖拽开始时会触发该事件 |
 | drag |  | { $event } |  | 3.12.26 | 在图片拖拽过程中会触发该事件 |
 | dragend |  | { $event } |  | 3.12.26 | 在图片拖拽结束时会触发该事件 |

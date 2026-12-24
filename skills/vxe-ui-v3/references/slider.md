@@ -359,5 +359,5 @@ export default {
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 值改变时触发该事件 |
 | track-dragstart |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽开始时会触发该事件 |
-| track-dragover |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽过程中时会触发该事件 |
+| track-dragover |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽过程中会触发该事件 |
 | track-dragend |  | { currentValue, startValue, endValue, $event } |  | 3.9.15 | 在拖拽结束时会触发该事件 |

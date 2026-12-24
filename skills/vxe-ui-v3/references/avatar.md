@@ -257,7 +257,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写头像代码。当用户要求
 | --- | --- | --- | --- | --- | --- | --- |
 | content | string \| number |  |  |  | 内容 |  |
 | icon | string |  |  |  | 图标 |  |
-| count | number |  |  |  | 显示微标数量 |  |
+| count | number |  |  |  | 显示徽标数量 |  |
 | dot | boolean | false |  |  | 显示小圆点 |  |
 | src | string |  |  |  | 图片链接 |  |
 | circle | string | 继承 avatar.circle |  |  | 圆形 |  |

@@ -502,6 +502,26 @@ const fileList = ref([
 </script>
 ```
 
+#### 文件夹上传
+
+**允许上传文件夹**：通过 `directory` 开启文件夹上传，需配合 `multiple` 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" multiple directory></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const fileList = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+</script>
+```
+
 #### 显示列表
 
 **显示列表**：通过 `show-list` 设置是否显示列表
@@ -2165,6 +2185,26 @@ const imgList = ref([
 </script>
 ```
 
+#### 文件夹上传
+
+**允许上传文件夹中的图片**：通过 `directory` 开启文件夹上传，需配合 `multiple` 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="imgList" mode="image" multiple directory></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const imgList = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+</script>
+```
+
 #### 显示列表
 
 **显示列表**：通过 `show-list` 设置是否显示列表
@@ -3401,6 +3441,7 @@ const imgList = ref([
 | drag-placeholder | string |  |  | 3.10.31 | 自定义拖拽时显示的提示语 |  |
 | drag-to-upload | boolean | true，继承 setConfig.upload.dragToUpload |  | 4.3.1 | 启用拖拽上传功能 |  |
 | paste-to-upload | boolean | true，继承 setConfig.upload.pasteToUpload |  | 4.3.1 | 启用粘贴上传功能 |  |
+| directory | boolean | false |  | 4.21.34 | 是否支持文件夹上传，需配合 multiple 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件 |  |
 | image-types | string[] | ['jpg', 'jpeg', 'png', 'gif'] |  |  | 用于 mode=image，指定图片的类型列表 |  |
 | image-style | object |  |  | 4.0.78 | 已废弃，请使用 image-config | ❌ 已废弃 |
 | image-style.width | number, string |  |  |  | 图片宽度 |  |

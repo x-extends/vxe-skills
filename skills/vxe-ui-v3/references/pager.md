@@ -732,7 +732,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| homePage() |  |  |  |  | 手动跳转到首页页 |
+| homePage() |  |  |  |  | 手动跳转到首页 |
 | homePageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 首页，区别是会触发对应的事件 |
 | endPage() |  |  |  |  | 手动跳转到末页 |
 | endPageByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 末页，区别是会触发对应的事件 |
@@ -744,7 +744,7 @@ export default {
 | prevJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 向上翻页，区别是会触发对应的事件 |
 | nextJump() |  |  |  |  | 跨页跳转到下一页 |
 | nextJumpByEvent(evnt) |  | evnt: Event |  | 3.7.30 | 向下翻页，区别是会触发对应的事件 |
-| setCurrentPage(currentPage) |  | currentPage: number |  |  | 修改每当前页数 |
-| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 3.7.30 | 修改每当前页数，区别是会触发对应的事件 |
+| setCurrentPage(currentPage) |  | currentPage: number |  |  | 修改当前页数 |
+| setCurrentPageByEvent(evnt, currentPage) |  | evnt: Event, currentPage: number |  | 3.7.30 | 修改当前页数，区别是会触发对应的事件 |
 | setPageSize(pageSize) |  | pageSize: number |  | 3.7.30 | 修改每页大小 |
 | setPageSizeByEvent(evnt, pageSize) |  | evnt: Event, pageSize: number |  | 3.7.30 | 修改每页大小，区别是会触发对应的事件 |

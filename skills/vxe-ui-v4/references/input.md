@@ -558,7 +558,7 @@ const val6 = ref('')
 | --- | --- | --- | --- | --- | --- |
 | input |  | { value, $event } |  |  | 在键盘输入时触发该事件 |
 | change |  | { value, $event } |  |  | 在键盘输入时值发生变化时触发该事件 |
-| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发,与原生输入框事件行为一致 |
+| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
 | keydown |  | { value, $event } |  |  | 在键盘输入按下时触发该事件 |
 | keyup |  | { value, $event } |  |  | 在键盘输入按下弹起时触发该事件 |
 | click |  | { value, $event } |  |  | 在点击输入框时触发该事件 |

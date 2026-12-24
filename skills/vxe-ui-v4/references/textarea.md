@@ -372,13 +372,13 @@ const val1 = ref('')
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| input |  | { value, $event } |  |  | 在输入时触发该方法 |
+| input |  | { value, $event } |  |  | 在输入时触发该事件 |
 | keydown |  | { value, $event } |  |  | 在键盘输入按下时触发该事件 |
 | keyup |  | { value, $event } |  |  | 在键盘输入按下弹起时触发该事件 |
-| change |  | { value, $event } |  |  | 在值发生改变时触发该方法 |
-| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发,与原生输入框事件行为一致 |
-| focus |  | { value, $event } |  |  | 在聚焦时触发该方法 |
-| blur |  | { value, $event } |  |  | 在失焦时触发该方法 |
+| change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
+| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
+| focus |  | { value, $event } |  |  | 在聚焦时触发该事件 |
+| blur |  | { value, $event } |  |  | 在失焦时触发该事件 |
 
 ### vxe-textarea Methods
 

@@ -8729,8 +8729,8 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | --- | --- | --- | --- | --- | --- |
 | prefix |  | {} |  |  | 自定义前缀图标插槽模板 |
 | suffix |  | {} |  |  | 自定义后缀图标插槽模板 |
-| header |  | {} |  | 4.10.1 | 自定义自定义头部插槽模板 |
-| footer |  | {} |  | 4.3.62 | 自定义自定义尾部插槽模板 |
+| header |  | {} |  | 4.10.1 | 自定义头部插槽模板 |
+| footer |  | {} |  | 4.3.62 | 自定义尾部插槽模板 |
 | top |  | {} |  | 4.3.62 | 自定义顶部插槽模板 |
 | bottom |  | {} |  | 4.3.62 | 自定义底部插槽模板 |
 | left |  | {} |  | 4.3.62 | 自定义左侧插槽模板 |
@@ -8818,7 +8818,7 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | default-time | Date \| string \| Date[] \| string[] |  |  | 4.10.22 | 设置日期面板的默认时间 |  |
 | show-clear-button | boolean | true |  |  | 是否显示重置按钮 |  |
 | show-confirm-button | boolean |  |  |  | 是否显示取消按钮 |  |
-| linked-panels | boolean | false |  | 4.14.29 | 是否在两个日期面板之间的联动 |  |
+| linked-panels | boolean | false |  | 4.14.29 | 两个日期面板之间是否联动 |  |
 | time-config | VxeDateRangePickerPropTypes.TimeConfig |  |  | 4.12.18 |  |  |
 | time-config.hours | number[] \| {label, value, disabled}[] |  |  |  |  |  |
 | time-config.minutes | number[] \| {label, value, disabled}[] |  |  |  |  |  |

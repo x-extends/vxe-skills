@@ -4082,8 +4082,8 @@ loadDataAndColumns(20)
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, row, $event } |  |  | 值改变时触发该事件 |
 | clear |  | { value, $event } |  |  | 在点击右侧清除按钮时触发该事件 |
-| blur |  | { $event } |  |  | 在失焦时触发该方法 |
-| focus |  | { $event } |  |  | 在聚焦时触发该方法 |
+| blur |  | { $event } |  |  | 在失焦时触发该事件 |
+| focus |  | { $event } |  |  | 在聚焦时触发该事件 |
 | visible-change |  | { visible } |  | 4.21.27 | 下拉面板显示或隐藏时会触发该事件 |
 | page-change |  | { type, currentPage, pageSize, $event } |  | 4.4.25 | 只对 grid-config.pager-config 配置时有效，分页发生改变时会触发该事件 |
 | form-submit |  | { data, $event } |  | 4.4.25 | 只对 grid-config.form-config 配置时有效，表单提交时会触发该事件 |

@@ -137,9 +137,9 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写徽标计数代码。当用户
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | content | string \| number |  |  |  | 内容 |  |
-| count | number |  |  |  | 显示微标数量 |  |
+| count | number |  |  |  | 显示徽标数量 |  |
 | dot | boolean | false |  |  | 显示小圆点 |  |
-| max | number | 99 |  | 3.20.16 | 只对 coun 有效，最大值，超过最大值会显示 {max}+ |  |
+| max | number | 99 |  | 3.20.16 | 只对 count 有效，最大值，超过最大值会显示 {max}+ |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 
 ## 已知差异

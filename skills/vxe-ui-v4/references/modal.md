@@ -3713,7 +3713,7 @@ const gridOptions4 = reactive<VxeGridProps<RowVO>>({
 | left |  | {} |  | 4.0.72 | 自定义左侧模板 |
 | right |  | {} |  | 4.0.72 | 自定义右侧模板 |
 | aside |  | {} |  | 4.0.74 | 窗口侧边栏的模板 |
-| header |  | {} |  |  | 窗口头部的模板（如果使用了，则 solt title 无效） |
+| header |  | {} |  |  | 窗口头部的模板（如果使用了，则 slot title 无效） |
 | title |  | {} |  |  | 窗口标题的模板 |
 | corner |  | {} |  |  | 窗口右上角的模板 |
 | footer |  | {} |  |  | 窗口底部的模板 |

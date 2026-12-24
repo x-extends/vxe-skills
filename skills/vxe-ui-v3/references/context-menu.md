@@ -762,7 +762,7 @@ export default {
 | options[].prefixConfig.icon | string |  |  |  | 图标 |  |
 | options[].prefixConfig.content | string |  |  |  | 显示内容 |  |
 | options[].prefixConfig.className | string |  |  |  | 附加 className |  |
-| options[].prefixIcon | string |  |  |  | 缀图标 prefixConfig.icon 的简写 |  |
+| options[].prefixIcon | string |  |  |  | 前缀图标 prefixConfig.icon 的简写 |  |
 | options[].suffixConfig |  |  |  |  | 后缀配置项 |  |
 | options[].suffixConfig.icon | string |  |  |  | 图标 |  |
 | options[].suffixConfig.content | string |  |  |  | 显示内容 |  |
@@ -772,7 +772,7 @@ export default {
 | options[].loading | boolean | false |  |  | 是否加载中 |  |
 | options[].visible | boolean | true |  |  | 是否显示 |  |
 | options[].disabled | boolean | false |  |  | 是否禁用 |  |
-| options[].children | array |  |  |  | 二级菜单,最大只支持二级 |  |
+| options[].children | array |  |  |  | 二级菜单，最大只支持二级 |  |
 | options[].children[].code | string |  |  |  | 唯一编码 |  |
 | options[].children[].name | string |  |  |  | 名称 |  |
 | options[].children[].permissionCode | string |  |  | 3.21.26 | 权限码 |  |
@@ -780,7 +780,7 @@ export default {
 | options[].children[].prefixConfig.icon | string |  |  |  | 图标 |  |
 | options[].children[].prefixConfig.content | string |  |  |  | 显示内容 |  |
 | options[].children[].prefixConfig.className | string |  |  |  | 附加 className |  |
-| options[].children[].prefixIcon | string |  |  |  | 缀图标 prefixConfig.icon 的简写 |  |
+| options[].children[].prefixIcon | string |  |  |  | 前缀图标 prefixConfig.icon 的简写 |  |
 | options[].children[].suffixConfig |  |  |  |  | 后缀配置项 |  |
 | options[].children[].suffixConfig.icon | string |  |  |  | 图标 |  |
 | options[].children[].suffixConfig.content | string |  |  |  | 显示内容 |  |
@@ -796,7 +796,7 @@ export default {
 | options[].params | any |  |  |  | 自定义参数 |  |
 | options[].slots |  |  |  |  | 插槽模板 |  |
 | options[].slots.content |  | { option } |  |  | 自定义内容模板 |  |
-| position | fixed,absolute | fixed |  |  | 定位类型,支持设置 fixed 模式和置 absolute 模式 |  |
+| position | fixed,absolute | fixed |  |  | 定位类型，支持设置 fixed 模式和 absolute 模式 |  |
 | z-index | number \| string |  |  |  | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
 | destroy-on-close | boolean | false |  |  | 在右键菜单关闭时销毁内容 |  |
 | transfer | boolean | false |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
@@ -806,7 +806,7 @@ export default {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
-| option-click |  | { option, $event } |  |  | 在点击菜单选项是会触发该事件 |
+| option-click |  | { option, $event } |  |  | 在点击菜单选项时会触发该事件 |
 | show |  | { visible, $event } |  |  | 在右键菜单显示时会触发该事件 |
 | hide |  | { visible, $event } |  |  | 在右键菜单隐藏时会触发该事件 |
 

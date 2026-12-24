@@ -3505,9 +3505,9 @@ loadList()
 | radio-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | radio-config.trigger | string |  | default,node |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | radio-config.visibleMode | string | 4.14.21 | all,first,last |  | 节点显示方式 |  |
-| radio-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 radio 是否显示 |  |
+| radio-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示 |  |
 | radio-config.checkMode | string | 4.14.21 | all,first,last |  | 节点可选中方式 |  |
-| radio-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许选中的方法，该方法，的返回值用来决定这一行的 radio 是否可以选中 |  |
+| radio-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中 |  |
 | show-checkbox | boolean | false |  | 4.15.1 | 是否显示复选框 |  |
 | checkbox-config | object |  |  | 4.15.12 | 复选框配置项 |  |
 | checkbox-config.checkStrictly | boolean | false |  |  |  |  |
@@ -3515,9 +3515,9 @@ loadList()
 | checkbox-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | checkbox-config.trigger | string |  | default,node |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | checkbox-config.visibleMode | string | 4.14.21 | all,first,last |  | 节点显示方式 |  |
-| checkbox-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
+| checkbox-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示 |  |
 | checkbox-config.checkMode | string | 4.14.21 | all,first,last |  | 节点可选中方式 |  |
-| checkbox-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
+| checkbox-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
 | checkbox-config.nodeStyle |  |  |  | 4.14.9 | 设置节点的样式 |  |
 | checkbox-config.nodeStyle.indeterminateColor | string |  |  |  | 设置半选节点的字体颜色 |  |
 | checkbox-config.nodeStyle.checkedColor | string |  |  |  | 设置选中节点的字体颜色 |  |

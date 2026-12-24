@@ -2016,9 +2016,9 @@ const val1 = ref(null)
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| input |  | { value, $event } |  |  | 在输入时触发该方法 |
+| input |  | { value, $event } |  |  | 在输入时触发该事件 |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
-| lazy-change |  | { value, $event } |  |  | 与 change 的区别是不会实时触发,与原生输入框事件行为一致 |
+| lazy-change |  | { value, $event } |  |  | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
 | wheel |  | { value, $event } |  |  | 鼠标滚轮滚动时会触发该事件 |
 | plus-number |  | { value, $event } |  | 4.5.33 | 在点击增值按钮时触发该事件 |
 | minus-number |  | { value, $event } |  | 4.5.33 | 在点击减值按钮时触发该事件 |

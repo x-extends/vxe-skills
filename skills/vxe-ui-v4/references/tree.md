@@ -8582,7 +8582,7 @@ const resultEvent2 = () => {
 | node-config | any |  |  | 4.0.93 | 节点配置项 |  |
 | node-config.isHover | boolean | false |  |  | 当鼠标移到节点时，是否要高亮当前节点 |  |
 | node-config.isCurrent | boolean | false |  |  | 当鼠标点击节点时，是否要高亮当前节点 |  |
-| node-config.currentMethod | ({ node }) => boolean |  |  |  | 是否允许选中当前节点的方法，该方法，的返回值用来决定这一节点是否可以选中 |  |
+| node-config.currentMethod | ({ node }) => boolean |  |  |  | 是否允许选中当前节点的方法，该方法的返回值用来决定这一节点是否可以选中 |  |
 | node-config.trigger | string | default | default, parent, child |  | 触发方式，支持父节点（parent），子节点（child） |  |
 | sort-config | VxeTreePropTypes.SortConfig |  |  | 4.20.39 | 排序配置项 |  |
 | sort-config.enabled | boolean | false |  |  | 是否启用 |  |
@@ -8617,9 +8617,9 @@ const resultEvent2 = () => {
 | radio-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | radio-config.trigger | string |  | default,node |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | radio-config.visibleMode | string | 4.14.21 | all,first,last |  | 节点显示方式 |  |
-| radio-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 radio 是否显示 |  |
+| radio-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示 |  |
 | radio-config.checkMode | string | 4.14.21 | all,first,last |  | 节点可选中方式 |  |
-| radio-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许选中的方法，该方法，的返回值用来决定这一行的 radio 是否可以选中 |  |
+| radio-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中 |  |
 | show-checkbox | boolean | false |  |  | 是否显示复选框 |  |
 | check-node-keys | any[] |  |  | 4.0.60 | 双向绑定复选框值 |  |
 | checkbox-config | any |  |  | 4.0.60 | 复选框配置项 |  |
@@ -8628,9 +8628,9 @@ const resultEvent2 = () => {
 | checkbox-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | checkbox-config.trigger | string |  | default,node |  | 触发方式（注：当多种功能重叠时，会同时触发） |  |
 | checkbox-config.visibleMode | string | 4.14.21 | all,first,last |  | 节点显示方式 |  |
-| checkbox-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
+| checkbox-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示 |  |
 | checkbox-config.checkMode | string | 4.14.21 | all,first,last |  | 节点可选中方式 |  |
-| checkbox-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
+| checkbox-config.checkMethod | ({ node }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
 | checkbox-config.nodeStyle |  |  |  | 4.14.9 | 设置节点的样式 |  |
 | checkbox-config.nodeStyle.indeterminateColor | string |  |  |  | 设置半选节点的字体颜色 |  |
 | checkbox-config.nodeStyle.checkedColor | string |  |  |  | 设置选中节点的字体颜色 |  |
@@ -8758,11 +8758,11 @@ const resultEvent2 = () => {
 | node-expand |  | { node, expanded, $event } |  | 4.11.33 | 在节点展开活收起时会触发该事件 |
 | node-menu |  | { node, $event } |  | 4.11.33 | 在该节点中右键时会触发该事件 |
 | menu-click |  | { node, menu, $event } |  | 4.11.33 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
-| node-dragstart |  | { item, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽开始时会触发改事 |
-| node-dragover |  | { oldNode, targetNode, dragNode, dragPos, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽过程中时会触发改事 |
-| node-dragend |  | { oldNode, targetNode, dragNode, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽结束时会触发改事 |
-| node-remove-dragend |  | { node, $event } |  | 4.15.24 | 用于 drag-config.isCrossTreeeDrag，当行被跨表拖拽到新表格被移除时会触发改事 |
-| node-insert-dragend |  | { oldNode, targetNode, dragNode, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.24 | 用于 drag-config.isCrossTreeDrag，当行被跨表拖拽到新表格插入时会触发改事 |
+| node-dragstart |  | { item, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽开始时会触发该事件 |
+| node-dragover |  | { oldNode, targetNode, dragNode, dragPos, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽过程中会触发该事件 |
+| node-dragend |  | { oldNode, targetNode, dragNode, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.12.0 | 用于 drag-config，当节点拖拽结束时会触发该事件 |
+| node-remove-dragend |  | { node, $event } |  | 4.15.24 | 用于 drag-config.isCrossTreeDrag，当节点被跨树拖拽到新树被移除时会触发该事件 |
+| node-insert-dragend |  | { oldNode, targetNode, dragNode, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.24 | 用于 drag-config.isCrossTreeDrag，当节点被跨树拖拽到新树插入时会触发该事件 |
 
 ### vxe-tree Methods
 

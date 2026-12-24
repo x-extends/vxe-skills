@@ -6871,8 +6871,8 @@ loadList(200)
 | radio-config.highlight | boolean |  |  |  | 高亮选中行 |  |
 | radio-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | radio-config.trigger | string |  | default,row |  | 触发方式 |  |
-| radio-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 radio 是否显示 |  |
-| radio-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许选中的方法，该方法，的返回值用来决定这一行的 radio 是否可以选中 |  |
+| radio-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示 |  |
+| radio-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中 |  |
 | show-checkbox | boolean | false |  | 4.15.12 | 是否显示复选框 |  |
 | check-row-keys | any[] |  |  | 4.15.12 | 绑定复选框值，支持双向同步 |  |
 | checkbox-config | any |  |  | 4.15.12 | 复选框配置项 |  |
@@ -6880,8 +6880,8 @@ loadList(200)
 | checkbox-config.highlight | boolean |  |  |  | 高亮勾选行 |  |
 | checkbox-config.showIcon | boolean |  |  |  | 显示图标 |  |
 | checkbox-config.trigger | string |  | default,row |  | 触发方式 |  |
-| checkbox-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
-| checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
+| checkbox-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示 |  |
+| checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
 | virtual-y-config | any |  |  |  | 纵向滚动配置 |  |
 | virtual-y-config.enabled | boolean | true |  |  | 是否启用 |  |
 | virtual-y-config.gt | number | 100 |  |  | 指定大于指定节点时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false |  |
@@ -6930,11 +6930,11 @@ loadList(200)
 | radio-change |  | { row, value, checked, $event } |  | 4.15.12 | 用于 show-radio 单选框值被改变时会触发该事件 |
 | checkbox-change |  | { row, value, checked, $event } |  | 4.15.12 | 用于 show-checkbox 复选框值被改变时会触发该事件 |
 | checkbox-all |  | { checked, $event } |  | 4.15.12 | 只对 show-checkbox 有效，当手动勾选全选时触发的事件 |
-| row-dragstart |  | { row, $event } |  | 4.15.12 | 用于 drag-config，当行开始拖拽时会触发改事件 |
-| row-dragover |  | { oldRow, targetRow, dragRow, dragPos, $event } |  | 4.15.12 | 用于 drag-config，当行拖拽过程中会触发改事件 |
-| row-dragend |  | { oldRow, targetRow, dragRow, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.12 | 用于 drag-config，当行拖拽结束时会触发改事 |
-| row-remove-dragend |  | { row, $event } |  | 4.15.24 | 用于 drag-config.isCrossListDrag，当行被跨列表拖拽到新列表被移除时会触发改事 |
-| row-insert-dragend |  | { oldRow, targetRow, dragRow, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.24 | 用于 drag-config.isCrossListDrag，当行被跨列表拖拽到新列表插入时会触发改事 |
+| row-dragstart |  | { row, $event } |  | 4.15.12 | 用于 drag-config，当行开始拖拽时会触发该事件 |
+| row-dragover |  | { oldRow, targetRow, dragRow, dragPos, $event } |  | 4.15.12 | 用于 drag-config，当行拖拽过程中会触发该事件 |
+| row-dragend |  | { oldRow, targetRow, dragRow, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.12 | 用于 drag-config，当行拖拽结束时会触发该事件 |
+| row-remove-dragend |  | { row, $event } |  | 4.15.24 | 用于 drag-config.isCrossListDrag，当行被跨列表拖拽到新列表被移除时会触发该事件 |
+| row-insert-dragend |  | { oldRow, targetRow, dragRow, dragPos, _index: {newIndex, oldIndex}, $event } |  | 4.15.24 | 用于 drag-config.isCrossListDrag，当行被跨列表拖拽到新列表插入时会触发该事件 |
 | row-menu |  | { row, $event } |  | 4.15.26 | 在该行中右键时会触发该事件 |
 | menu-click |  | { row, menu, $event } |  | 4.15.26 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
 
@@ -6964,7 +6964,7 @@ loadList(200)
 | setCurrentRow(row) | Promise | row: any |  | 4.15.12 | 用于 row-config.isCurrent，设置指定行为高亮状态 |
 | setCurrentRowByKey(rowKey) | Promise | rowKey: string |  | 4.15.12 | 只对 show-radio 有效，根据主键设置当前行 |
 | getCurrentRow() | any |  |  | 4.15.12 | 只对 show-radio 有效，获取当前行已选的行 |
-| getCurrentRowKey() | string |  |  | 4.15.12 | 对 show-radio 有效，获取当前行已选的主键 |
+| getCurrentRowKey() | string |  |  | 4.15.12 | 只对 show-radio 有效，获取当前行已选的主键 |
 | clearCurrentRow() | Promise |  |  | 4.15.12 | 用于 row-config.isCurrent，手动清空当前高亮的状态 |
 | setRadioRow(row) | Promise | row: any |  | 4.15.12 | 用于 show-radio 单选框，设置指定行为选中状态 |
 | setRadioRowByKey(rowKey) | Promise | rowKey: string |  | 4.15.12 | 只对 show-radio 有效，根据主键设置单选 |

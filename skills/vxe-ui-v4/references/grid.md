@@ -105916,6 +105916,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | resizable-change |  | { $rowIndex, column, columnIndex, $columnIndex, $event } |  |  | 已废弃，使用 column-resizable-change |
 | column-resizable-change |  | { resizeColumn, resizeWidth, $rowIndex, column, columnIndex, $columnIndex, $event } |  | 4.10.6 |  |
 | row-resizable-change |  | { row, $rowIndex, rowIndex, column, columnIndex, $columnIndex, $event } |  | 4.10.6 |  |
+| toggle-row-group-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  |  |  |
 | toggle-row-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  | 4.13.6 |  |
 | toggle-tree-expand |  | { expanded, row, column, columnIndex, $columnIndex, $event } |  |  |  |
 | menu-click |  | { menu, type, row, rowIndex, column, columnIndex, $event } |  |  |  |
@@ -106491,7 +106492,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | endPageByEvent(evnt) | Promise<any> | evnt: Event |  | 4.15.0 | 末页，区别是会触发对应的事件 |
 | getCurrentPage() | number |  |  | 4.17.0 | 获取当前页数 |
 | setCurrentPage(currentPage) | Promise<any> | currentPage: number |  | 4.15.0 | 修改当前页数 |
-| setCurrentPageByEvent(evnt, currentPage) | Promise<any> | evnt: Event, currentPage: number |  | 4.15.0 | 修改每当前页数，区别是会触发对应的事件 |
+| setCurrentPageByEvent(evnt, currentPage) | Promise<any> | evnt: Event, currentPage: number |  | 4.15.0 | 修改当前页数，区别是会触发对应的事件 |
 | getPageSize() | number |  |  | 4.17.0 | 获取每页大小 |
 | setPageSize(pageSize) | Promise<any> | pageSize: number |  | 4.15.0 | 修改每页大小 |
 | setPageSizeByEvent(evnt, pageSize) | Promise<any> | evnt: Event, pageSize: number |  | 4.15.0 | 修改每页大小，区别是会触发对应的事件 |

@@ -529,7 +529,7 @@ export default {
 | model-value | string |  |  |  | v-model 绑定值 |  |
 | options | array |  |  |  | 配置列表 |  |
 | container | string \| Element \| ((params) => Element) |  |  |  | 指定容器 |  |
-| show-marker | boolean | true |  |  |  |  |
+| show-marker | boolean | true |  |  | 是否显示锚点标记 |  |
 
 ### vxe-anchor-link Props
 

@@ -258,7 +258,7 @@ const clickEvent = () => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | change |  | { url, activeIndex, $event } |  | 4.7.9 | 当有多种图片在切换图片时会触发该事件 |
-| rotate |  | { url, rotateValue, $event } |  | 4.7.9 | 在图片旋转是会触发该事件 |
+| rotate |  | { url, rotateValue, $event } |  | 4.7.9 | 在图片旋转时会触发该事件 |
 
 ## 已知差异
 

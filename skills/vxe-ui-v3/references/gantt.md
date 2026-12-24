@@ -58363,8 +58363,8 @@ export default {
 | zoom-config.escRestore | boolean | true |  |  | 是否允许通过按下 ESC 键还原 |  |
 | layouts | string[][] | 默认 [[Form], [Toolbar, Top, Table, Bottom, Pager]]，继承 setConfig.grid.layouts | Form, Toolbar, Top, Table, Bottom, Pager |  |  |  |
 | links | VxeGanttPropTypes.Links |  |  | ExtendGanttChart@3.0.0 | 依赖线 |  |
-| links.from | string |  |  | ExtendGanttChart@3.0.0 | 从指定行,指定线到哪一个任务开始 |  |
-| links.to | string |  |  | ExtendGanttChart@3.0.0 | 到目标行,指定线到哪一个任务结束 |  |
+| links.from | string |  |  | ExtendGanttChart@3.0.0 | 从指定行，指定线到哪一个任务开始 |  |
+| links.to | string |  |  | ExtendGanttChart@3.0.0 | 到目标行，指定线到哪一个任务结束 |  |
 | links.type | number | 0 | 0,1,2,3 | ExtendGanttChart@3.0.0 | 线渲染类型 |  |
 | links.lineStatus | string |  | primary, success, info, warning, error | ExtendGanttChart@3.0.0 | 线的状态 |  |
 | links.lineColor | string |  |  | ExtendGanttChart@3.0.0 | 自定义线颜色 |  |
@@ -58426,7 +58426,7 @@ export default {
 | task-bar-config.barStyle.bgColor | string |  |  |  | 任务条的背景颜色 |  |
 | task-bar-config.barStyle.fontColor | string |  |  |  | 任务条的字体颜色 |  |
 | task-bar-config.barStyle.completedBgColor | string |  |  |  | 已完成部分任务条的背景颜色 |  |
-| task-bar-config.barStyle.overviewBgColor | string |  |  | 3.2.6 |  |  |
+| task-bar-config.barStyle.overviewBgColor | string |  |  | 3.2.6 | 概览模式下的背景颜色 |  |
 | task-bar-config.barStyle.style | object |  |  | 3.7.1 | 给任务条附加 style |  |
 | task-bar-config.moveable | boolean | false |  | ExtendGanttChart@3.0.0 | 是否启用拖拽任务条移动日期 |  |
 | task-bar-config.resizable | boolean | false |  | ExtendGanttChart@3.0.0 | 是否启用拖拽任务条调整日期 |  |
@@ -58572,6 +58572,7 @@ export default {
 | clear-all-filter |  | { cols, filterList, $event } |  |  |  |
 | column-resizable-change |  | { resizeColumn, resizeWidth, $rowIndex, column, columnIndex, $columnIndex, $event } |  |  |  |
 | row-resizable-change |  | { row, $rowIndex, rowIndex, column, columnIndex, $columnIndex, $event } |  |  |  |
+| toggle-row-group-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  |  |  |
 | toggle-row-expand |  | { expanded, column, columnIndex, $columnIndex, $event } |  |  |  |
 | toggle-tree-expand |  | { expanded, row, column, columnIndex, $columnIndex, $event } |  |  |  |
 | menu-click |  | { menu, type, row, rowIndex, column, columnIndex, $event } |  |  |  |
@@ -58656,10 +58657,10 @@ export default {
 | task-view-cell-click |  | { row, column, $event } |  | 3.0.6 | 当手动点击任务视图单元格时会后触发该事件 |
 | task-view-cell-dblclick |  | { row, column, $event } |  | 3.0.6 | 当手动双击任务视图单元格时会后触发该事件 |
 | task-move-start |  | { row, startDate, endDate, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条开始移动时会触发该事件 |
-| task-move-drag |  | { row, startDate, endDate, targetStartDate, targetEndDate, offsetSize, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条移动过程中时会触发该事件 |
+| task-move-drag |  | { row, startDate, endDate, targetStartDate, targetEndDate, offsetSize, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条移动过程中会触发该事件 |
 | task-move-end |  | { row, startDate, endDate, targetStartDate, targetEndDate, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条结束移动时会触发该事件 |
 | task-resize-start |  | { row, startDate, endDate, resizeType, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条开始调整时会触发该事件 |
-| task-resize-drag |  | { row, startDate, endDate, targetStartDate, targetEndDate, offsetSize, resizeType, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条调整过程中时会触发该事件 |
+| task-resize-drag |  | { row, startDate, endDate, targetStartDate, targetEndDate, offsetSize, resizeType, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条调整过程中会触发该事件 |
 | task-resize-end |  | { row, startDate, endDate, targetStartDate, targetEndDate, resizeType, $event } |  | ExtendGanttChart@3.0.0 | 拖拽任务条结束调整时会触发该事件 |
 | task-link-click |  | { linkItem, fromRow, toRow, gantt, $event } |  | ExtendGanttChart@3.0.2 | 依赖线被点击时会触发该事件 |
 | task-link-dblclick |  | { linkItem, fromRow, toRow, gantt, $event } |  | ExtendGanttChart@3.0.2 | 依赖线被双击时会触发该事件 |

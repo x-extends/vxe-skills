@@ -412,10 +412,10 @@ const val1 = ref('')
 | --- | --- | --- | --- | --- | --- |
 | input |  | { value, $event } |  |  | 在输入时触发该事件 |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
-| lazy-change |  | { value, $event } |  |  | 与 change 的区别是不会实时触发,与原生输入框事件行为一致 |
+| lazy-change |  | { value, $event } |  |  | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
 | click |  | { value, $event } |  |  | 在单击时触发该事件 |
-| focus |  | { value, $event } |  |  | 在聚焦时触发该方法 |
-| blur |  | { value, $event } |  |  | 在失焦时触发该方法 |
+| focus |  | { value, $event } |  |  | 在聚焦时触发该事件 |
+| blur |  | { value, $event } |  |  | 在失焦时触发该事件 |
 | clear |  | { value, $event } |  |  | 在点击清除按钮时触发该事件 |
 | toggle-visible |  | { visible, $event } |  |  | 在点击切换显示按钮时触发该事件 |
 | prefix-click |  | { value, $event } |  |  | 在点击前缀图标时触发该事件 |

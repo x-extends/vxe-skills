@@ -5220,11 +5220,11 @@ const tabList = ref<VxeTabsPropTypes.Options>([
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, name, oldName, newName, $event } |  |  | 在点击页签发生改变时触发该事件 |
 | tab-change |  | { value, name, oldName, newName, $event } |  | 4.2.15 | 在点击页签发生改变时触发该事件 |
-| tab-change-fail |  | { value, name, oldName, newName, $event } |  |  | 用于 beforeChangeMethod，在点击页签切换失败是会触发该事件 |
+| tab-change-fail |  | { value, name, oldName, newName, $event } |  |  | 用于 beforeChangeMethod，在点击页签切换失败时会触发该事件 |
 | tab-close |  | { value, name, nextNam, $event } |  |  | 在点击页签关闭时触发该事件 |
-| tab-close-fail |  | { value, name, nextName, $event } |  |  | 用于 beforeCloseMethod，在点击页签关闭失败是会触发该事件 |
-| tab-click |  | { name, $event } |  |  | 当页签被点击时会触发改事件 |
-| tab-load |  | { name } |  |  | 当页签被加载时会触发改事件 |
+| tab-close-fail |  | { value, name, nextName, $event } |  |  | 用于 beforeCloseMethod，在点击页签关闭失败时会触发该事件 |
+| tab-click |  | { name, $event } |  |  | 当页签被点击时会触发该事件 |
+| tab-load |  | { name } |  |  | 当页签被加载时会触发该事件 |
 
 ### vxe-tabs Methods
 
