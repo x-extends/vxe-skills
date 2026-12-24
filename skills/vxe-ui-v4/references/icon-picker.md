@@ -41,7 +41,7 @@ const val1 = ref('')
 
 #### 尺寸大小
 
-**图标选择**：通过 `size` 设置尺寸
+**尺寸大小**：通过 `size` 设置尺寸
 
 ```vue
 <template>
@@ -128,7 +128,7 @@ const val1 = ref('')
 
 #### 内置图标
 
-**自定义图标列表**：支持内置图标
+**内置图标**：支持内置图标
 
 ```vue
 <template>
@@ -154,7 +154,7 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>([
 </script>
 ```
 
-**自定义图标配置**：通过自定义图标配置配置实现个性化展示，可按需替换默认渲染内容
+**自定义图标配置**：通过自定义图标配置实现个性化展示，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -182,7 +182,7 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>([
 
 #### 自定义图标
 
-**自定义图标**：也可以使用任意自定义的 class 图标、任意的地方 class 图标
+**自定义图标**：也可以使用任意自定义的 class 图标
 
 ```vue
 <template>
@@ -235,7 +235,7 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>([
 </script>
 ```
 
-**自定义图标配置**：通过自定义图标配置配置实现个性化展示，可按需替换默认渲染内容
+**自定义图标配置**：通过自定义图标配置实现个性化展示，可按需替换默认渲染内容
 
 ```vue
 <template>
@@ -263,7 +263,7 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>([
 
 #### 图标颜色
 
-**自定义图标颜色**：通过自定义插槽实现图标颜色，可按需替换默认渲染内容
+**图标颜色**：通过自定义图标类名与 CSS 样式实现图标颜色
 
 ```vue
 <template>
@@ -323,7 +323,7 @@ const popupConfig = reactive<VxeIconPickerPropTypes.PopupConfig>({
 
 #### 自定义查找方法
 
-**自定义搜索方法**：通过自定义插槽实现搜索方法，可按需替换默认渲染内容
+**自定义查找方法**：通过 `filter-config`.`filterMethod` 实现自定义搜索方法，可按需过滤图标列表
 
 ```vue
 <template>
@@ -353,7 +353,7 @@ const filterConfig = reactive<VxeIconPickerPropTypes.FilterConfig>({
 
 #### 宽高
 
-**面板宽高**：演示 `icon-picker` 的面板宽高
+**宽高**：演示 `icon-picker` 的面板宽高
 
 ```vue
 <template>
@@ -376,7 +376,7 @@ const popupConfig = reactive<VxeIconPickerPropTypes.PopupConfig>({
 
 #### 展示数量
 
-**每行显示数量**：通过 `popup-config`.`chunkSize` 来设置每行显示数量
+**展示数量**：通过 `popup-config`.`chunkSize` 来设置每行显示数量
 
 ```vue
 <template>
@@ -399,7 +399,7 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>(['add', 'add-sub', 'add-user'
 </script>
 ```
 
-**图标宽度**：通过 `popup-config`.`chunkWidth` 图标宽度来显示数量
+**图标宽度**：通过 `popup-config`.`chunkWidth` 设置图标宽度来控制显示数量
 
 ```vue
 <template>

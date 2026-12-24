@@ -62,7 +62,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 基础
 
-**配置式表格**：适合用于低代码平台，纯 JSON 生成表单
+**基础**：适合用于低代码平台，纯 JSON 生成表单
 
 ```vue
 <template>
@@ -154,7 +154,7 @@ const tableData = ref<RowVO[]>([
 
 #### 尺寸大小
 
-**大小尺寸**：通过设置 `size`="xlarge" 调整表格为超大尺寸
+**尺寸大小**：通过设置 `size`="xlarge" 调整表格为超大尺寸
 
 ```vue
 <template>
@@ -610,7 +610,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 数据类型
 
-**标准结构**：标准数据格式为对象数组，每行一个对象，通过 `field` 指定字段名取值
+**数据类型**：标准数据格式为对象数组，每行一个对象，通过 `field` 指定字段名取值
 
 ```vue
 <template>
@@ -1577,7 +1577,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 单元格边距
 
-**去掉单元格边距**：单元格默认是有边距的，通过设置 `padding` 参数设置
+**单元格边距**：单元格默认是有边距的，通过设置 `padding` 参数设置
 
 ```vue
 <template>
@@ -1620,7 +1620,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 对齐方式
 
-**列对齐方式**：通过 `align` 设置指定列的对齐方式
+**对齐方式**：通过 `align` 设置指定列的对齐方式
 
 ```vue
 <template>
@@ -1996,7 +1996,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置小列列宽
 
-**列最小宽度**：列最小宽度，通过设置 `min-width` 参数，对于需要限制最小宽时就非常有用了
+**设置小列列宽**：列最小宽度，通过设置 `min-width` 参数，对于需要限制最小宽时就非常有用了
 
 ```vue
 <template>
@@ -2038,7 +2038,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置最大列宽
 
-**列最大宽度**：列最大宽度，通过设置 `max-width` 参数，对于存在宽度或最小宽时，希望限制在最大宽度内时就非常有用了
+**设置最大列宽**：列最大宽度，通过设置 `max-width` 参数，对于存在宽度或最小宽时，希望限制在最大宽度内时就非常有用了
 
 **注意事项**：避免全部列都使用最大列宽，应该当所有列加起来的宽度小于表格宽度时，就会出现空白区
 
@@ -2082,7 +2082,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自适应列宽
 
-**根据内容自适应宽度**：当值设置为 `width`='auto' | `min-width`='auto' 时可以根据内容自适应宽度
+**自适应列宽**：当值设置为 `width`='auto' | `min-width`='auto' 时可以根据内容自适应宽度
 
 ```vue
 <template>
@@ -2176,7 +2176,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**自适应列宽**：对于某些场景，如果希望只对单元格进行自适应列宽，而列头保持自动换行不做设置，可以通过 `column-config`.`auto-options` 来控制
+**自适应列宽**：对于某些场景，如果希望只对单元格进行自适应列宽，而列头保持自动换行不做设置，可以通过 `column-config`.`autoOptions` 来控制
 
 ```vue
 <template>
@@ -2277,7 +2277,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**自适应单元格高度**：如果希望自适应高度的同时，再限制最大高度，可以使用 `cell-config`.`max-height` 来设置
+**自适应单元格高度**：如果希望自适应高度的同时，再限制最大高度，可以使用 `cell-config`.`maxHeight` 来设置
 
 ```vue
 <template>
@@ -2656,7 +2656,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 滚动条样式
 
-**修改滚动条样式**：重写默认的滚动条样式，可以自行根据不同浏览器的特性去做修改，简单示例如下
+**滚动条样式**：重写默认的滚动条样式，可以自行根据不同浏览器的特性去做修改，简单示例如下
 
 **注意事项**：组件不支持改动原生滚动条，各种兼容性问题可自行实现
 
@@ -3193,7 +3193,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 高亮列
 
-**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+**高亮列**：通过设置 `column-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -3312,7 +3312,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 高亮行
 
-**显示高亮行**：使用 `row-config`.`isCurrent` 参数
+**高亮行**：使用 `row-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -3461,7 +3461,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 拖拽调整列宽
 
-**列宽拖拽调整**：通过设置 `column-config`.`resizable` 属性启用列宽拖动功能
+**拖拽调整列宽**：通过设置 `column-config`.`resizable` 属性启用列宽拖动功能
 
 ```vue
 <template>
@@ -3552,7 +3552,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 拖拽调整行高
 
-**行高拖拽调整**：通过设置 `row-config`.`resizable` 和 `row-resize` 属性启用行高拖动功能
+**拖拽调整行高**：通过设置 `row-config`.`resizable` 和 `row-resize` 属性启用行高拖动功能
 
 ```vue
 <template>
@@ -4244,7 +4244,7 @@ const gridOptions3 = reactive<VxeGridProps<RowVO>>({
 
 #### 设置列高
 
-**自适应列高**：列头默认是自适应高度的，内容多高就多高
+**设置列高**：列头默认是自适应高度的，内容多高就多高
 
 ```vue
 <template>
@@ -6202,7 +6202,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**复选框**：通过 `checkStrictly` 设置父子节点不互相关联，启用后 `showHeader` 默认为 false
+**复选框**：通过 `setCheckboxRow` 与 `clearCheckboxRow` 批量设置或清除所有行选中状态
 
 ```vue
 <template>
@@ -6525,7 +6525,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 列配置
 
-**更新列配置**：表格列 `columns` 和数据 `data` 都是双向同步，改变对应的属性即可更新
+**列配置**：表格列 `columns` 和数据 `data` 都是双向同步，改变对应的属性即可更新
 
 ```vue
 <template>
@@ -6733,7 +6733,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 完整案例
 
-**完整示例**：综合演示常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
+**完整案例**：综合演示常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
 
 ```vue
 <template>
@@ -6843,7 +6843,7 @@ onMounted(() => {
 
 #### 获取表格数据
 
-**获取当前数据**：可以通过调用 `getData`, `getTableData` 等方法获取当前数据
+**获取表格数据**：可以通过调用 `getData`, `getTableData` 等方法获取当前数据
 
 ```vue
 <template>
@@ -6909,7 +6909,7 @@ const handleGetData = () => {
 
 #### 数据表格列
 
-**获取当前列**：可以通过调用 `getColumns`, `getTableColumn` 等方法获取当前列信息
+**数据表格列**：可以通过调用 `getColumns`, `getTableColumn` 等方法获取当前列信息
 
 ```vue
 <template>
@@ -7031,7 +7031,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置行高
 
-**单元格高度**：可以通过 `cell-config`.`height` 设置所有单元格高度
+**设置行高**：可以通过 `cell-config`.`height` 设置所有单元格高度
 
 **补充说明**：如果同时设置 `show-overflow` 则固定高度，否则是最小高度
 
@@ -7193,7 +7193,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置单元格边距
 
-**单元格边距**：可以通过 `cell-config`.`padding` 显示单元格边距
+**设置单元格边距**：可以通过 `cell-config`.`padding` 显示单元格边距
 
 ```vue
 <template>
@@ -7402,7 +7402,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置垂直对齐
 
-**垂直对齐**：通过 `cell-config`.`height` 与 `cell-config`.`vertical-align` 设置所有列或指定列垂直对齐方式，默认为垂直居中
+**设置垂直对齐**：通过 `cell-config`.`height` 与 `cell-config`.`verticalAlign` 设置所有列或指定列垂直对齐方式，默认为垂直居中
 
 ```vue
 <template>
@@ -7951,7 +7951,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 将多行进行合并
 
-**将行进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**将多行进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 **重要提示**：需要注意，临时合并数据的影响，需要重新赋值临时合并
 
@@ -8000,7 +8000,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 将多列进行合并
 
-**将列进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**将多列进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 **重要提示**：需要注意，临时合并数据的影响，需要重新赋值临时合并
 
@@ -8049,7 +8049,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 合并行与列
 
-**将行与列进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**合并行与列**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 **重要提示**：需要注意，临时合并数据的影响，需要重新赋值临时合并
 
@@ -8175,7 +8175,7 @@ const saveMergeData = () => {
 
 #### 表尾合并
 
-**表尾合并行或列**：通过 `merge-footer-items` 设置表尾合并项，支持按列合并表尾单元格
+**表尾合并**：通过 `merge-footer-items` 设置表尾合并项，支持按列合并表尾单元格
 
 ```vue
 <template>
@@ -8306,7 +8306,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 表头合并
 
-**合并列头**：通过设置 `merge-header-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**表头合并**：通过设置 `merge-header-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 **注意事项**：由于临时合并的特性，可以配置 `columns-change` 事件，在列更新时重新计算合并规则
 
@@ -8514,7 +8514,7 @@ const saveMergeData = () => {
 
 #### 自定义合并行与列
 
-**自定义合并行**：通过 `span-method` 自定义合并行函数，将多行相同字段值的数据合并为一行
+**自定义合并行与列**：通过 `span-method` 自定义合并行函数，将多行相同字段值的数据合并为一行
 
 **如何优化合并**：合并会影响渲染性能，如果是非连续的小范围合并，则不影响性能。当所有行都被合并为一个单元格时就等同于关闭纵向虚拟滚动，当所有列都被合并为一个单元格时就等同于关闭横向虚拟滚动。应该避免合并范围过大的使用场景
 
@@ -8872,7 +8872,7 @@ const updateColSpan = () => {
 
 #### 实现横向合并树
 
-**实现横向树列表**：通过合并单元格实现横向树形结构展示
+**实现横向合并树**：通过合并单元格实现横向树形结构展示
 
 **小提示**：如果使用 `merge-cells` 方式则是全功能的，支持虚拟滚动； 如果使用 `span-method` 方式的虚拟滚动支持部分功能，存在功能限制：如果进行跨行合并，则不支持纵向虚拟滚动；如果进行跨列合并，则不支持横向虚拟滚动
 
@@ -9083,7 +9083,7 @@ toColTreeData(treeData)
 
 #### 使用合并列来展示分类
 
-**分组报表效果**：实现思路，插入空行，通过合并方式来展示分组报表效果
+**使用合并列来展示分类**：实现思路，插入空行，通过合并方式来展示分组报表效果
 
 ```vue
 <template>
@@ -9607,7 +9607,7 @@ VxeUI.formats.add('formatFootTotal', {
 
 #### 自定义插槽模板
 
-**通过插槽自定义表尾内容**：通过列插槽 #footer 自定义表尾单元格内容
+**自定义插槽模板**：通过列插槽 #footer 自定义表尾单元格内容
 
 ```vue
 <template>
@@ -9856,7 +9856,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 触发方式
 
-**单元格触发**：单元格触发，通过 `radio-config`.`trigger` 指定触发方式
+**触发方式**：单元格触发，通过 `radio-config`.`trigger` 指定触发方式
 
 ```vue
 <template>
@@ -10096,7 +10096,7 @@ const clearRadioRowEvent = () => {
 
 #### 自定义模板
 
-**自定义插槽模板**：使用插槽 `radio` 来自定义模板
+**自定义模板**：使用插槽 `radio` 来自定义模板
 
 ```vue
 <template>
@@ -10560,7 +10560,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 触发方式
 
-**单元格触发**：单元格触发，通过 `checkbox-config`.`trigger` 指定触发方式
+**触发方式**：单元格触发，通过 `checkbox-config`.`trigger` 指定触发方式
 
 ```vue
 <template>
@@ -11176,7 +11176,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 按键批量范围选择
 
-**按键批量范围选择**：通过 `checkbox-config`.`isShift` 启用批量选中,启用后按住快捷键和鼠标批量选取
+**按键批量范围选择**：通过 `checkbox-config`.`isShiftKey` 启用批量选中,启用后按住快捷键和鼠标批量选取
 
 ```vue
 <template>
@@ -11335,7 +11335,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 自定义模板
 
-**自定义插槽模板**：使用插槽 `checkbox` 来自定义模板
+**自定义模板**：使用插槽 `checkbox` 来自定义模板
 
 ```vue
 <template>
@@ -11699,7 +11699,7 @@ updateChecked2State()
 
 #### 数据排序
 
-**排序**：通过 `sortable` 开启排序功能
+**数据排序**：通过 `sortable` 开启排序功能
 
 ```vue
 <template>
@@ -11895,7 +11895,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 触发方式
 
-**点击表头排序**：通过配置 `sort-config`.`trigger` 设置触发方式
+**触发方式**：通过配置 `sort-config`.`trigger` 设置触发方式
 
 ```vue
 <template>
@@ -11949,7 +11949,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义轮询
 
-**自定义触发排序的轮询顺序**：通过配置 `sort-config`.`orders`=['asc', 'desc', null] 自定义轮询顺序
+**自定义轮询**：通过配置 `sort-config`.`orders`=['asc', 'desc', null] 自定义轮询顺序
 
 ```vue
 <template>
@@ -12169,7 +12169,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置值的类型
 
-**指定排序值的类型**：配置 `sort-config`.`sort-type` 来自定义类型
+**设置值的类型**：配置 `sort-type` 来自定义类型
 
 ```vue
 <template>
@@ -12340,7 +12340,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 树形排序
 
-**树结构排序**：通过 `sort-config`.`isDeep`=true 设置深层排序，树结构会同时对每个层级的子节点进行排序
+**树形排序**：通过 `sort-config`.`isDeep`=true 设置深层排序，树结构会同时对每个层级的子节点进行排序
 
 **注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
 
@@ -12472,7 +12472,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义排序
 
-**自定义排序方法**：配置 `sort-config`.`sortMethod` 自定义排序，排序逻辑完全自定义实现，非常灵活的实现自定义排序逻辑
+**自定义排序**：配置 `sort-config`.`sortMethod` 自定义排序，排序逻辑完全自定义实现，非常灵活的实现自定义排序逻辑
 
 ```vue
 <template>
@@ -12637,7 +12637,7 @@ findList()
 
 #### 手动操作排序
 
-**手动操作本地排序**：通过调用 `setSort` 等方法手动操作本地排序
+**手动操作排序**：通过调用 `setSort` 等方法手动操作本地排序
 
 **注意事项**：需要注意调用 `setSort` 方法是不会触发任何事件的
 
@@ -12953,7 +12953,7 @@ findList()
 
 #### 当前列
 
-**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+**当前列**：通过设置 `column-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -13044,7 +13044,7 @@ const getCurrentEvent = () => {
 
 #### 手动触发
 
-**手动模式**：使用 `current-column-config`.`trigger` 来设置手动模式。配合 `setCurrentColumn` 方法来手动控制
+**手动触发**：使用 `current-column-config`.`trigger` 来设置手动模式。配合 `setCurrentColumn` 方法来手动控制
 
 ```vue
 <template>
@@ -13188,7 +13188,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 拦截选中
 
-**选中拦截**：通过设置 `current-column-config`.`beforeSelectMethod` 来控制是否允许被选择
+**拦截选中**：通过设置 `current-column-config`.`beforeSelectMethod` 来控制是否允许被选择
 
 ```vue
 <template>
@@ -13262,7 +13262,7 @@ const gridEvents: VxeGridListeners = {
 
 #### 拖拽模式
 
-**调整列宽**：调整列宽之后，对于未设置列宽的列会重新动态分配剩余宽度
+**拖拽模式**：调整列宽之后，对于未设置列宽的列会重新动态分配剩余宽度
 
 ```vue
 <template>
@@ -13365,7 +13365,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 分组列头
 
-**分组表头列宽拖动**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
+**分组列头**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
 
 ```vue
 <template>
@@ -13507,7 +13507,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 冻结列
 
-**冻结列列宽调整**：冻结左列宽拖动（冻结左不允许超过表格右边距）
+**冻结列**：冻结左列宽拖动（冻结左不允许超过表格右边距）
 
 ```vue
 <template>
@@ -13833,7 +13833,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 所有单元格可拖拽
 
-**所有单元格可拖拽调整列宽**：通过 `resizable-config`.`isAllColumnDrag` 启用所有单元格允许拖拽调整列宽
+**所有单元格可拖拽**：通过 `resizable-config`.`isAllColumnDrag` 启用所有单元格允许拖拽调整列宽
 
 ```vue
 <template>
@@ -13964,7 +13964,7 @@ const getWidth = (field: string) => {
 
 #### 拖拽调整列顺序
 
-**列拖拽**：通过 `column-config`.`drag` 启用列拖拽排序功能
+**拖拽调整列顺序**：通过 `column-config`.`drag` 启用列拖拽排序功能
 
             | MouseLeft | 移动到指定列的上面或者下面 |
           
@@ -14243,7 +14243,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 触发方式
 
-**跨层级拖拽**：通过 `column-drag-config`.`trigger` 设置触发方式为单元格，还可以配合 `column-drag-config`.`showIcon` 隐藏图标
+**触发方式**：通过 `column-drag-config`.`trigger` 设置触发方式为单元格，还可以配合 `column-drag-config`.`showIcon` 隐藏图标
 
 ```vue
 <template>
@@ -14526,7 +14526,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 禁用按钮
 
-**禁用拖拽按钮**：通过 `column-drag-config`.`disabledMethod` 控制拖拽按钮是否禁用
+**禁用按钮**：通过 `column-drag-config`.`disabledMethod` 控制拖拽按钮是否禁用
 
 ```vue
 <template>
@@ -14583,7 +14583,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 按钮可视
 
-**拖拽按钮可视**：通过 `column-drag-config`.`visibleMethod` 控制拖拽按钮是否允许显示
+**按钮可视**：通过 `column-drag-config`.`visibleMethod` 控制拖拽按钮是否允许显示
 
 ```vue
 <template>
@@ -14766,7 +14766,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 分组拖拽
 
-**分组表头**：分组表头场景下支持列拖拽，拖拽范围限定在同一分组内
+**分组拖拽**：分组表头场景下支持列拖拽，拖拽范围限定在同一分组内
 
 ```vue
 <template>
@@ -15057,7 +15057,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 拖拽成子级
 
-**拖拽转成子节点**：通过 `column-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
+**拖拽成子级**：通过 `column-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
 
 **注意事项**：启用后可以在不同表头直接任意拖拽，需要注意所有列必须有 `field` 属性
 
@@ -15142,7 +15142,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 ##### 分组个性化设置
 
-**自定义列**：通过 `column-config`.`drag` 启用列头拖拽排序，支持分组列头的同级与跨级拖拽
+**分组个性化设置**：通过 `column-config`.`drag` 启用列头拖拽排序，支持分组列头的同级与跨级拖拽
 
 ```vue
 <template>
@@ -15283,7 +15283,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 自定义提示模板
 
-**自定义拖拽提示插槽**：自定义 `column-drag-tip` 插槽模板
+**自定义提示模板**：自定义 `column-drag-tip` 插槽模板
 
 ```vue
 <template>
@@ -15577,7 +15577,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动移动
 
-**手动移动列**：通过调用 `moveColumnTo` 方法来手动移动列的顺序
+**手动移动**：通过调用 `moveColumnTo` 方法来手动移动列的顺序
 
 ```vue
 <template>
@@ -15702,7 +15702,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 同时行与列拖拽
 
-**同时使用行与列拖拽**：同时开启行拖拽与列拖拽，演示行与列混合拖拽排序
+**同时行与列拖拽**：同时开启行拖拽与列拖拽，演示行与列混合拖拽排序
 
 ```vue
 <template>
@@ -15769,7 +15769,7 @@ const resultEvent = () => {
 
 #### 当前行
 
-**高亮当前行**：通过设置 `row-config`.`isCurrent` 参数
+**当前行**：通过设置 `row-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -15857,7 +15857,7 @@ const getCurrentEvent = () => {
 
 #### 手动触发
 
-**手动模式**：使用 `current-row-config`.`trigger` 来设置手动模式。配合 `setCurrentRow` 方法来手动控制
+**手动触发**：使用 `current-row-config`.`trigger` 来设置手动模式。配合 `setCurrentRow` 方法来手动控制
 
 ```vue
 <template>
@@ -15992,7 +15992,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 拦截选中
 
-**选中拦截**：通过设置 `current-row-config`.`beforeSelectMethod` 来控制是否允许被选择
+**拦截选中**：通过设置 `current-row-config`.`beforeSelectMethod` 来控制是否允许被选择
 
 ```vue
 <template>
@@ -16111,7 +16111,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 冻结列
 
-**冻结列场景下仍可拖拽调整行高**：冻结列场景下仍可拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
+**冻结列**：冻结列场景下仍可拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -16162,7 +16162,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 树结构
 
-**树结构表格中支持拖拽调整行高**：树结构表格中支持拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
+**树结构**：树结构表格中支持拖拽调整行高，通过 `row-config`.`resizable` 和 `row-resize` 启用行高拖拽
 
 ```vue
 <template>
@@ -16424,7 +16424,7 @@ const updateHeight = (rowOrId: RowVO | string | number, height: number) => {
 
 #### 所有单元格可拖拽
 
-**所有单元格可拖拽调整行高**：通过 `resizable-config`.`isAllRowDrag` 启用所有单元格允许拖拽调整行高
+**所有单元格可拖拽**：通过 `resizable-config`.`isAllRowDrag` 启用所有单元格允许拖拽调整行高
 
 ```vue
 <template>
@@ -16474,7 +16474,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动刷新行高
 
-**手动刷新行高**：当设置行高后，由于重新增加或减少内容，导致高度不够或者过高，可以通过调用 `row-config`.`recalcRowHeight` 方法来重新计算行高
+**手动刷新行高**：当设置行高后，由于重新增加或减少内容，导致高度不够或者过高，可以通过调用 `recalcRowHeight` 方法来重新计算行高
 
 ```vue
 <template>
@@ -16554,7 +16554,7 @@ const updateRowHeight = (row: RowVO) => {
 
 #### 实现自适应文本域
 
-**自适应文本域**：当拖拽行高时，自动更新文本域高度
+**实现自适应文本域**：当拖拽行高时，自动更新文本域高度
 
 ```vue
 <template>
@@ -16644,7 +16644,7 @@ const getRowHeight = () => {
 
 #### 实现默认行高与自适应行高
 
-**同时支持自适应行高**：当需要设置默认行高的同时支持内容自适应行高、手动拖拽行高、双击自适应行高
+**实现默认行高与自适应行高**：当需要设置默认行高的同时支持内容自适应行高、手动拖拽行高、双击自适应行高
 
 ```vue
 <template>
@@ -16709,7 +16709,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 拖拽调整行顺序
 
-**行拖拽**：通过 `row-config`.`drag` 和列设置 `drag-sort` 启用行拖拽排序功能
+**拖拽调整行顺序**：通过 `row-config`.`drag` 和列设置 `drag-sort` 启用行拖拽排序功能
 
 **注意事项**：拖拽排序表格数据是不会改变数据源的，如果需要改变数据可以放弃内置拖拽功能自行去实现排序功能
 
@@ -17255,7 +17255,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 拖拽事件
 
-**行拖拽事件**：通过 `row-dragstart`、`row-dragend` 等事件监听拖拽
+**拖拽事件**：通过 `row-dragstart`、`row-dragend` 等事件监听拖拽
 
 ```vue
 <template>
@@ -17450,7 +17450,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 禁用按钮
 
-**禁用拖拽按钮**：通过 `row-drag-config`.`disabledMethod` 控制拖拽按钮是否禁用
+**禁用按钮**：通过 `row-drag-config`.`disabledMethod` 控制拖拽按钮是否禁用
 
 ```vue
 <template>
@@ -17504,7 +17504,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 按钮可视
 
-**拖拽按钮可视**：通过 `row-drag-config`.`visibleMethod` 控制拖拽按钮是否允许显示
+**按钮可视**：通过 `row-drag-config`.`visibleMethod` 控制拖拽按钮是否允许显示
 
 ```vue
 <template>
@@ -17678,7 +17678,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 树拖拽
 
-**树结构**：树结构的拖动，默认情况下可以拖拽第一级的数据
+**树拖拽**：树结构的拖动，默认情况下可以拖拽第一级的数据
 
 **注意事项**：树拖拽功能仅支持 `tree-config`.`transform` 模式
 
@@ -17991,7 +17991,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 拖拽成子级
 
-**拖拽转成子节点**：通过 `row-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
+**拖拽成子级**：通过 `row-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
 
 **注意事项**：树拖拽功能仅支持 `tree-config`.`transform` 模式
 
@@ -18321,7 +18321,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 **懒加载**：配合懒加载实现任意层级拖拽排序
 
-**小提示**：当启用 `row-drag-config`.`isToChildDrag` 允许拖拽到子节点时，懒加载的行默认需要先展开过后才允许拖拽 如果需要启用允许拖拽到未被懒加载的的节点，可以通过来 `row-drag-config`.`isAutoLazyLoadToChild` 或 `row-drag-config`.`isAutoExpandToChild` 启用
+**小提示**：当启用 `row-drag-config`.`isToChildDrag` 允许拖拽到子节点时，懒加载的行默认需要先展开过后才允许拖拽 如果需要启用允许拖拽到未被懒加载的节点，可以通过 `row-drag-config`.`isAutoLazyLoadToChild` 或 `row-drag-config`.`isAutoExpandToChild` 启用
 
 ```vue
 <template>
@@ -18504,7 +18504,7 @@ const resultEvent = () => {
 
 ##### 手动移动
 
-**手动移动行**：通过调用 `moveRowTo` 方法来手动移动行的顺序
+**手动移动**：通过调用 `moveRowTo` 方法来手动移动行的顺序
 
 ```vue
 <template>
@@ -18838,7 +18838,7 @@ const resultEvent3 = () => {
 
 ##### 自定义提示模板
 
-**自定义拖拽提示插槽**：通过插槽 tip 自定义拖拽提示内容
+**自定义提示模板**：通过插槽 tip 自定义拖拽提示内容
 
 ```vue
 <template>
@@ -19108,7 +19108,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动移动
 
-**手动移动行**：通过调用 `moveRowTo` 方法来手动移动行的顺序
+**手动移动**：通过调用 `moveRowTo` 方法来手动移动行的顺序
 
 ```vue
 <template>
@@ -19523,7 +19523,7 @@ gridOptions.data = tableData
 
 #### 按多字个列进行分组
 
-**多字段分组**：通过配置 `aggregate-config`.`groupFields` 指定按多个字段分组
+**按多字个列进行分组**：通过配置 `aggregate-config`.`groupFields` 指定按多个字段分组
 
 ```vue
 <template>
@@ -19589,7 +19589,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 单选框
 
-**行分组场景下使用单选框选择**：通过配置列 `type`='radio' 在行分组场景下使用单选框选择
+**单选框**：通过配置列 `type`='radio' 在行分组场景下使用单选框选择
 
 ```vue
 <template>
@@ -19653,7 +19653,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 限制选中
 
-**单选框**：通过配置 `radio-config`.`checkMethod` 控制是否允许被勾选
+**限制选中**：通过配置 `radio-config`.`checkMethod` 控制是否允许被勾选
 
 ```vue
 <template>
@@ -19803,7 +19803,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 复选框
 
-**行分组场景下使用复选框选择**：通过配置列 `type`='checkbox' 在行分组场景下使用复选框选择
+**复选框**：通过配置列 `type`='checkbox' 在行分组场景下使用复选框选择
 
 ```vue
 <template>
@@ -20002,7 +20002,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 限制选中
 
-**复选框**：通过配置 `checkbox-config`.`checkMethod` 控制是否允许被勾选
+**限制选中**：通过配置 `checkbox-config`.`checkMethod` 控制是否允许被勾选
 
 ```vue
 <template>
@@ -20348,7 +20348,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 展示方式
 
-**分组列展示方式**：默认是参数 `aggregate-config`.`mode`=default 是自定根据分组字段按层级展示分组
+**展示方式**：默认是参数 `aggregate-config`.`mode`=default 是自动根据分组字段按层级展示分组
 
 ```vue
 <template>
@@ -20414,7 +20414,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 **展示方式**：通过 `aggregate-config`.`mode`=column 设置为自动根据分组字段所对应的列来展示层级关系
 
-**补充说明**：该方式不需要指定 `rowGroupNode`，会自动根据分组字段来展示层级关系
+**补充说明**：该方式不需要指定 `row-group-node`，会自动根据分组字段来展示层级关系
 
 ```vue
 <template>
@@ -20678,7 +20678,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 冻结列
 
-**使用冻结列**：行分组与冻结列同时使用，左侧冻结分组姓名列，右侧冻结地址列
+**冻结列**：行分组与冻结列同时使用，左侧冻结分组姓名列，右侧冻结地址列
 
 ```vue
 <template>
@@ -20745,7 +20745,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 分组排序
 
-**排序**：使用分组排序,当没有定义分组合计时，只排序子项
+**分组排序**：使用分组排序,当没有定义分组合计时，只排序子项
 
 ```vue
 <template>
@@ -20869,7 +20869,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 分组筛选
 
-**筛选**：行分组场景下同时使用列筛选功能
+**分组筛选**：行分组场景下同时使用列筛选功能
 
 ```vue
 <template>
@@ -20975,7 +20975,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 同时使用展开行
 
-**展开行**：行分组场景下同时使用展开行，通过展开列展示分组内每一行的详细内容
+**同时使用展开行**：行分组场景下同时使用展开行，通过展开列展示分组内每一行的详细内容
 
 ```vue
 <template>
@@ -21046,7 +21046,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 显示分组统计
 
-**分组统计**：通过 `aggregate-config`.`showTotal` 显示分组统计
+**显示分组统计**：通过 `aggregate-config`.`showTotal` 显示分组统计
 
 ```vue
 <template>
@@ -21181,7 +21181,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 显示多列合计
 
-**多列合计**：通过 `aggFunc` 和 `aggregate-config`.`calcValuesMethod` 自定义列的统计值
+**显示多列合计**：通过 `agg-func` 和 `aggregate-config`.`calcValuesMethod` 自定义列的统计值
 
 ```vue
 <template>
@@ -21385,7 +21385,7 @@ loadList()
 
 #### 表尾合计
 
-**表尾合计**：通过 `aggFunc` 和 `aggregate-config`.`calcValuesMethod` 自定义列的统计值后进行表尾合计
+**表尾合计**：通过 `agg-func` 和 `aggregate-config`.`calcValuesMethod` 自定义列的统计值后进行表尾合计
 
 ```vue
 <template>
@@ -21805,7 +21805,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动设置分组
 
-**手动操作**：通过配置 `setRowGroups` 设置分组与`clearRowGroups` 取消分组
+**手动设置分组**：通过配置 `setRowGroups` 设置分组与`clearRowGroups` 取消分组
 
 ```vue
 <template>
@@ -21893,7 +21893,7 @@ const cancelRowGroup = () => {
 
 ##### 自定义分组列内容模板
 
-**自定义分组内容模版**：通过 `group-content` 来自定义分组内容模版
+**自定义分组列内容模板**：通过 group-content 来自定义分组内容模版
 
 ```vue
 <template>
@@ -21965,7 +21965,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 自定义分组列聚合数据模板
 
-**自定义分组列聚合数据模板**：通过 `group-values` 来自定义分组列聚合数据模板模板
+**自定义分组列聚合数据模板**：通过 group-values 来自定义分组列聚合数据模板
 
 ```vue
 <template>
@@ -22041,7 +22041,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现产品分组列表
 
-**根据产品大类进行分组展示**：通过 `aggregate-config` 根据产品大类进行分组展示，并自定义分组内容
+**实现产品分组列表**：通过 `aggregate-config` 根据产品大类进行分组展示，并自定义分组内容
 
 ```vue
 <template>
@@ -22286,7 +22286,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 展开容器内间距
 
-**设置展开容器内间距**：通过 expand-config.padding 设置展开容器的内间距
+**展开容器内间距**：通过 expand-config.padding 设置展开容器的内间距
 
 ```vue
 <template>
@@ -22395,7 +22395,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 展开容器高度
 
-**设置展开容器高度**：通过 expand-config.height 设置展开容器的高度，当内容超出后会出现滚动条
+**展开容器高度**：通过 expand-config.height 设置展开容器的高度，当内容超出后会出现滚动条
 
 ```vue
 <template>
@@ -22730,7 +22730,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 展开按钮的显示隐藏
 
-**展开按钮的显示与隐藏**：通过配置 `expand-config`={`visibleMethod`} 方法控制展开是否是否允许显示，禁用后可以通过手动调用方式展开与关闭
+**展开按钮的显示隐藏**：通过配置 `expand-config`={`visibleMethod`} 方法控制展开是否是否允许显示，禁用后可以通过手动调用方式展开与关闭
 
 ```vue
 <template>
@@ -22936,7 +22936,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 使用冻结列
 
-**冻结列**：当与冻结列同时使用，展开内容会始终保持在可视区中。
+**使用冻结列**：当与冻结列同时使用，展开内容会始终保持在可视区中。
 
 ```vue
 <template>
@@ -23002,7 +23002,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 展开模式
 
-**展开内容的模式**：默认是固定显示，如果存在冻结列，拖动横向滚动条也会始终显示在可视区中
+**展开模式**：默认是固定显示，如果存在冻结列，拖动横向滚动条也会始终显示在可视区中
 
 ```vue
 <template>
@@ -23235,7 +23235,7 @@ const childGridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-#### 展保持全部展开状态开模式
+#### 保持全部展开状态
 
 **保持全部展开状态**：通过 `type`='expand' 给列指定为展开类型，配置插槽 content 自定义模板
 
@@ -23892,7 +23892,7 @@ const childGridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现弹窗选择到子表格
 
-**实现从选择弹窗选择到子表格**：展开行中通过弹窗选择数据并回填到子表格
+**实现弹窗选择到子表格**：展开行中通过弹窗选择数据并回填到子表格
 
 ```vue
 <template>
@@ -24633,7 +24633,7 @@ const formatAmount = (num: number) => {
 
 #### 数据筛选
 
-**筛选**：通过 `filters` 开启筛选功能
+**数据筛选**：通过 `filters` 开启筛选功能
 
 **小提示**：当表格被放置在滚动条的容器中，可能会导致筛选面板被遮挡，可以通过设置 `filter-config`.`transfer` 参数解决
 
@@ -24740,7 +24740,7 @@ const getDataEvent = () => {
 
 #### 实现表尾合计
 
-**实线表尾合计**：使用 `footer-data` 来实现表尾合计。
+**实现表尾合计**：使用 `footer-data` 来实现表尾合计。
 
 ```vue
 <template>
@@ -25003,7 +25003,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义图标
 
-**自定义图标**：通过 `filter-config`.`icon` 自定义筛选按钮图标
+**自定义图标**：通过 `filter-config`.`iconNone` 和 `iconMatch` 自定义筛选按钮图标
 
 ```vue
 <template>
@@ -25088,7 +25088,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 显示隐藏图标
 
-**筛选图标**：通过 `filter-config`.`iconVisibleMethod` 可以精确控制指定列的显示与隐藏筛选按钮图标
+**显示隐藏图标**：通过 `filter-config`.`iconVisibleMethod` 可以精确控制指定列的显示与隐藏筛选按钮图标
 
 ```vue
 <template>
@@ -25473,7 +25473,7 @@ loadList()
 
 #### 树结构
 
-**树结构筛选**：通过 `sort-config`.`isDeep`=true 设置深层筛选，树结构会同时对每个层级的子节点进行筛选，如果父节点被匹配则子节点也被匹配
+**树结构**：通过 `sort-config`.`isDeep`=true 设置深层筛选，树结构会同时对每个层级的子节点进行筛选，如果父节点被匹配则子节点也被匹配
 
 **注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
 
@@ -25727,7 +25727,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动弹出
 
-**手动触发弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
+**手动弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
 
 **补充说明**：如果是有筛选图标按钮，则弹出面板先对于筛选图标按钮居中，否则相对于单元格居中
 
@@ -25827,7 +25827,7 @@ const closeFilters = () => {
 
 #### 手动筛选
 
-**手动调用筛选**：手动操作本地筛选，调用 `setFilter` 或 `setFilterByEvent` 方法
+**手动筛选**：手动操作本地筛选，调用 `setFilter` 或 `setFilterByEvent` 方法
 
 **注意事项**：需要注意调用 `setFilter` 方法是不会触发任何事件的
 
@@ -26082,7 +26082,7 @@ findList()
 
 ##### VxeInput
 
-**vxe-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
+**VxeInput**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -26134,7 +26134,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### VxeNumberInput
 
-**vxe-number-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
+**VxeNumberInput**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -26185,7 +26185,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### VxeSelect
 
-**vxe-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
+**VxeSelect**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -26257,7 +26257,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### VxeDatePicker
 
-**vxe-date-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
+**VxeDatePicker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -26310,7 +26310,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### VxeDateRangePicker
 
-**vxe-date-range-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
+**VxeDateRangePicker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -26361,7 +26361,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### VxeTreeSelect
 
-**vxe-tree-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
+**VxeTreeSelect**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -26665,7 +26665,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 分组表头
 
-**分组表头场景下使用浮动筛选**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
+**分组表头**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
 
 ```vue
 <template>
@@ -27271,7 +27271,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'filterConfig'
 
 ##### 自定义筛选内容模板
 
-**筛选模板**：筛选模板，使用插槽 `filter` 来自定义模板
+**自定义筛选内容模板**：筛选模板，使用插槽 `filter` 来自定义模板
 
 ```vue
 <template>
@@ -27409,7 +27409,7 @@ const changeNameFilterEvent = (option: any) => {
 
 #### VxeInput
 
-**vxe-input**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
+**VxeInput**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -27457,7 +27457,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeNumberInput
 
-**vxe-number-input**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
+**VxeNumberInput**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -27505,7 +27505,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSelect
 
-**vxe-select**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
+**VxeSelect**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -27557,7 +27557,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeDatePicker
 
-**vxe-date-picker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
+**VxeDatePicker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -27607,7 +27607,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeInput
 
-**vxe-input**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
+**VxeInput**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -27681,7 +27681,7 @@ const changeNameFilter = (option: any) => {
 
 #### VxeSelect
 
-**vxe-select**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
+**VxeSelect**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -27762,7 +27762,7 @@ const changeSexFilter = (option: any) => {
 
 #### 表头菜单
 
-**表头右键菜单**：通过 menu-config.header 来配置
+**表头菜单**：通过 menu-config.header 来配置
 
 **小提示**：当表格被放置在滚动条的容器中，可能会导致菜单面板被遮挡，可以通过设置 `menu-config`.`transfer` 参数解决
 
@@ -27833,7 +27833,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 单元格菜单
 
-**单元格右键菜单**：通过 menu-config.body 来配置
+**单元格菜单**：通过 menu-config.body 来配置
 
 ```vue
 <template>
@@ -27908,7 +27908,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 表尾菜单
 
-**表尾右键菜单**：通过 menu-config.footer 来配置
+**表尾菜单**：通过 menu-config.footer 来配置
 
 ```vue
 <template>
@@ -28838,7 +28838,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 自定义样式
 
-**自定义样式**：通过 `menu-config`.`class-name` 给元素添加 class 来自定义样式
+**自定义样式**：通过 `menu-config`.`className` 给元素添加 class 来自定义样式
 
 ```vue
 <template>
@@ -28958,7 +28958,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 </style>
 ```
 
-#### 同步权限控制
+#### 菜单权限控制
 
 **菜单权限控制**：右键菜单，实现对按钮的控制，通过 `visibleMethod` 和 `visible` | `disabled` 属性来控制菜单选项的操作权限，可以精确到每一列每一行的显示隐藏与禁用控制
 
@@ -29105,7 +29105,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 </script>
 ```
 
-#### 异步权限控制
+#### 加载中
 
 **加载中**：右键菜单加载中，通过 `visibleMethod` 和 `loading` | `disabled` | `visible` 属性来控制菜单选项的异步禁用与显示
 
@@ -29360,7 +29360,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 查询表单
 
-**集成表单搜索**：配置式表单由 `form-config`.items 和 `form-config`.data 来渲染，表单事件可以通过 `form-submit` 和 `form-reset` 监听
+**查询表单**：配置式表单由 `form-config`.items 和 `form-config`.data 来渲染，表单事件可以通过 `form-submit` 和 `form-reset` 监听
 
 **注意事项**：如果是按需加载，表单功能需要导入 `form` 组件
 
@@ -29445,7 +29445,7 @@ const gridEvents: VxeGridListeners = {
 
 #### 表单的默认值
 
-**绑定表单数据**：可以 `form-config`.data 设置表单的默认值
+**表单的默认值**：可以 `form-config`.data 设置表单的默认值
 
 ```vue
 <template>
@@ -29527,7 +29527,7 @@ const gridEvents: VxeGridListeners = {
 
 #### 带折叠的查询表单
 
-**折叠表单**：通过给表单项设置 `folding` 属性默认是不显示的，设置 `collapse-node` 为折叠按钮的操作项
+**带折叠的查询表单**：通过给表单项设置 `folding` 属性默认是不显示的，设置 `collapse-node` 为折叠按钮的操作项
 
 ```vue
 <template>
@@ -29614,7 +29614,7 @@ const gridEvents: VxeGridListeners = {
 
 #### 自定义项插槽模板
 
-**自定义项模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
+**自定义项插槽模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
 
 ```vue
 <template>
@@ -29708,7 +29708,7 @@ const resetEvent = () => {
 
 #### 自定义表单插槽模板
 
-**自定义表单模板**：如果遇到复杂场景时，也可以通过插槽自定义实现
+**自定义表单插槽模板**：如果遇到复杂场景时，也可以通过插槽自定义实现
 
 ```vue
 <template>
@@ -29808,7 +29808,7 @@ const resetEvent = () => {
 
 #### 左侧按钮
 
-**左侧按钮配置**：通过 toolbar-config.buttons 配置工具栏左侧按钮
+**左侧按钮**：通过 toolbar-config.buttons 配置工具栏左侧按钮
 
 ```vue
 <template>
@@ -29893,7 +29893,7 @@ const gridEvents: VxeGridListeners = {
 
 #### 右侧按钮
 
-**右侧按钮配置**：通过 toolbar-config.tools 配置工具栏右侧工具按钮
+**右侧按钮**：通过 toolbar-config.tools 配置工具栏右侧工具按钮
 
 ```vue
 <template>
@@ -30093,7 +30093,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 打印功能
 
-**打印**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code print、open_print 实现打印与高级打印
+**打印功能**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code print、open_print 实现打印与高级打印
 
 **补充说明**：内置 code 功能：print、open_print 打印
 
@@ -30171,7 +30171,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 最大化显示
 
-**最大化**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化表格
+**最大化显示**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化表格
 
 **补充说明**：内置 code 功能：zoom 最大化
 
@@ -30592,7 +30592,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**个性化设置**：通过 `custom-config`.`drawer` 设置抽屉模式
+**个性化设置**：通过 `custom-config`.`mode` 设置抽屉模式
 
 ```vue
 <template>
@@ -30666,7 +30666,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 完整功能
 
-**配置式完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
+**完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
 
 ```vue
 <template>
@@ -31556,7 +31556,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ### 23. 个性化设置
 
-#### 使用工具栏
+#### 个性化设置
 
 **个性化设置**：通过设置 `toolbar-config`.`custom` 启用列个性化设置功能
 
@@ -31683,7 +31683,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 窗口模式
 
-**弹窗模式**：通过设置 `custom-config`.`mode`='modal' 启用窗口模式
+**窗口模式**：通过设置 `custom-config`.`mode`='modal' 启用窗口模式
 
 ```vue
 <template>
@@ -31919,77 +31919,6 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**弹出层展示模式**：强制渲染弹出层为内部模式，可以通过 `custom-config`.`popupOptions`.`mode` 来强制指定内部和外部展示
-
-```vue
-<template>
-  <div>
-    <vxe-radio-group v-model="gridOptions.height">
-      <vxe-radio-button checked-value="200" content="高度200"></vxe-radio-button>
-      <vxe-radio-button checked-value="" content="不设置高度"></vxe-radio-button>
-    </vxe-radio-group>
-
-    <vxe-radio-group v-model="customConfig.popupOptions.mode">
-      <vxe-radio-button checked-value="inside" content="内部"></vxe-radio-button>
-      <vxe-radio-button checked-value="outside" content="外部"></vxe-radio-button>
-    </vxe-radio-group>
-    <vxe-grid v-bind="gridOptions"></vxe-grid>
-  </div>
-</template>
-
-<script lang="ts" setup>
-import { reactive } from 'vue'
-import type { VxeGridProps, VxeTablePropTypes } from 'vxe-table'
-
-interface RowVO {
-  id: number
-  name: string
-  role: string
-  sex: string
-  age: number
-  address: string
-}
-
-const customConfig = reactive<VxeTablePropTypes.CustomConfig<RowVO> & Required<Pick<VxeTablePropTypes.CustomConfig, 'popupOptions'>>>({
-  popupOptions: {
-    mode: 'inside'
-  }
-})
-
-const gridOptions = reactive<VxeGridProps<RowVO>>({
-  border: true,
-  height: '',
-  rowConfig: {
-    keyField: 'id'
-  },
-  columnConfig: {
-    resizable: true
-  },
-  customConfig,
-  toolbarConfig: {
-    custom: true
-  },
-  columns: [
-    { type: 'seq', width: 70 },
-    { field: 'name', title: '姓名' },
-    { field: 'role', title: '岗位' },
-    { field: 'sex', title: '性别' },
-    { field: 'age', title: '年龄' },
-    { field: 'attr1', title: 'Attr1' },
-    { field: 'attr2', title: 'Attr2' },
-    { field: 'attr3', title: 'Attr3' },
-    { field: 'attr4', title: 'Attr4' },
-    { field: 'address', title: '地址' }
-  ],
-  data: [
-    { id: 10001, name: '张三1', role: '开发工程师', sex: '男', age: 28, address: '上海市浦东新区' },
-    { id: 10002, name: '李四2', role: '测试工程师', sex: '女', age: 22, address: '广州市天河区' },
-    { id: 10003, name: '王五3', role: '产品经理', sex: '男', age: 32, address: '上海市浦东新区' }
-  ]
-})
-</script>
-```
-
 **弹出层展示模式**：强制渲染弹出层为外部模式，可以通过 `custom-config`.`popupOptions`.`transfer` 来设置
 
 ```vue
@@ -32056,7 +31985,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现显示/隐藏列
 
-**列的显示**：实现手动控制列的显示/隐藏，通过修改列对象的 visible 属性
+**实现显示/隐藏列**：实现手动控制列的显示/隐藏，通过修改列对象的 visible 属性
 
 ```vue
 <template>
@@ -32205,7 +32134,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 禁用操作操作
 
-**禁用显示隐藏**：通过 `custom-config`.`checkMethod` 来控制是否允许勾选个性化设置的操作列
+**禁用操作操作**：通过 `custom-config`.`checkMethod` 来控制是否允许勾选个性化设置的操作列
 
 ```vue
 <template>
@@ -32420,7 +32349,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 列宽限制
 
-**列宽拖拽限制**：通过设置 `resizable-config`.`minWidth` 或 `resizable-config`.`maxWidth` 来限制到每一列的最小宽和最大宽
+**列宽限制**：通过设置 `resizable-config`.`minWidth` 或 `resizable-config`.`maxWidth` 来限制到每一列的最小宽和最大宽
 
 ```vue
 <template>
@@ -33333,7 +33262,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 冻结列最大数量限制
 
-**默认最大只能冻结4列**：默认最多只能冻结 4 列，超过数量将无法继续冻结
+**冻结列最大数量限制**：默认最多只能冻结 4 列，超过数量将无法继续冻结
 
 ```vue
 <template>
@@ -33451,7 +33380,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 排序快捷操作按钮
 
-**排序快捷按钮**：通过设置 `custom-config`.`showSortMoveButton` 启用上移和下移排序按钮
+**排序快捷操作按钮**：通过设置 `custom-config`.`showSortMoveButton` 启用上移和下移排序按钮
 
 ```vue
 <template>
@@ -34434,11 +34363,11 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 本地保存列设置
 
-**本地储存功能**：通过设置唯一 `id` 和 `storage` 启用 indexedDB/localStorage 本地储存功能
+**本地保存列设置**：通过设置唯一 `id` 和 `storage` 启用 indexedDB/localStorage 本地储存功能
 
 **注意事项**：用户个性化记忆功能是根据表格 id 进行保存的，必须确保表格 `id` 是整个全局唯一的，同时每一列必须设置唯一 `field` 属性,如果是分组列头也一样，设置一个唯一字段值就行
 
-**补充说明**：可以通过 `storeOptions`.`storeDriver`='indexedDB' 或 `storeOptions`.`storeDriver`='localStorage' 设置数据保存方式 用户个性化记忆功能 `storeOptions` 配置项支持：列宽、列排序、冻结列、显示隐藏、聚合分组、聚合函数
+**补充说明**：可以通过 `custom-config`.`storeDriver`='indexedDB' 或 `custom-config`.`storeDriver`='localStorage' 设置数据保存方式 用户个性化记忆功能 `storeOptions` 配置项支持：列宽、列排序、冻结列、显示隐藏、聚合分组、聚合函数
 
 ```vue
 <template>
@@ -35508,7 +35437,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 自定义表头模板
 
-**自定义头部模板**：通过插槽 customHeader 自定义弹窗头部区域内容
+**自定义表头模板**：通过插槽 customHeader 自定义弹窗头部区域内容
 
 ```vue
 <template>
@@ -35704,7 +35633,7 @@ const toggleAllEvent = () => {
 
 ##### 自定义表尾模板
 
-**自定义尾部模板**：通过插槽 customFooter 自定义弹窗尾部区域内容
+**自定义表尾模板**：通过插槽 customFooter 自定义弹窗尾部区域内容
 
 ```vue
 <template>
@@ -36123,7 +36052,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现多模板
 
-**自定义多模板**：通过插槽配合自定义模板，根据业务实现更复杂的自定义列，实现多模板
+**实现多模板**：通过插槽配合自定义模板，根据业务实现更复杂的自定义列，实现多模板
 
 ```vue
 <template>
@@ -36773,7 +36702,7 @@ loadList()
 
 #### 自定义布局
 
-**集成分页**：通过 `layouts` 来自定义分页布局
+**自定义布局**：通过 `layouts` 来自定义分页布局
 
 ```vue
 <template>
@@ -37608,7 +37537,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 基础使用
 
-**树表格**：树表格，通过配置 `tree-config` 和指定列 `tree-node` 属性来开启树表格 树表格支持两种结构： 1.父子层级列表，设置 `transform` 开启自动将列表转成树结构，通过 `rowField` 和 `parentField`指定字段名 2.树层级列表，带有树层级的结构
+**基础使用**：树表格，通过配置 `tree-config` 和指定列 `tree-node` 属性来开启树表格 树表格支持两种结构： 1.父子层级列表，设置 `transform` 开启自动将列表转成树结构，通过 `rowField` 和 `parentField`指定字段名 2.树层级列表，带有树层级的结构
 
 ```vue
 <template>
@@ -38275,7 +38204,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 序号模式
 
-**序号**：树形结构默认的序号显示模式为层级序号，即按树节点的层级依次编号
+**序号模式**：树形结构默认的序号显示模式为层级序号，即按树节点的层级依次编号
 
 ```vue
 <template>
@@ -38465,7 +38394,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义图标
 
-**树的展开图标**：树的展开图标按钮由 `tree-config` 和 column.`tree-node` 启用，当需要展开按钮图标时，可以通过 `tree-config`.`showIcon` 来全部显示或全部隐藏。还可以通过 `tree-config`.`visibleMethod` 来隐藏指定行的树展开图标
+**自定义图标**：树的展开图标按钮由 `tree-config` 和 column.`tree-node` 启用，当需要展开按钮图标时，可以通过 `tree-config`.`showIcon` 来全部显示或全部隐藏。还可以通过 `tree-config`.`visibleMethod` 来隐藏指定行的树展开图标
 
 ```vue
 <template>
@@ -38968,7 +38897,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 节点缩进
 
-**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-indent 全局设置树节点缩进
+**节点缩进**：通过 CSS 变量 --vxe-ui-table-tree-node-indent 全局设置树节点缩进
 
 ```vue
 <template>
@@ -39129,7 +39058,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'treeConfig'>>
 
 ##### 线宽度
 
-**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-line-width 全局设置树节点连接线宽度
+**线宽度**：通过 CSS 变量 --vxe-ui-table-tree-node-line-width 全局设置树节点连接线宽度
 
 ```vue
 <template>
@@ -39290,7 +39219,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'treeConfig'>>
 
 ##### 线颜色
 
-**通过 css 变量来全局设置**：通过 CSS 变量 --vxe-ui-table-tree-node-line-color 全局设置树节点连接线颜色
+**线颜色**：通过 CSS 变量 --vxe-ui-table-tree-node-line-color 全局设置树节点连接线颜色
 
 ```vue
 <template>
@@ -39536,7 +39465,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手风琴效果
 
-**手风琴展开效果**：手风琴展开效果，通过配置 `tree-config`.`accordion` 属性来开启同一级的节点，限制只能展开一个
+**手风琴效果**：手风琴展开效果，通过配置 `tree-config`.`accordion` 属性来开启同一级的节点，限制只能展开一个
 
 ```vue
 <template>
@@ -39599,7 +39528,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 高亮行
 
-**显示高亮行**：使用 `row-config`.`isCurrent` 参数
+**高亮行**：使用 `row-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -39762,7 +39691,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 高亮列
 
-**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+**高亮列**：通过设置 `column-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -39889,7 +39818,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 单选框
 
-**树结构场景下使用单选框选择**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
+**单选框**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
 
 ```vue
 <template>
@@ -40088,7 +40017,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 ##### 基础
 
-**复选框**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
+**基础**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
 
 ```vue
 <template>
@@ -40411,7 +40340,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 排序
 
-**使用树深层排序**：树表格按列排序时，支持对深层树节点进行排序
+**排序**：树表格按列排序时，支持对深层树节点进行排序
 
 ```vue
 <template>
@@ -40555,7 +40484,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 筛选
 
-**树结构筛选**：树结构会默认情况下是父级被匹配到则所有子级也被匹配
+**筛选**：树结构会默认情况下是父级被匹配到则所有子级也被匹配
 
 ```vue
 <template>
@@ -40633,7 +40562,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**筛选**：如果需要对每个层级的子节点进行筛选，通过设置 `filter-config`.`filterConfig` 则会对每一行进行筛选，该模式下如果不存在子级，则父级就转为普通节点，不可展开。
+**筛选**：如果需要对每个层级的子节点进行筛选，通过设置 `filter-config`.`isEvery` 则会对每一行进行筛选，该模式下如果不存在子级，则父级就转为普通节点，不可展开。
 
 **注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
 
@@ -40718,7 +40647,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 冻结列
 
-**使用冻结列**：树表格与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
+**冻结列**：树表格与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
 
 ```vue
 <template>
@@ -40913,7 +40842,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 同时使用展开行
 
-**树结构与展开行同时使用**：树结构与展开行同时使用，可分别控制树节点和展开行的展开状态
+**同时使用展开行**：树结构与展开行同时使用，可分别控制树节点和展开行的展开状态
 
 ```vue
 <template>
@@ -41057,7 +40986,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 同时使用展开行
 
-**树表格与展开行同时使用**：通过 `tree-config` 开启树表格，同时配置展开列，实现树节点与展开行同时使用
+**同时使用展开行**：通过 `tree-config` 开启树表格，同时配置展开列，实现树节点与展开行同时使用
 
 ```vue
 <template>
@@ -41170,7 +41099,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 同时使用展开行 - 懒加载
 
-**树表格同时与展开行的懒加载**：实现树表格同时与展开行的懒加载
+**同时使用展开行 - 懒加载**：实现树表格同时与展开行的懒加载
 
 ```vue
 <template>
@@ -41291,7 +41220,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 数据分组
 
-**实现数据分组**：将平级列表数据转换为树结构，按指定字段动态分组展示
+**数据分组**：将平级列表数据转换为树结构，按指定字段动态分组展示
 
 ```vue
 <template>
@@ -41496,7 +41425,7 @@ listToGroup('date')
 
 #### 多字段分组
 
-**实现多字段分组**：将平级列表数据按多个字段组合转换为树结构分组展示
+**多字段分组**：将平级列表数据按多个字段组合转换为树结构分组展示
 
 ```vue
 <template>
@@ -41872,7 +41801,7 @@ setTimeout(() => {
 
 #### 懒加载 - 可编辑
 
-**可编辑树表格的懒加载**：通过 `tree-config`.`lazy` 开启树节点懒加载，同时在编辑插槽中实现行内编辑
+**懒加载 - 可编辑**：通过 `tree-config`.`lazy` 开启树节点懒加载，同时在编辑插槽中实现行内编辑
 
 ```vue
 <template>
@@ -41981,7 +41910,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 右键菜单
 
-**右键菜单操作**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
+**右键菜单**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
 
             | Arrow Up ↑ | 移动到上一个菜单选项 |
             | Arrow Down ↓ | 移动到下一个菜单选项 |
@@ -42455,7 +42384,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### VxeText 文本
 
-**文本**：查看 `text` 文档 API
+**VxeText 文本**：查看 `text` 文档 API
 
 ```vue
 <template>
@@ -42517,7 +42446,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeLink 链接
 
-**链接**：查看 `link` 文档 API
+**VxeLink 链接**：查看 `link` 文档 API
 
 ```vue
 <template>
@@ -42580,7 +42509,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSwitch 开关
 
-**开关**：查看 `switch` 文档 API
+**VxeSwitch 开关**：查看 `switch` 文档 API
 
 ```vue
 <template>
@@ -42641,7 +42570,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeRadioGroup 单选组
 
-**单选组**：查看 `radio-group` 文档 API
+**VxeRadioGroup 单选组**：查看 `radio-group` 文档 API
 
 ```vue
 <template>
@@ -42712,7 +42641,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCheckbox 复选框
 
-**复选框**：查看 `checkbox` 文档 API
+**VxeCheckbox 复选框**：查看 `checkbox` 文档 API
 
 ```vue
 <template>
@@ -42776,7 +42705,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCheckboxGroup 复选组
 
-**复选组**：查看 `checkbox-group` 文档 API
+**VxeCheckboxGroup 复选组**：查看 `checkbox-group` 文档 API
 
 ```vue
 <template>
@@ -42847,7 +42776,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -42939,7 +42868,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeButtonGroup 按钮组
 
-**按钮组**：查看 `button-group` 文档 API
+**VxeButtonGroup 按钮组**：查看 `button-group` 文档 API
 
 ```vue
 <template>
@@ -43044,7 +42973,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeImage 图片
 
-**图片**：查看 `image` 文档 API
+**VxeImage 图片**：查看 `image` 文档 API
 
 ```vue
 <template>
@@ -43094,7 +43023,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeImageGroup 图片组
 
-**图片组**：查看 `image-group` 文档 API
+**VxeImageGroup 图片组**：查看 `image-group` 文档 API
 
 ```vue
 <template>
@@ -43171,7 +43100,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTextEllipsis 多行文本溢出省略
 
-**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+**VxeTextEllipsis 多行文本溢出省略**：查看 `text-ellipsis` 文档 API
 
 **小提示**：但需要给单元格显示 tooltip 工具提示时，可以通过设置 `tooltip-config`.`showAll` 来开启
 
@@ -43231,7 +43160,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeRate 评分
 
-**评分**：查看 `rate` 文档 API
+**VxeRate 评分**：查看 `rate` 文档 API
 
 ```vue
 <template>
@@ -43280,7 +43209,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSlider 滑块
 
-**滑块**：查看 `slider` 文档 API
+**VxeSlider 滑块**：查看 `slider` 文档 API
 
 ```vue
 <template>
@@ -43329,7 +43258,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeUpload 上传
 
-**查看图片/附件**：查看 `upload` 文档 API
+**VxeUpload 上传**：查看 `upload` 文档 API
 
 ```vue
 <template>
@@ -43746,7 +43675,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### FormatNumberInput 格式化数值
 
-**负数自动标红**：FormatNumberInput 格式化数字, { name: 'FormatNumberInput', showNegativeStatus: boolean, props: {} }
+**FormatNumberInput 格式化数值**：FormatNumberInput 格式化数字, { name: 'FormatNumberInput', showNegativeStatus: boolean, props: {} }
 
 **注意事项**：需要注意只要特定的控件才支持自动显示负数标红
 
@@ -43802,7 +43731,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### FormatSelect 格式化列表选项
 
-**FormatSelect**：FormatSelect 格式化列表选项, { name: 'FormatSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+**FormatSelect 格式化列表选项**：FormatSelect 格式化列表选项, { name: 'FormatSelect', options: [], optionProps: { label: 'label', value: 'value' } }
 
 ```vue
 <template>
@@ -43854,7 +43783,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### FormatTreeSelect 格式化树选项
 
-**FormatTreeSelect**：FormatTreeSelect 格式化树选项 { name: 'FormatTreeSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+**FormatTreeSelect 格式化树选项**：FormatTreeSelect 格式化树选项 { name: 'FormatTreeSelect', options: [], optionProps: { label: 'label', value: 'value' } }
 
 ```vue
 <template>
@@ -43986,7 +43915,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeText 文本
 
-**文本**：查看 `text` 文档 API
+**VxeText 文本**：查看 `text` 文档 API
 
 ```vue
 <template>
@@ -44040,7 +43969,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeLink 链接
 
-**链接**：查看 `link` 文档 API
+**VxeLink 链接**：查看 `link` 文档 API
 
 ```vue
 <template>
@@ -44094,7 +44023,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTag 标签
 
-**标签**：查看 `tag` 文档 API
+**VxeTag 标签**：查看 `tag` 文档 API
 
 ```vue
 <template>
@@ -44207,7 +44136,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSwitch 开关
 
-**开关**：查看 `switch` 文档 API
+**VxeSwitch 开关**：查看 `switch` 文档 API
 
 ```vue
 <template>
@@ -44319,7 +44248,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeRadioGroup 单选组
 
-**单选组**：查看 `radio-group` 文档 API
+**VxeRadioGroup 单选组**：查看 `radio-group` 文档 API
 
 ```vue
 <template>
@@ -44373,7 +44302,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCheckbox 复选框
 
-**复选框**：查看 `checkbox` 文档 API
+**VxeCheckbox 复选框**：查看 `checkbox` 文档 API
 
 ```vue
 <template>
@@ -44493,7 +44422,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCheckboxGroup 复选组
 
-**复选组**：查看 `checkbox-group` 文档 API
+**VxeCheckboxGroup 复选组**：查看 `checkbox-group` 文档 API
 
 ```vue
 <template>
@@ -44625,7 +44554,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeInput 单行输入框
 
-**输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -44717,7 +44646,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTextarea 文本域
 
-**文本域**：查看 `textarea` 文档 API
+**VxeTextarea 文本域**：查看 `textarea` 文档 API
 
 ```vue
 <template>
@@ -44816,7 +44745,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -45034,7 +44963,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeButtonGroup 按钮组
 
-**按钮组**：查看 `button-group` 文档 API
+**VxeButtonGroup 按钮组**：查看 `button-group` 文档 API
 
 ```vue
 <template>
@@ -45148,7 +45077,7 @@ const clickEvent = (params) => {
 
 #### VxeRate 评分
 
-**评分**：查看 `rate` 文档 API
+**VxeRate 评分**：查看 `rate` 文档 API
 
 ```vue
 <template>
@@ -45191,7 +45120,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSlider 滑块
 
-**滑块**：查看 `slider` 文档 API
+**VxeSlider 滑块**：查看 `slider` 文档 API
 
 ```vue
 <template>
@@ -45234,7 +45163,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeImage 图片
 
-**图片**：查看 `image` 文档 API
+**VxeImage 图片**：查看 `image` 文档 API
 
 ```vue
 <template>
@@ -45329,7 +45258,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeImageGroup 图片组
 
-**图片组**：查看 `image-group` 文档 API
+**VxeImageGroup 图片组**：查看 `image-group` 文档 API
 
 ```vue
 <template>
@@ -45397,7 +45326,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTextEllipsis 文本溢出省略
 
-**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+**VxeTextEllipsis 文本溢出省略**：查看 `text-ellipsis` 文档 API
 
 ```vue
 <template>
@@ -45448,7 +45377,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeUpload 上传
 
-**查看图片/附件**：通过单元格模板渲染 VxeUpload 组件，实现图片/附件的上传与查看，查看 `upload` 文档 API
+**VxeUpload 上传**：通过单元格模板渲染 VxeUpload 组件，实现图片/附件的上传与查看，查看 `upload` 文档 API
 
 ```vue
 <template>
@@ -45784,7 +45713,7 @@ const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
 
 #### VxeModal 弹窗
 
-**弹窗**：查看 `modal` 文档 API
+**VxeModal 弹窗**：查看 `modal` 文档 API
 
 ```vue
 <template>
@@ -45909,7 +45838,7 @@ const confirmSubEvent = () => {
 
 #### VxeDrawer 抽屉
 
-**抽屉**：查看 `drawer` 文档 API
+**VxeDrawer 抽屉**：查看 `drawer` 文档 API
 
 ```vue
 <template>
@@ -47105,7 +47034,7 @@ const saveAllEvent = async () => {
 
 #### 空值占位符
 
-**单元格空值占位符**：设置 `edit-render`.`placeholder` 启用占位符，但单元格内容为空时，则显示占位符的内容
+**空值占位符**：设置 `edit-render`.`placeholder` 启用占位符，但单元格内容为空时，则显示占位符的内容
 
 ```vue
 <template>
@@ -49895,7 +49824,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'data'>>({
 
 #### 删除行数据
 
-**行数据**：调用 `remove` 删除指定行数据
+**删除行数据**：调用 `remove` 删除指定行数据
 
 ```vue
 <template>
@@ -50021,7 +49950,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'data'>>({
 
 #### 标记删除行
 
-**标记为删除行**：通过 `setPendingRow` 将行标记为待删除状态，并通过 `getPendingRecords` 获取
+**标记删除行**：通过 `setPendingRow` 将行标记为待删除状态，并通过 `getPendingRecords` 获取
 
 ```vue
 <template>
@@ -50126,7 +50055,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 还原数据
 
-**保持原始值状态**：设置 `keep-source` 开启保持原始值状态，通过调用 `revertData` 还原数据
+**还原数据**：设置 `keep-source` 开启保持原始值状态，通过调用 `revertData` 还原数据
 
 ```vue
 <template>
@@ -50537,7 +50466,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 实现复选框启用编辑
 
-**实现复选框启用编辑**：通过 `editRender`.`enabled` 来实现列编辑功能的启用与关闭
+**实现复选框启用编辑**：通过 `edit-render`.`enabled` 来实现列编辑功能的启用与关闭
 
 ```vue
 <template>
@@ -50596,7 +50525,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现每行独立下拉选项
 
-**实现每一行下拉框不同选项**：在编辑插槽中根据当前行数据动态生成下拉选项，实现每行不同的下拉列表
+**实现每行独立下拉选项**：在编辑插槽中根据当前行数据动态生成下拉选项，实现每行不同的下拉列表
 
 ```vue
 <template>
@@ -50703,7 +50632,7 @@ const formatSexLabel = (role: string, roleOptions: any) => {
 
 #### 实现每行唯一下拉选项
 
-**简单的唯一下拉选项列表**：在编辑插槽中通过禁用已被其他行选择的选项，实现下拉选项的唯一性
+**实现每行唯一下拉选项**：在编辑插槽中通过禁用已被其他行选择的选项，实现下拉选项的唯一性
 
 ```vue
 <template>
@@ -50822,7 +50751,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 实现多列下拉联动
 
-**简单的级联下拉选项列表**：在单元格编辑插槽中通过下拉选择实现级联选项列表，根据前一列的值动态加载后一列的选项
+**实现多列下拉联动**：在单元格编辑插槽中通过下拉选择实现级联选项列表，根据前一列的值动态加载后一列的选项
 
 ```vue
 <template>
@@ -50978,7 +50907,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 实现联动禁用
 
-**联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
+**实现联动禁用**：对于很多场景，比如需要控制表单某一项更另外一项联动禁用
 
 ```vue
 <template>
@@ -51332,7 +51261,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 使用右键菜单
 
-**右键菜单增删改查**：通过 `menu-config` 自定义右键菜单，实现增删改查操作
+**使用右键菜单**：通过 `menu-config` 自定义右键菜单，实现增删改查操作
 
 ```vue
 <template>
@@ -51537,7 +51466,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 树结构
 
-**树结构编辑**：树结构表格中支持单元格编辑，并通过 CRUD 管理器管理新增、删除、修改
+**树结构**：树结构表格中支持单元格编辑，并通过 CRUD 管理器管理新增、删除、修改
 
 **开启 模式后可支持插入子节点**：开启 `transform` 模式后可支持插入子节点
 
@@ -51755,7 +51684,7 @@ findList()
 
 #### 实现附件列表
 
-**附件列表**：实现附件列表，可以通过调用 `readFile` 读取本地文件
+**实现附件列表**：实现附件列表，可以通过调用 `readFile` 读取本地文件
 
 ```vue
 <template>
@@ -51843,7 +51772,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现行字段的合计
 
-**单击编辑**：通过自定义插槽来实现行的合计功能，数据发生变化时实时响应的
+**实现行字段的合计**：通过自定义插槽来实现行的合计功能，数据发生变化时实时响应的
 
 **注意事项**：实时更新是非常糟糕的做法，运算量越大卡顿就越久，建议通过定义合计字段，通过数据去修改对应的字段才是最稳的
 
@@ -52150,7 +52079,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现弹窗编辑表单
 
-**实现弹窗编辑**：表格不直接编辑，点击新增或编辑时弹出窗口表单进行编辑（与 `modal` 组件配合使用）
+**实现弹窗编辑表单**：表格不直接编辑，点击新增或编辑时弹出窗口表单进行编辑（与 `modal` 组件配合使用）
 
 ```vue
 <template>
@@ -52429,7 +52358,7 @@ const confirmSubEvent = () => {
 
 #### 实现抽屉编辑表单
 
-**实现抽屉编辑**：表格不直接编辑，点击新增或编辑时弹出抽屉表单进行编辑（与 `drawer` 组件配合使用）
+**实现抽屉编辑表单**：表格不直接编辑，点击新增或编辑时弹出抽屉表单进行编辑（与 `drawer` 组件配合使用）
 
 ```vue
 <template>
@@ -52703,7 +52632,7 @@ const confirmSubEvent = () => {
 
 #### 自定义实现编辑
 
-**自定义多行编辑**：放弃内置的行编辑功能，通过自定义实现多行编辑功能
+**自定义实现编辑**：放弃内置的行编辑功能，通过自定义实现多行编辑功能
 
 **小提示**：放弃内置的编辑功能后，将不能使用内置的 CRUD 相关的所有方法及数据校验等功能
 
@@ -52793,7 +52722,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### input 原生-输入框
 
-**input**：使用原生 input 渲染编辑框，渲染性能最优
+**input 原生-输入框**：使用原生 input 渲染编辑框，渲染性能最优
 
 ```vue
 <template>
@@ -52862,7 +52791,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### select 原生-下拉框
 
-**select**：使用原生 select 渲染下拉编辑框
+**select 原生-下拉框**：使用原生 select 渲染下拉编辑框
 
 ```vue
 <template>
@@ -53018,7 +52947,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeInput 单行输入框
 
-**文本输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -53084,7 +53013,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeNumberInput 数值输入
 
-**数值输入框**：查看 `number-input` 文档 API
+**VxeNumberInput 数值输入**：查看 `number-input` 文档 API
 
 ```vue
 <template>
@@ -53202,7 +53131,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeIconPicker 图标选择
 
-**图标选择**：查看 `icon-picker` 文档 API
+**VxeIconPicker 图标选择**：查看 `icon-picker` 文档 API
 
 ```vue
 <template>
@@ -53255,7 +53184,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeColorPicker 颜色选择
 
-**颜色选择**：查看 `color-picker` 文档 API
+**VxeColorPicker 颜色选择**：查看 `color-picker` 文档 API
 
 ```vue
 <template>
@@ -53308,7 +53237,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeDatePicker 日期选择
 
-**日期选择**：查看 `date-picker` 文档 API
+**VxeDatePicker 日期选择**：查看 `date-picker` 文档 API
 
 ```vue
 <template>
@@ -53417,7 +53346,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeDateRangePicker 日期范围选择
 
-**日期范围选择**：查看 `date-range-picker` 文档 API
+**VxeDateRangePicker 日期范围选择**：查看 `date-range-picker` 文档 API
 
 ```vue
 <template>
@@ -53465,7 +53394,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSelect 下拉选择
 
-**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+**VxeSelect 下拉选择**：查看 `select` 文档 API，支持流畅的加载大数据量选项
 
 ```vue
 <template>
@@ -53744,7 +53673,7 @@ loadSexList()
 
 #### VxeTreeSelect 下拉树选择
 
-**下拉树选择器**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -53844,7 +53773,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -53944,7 +53873,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTableSelect 下拉表格选择
 
-**下拉表格选择器**：查看 `table-select` 文档 API
+**VxeTableSelect 下拉表格选择**：查看 `table-select` 文档 API
 
 ```vue
 <template>
@@ -54030,7 +53959,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 启用与关闭
 
-**启用编辑**：通过 `editRender`.`enabled` 方式禁用控件，实现表格编辑中对列的权限控制
+**启用与关闭**：通过 `edit-render`.`enabled` 方式禁用控件，实现表格编辑中对列的权限控制
 
 ```vue
 <template>
@@ -54808,7 +54737,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### input 原生-输入框
 
-**input**：在编辑插槽中使用原生 input 渲染输入框
+**input 原生-输入框**：在编辑插槽中使用原生 input 渲染输入框
 
 ```vue
 <template>
@@ -54881,7 +54810,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### select 原生-下拉框
 
-**select**：在编辑插槽中使用原生 select 渲染下拉框
+**select 原生-下拉框**：在编辑插槽中使用原生 select 渲染下拉框
 
 ```vue
 <template>
@@ -55026,7 +54955,7 @@ setTimeout(() => {
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -55097,7 +55026,7 @@ const rejectionRow = (row: RowVO) => {
 
 #### VxeInput 单行输入框
 
-**文本输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -55156,7 +55085,7 @@ const roleInput = (eventParams, row, column) => {
 
 #### VxeNumberInput 数值输入
 
-**数值输入**：查看 `number-input` 文档 API
+**VxeNumberInput 数值输入**：查看 `number-input` 文档 API
 
 ```vue
 <template>
@@ -55229,7 +55158,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeIconPicker 图标选择
 
-**图标选择**：查看 `icon-picker` 文档 API
+**VxeIconPicker 图标选择**：查看 `icon-picker` 文档 API
 
 ```vue
 <template>
@@ -55288,7 +55217,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeDatePicker 日期选择
 
-**日期选择**：查看 `date-picker` 文档 API
+**VxeDatePicker 日期选择**：查看 `date-picker` 文档 API
 
 ```vue
 <template>
@@ -55401,7 +55330,7 @@ const formatWeekLabel = (date: string) => {
 
 #### VxeDateRangePicker 日期范围选择
 
-**日期范围选择**：查看 `date-range-picker` 文档 API
+**VxeDateRangePicker 日期范围选择**：查看 `date-range-picker` 文档 API
 
 ```vue
 <template>
@@ -55460,7 +55389,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeSelect 下拉选择
 
-**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+**VxeSelect 下拉选择**：查看 `select` 文档 API，支持流畅的加载大数据量选项
 
 ```vue
 <template>
@@ -55740,7 +55669,7 @@ setTimeout(() => {
 
 #### VxeTreeSelect 下拉树选择
 
-**下拉树选择器**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -55861,7 +55790,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -55982,7 +55911,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxeTableSelect 下拉表格选择
 
-**下拉表格选择器**：查看 `table-select` 文档 API
+**VxeTableSelect 下拉表格选择**：查看 `table-select` 文档 API
 
 ```vue
 <template>
@@ -56091,7 +56020,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### VxePulldown 下拉容器
 
-**下拉容器**：查看 `pulldown` 文档 API
+**VxePulldown 下拉容器**：查看 `pulldown` 文档 API
 
 **注意事项**：需要注意，示例中的组件是全局安装的，非全局需自行导入对应的组件
 
@@ -56350,7 +56279,7 @@ const focusEvent = () => {
 
 #### VxeModal 弹窗
 
-**弹窗**：查看 `modal` 文档 API
+**VxeModal 弹窗**：查看 `modal` 文档 API
 
 ```vue
 <template>
@@ -56491,7 +56420,7 @@ const confirmSubEvent = () => {
 
 #### VxeDrawer 抽屉
 
-**抽屉**：查看 `drawer` 文档 API
+**VxeDrawer 抽屉**：查看 `drawer` 文档 API
 
 ```vue
 <template>
@@ -56933,7 +56862,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 校验规则配置
 
-**单元格编辑的校验**：单元格编辑场景下通过 `edit-rules` 配置校验规则
+**校验规则配置**：单元格编辑场景下通过 `edit-rules` 配置校验规则
 
 ```vue
 <template>
@@ -57192,7 +57121,7 @@ const fullValidEvent = async () => {
 
 #### 字符串校验规则
 
-**字符串校验**：支持字符串类型的校验，可用于校验字符串的长度
+**字符串校验规则**：支持字符串类型的校验，可用于校验字符串的长度
 
 ```vue
 <template>
@@ -57282,7 +57211,7 @@ const fullValidEvent = async () => {
 
 #### 数值校验规则
 
-**数值校验**：支持数值类型的校验，可用于校验数值的最小值与最大值
+**数值校验规则**：支持数值类型的校验，可用于校验数值的最小值与最大值
 
 ```vue
 <template>
@@ -57372,7 +57301,7 @@ const fullValidEvent = async () => {
 
 #### 正则校验规则
 
-**正则校验**：在 `edit-rules` 中通过 pattern 配置正则表达式进行校验
+**正则校验规则**：在 `edit-rules` 中通过 pattern 配置正则表达式进行校验
 
 ```vue
 <template>
@@ -57465,7 +57394,7 @@ const fullValidEvent = async () => {
 
 #### 数组校验规则
 
-**数组校验**：支持数组类型的校验，可以用于校验数组的长度
+**数组校验规则**：支持数组类型的校验，可以用于校验数组的长度
 
 ```vue
 <template>
@@ -57568,7 +57497,7 @@ const fullValidEvent = async () => {
 
 #### 多关联字段校验规则
 
-**校验关联字段**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `rules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
+**多关联字段校验规则**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `editRules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
 
 ```vue
 <template>
@@ -57661,7 +57590,7 @@ const fullValidEvent = async () => {
 
 #### 自定义校验规则
 
-**自定义校验**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。
+**自定义校验规则**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。
 
 **注意事项**：如果是异步时，并发校验的先后顺序是不确定的，不建议使用异步校验
 
@@ -57893,7 +57822,7 @@ const fullValidEvent = async () => {
 
 #### 校验模式
 
-**单个错误提示模式**：校验失败时只显示单个错误提示，为默认校验模式
+**校验模式**：校验失败时只显示单个错误提示，为默认校验模式
 
 ```vue
 <template>
@@ -57987,7 +57916,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**校验模式**：通过设置 `valid-config`.`mode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
+**校验模式**：通过设置 `valid-config`.`msgMode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
 
 ```vue
 <template>
@@ -58751,7 +58680,7 @@ const validEvent = async () => {
 
 ##### 自定义错误提示模板
 
-**自定义校验提示模板**：通过插槽自定义校验错误提示的模板
+**自定义错误提示模板**：通过插槽自定义校验错误提示的模板
 
 ```vue
 <template>
@@ -58865,7 +58794,7 @@ const fullValidEvent = async () => {
 
 ##### 默认全部编辑
 
-**默认编辑**：放弃内置的行编辑功能，通过自定义实现默认直接编辑功能
+**默认全部编辑**：放弃内置的行编辑功能，通过自定义实现默认直接编辑功能
 
 **小提示**：放弃内置的编辑功能后，将不能使用内置的 CRUD 相关的所有方法及数据校验等功能
 
@@ -59191,7 +59120,7 @@ const saveEvent = () => {
 
 ##### 单击编辑
 
-**点击编辑**：放弃内置的行编辑功能，通过自定义实现点击单元格编辑功能
+**单击编辑**：放弃内置的行编辑功能，通过自定义实现点击单元格编辑功能
 
 **小提示**：放弃内置的编辑功能后，将不能使用内置的 CRUD 相关的所有方法及数据校验等功能
 
@@ -59453,7 +59382,7 @@ loadList()
 
 ##### 默认全部编辑
 
-**默认编辑**：通过编辑功能的查看插槽和编辑插槽同时同一个编辑模板来伪实现多行编辑功能
+**默认全部编辑**：通过编辑功能的查看插槽和编辑插槽同时同一个编辑模板来伪实现多行编辑功能
 
 ```vue
 <template>
@@ -59682,7 +59611,7 @@ loadList()
 
 ##### 数据校验
 
-**数据校验**：设置为多行校验模式，通过设置 `valid-config`.`mode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
+**数据校验**：设置为多行校验模式，通过设置 `valid-config`.`msgMode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
 
 **注意事项**：使用自定义渲染需要配合 `updateStatus` 方法使用，在对应单元格的值发生改变时调用更新校验状态。
 
@@ -60045,7 +59974,7 @@ loadList()
 
 ##### 增删改查
 
-**实现增删改查**：开启行编辑并自定义编辑插槽，结合 CRUD 方法实现新增、删除、保存等增删改查功能
+**增删改查**：开启行编辑并自定义编辑插槽，结合 CRUD 方法实现新增、删除、保存等增删改查功能
 
 ```vue
 <template>
@@ -60302,7 +60231,7 @@ loadList()
 
 #### 自定义布局模板
 
-**自定义插槽模板**：通过自定义插槽模板自由组合表格各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
+**自定义布局模板**：通过自定义插槽模板自由组合表格各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
 
 **补充说明**：`form`：自定义表单模板 `toolbar`：自定义工具栏模板 `top`：自定义顶部模板 `bottom`：自定义底部模板 `left`：自定义左边模板 `right`：自定义右边模板 `asideLeft`：自定义左侧模板 `asideRight`：自定义右侧模板 `pager`：自定义分页模板
 
@@ -60708,7 +60637,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义表单模板
 
-**自定义表单插槽模板**：表单模板，使用插槽 form 来自定义模板
+**自定义表单模板**：表单模板，使用插槽 form 来自定义模板
 
 ```vue
 <template>
@@ -60796,7 +60725,7 @@ const formEvents: VxeFormListeners<RowVO> = {
 
 #### 自定义分页模板
 
-**自定义分页插槽模板**：分页模板，使用插槽 `pager` 来自定义模板
+**自定义分页模板**：分页模板，使用插槽 pager 来自定义模板
 
 ```vue
 <template>
@@ -61542,7 +61471,7 @@ const footerData = computed(() => {
 
 #### 自定义单元格提示模板
 
-**单元格提示模板**：单元格文本溢出提示模板，使用插槽 `header-tooltip`、`tooltip`、`footer-tooltip` 来自定义模板
+**自定义单元格提示模板**：单元格文本溢出提示模板，使用插槽 `header-tooltip`、`tooltip`、`footer-tooltip` 来自定义模板
 
 ```vue
 <template>
@@ -62633,7 +62562,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 自定义单元格校验模板
 
-**自定义插槽模板**：校验提示模板，使用插槽 `valid` 来自定义模板
+**自定义单元格校验模板**：校验提示模板，使用插槽 `valid` 来自定义模板
 
 ```vue
 <template>
@@ -62717,7 +62646,7 @@ const validEvent = () => {
 
 #### 单元格选中
 
-**单元格选择功能**：通过设置 mouse-config 启用单元格选择功能
+**单元格选中**：通过设置 mouse-config 启用单元格选择功能
 
 ```vue
 <template>
@@ -62779,7 +62708,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 按键操作
 
-**按键导航**：通过设置 `keyboard-config`.`isArrow` 配置按键功能
+**按键操作**：通过设置 `keyboard-config`.`isArrow` 配置按键功能
 
             | Arrow Up ↑ | 移动到当前活动单元格上面的单元格 |
             | Arrow Down ↓ | 移动到当前活动单元格下面的单元格 |
@@ -63447,7 +63376,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### Tab键最后自动新增行
 
-**在最后一行tab键自动新增一行**：通过 `keyboard-config`.`isLastTabAppendRow` 设置当活动单元格处于最后一行时，按Tab键自动在表尾新增一行
+**Tab键最后自动新增行**：通过 `keyboard-config`.`isLastTabAppendRow` 设置当活动单元格处于最后一行时，按Tab键自动在表尾新增一行
 
             | Tab | 取消编辑并移动到当前活动单元格右侧的单元格，当处于最后一行最后一列时，自动新增一行 |
           
@@ -63529,7 +63458,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 回车自动新增一行
 
-**在最后一行回车键自动新增一行**：通过 `keyboard-config`.`isLastEnterAppendRow` 设置当活动单元格处于最后一行时，按回车键自动在表尾新增一行
+**回车自动新增一行**：通过 `keyboard-config`.`isLastEnterAppendRow` 设置当活动单元格处于最后一行时，按回车键自动在表尾新增一行
 
             | Enter | 取消编辑并移动到当前活动单元格下面的单元格，当处于最后一行时，自动新增一行 |
           
@@ -63611,7 +63540,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 可编辑按键操作
 
-**单元格编辑按键操作**：通过键盘按键操作单元格编辑，如方向键移动、回车确认、Esc 取消
+**可编辑按键操作**：通过键盘按键操作单元格编辑，如方向键移动、回车确认、Esc 取消
 
             | Arrow Up ↑ | 移动到当前活动单元格上面的单元格 |
             | Arrow Down ↓ | 移动到当前活动单元格下面的单元格 |
@@ -63707,7 +63636,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 设置为追加式编辑
 
-**实现追加方式编辑**：通过 `keyboard-config`.`editMode`='insert' 设置按键编辑方式
+**设置为追加式编辑**：通过 `keyboard-config`.`editMode`='insert' 设置按键编辑方式
 
             | Arrow Up ↑ | 移动到当前活动单元格上面的单元格 |
             | Arrow Down ↓ | 移动到当前活动单元格下面的单元格 |
@@ -63974,7 +63903,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 树结构可编辑
 
-**树结构编辑按键操作**：树结构表格中通过键盘按键操作单元格编辑与树节点展开收起
+**树结构可编辑**：树结构表格中通过键盘按键操作单元格编辑与树节点展开收起
 
 **注意事项**：当同时使用树编辑与按键功能时，冲突按键将被编辑功能覆盖
 
@@ -64284,7 +64213,7 @@ const exportEvent = () => {
 
 #### 导出 TXT 格式
 
-**导出 TXT 格式文件**：通过调用导出方法选择 txt 类型导出 TXT 文件
+**导出 TXT 格式**：通过调用导出方法选择 txt 类型导出 TXT 文件
 
 ```vue
 <template>
@@ -64351,7 +64280,7 @@ const exportEvent = () => {
 
 #### 导出 XML 格式
 
-**导出 XML 格式文件**：通过调用导出方法选择 xml 类型导出 XML 文件
+**导出 XML 格式**：通过调用导出方法选择 xml 类型导出 XML 文件
 
 ```vue
 <template>
@@ -64418,7 +64347,7 @@ const exportEvent = () => {
 
 #### 导出 HTML 格式
 
-**导出 HTML 格式文件**：通过调用导出方法选择 html 类型导出 HTML 文件
+**导出 HTML 格式**：通过调用导出方法选择 html 类型导出 HTML 文件
 
 ```vue
 <template>
@@ -64495,7 +64424,7 @@ const exportEvent = () => {
 
 #### 导出 CSV 格式
 
-**导出 CSV 格式文件**：导出时单元格类型默认是自动转换的，如果是需要字符串类型，可以通过 column.`cell-type` 设置
+**导出 CSV 格式**：导出时单元格类型默认是自动转换的，如果是需要字符串类型，可以通过 column.`cell-type` 设置
 
 ```vue
 <template>
@@ -65847,7 +65776,7 @@ const openEvent = () => {
 
 #### 自定义保存类型
 
-**自定义文件类型**：通过设置 export-config.types 设置导出文件类型列表。
+**自定义保存类型**：通过设置 export-config.types 设置导出文件类型列表。
 
 ```vue
 <template>
@@ -65905,7 +65834,7 @@ const openEvent = () => {
 
 #### 自定义选择数据
 
-**自定义数据**：通过设置 export-config.remote 服务端导出和 export-config.modes 自定义导出模式列表
+**自定义选择数据**：通过设置 export-config.remote 服务端导出和 export-config.modes 自定义导出模式列表
 
 **补充说明**：内置模式：current（当前页）、selected（勾选的数据）
 
@@ -66214,7 +66143,7 @@ const openEvent = () => {
 
 ##### 自定义表尾模板
 
-**自定义尾部模板**：通过插槽 exportFooter 自定义导出参数面板尾部区域
+**自定义表尾模板**：通过插槽 exportFooter 自定义导出参数面板尾部区域
 
 ```vue
 <template>
@@ -66447,7 +66376,7 @@ const importEvent = () => {
 
 #### 导入 TXT 格式
 
-**导入 TXT 格式文件**：通过调用导入方法导入 TXT 文件
+**导入 TXT 格式**：通过调用导入方法导入 TXT 文件
 
 ```vue
 <template>
@@ -66513,7 +66442,7 @@ const importEvent = () => {
 
 #### 导入 XML 格式
 
-**导入 XML 格式文件**：通过调用导入方法导入 XML 文件
+**导入 XML 格式**：通过调用导入方法导入 XML 文件
 
 ```vue
 <template>
@@ -66579,7 +66508,7 @@ const importEvent = () => {
 
 #### 导入 HTML 格式
 
-**导入 HTML 格式文件**：通过调用导入方法导入 HTML 文件
+**导入 HTML 格式**：通过调用导入方法导入 HTML 文件
 
 ```vue
 <template>
@@ -66645,7 +66574,7 @@ const importEvent = () => {
 
 #### 导入 CSV 格式
 
-**导入 CSV 格式文件**：通过调用导入方法导入 CSV 文件
+**导入 CSV 格式**：通过调用导入方法导入 CSV 文件
 
 ```vue
 <template>
@@ -66987,7 +66916,7 @@ const openEvent = () => {
 
 ##### 自定义表尾模板
 
-**自定义尾部模板**：通过插槽 importFooter 自定义导入参数面板尾部区域
+**自定义表尾模板**：通过插槽 importFooter 自定义导入参数面板尾部区域
 
 ```vue
 <template>
@@ -67156,7 +67085,7 @@ const customImport = (options: VxeTablePropTypes.ImportConfig) => {
 
 #### 打印表格
 
-**打印当前表格内容**：通过调用 `print` 方法打印当前表格内容
+**打印表格**：通过调用 `print` 方法打印当前表格内容
 
 ```vue
 <template>
@@ -67445,7 +67374,7 @@ const openEvent = () => {
 
 #### 自定义页眉/标题
 
-**实现自定义页眉/标题**：通过自定义页眉模板设置打印页眉及标题
+**自定义页眉/标题**：通过自定义页眉模板设置打印页眉及标题
 
 ```vue
 <template>
@@ -67518,7 +67447,7 @@ const printEvent = () => {
 
 #### 自定义页尾/页码
 
-**实现自定义页尾/页码**：通过自定义页尾模板设置打印页尾及页码
+**自定义页尾/页码**：通过自定义页尾模板设置打印页尾及页码
 
 ```vue
 <template>
@@ -67665,7 +67594,7 @@ const printEvent = () => {
 
 #### 自定义顶部和底部
 
-**自定义打印顶部和底部**：可以通过 `html` 或者 `beforePrintMethod` 自定义内容模板
+**自定义顶部和底部**：可以通过 `html` 或者 `beforePrintMethod` 自定义内容模板
 
 ```vue
 <template>
@@ -67779,7 +67708,7 @@ const printEvent = () => {
 
 #### 指定列
 
-**指定默认列**：参数 `print-config`.`columns` 可以指定默认勾选哪些列
+**指定列**：参数 `print-config`.`columns` 可以指定默认勾选哪些列
 
 ```vue
 <template>
@@ -68562,7 +68491,7 @@ const openEvent = () => {
 
 ##### 自定义表尾模板
 
-**自定义尾部模板**：通过插槽 printFooter 自定义打印参数面板尾部区域
+**自定义表尾模板**：通过插槽 printFooter 自定义打印参数面板尾部区域
 
 ```vue
 <template>
@@ -68889,7 +68818,7 @@ gridOptions.data = list
 
 #### 实现打印多张表格
 
-**实现一次打印多张表**：需要算好每一页的表格，实现一页一张
+**实现打印多张表格**：需要算好每一页的表格，实现一页一张
 
 ```vue
 <template>
@@ -69364,7 +69293,7 @@ loadDataAndColumns(50, 120)
 
 #### 紧凑型单元格
 
-**紧凑模式**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
+**紧凑型单元格**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
 
 **小提示**：渲染量限制：支持纵向可视区最大60行（总最大30万行），横向可视区最大40列（总最大3万列） 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
 
@@ -69511,7 +69440,7 @@ loadList(1000)
 
 #### 紧凑型单元格 + 可编辑
 
-**紧凑模式+可编辑**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
+**紧凑型单元格 + 可编辑**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
 
 **小提示**：渲染量限制：支持纵向可视区最大60行（总最大30万行），横向可视区最大40列（总最大3万列） 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
 
@@ -69646,7 +69575,7 @@ loadList(1000)
 
 #### 列头自适应换行
 
-**列标题自动换行**：设置 `show-header-overflow`=false 启用自适应换行
+**列头自适应换行**：设置 `show-header-overflow`=false 启用自适应换行
 
 **注意事项**：如果不需要自适应列头高度，建议设置 `show-header-overflow`=true 设置标题溢出隐藏可以获得最高渲染性能
 
@@ -69731,7 +69660,7 @@ onMounted(() => {
 
 #### 纵向和横向
 
-**同时纵向与横向虚拟滚动**：通过 virtual-y-config.enabled 与 virtual-x-config.enabled 同时开启。
+**纵向和横向**：通过 virtual-y-config.enabled 与 virtual-x-config.enabled 同时开启。
 
 **注意事项**：理论上限：纵向最大可以支持 30w 行，横向平均上限支持 8w 列（最大上限 20w 列）。当 gt 为 0 时为总是启用。 渲染量限制：支持纵向可视区最大60行（总最大30万行），横向可视区最大40列（总最大3万列） 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
 
@@ -70093,7 +70022,7 @@ loadDataAndColumns(20)
 
 #### 函数式加载数据
 
-**函数式加载**：当数据量达到上万时，通过数据双向绑定将会影响性能，可以通过调用 `loadData` 或者 `reloadData` 来加载数据
+**函数式加载数据**：当数据量达到上万时，通过数据双向绑定将会影响性能，可以通过调用 `loadData` 或者 `reloadData` 来加载数据
 
 ```vue
 <template>
@@ -70182,7 +70111,7 @@ loadList(500)
 
 #### 冻结列 + 复杂渲染
 
-**冻结列+复杂渲染**：冻结列是影响卡顿的最大因素，建议避免同时开启左右两边冻结列
+**冻结列 + 复杂渲染**：冻结列是影响卡顿的最大因素，建议避免同时开启左右两边冻结列
 
 **注意事项**：渲染的流畅度取决于渲染量，当渲染量太多复杂时就会卡，具体由单元格渲染。计算逻辑等因素影响
 
@@ -70428,7 +70357,7 @@ loadList(200)
 
 #### 复杂渲染 + 大量下拉框
 
-**复杂单元格**：单元格有大量下拉框，同时下拉框又有大量列表，此时渲染量就会超级巨大
+**复杂渲染 + 大量下拉框**：单元格有大量下拉框，同时下拉框又有大量列表，此时渲染量就会超级巨大
 
 **补充说明**：表格高性能渲染会读取 `edit-render` 自适应进行优化缓存，最大化利用内存提高流畅度，即使数据量在大也可以流畅的渲染
 
@@ -70628,6 +70557,235 @@ loadList(200)
 </script>
 ```
 
+#### 滚动模式 + 复杂渲染
+
+**滚动模式 + 复杂渲染**：虚拟滚动和左右固定列以及各种复杂渲染
+
+```vue
+<template>
+  <div>
+    <vxe-radio-group v-model="virtualYConfig.mode">
+      <vxe-radio-button checked-value="wheel" content="wheel模式"></vxe-radio-button>
+      <vxe-radio-button checked-value="scroll" content="scroll模式"></vxe-radio-button>
+    </vxe-radio-group>
+
+    <vxe-button @click="loadList(5000)">加载5k条</vxe-button>
+    <vxe-button @click="loadList(10000)">加载1w条</vxe-button>
+    <vxe-button @click="loadList(50000)">加载5w条</vxe-button>
+
+    <vxe-grid v-bind="gridOptions">
+      <template #status="{ row }">
+        <vxe-tag v-if="row.status === '2'" status="error">驳回</vxe-tag>
+        <vxe-tag v-else-if="row.status === '1'" status="primary">待处理</vxe-tag>
+        <vxe-tag v-else status="success">已完成</vxe-tag>
+      </template>
+
+      <template #action>
+        <vxe-button mode="text" status="primary">按钮1</vxe-button>
+        <vxe-button mode="text" status="error">按钮2</vxe-button>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, nextTick } from 'vue'
+import { VxeUI, VxeGridProps, VxeColumnPropTypes, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  [key: string]: string | number | boolean | any[]
+}
+
+const flag1CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeSwitch'
+})
+
+const imgUrlCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImage',
+  props: {
+    width: 36,
+    height: 36
+  }
+})
+
+const virtualYConfig = reactive<VxeTablePropTypes.VirtualYConfig>({
+  enabled: true,
+  gt: 0,
+  mode: 'scroll'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  showOverflow: true,
+  showHeaderOverflow: true,
+  showFooterOverflow: true,
+  loading: false,
+  height: 800,
+  columnConfig: {
+    resizable: true
+  },
+  expandConfig: {
+    mode: 'inside'
+  },
+  virtualXConfig: {
+    enabled: true,
+    gt: 0
+  },
+  virtualYConfig,
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 60, fixed: 'left' },
+    { title: '列0', field: 'col0', width: 100, fixed: 'left' },
+    { title: '列1', field: 'imgUrl', width: 80, fixed: 'left', cellRender: imgUrlCellRender },
+    { title: '状态', field: 'status', width: 90, slots: { default: 'status' } },
+    { title: '列3', field: 'col3', width: 200 },
+    { title: '列4', field: 'col4', width: 140 },
+    { title: '列5', field: 'col5', width: 300 },
+    { title: '列6', field: 'col6', width: 160 },
+    { title: '列7', field: 'col7', width: 120 },
+    { title: '列8', field: 'col8', width: 400 },
+    { title: '列9', field: 'col9', width: 160 },
+    { title: '列10', field: 'col10', width: 160 },
+    { title: '列11', field: 'col11', width: 180 },
+    { title: '列12', field: 'col12', width: 160 },
+    { title: '列13', field: 'col13', width: 80 },
+    { title: '列14', field: 'col14', width: 120 },
+    { title: '列15', field: 'col15', width: 360 },
+    { title: '列16', field: 'col16', width: 150 },
+    { title: '列17', field: 'col17', width: 380 },
+    { title: '列18', field: 'col18', width: 100 },
+    { title: '列19', field: 'col19', width: 290 },
+    { title: '列20', field: 'col20', width: 80 },
+    { title: '列21', field: 'col21', width: 100 },
+    { title: '列22', field: 'col22', width: 120 },
+    { title: '列23', field: 'col23', width: 270 },
+    { title: '列24', field: 'col24', width: 330 },
+    { title: '列25', field: 'col25', width: 460 },
+    { title: '列26', field: 'col26', width: 280 },
+    { title: '列27', field: 'col27', width: 220 },
+    { title: '列28', field: 'col28', width: 120 },
+    { title: '列29', field: 'col29', width: 180 },
+    { title: '列30', field: 'col30', width: 500 },
+    { title: '列31', field: 'col31', width: 600 },
+    { title: '列32', field: 'col32', width: 100 },
+    { title: '列33', field: 'col33', width: 490 },
+    { title: '列34', field: 'col34', width: 100 },
+    { title: '列35', field: 'col35', width: 150 },
+    { title: '列36', field: 'col36', width: 800 },
+    { title: '列37', field: 'col37', width: 400 },
+    { title: '列38', field: 'col38', width: 800 },
+    { title: '列39', field: 'col39', width: 360 },
+    { title: '列40', field: 'col40', width: 420 },
+    { title: '列41', field: 'col41', width: 100 },
+    { title: '列42', field: 'col42', width: 120 },
+    { title: '列43', field: 'col43', width: 280 },
+    { title: '列44', field: 'col44', width: 170 },
+    { title: '列45', field: 'col45', width: 370 },
+    { title: '列46', field: 'col46', width: 420 },
+    { title: '列47', field: 'col47', width: 170 },
+    { title: '列48', field: 'col48', width: 400 },
+    { title: '列49', field: 'col49', width: 220 },
+    { title: '列50', field: 'col50', width: 170 },
+    { title: '列51', field: 'col51', width: 160 },
+    { title: '列52', field: 'col52', width: 500 },
+    { title: '列53', field: 'col53', width: 280 },
+    { title: '列54', field: 'col54', width: 170 },
+    { title: '列55', field: 'col55', width: 370 },
+    { title: '列56', field: 'col56', width: 120 },
+    { title: '列57', field: 'col57', width: 170 },
+    { title: '列58', field: 'col58', width: 400 },
+    { title: '列59', field: 'col59', width: 220 },
+    { title: '列60', field: 'col60', width: 650 },
+    { title: '列61', field: 'col61', width: 600 },
+    { title: '列62', field: 'col62', width: 100 },
+    { title: '列63', field: 'col63', width: 490 },
+    { title: '列64', field: 'col64', width: 100 },
+    { title: '列65', field: 'col65', width: 150 },
+    { title: '列66', field: 'col66', width: 800 },
+    { title: '列67', field: 'col67', width: 400 },
+    { title: '列68', field: 'col68', width: 800 },
+    { title: '列69', field: 'col69', width: 360 },
+    { title: '列70', field: 'col70', width: 650 },
+    { title: '列71', field: 'col71', width: 600 },
+    { title: '列72', field: 'col72', width: 100 },
+    { title: '列73', field: 'col73', width: 490 },
+    { title: '列74', field: 'col74', width: 100 },
+    { title: '列75', field: 'col75', width: 150 },
+    { title: '列76', field: 'col76', width: 800 },
+    { title: '列77', field: 'col77', width: 400 },
+    { title: '列78', field: 'col78', width: 800 },
+    { title: '列79', field: 'col79', width: 360 },
+    { title: '列80', field: 'col80', width: 650 },
+    { title: '列81', field: 'col81', width: 600 },
+    { title: '列82', field: 'col82', width: 100 },
+    { title: '列83', field: 'col83', width: 490 },
+    { title: '列84', field: 'col84', width: 100 },
+    { title: '列85', field: 'col85', width: 150 },
+    { title: '列86', field: 'col86', width: 800 },
+    { title: '列87', field: 'col87', width: 400 },
+    { title: '列88', field: 'col88', width: 800 },
+    { title: '列89', field: 'col89', width: 360 },
+    { title: '列90', field: 'col90', width: 650 },
+    { title: '列91', field: 'col91', width: 600 },
+    { title: '列92', field: 'col92', width: 100 },
+    { title: '列93', field: 'col93', width: 490 },
+    { title: '列94', field: 'col94', width: 100 },
+    { title: '列95', field: 'col95', width: 150 },
+    { title: '列96', field: 'col96', width: 800 },
+    { title: '列97', field: 'col97', width: 400 },
+    { title: '列100', field: 'flag1', width: 100, fixed: 'right', cellRender: flag1CellRender },
+    { title: '操作', field: 'action', width: 140, fixed: 'right', slots: { default: 'action' } }
+  ],
+  data: [],
+  footerData: [
+    { checkbox: '均值', col0: '45', col1: '56', col3: '67', col5: '78', col7: '94', col97: '37', imgList1: '83' },
+    { checkbox: '合计', col0: '222', col1: '333', col3: '444', col5: '888', col7: '555', col97: '444', imgList1: '777' }
+  ]
+})
+
+// 模拟行数据
+const loadList = (rowSize: number) => {
+  gridOptions.loading = true
+  setTimeout(() => {
+    const dataList: RowVO[] = []
+    for (let i = 0; i < rowSize; i++) {
+      const item: RowVO = {
+        id: 10000 + i,
+        status: i % 3 === 0 ? '1' : (i % 2 === 0 ? '2' : '0'),
+        imgUrl: i % 3 === 0 ? 'https://vxeui.com/resource/img/546.gif' : 'https://vxeui.com/resource/img/673.gif',
+        imgList1: i % 4 === 0
+          ? [
+              { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+            ]
+          : [
+              { name: 'fj573.jpeg', url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+              { name: 'fj562.png', url: 'https://vxeui.com/resource/img/fj562.png' }
+            ],
+        flag1: i % 5 === 0
+      }
+      for (let j = 0; j < 120; j++) {
+        item[`col${j}`] = `值_${i}_${j}`
+      }
+      dataList.push(item)
+    }
+
+    const startTime = Date.now()
+    gridOptions.data = dataList
+    gridOptions.loading = false
+    nextTick(() => {
+      VxeUI.modal.message({
+        content: `加载时间 ${Date.now() - startTime} 毫秒`,
+        status: 'success'
+      })
+    })
+  }, 100)
+}
+
+loadList(200)
+</script>
+```
+
 #### 自适应列宽
 
 **自适应列宽**：可以通过 `width`='auto' | `min-width`='auto' 来启用自适应列宽功能。
@@ -70703,7 +70861,7 @@ loadList(500)
 
 #### 设置同等行高
 
-**设置行高**：纵向虚拟滚动启用后，还可以通过 `cell-config`.height 修改单元格的高度
+**设置同等行高**：纵向虚拟滚动启用后，还可以通过 `cell-config`.height 修改单元格的高度
 
 ```vue
 <template>
@@ -70901,7 +71059,7 @@ loadList()
 
 #### 自适应行高 + 纵向和横向
 
-**自适应行高 + 纵向和横向虚拟滚动**：同时开启纵向与横向虚拟滚动与自定义行高
+**自适应行高 + 纵向和横向**：同时开启纵向与横向虚拟滚动与自定义行高
 
 **注意事项**：需要注意动态行高与横向虚拟滚动同时使用时，由于其他被卷去的单元格是不渲染，当滑动到可视区就会被渲染，这时可能由于后面的单元格比前面的单元格高一些，就会有一种单元格突然变高的特性
 
@@ -71373,7 +71531,7 @@ loadList()
 
 #### 设置不同行高 + 自适应行高
 
-**设置行高 + 自适应行高**：自适应行高的同时与设置指定行的行高，通过调用 `setRowHeight` 设置行高与 `getRowHeight` 获取行高，需要设置 `row-config`.`keyField` 行主键。对于需要给指定行自定义计算行高设置时可能会用到，非常灵活的自定义每一行的行高
+**设置不同行高 + 自适应行高**：自适应行高的同时与设置指定行的行高，通过调用 `setRowHeight` 设置行高与 `getRowHeight` 获取行高，需要设置 `row-config`.`keyField` 行主键。对于需要给指定行自定义计算行高设置时可能会用到，非常灵活的自定义每一行的行高
 
 ```vue
 <template>
@@ -71823,7 +71981,7 @@ loadDataAndColumns(20)
 
 #### 使用分组表头
 
-**分组表头**：通过 `virtual-y-config` 开启纵向虚拟滚动，支持分组表头
+**使用分组表头**：通过 `virtual-y-config` 开启纵向虚拟滚动，支持分组表头
 
 ```vue
 <template>
@@ -72076,7 +72234,7 @@ loadDataAndColumns(20)
 
 #### 使用表尾
 
-**显示表尾数据**：同时开启纵向与横向虚拟滚动，并通过 `showFooter` 和 `footerData` 显示表尾数据
+**使用表尾**：同时开启纵向与横向虚拟滚动，并通过 `show-footer` 和 `footer-data` 显示表尾数据
 
 ```vue
 <template>
@@ -72494,7 +72652,7 @@ loadList(500)
 
 #### 大量单元格合并
 
-**超大量单元格合并**：当通过 `merge-cells` 或调用函数 `setMergeCells`、`setMergeCells` 来设置合并时，会自动对合并进行优化到最流畅效果
+**大量单元格合并**：当通过 `merge-cells` 或调用函数 `setMergeCells`、`setMergeCells` 来设置合并时，会自动对合并进行优化到最流畅效果
 
 ```vue
 <template>
@@ -72641,7 +72799,7 @@ onMounted(() => {
 
 #### 树形 + 纵向
 
-**树结构**：启用纵向虚拟滚动，与虚拟列表行为完全一致，区别是需要设置 `transform` 开启自动将列表转成树结构
+**树形 + 纵向**：启用纵向虚拟滚动，与虚拟列表行为完全一致，区别是需要设置 `transform` 开启自动将列表转成树结构
 
 **注意事项**：虚拟滚动仅支持 `transform` 模式
 
@@ -72728,7 +72886,7 @@ loadList()
 
 #### 树形 + 纵向和横向
 
-**树结构**：同时开启纵向与横向虚拟滚动，支持树结构层级数据
+**树形 + 纵向和横向**：同时开启纵向与横向虚拟滚动，支持树结构层级数据
 
 **注意事项**：虚拟滚动仅支持 `transform` 模式
 
@@ -72876,7 +73034,7 @@ loadList()
 
 #### 树拖拽 + 纵向
 
-**拖拽调整树顺序**：开启虚拟滚动后，通过行拖拽调整树节点的顺序
+**树拖拽 + 纵向**：开启虚拟滚动后，通过行拖拽调整树节点的顺序
 
 **注意事项**：虚拟滚动仅支持 `transform` 模式
 
@@ -72965,7 +73123,7 @@ loadList()
 
 #### 展开行
 
-**纵向虚拟滚动和展开行同时使用**：通过 `virtual-y-config` 开启纵向虚拟滚动，同时使用展开行
+**展开行**：通过 `virtual-y-config` 开启纵向虚拟滚动，同时使用展开行
 
 ```vue
 <template>
@@ -73036,7 +73194,7 @@ loadList(500)
 
 #### 展开行 + 复杂子表渲染
 
-**纵向虚拟滚动和展开行与冻结列**：纵向虚拟滚动、展开行与冻结列同时使用，展开行中嵌套子表格
+**展开行 + 复杂子表渲染**：纵向虚拟滚动、展开行与冻结列同时使用，展开行中嵌套子表格
 
 ```vue
 <template>
@@ -73130,7 +73288,7 @@ loadList(500)
 
 #### 可编辑 + 纵向
 
-**可编辑**：开启虚拟滚动后支持单元格编辑，可切换不同数据量并增删行
+**可编辑 + 纵向**：开启虚拟滚动后支持单元格编辑，可切换不同数据量并增删行
 
 ```vue
 <template>
@@ -73263,7 +73421,7 @@ loadList(500)
 
 #### 可编辑 + 纵向和横向
 
-**可编辑表格**：同时开启纵向与横向虚拟滚动，并支持单元格编辑与增删行
+**可编辑 + 纵向和横向**：同时开启纵向与横向虚拟滚动，并支持单元格编辑与增删行
 
 **同时纵向与横向虚拟滚动**：如果同时加载超大量行与列，需要大内存与更长的预加载时间
 
@@ -73613,7 +73771,7 @@ findList()
 
 #### 查询接口
 
-**配置查询接口**：只需要配置好数据源即可；非常简单就可以渲染一个表格，从每个页面重复写冗余的代码中解放出来。 通过 `proxy-config`.`ajax`.query 配置查询接口
+**查询接口**：只需要配置好数据源即可；非常简单就可以渲染一个表格，从每个页面重复写冗余的代码中解放出来。 通过 `proxy-config`.`ajax`.query 配置查询接口
 
 ```vue
 <template>
@@ -73763,7 +73921,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 分页查询接口
 
-**配置分页查询接口**：分页查询跟列表查询的配置是一模一样的，区别就是多加一个分页配置项 `pager-config`，以及接口响应结果带分页信息
+**分页查询接口**：分页查询跟列表查询的配置是一模一样的，区别就是多加一个分页配置项 `pager-config`，以及接口响应结果带分页信息
 
 ```vue
 <template>
@@ -73963,7 +74121,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 操作分页
 
-**切换页数**：手动调用分页方法切换页码、每页条数或重新加载
+**手动调用 - 操作分页**：手动调用分页方法切换页码、每页条数或重新加载
 
 ```vue
 <template>
@@ -74246,7 +74404,7 @@ const reloadEvent = () => {
 
 #### 工具栏 - 查询
 
-**与工具栏刷新配合使用**：通过 `proxy-config`.`ajax`.query 配置获取列表数据源，再通过 `toolbar-config`.`refresh` 开启工具栏刷新按钮。刷新按钮会在点击后自动调用 ajax.query 并将数据进行渲染。
+**工具栏 - 查询**：通过 `proxy-config`.`ajax`.query 配置获取列表数据源，再通过 `toolbar-config`.`refresh` 开启工具栏刷新按钮。刷新按钮会在点击后自动调用 ajax.query 并将数据进行渲染。
 
 **补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
 
@@ -74324,7 +74482,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 查询
 
-**手动调用查询**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用刷新列表，通过调用提交代理 `commitProxy`(code) 方法
+**手动调用 - 查询**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用刷新列表，通过调用提交代理 `commitProxy`(code) 方法
 
 **补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
 
@@ -74549,7 +74707,7 @@ const queryEvent = () => {
 
 #### 集成排序查询
 
-**集成服务端排序**：服务端筛选使用数据代理，通过设置参数 `sort-config`.`remote` 和 `proxy-config`.`sort` 就可以实现自动调用 query 查询
+**集成排序查询**：服务端筛选使用数据代理，通过设置参数 `sort-config`.`remote` 和 `proxy-config`.`sort` 就可以实现自动调用 query 查询
 
 ```vue
 <template>
@@ -74792,7 +74950,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 操作排序
 
-**实现单列的服务端排序**：手动设置排序条件实现单列服务端排序
+**手动调用 - 操作排序**：手动设置排序条件实现单列服务端排序
 
 ```vue
 <template>
@@ -75097,7 +75255,7 @@ const handleClearEvent: VxeButtonEvents.Click = ({ $event }) => {
 
 #### 集成筛选查询
 
-**集成服务端筛选**：服务端筛选使用数据代理，通过设置参数 `filter-config`.`remote` 和 `proxy-config`.`filter` 就可以实现自动调用 query 查询
+**集成筛选查询**：服务端筛选使用数据代理，通过设置参数 `filter-config`.`remote` 和 `proxy-config`.`filter` 就可以实现自动调用 query 查询
 
 ```vue
 <template>
@@ -75228,7 +75386,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 集成表单查询
 
-**配置表单查询**：只需要通过 `form-config`.items 配置表单项并通过 `proxy-config`.form 启用表单数据代理，就可以非常简单的渲染一个查询表单。 如果需要默认值，还可以通过 `itemRender`.`defaultValue` 设置
+**集成表单查询**：只需要通过 `form-config`.items 配置表单项并通过 `proxy-config`.form 启用表单数据代理，就可以非常简单的渲染一个查询表单。 如果需要默认值，还可以通过 `item-render`.`defaultValue` 设置
 
 ```vue
 <template>
@@ -75343,7 +75501,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**集成表单查询**：通过设置 `itemRender`.`changeToSubmit` 是否在 change 时自动提交,该参数对于下拉选项类型的控件就非常有用了
+**集成表单查询**：通过设置 `item-render`.`changeToSubmit` 是否在 change 时自动提交,该参数对于下拉选项类型的控件就非常有用了
 
 ```vue
 <template>
@@ -75739,7 +75897,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 集成表尾查询
 
-**配置表尾汇总查询**：通过 `proxy-config`.`ajax`.queryFooter 配置查询表尾接口
+**集成表尾查询**：通过 `proxy-config`.`ajax`.queryFooter 配置查询表尾接口
 
 ```vue
 <template>
@@ -75872,7 +76030,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 集成分页序号
 
-**代理分页序号**：代理分页序号，如果希望序号跟随分页而变化，可以通过 `form-config`.seq 启用分页序号。
+**集成分页序号**：代理分页序号，如果希望序号跟随分页而变化，可以通过 `form-config`.seq 启用分页序号。
 
 ```vue
 <template>
@@ -75988,7 +76146,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 工具栏 - 全量数据导出
 
-**实现全量数据导出**：当选择导出全量数据时，导出按钮会在点击后自动调用 ajax.queryAll 并将数据进行导出。
+**工具栏 - 全量数据导出**：当选择导出全量数据时，导出按钮会在点击后自动调用 ajax.queryAll 并将数据进行导出。
 
 ```vue
 <template>
@@ -76118,7 +76276,7 @@ const exportEvent = () => {
 
 #### 工具栏 - 服务端导出
 
-**实现服务端导出**：通过设置 export-config.remote 和 export-config.exportMethod 来自定义导出，当使用自定义导出时，组件将不会做任何操作，完成由自己控制。
+**工具栏 - 服务端导出**：通过设置 export-config.remote 和 export-config.exportMethod 来自定义导出，当使用自定义导出时，组件将不会做任何操作，完成由自己控制。
 
 ```vue
 <template>
@@ -76268,7 +76426,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 工具栏 - 删除已选
 
-**配置删除行接口**：通过 `proxy-config`.`ajax`.delete 配置删除接口
+**工具栏 - 删除已选**：通过 `proxy-config`.`ajax`.delete 配置删除接口
 
 **补充说明**：内置功能 code：delete（删除选中）
 
@@ -76360,7 +76518,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 删除已选
 
-**手动调用删除已选行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
+**手动调用 - 删除已选**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
 
 ```vue
 <template>
@@ -76451,7 +76609,7 @@ const batchRemoveEvent = () => {
 
 #### 工具栏 - 批量标记删除
 
-**配置批量标记删除**：通过 `proxy-config`.`ajax`.save 保存接口
+**工具栏 - 批量标记删除**：通过 `proxy-config`.`ajax`.save 保存接口
 
 **补充说明**：内置功能 code：mark_cancel（标记/取消标记）save（保存）
 
@@ -76544,7 +76702,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 标记删除状态
 
-**手动调用标记删除行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用将指定行标记为删除状态，通过调用 `setPendingRow` 方法设置标记状态。最后通过调用提交代理 `commitProxy`(code) 方法保存。
+**手动调用 - 标记删除状态**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用将指定行标记为删除状态，通过调用 `setPendingRow` 方法设置标记状态。最后通过调用提交代理 `commitProxy`(code) 方法保存。
 
 ```vue
 <template>
@@ -76645,7 +76803,7 @@ const saveEvent = () => {
 
 #### 工具栏 - 增删改查
 
-**增删改查**：配置数据代理，通用通用型表格，比如所有表格的格式和接口都是类似的，那么就只需要配置就能很简单的实现增删改查
+**工具栏 - 增删改查**：配置数据代理，通用通用型表格，比如所有表格的格式和接口都是类似的，那么就只需要配置就能很简单的实现增删改查
 
 ```vue
 <template>
@@ -76827,7 +76985,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 手动调用 - 增删改查
 
-**手动调用删除已选行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
+**手动调用 - 增删改查**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
 
 ```vue
 <template>
@@ -77086,7 +77244,7 @@ const saveEvent = () => {
 
 #### 实现表格搜索
 
-**实现表格搜索功能**：通过输入关键字过滤表格数据并高亮匹配内容，示例使用节流函数控制搜索频率
+**实现表格搜索**：通过输入关键字过滤表格数据并高亮匹配内容，示例使用节流函数控制搜索频率
 
 ```vue
 <template>
@@ -77185,7 +77343,7 @@ handleSearch()
 
 #### 实现树形表格搜索
 
-**实现树形表格搜索功能**：通过搜索条件过滤树结构数据并高亮匹配内容，搜索后自动展开所有树节点
+**实现树形表格搜索**：通过搜索条件过滤树结构数据并高亮匹配内容，搜索后自动展开所有树节点
 
 ```vue
 <template>
@@ -77439,7 +77597,7 @@ handleSearch()
 
 ##### 是否显示
 
-**禁用滚动条**：通过 `scrollbar-config`.`visible` 来禁用滚动条
+**是否显示**：通过 `scrollbar-config`.`visible` 来禁用滚动条
 
 ```vue
 <template>
@@ -77613,7 +77771,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'scrollbarConf
 
 ##### 滚动条位置
 
-**调整滚动条位置**：通过 `scrollbar-config`.`xConfig`.`position` 和 `scrollbar-config`.`yConfig`.`position` 设置滚动条的位置
+**滚动条位置**：通过 `scrollbar-config`.`xConfig`.`position` 和 `scrollbar-config`.`yConfig`.`position` 设置滚动条的位置
 
 ```vue
 <template>
@@ -77693,7 +77851,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 ##### 使用滚动条
 
-**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+**使用滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
 
 ```vue
 <template>
@@ -77854,7 +78012,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'scrollbarConf
 
 ##### 滚动条颜色
 
-**滚动条背景色**：可以通过 css 变量修改滚动条背景色
+**滚动条颜色**：可以通过 css 变量修改滚动条背景色
 
 ```vue
 <template>
@@ -78000,7 +78158,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
-**表尾数据**：设置滚动条显示位置的同时，通过 `showFooter` 和 `footerData` 显示表尾数据
+**表尾数据**：设置滚动条显示位置的同时，通过 `show-footer` 和 `footer-data` 显示表尾数据
 
 ```vue
 <template>
@@ -78136,7 +78294,7 @@ const gridOptions = reactive<VxeWithRequired<VxeGridProps<RowVO>, 'scrollbarConf
 
 ##### 悬浮滚动条
 
-**悬浮滚动条**：通过 `scrollbar-config`.`fluent-overlay` 是否启用悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽
+**悬浮滚动条**：通过 `scrollbar-config`.`fluentOverlay` 是否启用悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽
 
 ```vue
 <template>
@@ -78309,7 +78467,7 @@ const gridEvents: VxeGridListeners<RowVO> = {
 
 #### 数据加载事件
 
-**数据渲染事件**：可以通过 `data-change`、`init-rendered`、`data-rendered` 等监听数据变化事件
+**数据加载事件**：可以通过 `data-change`、`init-rendered`、`data-rendered` 等监听数据变化事件
 
 ```vue
 <template>
@@ -78377,7 +78535,7 @@ const loadList = (size: number) => {
 
 #### 点击/双击事件
 
-**点击事件**：可以通过 `cell-click`、`cell-dblclick` 监听单元格的点击、行点击事件，双击事件等事件
+**点击/双击事件**：可以通过 `cell-click`、`cell-dblclick` 监听单元格的点击、行点击事件，双击事件等事件
 
 ```vue
 <template>
@@ -79179,7 +79337,7 @@ loadList()
 
 #### 紧凑型单元格
 
-**紧凑模式**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
+**紧凑型单元格**：通过 `cell-config`.`height` 和 `cell-config`.`padding` 来修改默认单元格高度和边距
 
 **小提示**：当行高越小，渲染的单元格数量越多，将会影响流畅度
 
@@ -79260,7 +79418,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 单元格性能优化
 
-**最优性能**：提前转换好数据的方式，适用于纯文本展示的场景，不能自定义逻辑和自定义模板
+**单元格性能优化**：提前转换好数据的方式，适用于纯文本展示的场景，不能自定义逻辑和自定义模板
 
 **补充说明**：渲染性能：提前转换好数据给data=[{...}]（最优） > `formatter`格式化，field值发生变化时调用（优） > `slots`自定义插槽模板，实时响应调用（差）
 
@@ -79728,7 +79886,7 @@ const gridOptions3 = reactive<VxeGridProps<RowVO>>({
 
 #### 定位行、定位列的使用
 
-**定位行、定位列**：通过调用 `scrollToRow` 或 `scrollToColumn` 滚动到对应的单元格。该功能对于很多场景都非常有用，调用定位可以使单元格始终保持在表格的可视区内。
+**定位行、定位列的使用**：通过调用 `scrollToRow` 或 `scrollToColumn` 滚动到对应的单元格。该功能对于很多场景都非常有用，调用定位可以使单元格始终保持在表格的可视区内。
 
 **小提示**：如果不定行高的虚拟滚动，由于滚动过程才渲染，调用定位时会有一定的偏差，可以多调用用一次提高准确度
 
@@ -80248,7 +80406,7 @@ addRow()
 
 #### 实现反转列与行
 
-**模拟反转表格**：模拟反转表格，只需要将 columns 和 data 数据进行反转就可以实现，仅仅只是展示反转
+**实现反转列与行**：模拟反转表格，只需要将 columns 和 data 数据进行反转就可以实现，仅仅只是展示反转
 
 ```vue
 <template>
@@ -80391,7 +80549,7 @@ reverseTable()
 
 #### 实现上传文件列表
 
-**实现文件列表**：通过 VxeUI.readFile 选择本地文件，并在表格中展示文件列表
+**实现上传文件列表**：通过 VxeUI.readFile 选择本地文件，并在表格中展示文件列表
 
 ```vue
 <template>
@@ -80455,7 +80613,7 @@ const removeRow = (row: RowVO) => {
 
 #### 实现多行文本溢出省略
 
-**实现单元格多行文本溢出省略**：实现 3 行文本溢出隐藏，支持自定义行数
+**实现多行文本溢出省略**：实现 3 行文本溢出隐藏，支持自定义行数
 
 **注意事项**：该方式不支持自动显示溢出文本提示，可以配合 `tooltip-config`.`showAll` 使用
 
@@ -80515,7 +80673,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现最小行高同时自适应行高
 
-**同时支持自适应行高**：当需要设置默认行高的同时支持内容自适应行高
+**实现最小行高同时自适应行高**：当需要设置默认行高的同时支持内容自适应行高
 
 ```vue
 <template>
@@ -80574,7 +80732,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现动态生成月份表头
 
-**动态生成月份表头**：通过年份选择器切换年份，动态生成对应年份的月份表头列
+**实现动态生成月份表头**：通过年份选择器切换年份，动态生成对应年份的月份表头列
 
 ```vue
 <template>
@@ -81140,7 +81298,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现粘贴上传
 
-**实现粘贴自动上传图片/附件**：支持截图后通过才快捷键粘贴上传
+**实现粘贴上传**：支持截图后通过才快捷键粘贴上传
 
 ```vue
 <template>
@@ -81778,7 +81936,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 实现产品对比表
 
-**实现产品参数对比表**：通过自定义列插槽与样式实现产品参数对比表
+**实现产品对比表**：通过自定义列插槽与样式实现产品参数对比表
 
 ```vue
 <template>

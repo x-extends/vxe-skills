@@ -62,7 +62,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 尺寸大小
 
-**大小尺寸**：可以设置大小尺寸：medium / small / mini
+**尺寸大小**：可以设置大小尺寸：medium / small / mini
 
 ```vue
 <template>
@@ -440,7 +440,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 日期解析格式
 
-**日期格式**：支持字符串日期格式自定义，通过 `task-config`.`dateFormat`='yyyy-MM-dd HH:mm:ss' 来设置
+**日期解析格式**：支持字符串日期格式自定义，通过 `task-config`.`dateFormat`='yyyy-MM-dd HH:mm:ss' 来设置
 
 ```vue
 <template>
@@ -481,7 +481,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**日期解析格式**：当时间轴按天展示是，默认是按天解析，当需要精确到时分秒时，可以自定义解析格式
+**日期解析格式**：当时间轴按天展示时，默认是按天解析，当需要精确到时分秒时，可以自定义解析格式
 
 ```vue
 <template>
@@ -724,7 +724,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 拖拽调整列宽
 
-**列宽拖拽调整**：通过设置 `column-config`.`resizable` 属性启用列宽拖动功能
+**拖拽调整列宽**：通过设置 `column-config`.`resizable` 属性启用列宽拖动功能
 
 ```vue
 <template>
@@ -840,7 +840,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 拖拽调整行高
 
-**行高拖拽调整**：通过设置 `row-config`.`resizable` 和 `row-resize` 属性启用行高拖动功能
+**拖拽调整行高**：通过设置 `row-config`.`resizable` 和 `row-resize` 属性启用行高拖动功能
 
 ```vue
 <template>
@@ -2827,7 +2827,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 设置小列列宽
 
-**列最小宽度**：列最小宽度，通过设置 `min-width` 参数，对于需要限制最小宽时就非常有用了
+**设置小列列宽**：列最小宽度，通过设置 `min-width` 参数，对于需要限制最小宽时就非常有用了
 
 ```vue
 <template>
@@ -2872,7 +2872,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 设置最大列宽
 
-**列最大宽度**：列最大宽度，通过设置 `max-width` 参数，对于存在宽度或最小宽时，希望限制在最大宽度内时就非常有用了
+**设置最大列宽**：列最大宽度，通过设置 `max-width` 参数，对于存在宽度或最小宽时，希望限制在最大宽度内时就非常有用了
 
 **注意事项**：避免全部列都使用最大列宽，应该当所有列加起来的宽度小于表格宽度时，就会出现空白区
 
@@ -3427,6 +3427,64 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
+辅助文件 `demo2.format.ts`：
+
+```ts
+import { VxeUI } from 'vxe-pc-ui'
+import XEUtils from 'xe-utils'
+
+// 格式化日期，默认 yyyy-MM-dd HH:mm:ss
+VxeUI.formats.add('formatDate', {
+  tableCellFormatMethod ({ cellValue }, format?: string) {
+    return XEUtils.toDateString(cellValue, format || 'yyyy-MM-dd HH:mm:ss')
+  }
+})
+
+// 四舍五入金额，每隔3位逗号分隔，默认2位数
+VxeUI.formats.add('formatAmount', {
+  tableCellFormatMethod ({ cellValue }, digits = 2) {
+    return XEUtils.commafy(XEUtils.toNumber(cellValue), { digits })
+  },
+  tableFooterCellFormatMethod ({ itemValue }, digits = 2) {
+    return XEUtils.commafy(XEUtils.toNumber(itemValue), { digits })
+  }
+})
+
+// 格式化银行卡，默认每4位空格隔开
+VxeUI.formats.add('formatBankcard', {
+  tableCellFormatMethod ({ cellValue }) {
+    return XEUtils.commafy(XEUtils.toValueString(cellValue), { spaceNumber: 4, separator: ' ' })
+  }
+})
+
+// 向下舍入,默认两位数
+VxeUI.formats.add('formatCutNumber', {
+  tableCellFormatMethod ({ cellValue }, digits = 2) {
+    return XEUtils.toFixed(XEUtils.floor(cellValue, digits), digits)
+  },
+  tableFooterCellFormatMethod ({ itemValue }, digits = 2) {
+    return XEUtils.toFixed(XEUtils.floor(itemValue, digits), digits)
+  }
+})
+
+// 四舍五入,默认两位数
+VxeUI.formats.add('formatFixedNumber', {
+  tableCellFormatMethod ({ cellValue }, digits = 2) {
+    return XEUtils.toFixed(XEUtils.round(cellValue, digits), digits)
+  },
+  tableFooterCellFormatMethod ({ itemValue }, digits = 2) {
+    return XEUtils.toFixed(XEUtils.round(itemValue, digits), digits)
+  }
+})
+
+// 格式化性别
+VxeUI.formats.add('formatSex', {
+  tableCellFormatMethod ({ cellValue }) {
+    return cellValue ? (cellValue === '1' ? '男' : '女') : ''
+  }
+})
+```
+
 #### HTML 类型
 
 **HTML 类型**：设置 `type`=`html` 显示为 HTML 标签，不支持和其他功能列共存，需要启用 `column-config`.`useKey` 与 `row-config`.`useKey`
@@ -3836,7 +3894,7 @@ const loadList3Event = () => {
 
 #### 列配置
 
-**更新列配置**：表格列 `columns` 和数据 `data` 都是双向同步，改变对应的属性即可更新
+**列配置**：表格列 `columns` 和数据 `data` 都是双向同步，改变对应的属性即可更新
 
 ```vue
 <template>
@@ -4085,7 +4143,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 对齐方式
 
-**列对齐方式**：通过 `align` 设置指定列的对齐方式
+**对齐方式**：通过 `align` 设置指定列的对齐方式
 
 ```vue
 <template>
@@ -4872,7 +4930,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 数据表格列
 
-**获取当前列**：可以通过调用 `getColumns`, `getTableColumn` 等方法获取当前列信息
+**数据表格列**：可以通过调用 `getColumns`, `getTableColumn` 等方法获取当前列信息
 
 ```vue
 <template>
@@ -4948,7 +5006,7 @@ const handleGetColumn = () => {
 
 #### 获取表格数据
 
-**获取当前数据**：可以通过调用 `getData`, `getTableData` 等方法获取当前数据
+**获取表格数据**：可以通过调用 `getData`, `getTableData` 等方法获取当前数据
 
 ```vue
 <template>
@@ -5017,7 +5075,7 @@ const handleGetData = () => {
 
 #### 高亮列
 
-**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+**高亮列**：通过设置 `column-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -5289,7 +5347,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 基础
 
-**配置式表格**：适合用于低代码平台，纯 JSON 生成表单
+**基础**：适合用于低代码平台，纯 JSON 生成表单
 
 ```vue
 <template>
@@ -5387,7 +5445,7 @@ const tableData = ref<RowVO[]>([
 
 #### 完整案例
 
-**完整示例**：综合演示甘特图常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
+**完整案例**：综合演示甘特图常用功能：边框、斑马纹、加载中、列宽拖动、悬浮行高亮、复选框范围选择、列筛选、排序及格式化等
 
 ```vue
 <template>
@@ -5500,7 +5558,7 @@ onMounted(() => {
 
 #### 自适应列宽
 
-**根据内容自适应宽度**：当值设置为 `width`='auto' | `min-width`='auto' 时可以根据内容自适应宽度
+**自适应列宽**：当值设置为 `width`='auto' | `min-width`='auto' 时可以根据内容自适应宽度
 
 ```vue
 <template>
@@ -5659,7 +5717,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 设置列高
 
-**自适应列高**：列头默认是自适应高度的，内容多高就多高
+**设置列高**：列头默认是自适应高度的，内容多高就多高
 
 ```vue
 <template>
@@ -6109,7 +6167,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 显示进度
 
-**显示任务进度**：通过 `task-bar-config`.`showProgress` 显示任务进度
+**显示进度**：通过 `task-bar-config`.`showProgress` 显示任务进度
 
 ```vue
 <template>
@@ -6163,7 +6221,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 显示标题
 
-**显示任务内容**：通过 `task-bar-config`.`showContent` 显示任务内容
+**显示标题**：通过 `task-bar-config`.`showContent` 显示任务内容
 
 ```vue
 <template>
@@ -6268,7 +6326,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 圆角
 
-**任务条圆角**：通过任务条配置设置圆角样式，让任务条外观更柔和
+**圆角**：通过任务条配置设置圆角样式，让任务条外观更柔和
 
 ```vue
 <template>
@@ -6322,7 +6380,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 颜色
 
-**任务条颜色**：通过 `task-bar-config`.`bar-style` 自定义任务条颜色
+**颜色**：通过 `task-bar-config`.`bar-style` 自定义任务条颜色
 
 ```vue
 <template>
@@ -6445,7 +6503,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 提示信息
 
-**显示任务提示信息**：通过 `task-bar-config`.`showTooltip` 显示任务提示信息
+**提示信息**：通过 `task-bar-config`.`showTooltip` 显示任务提示信息
 
 ```vue
 <template>
@@ -6507,7 +6565,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 自定义任务条内容
 
-**自定义任务条模板**：通过 task-bar 插槽自定义任务条内容，可以展示负责人、进度等更多信息
+**自定义任务条内容**：通过 task-bar 插槽自定义任务条内容，可以展示负责人、进度等更多信息
 
 ```vue
 <template>
@@ -6868,7 +6926,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 行样式
 
-**行样式**：通过 `task-view-config`.`viewStyle`.`cellStyle` 设置任务视图行样式
+**行样式**：通过 `task-view-config`.`viewStyle`.`rowStyle` 设置任务视图行样式
 
 ```vue
 <template>
@@ -7212,7 +7270,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 显示折叠按钮
 
-**是否显示折叠按钮**：通过设置 `task-split-config`.`showCollapseTableButton`, `task-split-config`.`showCollapseTaskButton` 设置是否显示折叠按钮
+**显示折叠按钮**：通过设置 `task-split-config`.`showCollapseTableButton`, `task-split-config`.`showCollapseTaskButton` 设置是否显示折叠按钮
 
 ```vue
 <template>
@@ -7412,7 +7470,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 设置单元格边距
 
-**单元格边距**：可以通过 `cell-config`.`padding` 显示单元格边距
+**设置单元格边距**：可以通过 `cell-config`.`padding` 显示单元格边距
 
 ```vue
 <template>
@@ -7579,7 +7637,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 设置行高
 
-**单元格高度**：可以通过 `cell-config`.`height` 设置所有单元格高度
+**设置行高**：可以通过 `cell-config`.`height` 设置所有单元格高度
 
 ```vue
 <template>
@@ -7748,7 +7806,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 将多行进行合并
 
-**将行进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**将多行进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 ```vue
 <template>
@@ -7813,7 +7871,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 将多列进行合并
 
-**将列进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**将多列进行合并**：通过设置 `merge-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 ```vue
 <template>
@@ -7874,7 +7932,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 表头合并
 
-**合并列头**：通过设置 `merge-header-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
+**表头合并**：通过设置 `merge-header-cells`={ row: 第几行开始, col: 第几列开始, rowspan: 合并多少行, colspan: 合并多少列 } 配置合并规则
 
 **由于临时合并的特性**：由于临时合并的特性，可以配置 `columns-change` 事件，在列更新时重新计算合并规则
 
@@ -8069,7 +8127,7 @@ const saveMergeData = () => {
 
 #### FormatNumberInput 格式化数值
 
-**负数自动标红**：FormatNumberInput 格式化数字, { name: 'FormatNumberInput', showNegativeStatus: boolean, props: {} }
+**FormatNumberInput 格式化数值**：FormatNumberInput 格式化数字, { name: 'FormatNumberInput', showNegativeStatus: boolean, props: {} }
 
 **注意事项**：需要注意只要特定的控件才支持自动显示负数标红
 
@@ -8139,7 +8197,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### FormatSelect 格式化列表选项
 
-**FormatSelect**：FormatSelect 格式化列表选项, { name: 'FormatSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+**FormatSelect 格式化列表选项**：FormatSelect 格式化列表选项, { name: 'FormatSelect', options: [], optionProps: { label: 'label', value: 'value' } }
 
 ```vue
 <template>
@@ -8206,7 +8264,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### FormatTreeSelect 格式化树选项
 
-**FormatTreeSelect**：FormatTreeSelect 格式化树选项 { name: 'FormatTreeSelect', options: [], optionProps: { label: 'label', value: 'value' } }
+**FormatTreeSelect 格式化树选项**：FormatTreeSelect 格式化树选项 { name: 'FormatTreeSelect', options: [], optionProps: { label: 'label', value: 'value' } }
 
 ```vue
 <template>
@@ -8286,7 +8344,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeText 文本
 
-**文本**：查看 `text` 文档 API
+**VxeText 文本**：查看 `text` 文档 API
 
 ```vue
 <template>
@@ -8363,7 +8421,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeLink 链接
 
-**链接**：查看 `link` 文档 API
+**VxeLink 链接**：查看 `link` 文档 API
 
 ```vue
 <template>
@@ -8441,7 +8499,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSwitch 开关
 
-**开关**：查看 `switch` 文档 API
+**VxeSwitch 开关**：查看 `switch` 文档 API
 
 ```vue
 <template>
@@ -8517,7 +8575,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeRadioGroup 单选组
 
-**单选组**：查看 `radio-group` 文档 API
+**VxeRadioGroup 单选组**：查看 `radio-group` 文档 API
 
 ```vue
 <template>
@@ -8603,7 +8661,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCheckbox 复选框
 
-**复选框**：查看 `checkbox` 文档 API
+**VxeCheckbox 复选框**：查看 `checkbox` 文档 API
 
 ```vue
 <template>
@@ -8682,7 +8740,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCheckboxGroup 复选组
 
-**复选组**：查看 `checkbox-group` 文档 API
+**VxeCheckboxGroup 复选组**：查看 `checkbox-group` 文档 API
 
 ```vue
 <template>
@@ -8768,7 +8826,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -8874,7 +8932,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeButtonGroup 按钮组
 
-**按钮组**：查看 `button-group` 文档 API
+**VxeButtonGroup 按钮组**：查看 `button-group` 文档 API
 
 ```vue
 <template>
@@ -8993,7 +9051,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeImage 图片
 
-**图片**：查看 `image` 文档 API
+**VxeImage 图片**：查看 `image` 文档 API
 
 ```vue
 <template>
@@ -9058,7 +9116,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeImageGroup 图片组
 
-**图片组**：查看 `image-group` 文档 API
+**VxeImageGroup 图片组**：查看 `image-group` 文档 API
 
 ```vue
 <template>
@@ -9159,7 +9217,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTextEllipsis 多行文本溢出省略
 
-**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+**VxeTextEllipsis 多行文本溢出省略**：查看 `text-ellipsis` 文档 API
 
 **小提示**：但需要给单元格显示 tooltip 工具提示时，可以通过设置 `tooltip-config`.`showAll` 来开启
 
@@ -9235,7 +9293,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeRate 评分
 
-**评分**：查看 `rate` 文档 API
+**VxeRate 评分**：查看 `rate` 文档 API
 
 ```vue
 <template>
@@ -9299,7 +9357,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeUpload 上传
 
-**查看图片/附件**：查看 `upload` 文档 API
+**VxeUpload 上传**：查看 `upload` 文档 API
 
 ```vue
 <template>
@@ -9764,7 +9822,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSlider 滑块
 
-**滑块**：查看 `slider` 文档 API
+**VxeSlider 滑块**：查看 `slider` 文档 API
 
 ```vue
 <template>
@@ -9908,7 +9966,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeText 文本
 
-**文本**：查看 `text` 文档 API
+**VxeText 文本**：查看 `text` 文档 API
 
 ```vue
 <template>
@@ -9976,7 +10034,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeLink 链接
 
-**链接**：查看 `link` 文档 API
+**VxeLink 链接**：查看 `link` 文档 API
 
 ```vue
 <template>
@@ -10044,7 +10102,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTag 标签
 
-**标签**：查看 `tag` 文档 API
+**VxeTag 标签**：查看 `tag` 文档 API
 
 ```vue
 <template>
@@ -10185,7 +10243,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCheckbox 复选框
 
-**复选框**：查看 `checkbox` 文档 API
+**VxeCheckbox 复选框**：查看 `checkbox` 文档 API
 
 ```vue
 <template>
@@ -10333,7 +10391,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCheckboxGroup 复选组
 
-**复选组**：查看 `checkbox-group` 文档 API
+**VxeCheckboxGroup 复选组**：查看 `checkbox-group` 文档 API
 
 ```vue
 <template>
@@ -10493,7 +10551,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSwitch 开关
 
-**开关**：查看 `switch` 文档 API
+**VxeSwitch 开关**：查看 `switch` 文档 API
 
 ```vue
 <template>
@@ -10633,7 +10691,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeButtonGroup 按钮组
 
-**按钮组**：查看 `button-group` 文档 API
+**VxeButtonGroup 按钮组**：查看 `button-group` 文档 API
 
 ```vue
 <template>
@@ -10775,7 +10833,7 @@ const clickEvent = (params) => {
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -11021,7 +11079,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeImage 图片
 
-**图片**：查看 `image` 文档 API
+**VxeImage 图片**：查看 `image` 文档 API
 
 ```vue
 <template>
@@ -11144,7 +11202,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeInput 单行输入框
 
-**输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -11264,7 +11322,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTextarea 文本域
 
-**文本域**：查看 `textarea` 文档 API
+**VxeTextarea 文本域**：查看 `textarea` 文档 API
 
 ```vue
 <template>
@@ -11391,7 +11449,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeUpload 上传
 
-**查看图片/附件**：通过单元格模板渲染 VxeUpload 组件，实现图片/附件的上传与查看，查看 `upload` 文档 API
+**VxeUpload 上传**：通过单元格模板渲染 VxeUpload 组件，实现图片/附件的上传与查看，查看 `upload` 文档 API
 
 ```vue
 <template>
@@ -11773,7 +11831,7 @@ const uploadMethod: VxeUploadPropTypes.UploadMethod = ({ file }) => {
 
 #### VxeModal 弹窗
 
-**弹窗**：查看 `modal` 文档 API
+**VxeModal 弹窗**：查看 `modal` 文档 API
 
 ```vue
 <template>
@@ -11913,7 +11971,7 @@ const confirmSubEvent = () => {
 
 #### VxeDrawer 抽屉
 
-**抽屉**：查看 `drawer` 文档 API
+**VxeDrawer 抽屉**：查看 `drawer` 文档 API
 
 ```vue
 <template>
@@ -12050,7 +12108,7 @@ const confirmSubEvent = () => {
 
 #### VxeImageGroup 图片组
 
-**图片组**：查看 `image-group` 文档 API
+**VxeImageGroup 图片组**：查看 `image-group` 文档 API
 
 ```vue
 <template>
@@ -12141,7 +12199,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeRadioGroup 单选组
 
-**单选组**：查看 `radio-group` 文档 API
+**VxeRadioGroup 单选组**：查看 `radio-group` 文档 API
 
 ```vue
 <template>
@@ -12209,7 +12267,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeRate 评分
 
-**评分**：查看 `rate` 文档 API
+**VxeRate 评分**：查看 `rate` 文档 API
 
 ```vue
 <template>
@@ -12266,7 +12324,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSlider 滑块
 
-**滑块**：查看 `slider` 文档 API
+**VxeSlider 滑块**：查看 `slider` 文档 API
 
 ```vue
 <template>
@@ -12323,7 +12381,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTextEllipsis 文本溢出省略
 
-**多行文本溢出省略**：查看 `text-ellipsis` 文档 API
+**VxeTextEllipsis 文本溢出省略**：查看 `text-ellipsis` 文档 API
 
 ```vue
 <template>
@@ -13055,7 +13113,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 拖拽模式
 
-**调整列宽**：调整列宽之后，对于未设置列宽的列会重新动态分配剩余宽度
+**拖拽模式**：调整列宽之后，对于未设置列宽的列会重新动态分配剩余宽度
 
 ```vue
 <template>
@@ -13188,7 +13246,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 分组列头
 
-**分组表头列宽拖动**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
+**分组列头**：通过 `column-config`.`resizable` 启用列宽拖动后，分组表头也支持拖动调整列宽
 
 ```vue
 <template>
@@ -13360,7 +13418,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 冻结列
 
-**冻结列列宽调整**：冻结左列宽拖动（冻结左不允许超过表格右边距）
+**冻结列**：冻结左列宽拖动（冻结左不允许超过表格右边距）
 
 ```vue
 <template>
@@ -13633,7 +13691,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 所有单元格可拖拽
 
-**所有单元格可拖拽调整列宽**：通过 `resizable-config`.`isAllColumnDrag` 启用所有单元格允许拖拽调整列宽
+**所有单元格可拖拽**：通过 `resizable-config`.`isAllColumnDrag` 启用所有单元格允许拖拽调整列宽
 
 ```vue
 <template>
@@ -14002,7 +14060,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 **标准结构**：通过设置 `show-footer` 开启表尾和 `footer-data` 设置表尾数据，结构和 data 一致
 
-**参数 和 一样都是响应式的**：参数 `footer-data` 和 `data` 一样都是响应式的
+**响应式参数**：参数 `footer-data` 和 `data` 一样都是响应式的
 
 ```vue
 <template>
@@ -14292,7 +14350,7 @@ const clearRadioRowEvent = () => {
 
 #### 显示隐藏
 
-**单元格触发**：单元格触发，通过 `radio-config`.`trigger` 指定触发方式
+**显示隐藏**：单元格触发，通过 `radio-config`.`trigger` 指定触发方式
 
 ```vue
 <template>
@@ -14918,7 +14976,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 触发方式
 
-**单元格触发**：单元格触发，通过 `checkbox-config`.`trigger` 指定触发方式
+**触发方式**：单元格触发，通过 `checkbox-config`.`trigger` 指定触发方式
 
 ```vue
 <template>
@@ -15521,7 +15579,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 按键批量范围选择
 
-**按键批量范围选择**：通过 `checkbox-config`.`isShift` 启用批量选中,启用后按住快捷键和鼠标批量选取
+**按键批量范围选择**：通过 `checkbox-config`.`isShiftKey` 启用批量选中,启用后按住快捷键和鼠标批量选取
 
 ```vue
 <template>
@@ -15777,7 +15835,7 @@ const selectSize = computed(() => {
 
 #### 自定义模板
 
-**自定义插槽模板**：使用插槽 `checkbox` 来自定义模板
+**自定义模板**：使用插槽 `checkbox` 来自定义模板
 
 ```vue
 <template>
@@ -16186,7 +16244,7 @@ updateChecked2State()
 
 #### 当前行
 
-**高亮当前行**：通过设置 `row-config`.`isCurrent` 参数
+**当前行**：通过设置 `row-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -16282,7 +16340,7 @@ const getCurrentEvent = () => {
 
 #### 手动触发
 
-**手动模式**：使用 `current-row-config`.`trigger` 来设置手动模式。配合 `setCurrentRow` 方法来手动控制
+**手动触发**：使用 `current-row-config`.`trigger` 来设置手动模式。配合 `setCurrentRow` 方法来手动控制
 
 ```vue
 <template>
@@ -16395,7 +16453,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 基础使用
 
-**子任务**：子任务，通过配置 `tree-config` 和指定列 `tree-node` 属性来开启子任务 子任务支持两种结构： 1.父子层级列表，设置 `transform` 开启自动将列表转成树结构，通过 `rowField` 和 `parentField`指定字段名 2.树层级列表，带有树层级的结构
+**基础使用**：子任务，通过配置 `tree-config` 和指定列 `tree-node` 属性来开启子任务 子任务支持两种结构： 1.父子层级列表，设置 `transform` 开启自动将列表转成树结构，通过 `rowField` 和 `parentField`指定字段名 2.树层级列表，带有树层级的结构
 
 ```vue
 <template>
@@ -17369,7 +17427,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 树展开按钮
 
-**树的展开图标**：树的展开图标按钮由 `tree-config` 和 column.`tree-node` 启用，当需要展开按钮图标时，可以通过 `tree-config`.`showIcon` 来全部显示或全部隐藏。
+**树展开按钮**：树的展开图标按钮由 `tree-config` 和 column.`tree-node` 启用，当需要展开按钮图标时，可以通过 `tree-config`.`showIcon` 来全部显示或全部隐藏。
 
 ```vue
 <template>
@@ -17990,7 +18048,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**配合 . 来设置节点缩进**：配合 `tree-config`.`indent` 来设置节点缩进
+**设置节点缩进**：配合 `tree-config`.`indent` 来设置节点缩进
 
 ```vue
 <template>
@@ -18369,7 +18427,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**还可以通过 . 来设置连接线颜色**：还可以通过 `tree-config`.`lineColor` 来设置连接线颜色
+**设置连接线颜色**：还可以通过 `tree-config`.`lineColor` 来设置连接线颜色
 
 ```vue
 <template>
@@ -18557,7 +18615,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手风琴效果
 
-**手风琴展开效果**：手风琴展开效果，通过配置 `tree-config`.`accordion` 属性来开启同一级的节点，限制只能展开一个
+**手风琴效果**：手风琴展开效果，通过配置 `tree-config`.`accordion` 属性来开启同一级的节点，限制只能展开一个
 
 ```vue
 <template>
@@ -18632,7 +18690,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 高亮行
 
-**显示高亮行**：使用 `row-config`.`isCurrent` 参数
+**高亮行**：使用 `row-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -18821,7 +18879,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 高亮列
 
-**高亮当前列**：通过设置 `column-config`.`isCurrent` 参数
+**高亮列**：通过设置 `column-config`.`isCurrent` 参数
 
 ```vue
 <template>
@@ -18972,7 +19030,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 单选框
 
-**树结构场景下使用单选框选择**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
+**单选框**：通过配置列 `type`='radio' 在树结构场景下使用单选框选择
 
 ```vue
 <template>
@@ -19206,7 +19264,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 ##### 基础
 
-**复选框**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
+**基础**：通过配置列 `type`='checkbox' 在树结构场景下使用复选框选择
 
 ```vue
 <template>
@@ -19585,7 +19643,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 排序
 
-**使用树深层排序**：树表格按列排序时，支持对深层树节点进行排序
+**排序**：树表格按列排序时，支持对深层树节点进行排序
 
 ```vue
 <template>
@@ -19754,7 +19812,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 筛选
 
-**树结构筛选**：树结构会默认情况下是父级被匹配到则所有子级也被匹配
+**筛选**：树结构会默认情况下是父级被匹配到则所有子级也被匹配
 
 ```vue
 <template>
@@ -19941,7 +19999,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 冻结列
 
-**使用冻结列**：子任务与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
+**冻结列**：子任务与冻结列同时使用，左侧冻结序号列和姓名列，右侧冻结日期列
 
 ```vue
 <template>
@@ -20172,7 +20230,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 数据分组
 
-**实现数据分组**：将平级列表数据转换为树结构，按指定字段动态分组展示
+**数据分组**：将平级列表数据转换为树结构，按指定字段动态分组展示
 
 ```vue
 <template>
@@ -20407,7 +20465,7 @@ listToGroup('date')
 
 #### 多字段分组
 
-**实现多字段分组**：将平级列表数据按多个字段组合转换为树结构分组展示
+**多字段分组**：将平级列表数据按多个字段组合转换为树结构分组展示
 
 ```vue
 <template>
@@ -20617,7 +20675,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 右键菜单
 
-**右键菜单操作**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
+**右键菜单**：通过 `menu-config` 配置树节点的右键菜单，支持展开、收缩节点等操作
 
             | Arrow Up ↑ | 移动到上一个菜单选项 |
             | Arrow Down ↓ | 移动到下一个菜单选项 |
@@ -20933,7 +20991,7 @@ const formatAmount = (num: number) => {
 
 #### 父级行内展示子任务
 
-**行内展示子任务**：行内展示子任务由 `task-bar-subview-config` 和父级任务设置`type`=VxeGanttTaskType.Subview | 'subview' 来启用。启用后会将所有子任务渲染到父级任务中，可以直观的看到任务全程进度
+**父级行内展示子任务**：行内展示子任务由 `task-bar-subview-config` 和父级任务设置`type`=VxeGanttTaskType.Subview | 'subview' 来启用。启用后会将所有子任务渲染到父级任务中，可以直观的看到任务全程进度
 
 ```vue
 <template>
@@ -21020,7 +21078,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 是否显示总览任务
 
-**显示任务总览**：通过 `task-bar-subview-config`.`showOverview` 设置是否任务总览，当子任务被展开后自动显示任务总览
+**是否显示总览任务**：通过 `task-bar-subview-config`.`showOverview` 设置是否任务总览，当子任务被展开后自动显示任务总览
 
 ```vue
 <template>
@@ -21103,7 +21161,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 总览任务条样式
 
-**总览任务条颜色**：通过 `task-bar-config`.`barStyle`.`overviewBgColor` 自定义总览任务条颜色
+**总览任务条样式**：通过 `task-bar-config`.`barStyle`.`overviewBgColor` 自定义总览任务条颜色
 
 ```vue
 <template>
@@ -21192,7 +21250,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 任务条模板
 
-**自定义任务条**：通过设置 `taskBar` 插槽来自定义模板
+**任务条模板**：通过设置 `taskBar` 插槽来自定义模板
 
 ```vue
 <template>
@@ -21302,7 +21360,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 任务条总览模板
 
-**自定义任务条总览**：通过设置 `taskBarOverview` 插槽来自定义模板
+**任务条总览模板**：通过设置 `taskBarOverview` 插槽来自定义模板
 
 ```vue
 <template>
@@ -21981,7 +22039,7 @@ const confirmEvent = async () => {
 
 #### 校验模式
 
-**单个错误提示模式**：通过校验配置切换错误提示模式，可选择单个错误提示或全部错误提示
+**校验模式**：通过校验配置切换错误提示模式，可选择单个错误提示或全部错误提示
 
 ```vue
 <template>
@@ -23032,7 +23090,7 @@ const updateHeight = (rowOrId: RowVO | string | number, height: number) => {
 
 #### 所有单元格可拖拽
 
-**所有单元格可拖拽调整行高**：通过 `resizable-config`.`isAllRowDrag` 启用所有单元格允许拖拽调整行高
+**所有单元格可拖拽**：通过 `resizable-config`.`isAllRowDrag` 启用所有单元格允许拖拽调整行高
 
 ```vue
 <template>
@@ -23194,7 +23252,7 @@ const getHeight = (rowOrId: RowVO | string | number) => {
 
 #### 拖拽调整行顺序
 
-**行拖拽**：通过 `row-config`.`drag` 和列设置 `drag-sort` 启用行拖拽排序功能
+**拖拽调整行顺序**：通过 `row-config`.`drag` 和列设置 `drag-sort` 启用行拖拽排序功能
 
             | MouseLeft | 移动到指定行的上面或者下面 |
           
@@ -23652,7 +23710,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 拖拽事件
 
-**行拖拽事件**：通过 `row-dragstart`、`row-dragend` 等事件监听拖拽
+**拖拽事件**：通过 `row-dragstart`、`row-dragend` 等事件监听拖拽
 
 ```vue
 <template>
@@ -23866,7 +23924,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 树拖拽
 
-**树结构**：树结构的拖动，默认情况下可以拖拽第一级的数据
+**树拖拽**：树结构的拖动，默认情况下可以拖拽第一级的数据
 
             | MouseLeft | 移动到指定行的上面或者下面 |
           
@@ -24230,7 +24288,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 拖拽成子级
 
-**拖拽转成子节点**：通过 `row-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
+**拖拽成子级**：通过 `row-drag-config`.`isToChildDrag` 启用便捷拖拽成子节点，拖拽的同时按住 Ctrl 键可以自动拖放到该节点的子级
 
             | MouseLeft | 移动到指定行的上面或者下面 |
             | MouseLeft + Ctrl | 拖拽节点转成目标节点的子级 |
@@ -24500,7 +24558,7 @@ const resultEvent3 = () => {
 
 #### 手动移动
 
-**手动移动行**：通过调用 `moveRowTo` 方法来手动移动行的顺序
+**手动移动**：通过调用 `moveRowTo` 方法来手动移动行的顺序
 
 ```vue
 <template>
@@ -24854,7 +24912,7 @@ const clearExpandEvent = () => {
 
 #### 按多字段分组
 
-**多字段分组**：通过配置 `aggregate-config`.`groupFields` 指定按多个字段分组
+**按多字段分组**：通过配置 `aggregate-config`.`groupFields` 指定按多个字段分组
 
 ```vue
 <template>
@@ -25534,7 +25592,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 完整右键菜单
 
-**右键菜单**：右键菜单，支持表头菜单、内容菜单、表尾菜单，自定义样式，配置项 `menu-config`={header,body,footer}
+**完整右键菜单**：右键菜单，支持表头菜单、内容菜单、表尾菜单，自定义样式，配置项 `menu-config`={header,body,footer}
 
 **小提示**：当表格被放置在滚动条的容器中，可能会导致菜单面板被遮挡，可以通过设置 `menu-config`.`transfer` 参数解决
 
@@ -25902,7 +25960,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 查询表单
 
-**集成表单搜索**：配置式表单由 `form-config`.items 和 `form-config`.data 来渲染，表单事件可以通过 `form-submit` 和 `form-reset` 监听
+**查询表单**：配置式表单由 `form-config`.items 和 `form-config`.data 来渲染，表单事件可以通过 `form-submit` 和 `form-reset` 监听
 
 **查询表单注意事项**：如果是按需加载，表单功能需要导入 `form` 组件
 
@@ -25996,7 +26054,7 @@ const ganttEvents: VxeGanttListeners = {
 
 #### 表单的默认值
 
-**绑定表单数据**：可以 `form-config`.data 设置表单的默认值
+**表单的默认值**：可以 `form-config`.data 设置表单的默认值
 
 ```vue
 <template>
@@ -26088,7 +26146,7 @@ const ganttEvents: VxeGanttListeners = {
 
 #### 带折叠的查询表单
 
-**折叠表单**：通过给表单项设置 `folding` 属性默认是不显示的，设置 `collapse-node` 为折叠按钮的操作项
+**带折叠的查询表单**：通过给表单项设置 `folding` 属性默认是不显示的，设置 `collapse-node` 为折叠按钮的操作项
 
 ```vue
 <template>
@@ -26179,7 +26237,7 @@ const ganttEvents: VxeGanttListeners = {
 
 #### 自定义项插槽模板
 
-**自定义项模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
+**自定义项插槽模板**：通过 `form-config` 中配置项的 slots.default 自定义表单组件
 
 ```vue
 <template>
@@ -26283,7 +26341,7 @@ const resetEvent = () => {
 
 #### 自定义表单插槽模板
 
-**自定义表单模板**：如果遇到复杂场景时，也可以通过插槽自定义实现
+**自定义表单插槽模板**：如果遇到复杂场景时，也可以通过插槽自定义实现
 
 ```vue
 <template>
@@ -26391,7 +26449,7 @@ const resetEvent = () => {
 
 #### 左侧按钮
 
-**左侧按钮配置**：通过工具栏配置自定义左侧按钮，可按需添加常用操作
+**左侧按钮**：通过工具栏配置自定义左侧按钮，可按需添加常用操作
 
 ```vue
 <template>
@@ -26466,7 +26524,7 @@ const ganttEvents: VxeGanttListeners = {
 
 #### 右侧按钮
 
-**右侧按钮配置**：通过工具栏配置自定义右侧工具按钮，可按需添加筛选与设置入口
+**右侧按钮**：通过工具栏配置自定义右侧工具按钮，可按需添加筛选与设置入口
 
 ```vue
 <template>
@@ -26663,7 +26721,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 最大化显示
 
-**最大化**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化甘特图
+**最大化显示**：通过 `toolbar-config` 配置工具栏按钮，使用内置 code zoom 最大化甘特图
 
 **最大化显示**：内置 code 功能：zoom 最大化
 
@@ -26908,7 +26966,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**个性化设置**：通过 `custom-config`.`drawer` 设置抽屉模式
+**个性化设置**：通过 `custom-config`.`mode` 设置抽屉模式
 
 ```vue
 <template>
@@ -26993,7 +27051,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 完整功能
 
-**配置式完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
+**完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
 
 ```vue
 <template>
@@ -27983,7 +28041,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 使用工具栏
 
-**个性化设置**：通过设置 `toolbar-config`.`custom` 启用列个性化设置功能
+**使用工具栏**：通过设置 `toolbar-config`.`custom` 启用列个性化设置功能
 
 ```vue
 <template>
@@ -28119,7 +28177,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 窗口模式
 
-**弹窗模式**：通过设置 `custom-config`.`mode`='modal' 启用窗口模式
+**窗口模式**：通过设置 `custom-config`.`mode`='modal' 启用窗口模式
 
 ```vue
 <template>
@@ -28662,7 +28720,7 @@ loadList()
 
 #### 实现前端分页
 
-**集成分页**：通过设置 `pager-config` 开启表格分页
+**实现前端分页**：通过设置 `pager-config` 开启表格分页
 
 **实现前端分页注意事项**：如果是按需加载，分页功能需要导入 `pager` 组件
 
@@ -28766,7 +28824,7 @@ handlePageData()
 
 #### 自定义布局
 
-**集成分页**：通过 `layouts` 来自定义分页布局
+**自定义布局**：通过 `layouts` 来自定义分页布局
 
 ```vue
 <template>
@@ -30296,7 +30354,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 **星期视图**：默认解析到天 yyyy-MM-dd，以天为维度进行渲染
 
-**星期视图注意事项**：当使用天视图时，应该控制好月份的限制，比如2个月内，当渲染月份数过大时，渲染的复杂度将会以倍数增长，渲染越多将会越慢
+**星期视图注意事项**：当使用星期视图时，应该控制好月份的限制，比如2个月内，当渲染月份数过大时，渲染的复杂度将会以倍数增长，渲染越多将会越慢
 
 ```vue
 <template>
@@ -31478,6 +31536,376 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
+#### 日
+
+**日**：精度解析到天，默认填充满单元格
+
+**天视图注意事项**：当使用天视图时，应该控制好月份的限制，比如一个月内，当渲染月份数过大时，渲染的复杂度将会以倍数增长，渲染越多将会越慢
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  cellConfig: {
+    height: 80
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['date'],
+    tableStyle: {
+      width: 320
+    },
+    viewStyle: {
+      cellWidth: 120
+    }
+  },
+  columns: [
+    { type: 'seq', field: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 100 },
+    { field: 'end', title: '结束时间', width: 100 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-04', progress: 90 },
+    { id: 10002, title: '需求确认', start: '2024-03-03', end: '2024-03-08', progress: 93 },
+    { id: 10003, title: '方案设计', start: '2024-03-03', end: '2024-03-11', progress: 75 },
+    { id: 10004, title: '方案评审', start: '2024-03-05', end: '2024-03-11', progress: 70 }
+  ]
+})
+</script>
+```
+
+**时分秒**：指定格式，精确到时分秒，自动在单元格内按实际进度显示
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  cellConfig: {
+    height: 80
+  },
+  taskConfig: {
+    dateFormat: 'yyyy-MM-dd HH:mm:ss'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['date'],
+    tableStyle: {
+      width: 320
+    },
+    viewStyle: {
+      cellWidth: 120
+    }
+  },
+  columns: [
+    { type: 'seq', field: 'seq', width: 70 },
+    { field: 'title', title: '任务名称' },
+    { field: 'start', title: '开始时间', width: 160 },
+    { field: 'end', title: '结束时间', width: 160 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01 08:00:00', end: '2024-03-04 12:30:00', progress: 75 },
+    { id: 10002, title: '需求确认', start: '2024-03-03 09:30:00', end: '2024-03-08 14:00:00', progress: 85 },
+    { id: 10003, title: '方案设计', start: '2024-03-03 06:30:20', end: '2024-03-11 09:30:40', progress: 84 },
+    { id: 10004, title: '方案评审', start: '2024-03-05 12:30:00', end: '2024-03-11 18:30:00', progress: 70 }
+  ]
+})
+</script>
+```
+
+#### 年-月-日
+
+**年-月-日**：精度解析到年-月-日，按年份、月份与日期分层展示时间轴
+
+```vue
+<template>
+  <div>
+    <vxe-date-picker v-model="selectValue" type="year" @change="loadList()"></vxe-date-picker>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  owner: string
+}
+
+const selectValue = ref('2025-01-01')
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  loading: false,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['year', 'month', 'date'],
+    tableStyle: {
+      width: 320
+    }
+  },
+  columns: [
+    { field: 'title', title: '任务名称', width: 120 },
+    { field: 'owner', title: '负责人', width: 100 },
+    { field: 'start', title: '开始时间', width: 160 },
+    { field: 'end', title: '结束时间', width: 160 }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const mockList: RowVO[] = []
+    for (let i = 0; i < 10; i++) {
+      const selectDate = XEUtils.toStringDate(selectValue.value || Date.now())
+      selectDate.setDate(XEUtils.random(1, 12))
+      const startDate = XEUtils.toDateString(selectDate)
+      selectDate.setDate(XEUtils.random(13, 28))
+      selectDate.setMonth(selectDate.getMonth() + XEUtils.random(1, 11))
+      const endDate = XEUtils.toDateString(selectDate)
+      mockList.push(
+        { id: 10000 + i, title: `项目任务 ${i + 1}`, start: startDate, end: endDate, owner: ['张三', '李四', '王五', '赵六'][i % 4], progress: XEUtils.random(70, 100) }
+      )
+    }
+    ganttOptions.loading = false
+    ganttOptions.data = mockList
+  }, 300)
+}
+
+loadList()
+</script>
+```
+
+#### 年-周-日
+
+**年-周-日**：精度解析到年-周-日，按年份、周次与日期分层展示时间轴
+
+```vue
+<template>
+  <div>
+    <vxe-date-picker v-model="selectValue" type="year" @change="loadList()"></vxe-date-picker>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  owner: string
+}
+
+const selectValue = ref('2025-01-01')
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  loading: false,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['year', 'week', 'date'],
+    tableStyle: {
+      width: 320
+    }
+  },
+  columns: [
+    { field: 'title', title: '任务名称', width: 120 },
+    { field: 'owner', title: '负责人', width: 100 },
+    { field: 'start', title: '开始时间', width: 160 },
+    { field: 'end', title: '结束时间', width: 160 }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const mockList: RowVO[] = []
+    for (let i = 0; i < 10; i++) {
+      const selectDate = XEUtils.toStringDate(selectValue.value || Date.now())
+      selectDate.setDate(XEUtils.random(1, 12))
+      const startDate = XEUtils.toDateString(selectDate)
+      selectDate.setDate(XEUtils.random(13, 28))
+      selectDate.setMonth(selectDate.getMonth() + XEUtils.random(1, 11))
+      const endDate = XEUtils.toDateString(selectDate)
+      mockList.push(
+        { id: 10000 + i, title: `项目任务 ${i + 1}`, start: startDate, end: endDate, owner: ['张三', '李四', '王五', '赵六'][i % 4], progress: XEUtils.random(70, 100) }
+      )
+    }
+    ganttOptions.loading = false
+    ganttOptions.data = mockList
+  }, 300)
+}
+
+loadList()
+</script>
+```
+
+#### 季-月-日
+
+**季-月-日**：精度解析到季-月-日，按季度与月份分层展示时间轴
+
+```vue
+<template>
+  <div>
+    <vxe-date-picker v-model="selectValue" type="quarter" @change="loadList()"></vxe-date-picker>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGanttProps } from 'vxe-gantt'
+import XEUtils from 'xe-utils'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+  owner: string
+}
+
+const selectValue = ref('2025-01-01')
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  height: 500,
+  loading: false,
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['quarter', 'month', 'date'],
+    tableStyle: {
+      width: 320
+    }
+  },
+  columns: [
+    { field: 'title', title: '任务名称', width: 120 },
+    { field: 'owner', title: '负责人', width: 100 },
+    { field: 'start', title: '开始时间', width: 160 },
+    { field: 'end', title: '结束时间', width: 160 }
+  ],
+  data: []
+})
+
+// 模拟后端接口
+const loadList = () => {
+  ganttOptions.loading = true
+  setTimeout(() => {
+    const mockList: RowVO[] = []
+    for (let i = 0; i < 10; i++) {
+      const selectDate = XEUtils.toStringDate(selectValue.value || Date.now())
+      selectDate.setDate(XEUtils.random(1, 12))
+      const startDate = XEUtils.toDateString(selectDate)
+      selectDate.setDate(XEUtils.random(13, 28))
+      selectDate.setMonth(selectDate.getMonth() + XEUtils.random(0, 2))
+      const endDate = XEUtils.toDateString(selectDate)
+      mockList.push(
+        { id: 10000 + i, title: `项目任务 ${i + 1}`, start: startDate, end: endDate, owner: ['张三', '李四', '王五', '赵六'][i % 4], progress: XEUtils.random(70, 100) }
+      )
+    }
+    ganttOptions.loading = false
+    ganttOptions.data = mockList
+  }, 300)
+}
+
+loadList()
+</script>
+```
+
 #### 自定义周的开始日
 
 **自定义周的开始日**：自定义周的开始日，默认周一开始，通过设置 `startDay` 来自定义一周的开始日
@@ -31949,9 +32377,80 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
+#### 按天来显示小时
+
+**按天来显示小时**：当需要显示小时视图时，可能小时跨度较大，小时视图看不全，这时候就可以使用天视图来渲染
+
+```vue
+<template>
+  <div>
+    <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGanttProps } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  title: string
+  start: string
+  end: string
+  progress: number
+}
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  cellConfig: {
+    height: 80
+  },
+  taskConfig: {
+    dateFormat: 'yyyy-MM-dd HH:mm:ss'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true,
+    barStyle: {
+      round: true,
+      bgColor: '#f56565',
+      completedBgColor: '#65c16f'
+    }
+  },
+  taskViewConfig: {
+    scales: ['date'],
+    gridding: {
+      leftSpacing: 0,
+      rightSpacing: 0
+    },
+    tableStyle: {
+      width: 320
+    },
+    viewStyle: {
+      cellWidth: 800
+    }
+  },
+  columns: [
+    { type: 'seq', field: 'seq', width: 70 },
+    { field: 'title', title: '任务名称', minWidth: 140 },
+    { field: 'start', title: '开始时间', width: 160 },
+    { field: 'end', title: '结束时间', width: 160 }
+  ],
+  data: [
+    { id: 10001, title: '项目立项', start: '2024-03-01 08:30:00', end: '2024-03-01 12:30:00', progress: 86 },
+    { id: 10002, title: '需求确认', start: '2024-03-01 09:00:00', end: '2024-03-01 14:20:15', progress: 76 },
+    { id: 10003, title: '方案设计', start: '2024-03-01 11:20:30', end: '2024-03-01 14:40:50', progress: 85 },
+    { id: 10004, title: '方案评审', start: '2024-03-01 12:30:00', end: '2024-03-01 18:30:00', progress: 75 },
+    { id: 10005, title: 'C改造项目', start: '2024-03-02 10:20:00', end: '2024-03-02 15:30:20', progress: 90 },
+    { id: 10006, title: '铁路修建项目', start: '2024-03-02 14:30:00', end: '2024-03-02 20:10:00', progress: 76 }
+  ]
+})
+</script>
+```
+
 #### 格式化列头标题
 
-**格式化标题**：可以通过 `task-view-config`.`scales`.`titleFormat` 格式化标题日期
+**格式化列头标题**：可以通过 `task-view-config`.`scales`.`titleFormat` 格式化标题日期
 
 ```vue
 <template>
@@ -31998,7 +32497,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义列头标题
 
-**自定义标题**：可以通过 `task-view-config`.`scales`.`titleMethod` 自定义标题
+**自定义列头标题**：可以通过 `task-view-config`.`scales`.`titleMethod` 自定义标题
 
 ```vue
 <template>
@@ -32192,7 +32691,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 自定义标题模板
 
-**自定义标题插槽模板**：通过 title 插槽自定义时间轴表头标题，可以展示更丰富的日期信息
+**自定义标题模板**：通过 title 插槽自定义时间轴表头标题，可以展示更丰富的日期信息
 
 ```vue
 <template>
@@ -32525,7 +33024,7 @@ const changeViewEvent = () => {
 
 #### 里程碑配置
 
-**里程碑类型**：里程碑类型，使用 type='milestone' 来定义，通常用于更好的标识和追踪项目关键节点，与普通任务的区别是通常以一个菱形图标表示，而不是时间跨度的任务条。
+**里程碑配置**：里程碑类型，使用 type='milestone' 来定义，通常用于更好的标识和追踪项目关键节点，与普通任务的区别是通常以一个菱形图标表示，而不是时间跨度的任务条。
 
 ```vue
 <template>
@@ -32858,7 +33357,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 图标状态样式
 
-**自定义图标样式**：通过 `task-bar-milestone-config`.iconStyle 自定义图标样式
+**图标状态样式**：通过 `task-bar-milestone-config`.iconStyle 自定义图标样式
 
 ```vue
 <template>
@@ -32935,7 +33434,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 查询接口
 
-**配置查询接口**：只需要配置好数据源即可；非常简单就可以渲染一个表格，从每个页面重复写冗余的代码中解放出来。 通过 `proxy-config`.`ajax`.query 配置查询接口
+**查询接口**：只需要配置好数据源即可；非常简单就可以渲染一个表格，从每个页面重复写冗余的代码中解放出来。 通过 `proxy-config`.`ajax`.query 配置查询接口
 
 ```vue
 <template>
@@ -33113,7 +33612,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 分页查询接口
 
-**配置分页查询接口**：分页查询跟列表查询的配置是一模一样的，区别就是多加一个分页配置项 `pager-config`，以及接口响应结果带分页信息
+**分页查询接口**：分页查询跟列表查询的配置是一模一样的，区别就是多加一个分页配置项 `pager-config`，以及接口响应结果带分页信息
 
 ```vue
 <template>
@@ -33338,7 +33837,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动调用 - 操作分页
 
-**切换页数**：手动调用分页方法切换页码、每页条数或重新加载
+**手动调用 - 操作分页**：手动调用分页方法切换页码、每页条数或重新加载
 
 ```vue
 <template>
@@ -33639,7 +34138,7 @@ const reloadEvent = () => {
 
 #### 工具栏 - 查询
 
-**与工具栏刷新配合使用**：通过 `proxy-config`.`ajax`.query 配置获取列表数据源，再通过 `toolbar-config`.`refresh` 开启工具栏刷新按钮。刷新按钮会在点击后自动调用 ajax.query 并将数据进行渲染。
+**工具栏 - 查询**：通过 `proxy-config`.`ajax`.query 配置获取列表数据源，再通过 `toolbar-config`.`refresh` 开启工具栏刷新按钮。刷新按钮会在点击后自动调用 ajax.query 并将数据进行渲染。
 
 **补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
 
@@ -33724,7 +34223,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动调用 - 查询
 
-**手动调用查询**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用刷新列表，通过调用提交代理 `commitProxy`(code) 方法
+**手动调用 - 查询**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用刷新列表，通过调用提交代理 `commitProxy`(code) 方法
 
 **补充说明**：内置功能 code：query（查询当前）、reload（重新加载，如果有分页，返回第一页）
 
@@ -33969,7 +34468,7 @@ const queryEvent = () => {
 
 #### 集成排序查询
 
-**集成服务端排序**：服务端排序使用数据代理，通过设置参数 `sort-config`.`remote` 和 `proxy-config`.`sort` 就可以实现自动调用 query 查询
+**集成排序查询**：服务端排序使用数据代理，通过设置参数 `sort-config`.`remote` 和 `proxy-config`.`sort` 就可以实现自动调用 query 查询
 
 ```vue
 <template>
@@ -34230,7 +34729,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动调用 - 操作排序
 
-**实现单列的服务端排序**：手动设置排序条件实现单列服务端排序
+**手动调用 - 操作排序**：手动设置排序条件实现单列服务端排序
 
 ```vue
 <template>
@@ -34553,7 +35052,7 @@ const handleClearEvent: VxeButtonEvents.Click = ({ $event }) => {
 
 #### 集成筛选查询
 
-**集成服务端筛选**：服务端筛选使用数据代理，通过设置参数 `filter-config`.`remote` 和 `proxy-config`.`filter` 就可以实现自动调用 query 查询
+**集成筛选查询**：服务端筛选使用数据代理，通过设置参数 `filter-config`.`remote` 和 `proxy-config`.`filter` 就可以实现自动调用 query 查询
 
 ```vue
 <template>
@@ -34687,7 +35186,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 集成表单查询
 
-**配置表单查询**：只需要通过 `form-config`.items 配置表单项并通过 `proxy-config`.form 启用表单数据代理，就可以非常简单的渲染一个查询表单。 如果需要默认值，还可以通过 `itemRender`.`defaultValue` 设置
+**集成表单查询**：只需要通过 `form-config`.items 配置表单项并通过 `proxy-config`.form 启用表单数据代理，就可以非常简单的渲染一个查询表单。 如果需要默认值，还可以通过 `item-render`.`defaultValue` 设置
 
 ```vue
 <template>
@@ -34811,7 +35310,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 </script>
 ```
 
-**集成表单查询**：通过设置 `itemRender`.`changeToSubmit` 是否在 change 时自动提交,该参数对于下拉选项类型的控件就非常有用了
+**集成表单查询**：通过设置 `item-render`.`changeToSubmit` 是否在 change 时自动提交,该参数对于下拉选项类型的控件就非常有用了
 
 ```vue
 <template>
@@ -35234,7 +35733,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 集成表尾查询
 
-**配置表尾汇总查询**：通过 `proxy-config`.`ajax`.queryFooter 配置查询表尾接口
+**集成表尾查询**：通过 `proxy-config`.`ajax`.queryFooter 配置查询表尾接口
 
 ```vue
 <template>
@@ -35375,7 +35874,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 集成分页序号
 
-**代理分页序号**：代理分页序号，如果希望序号跟随分页而变化，可以通过 `proxy-config`.`seq` 启用分页序号。
+**集成分页序号**：代理分页序号，如果希望序号跟随分页而变化，可以通过 `proxy-config`.`seq` 启用分页序号。
 
 ```vue
 <template>
@@ -35501,7 +36000,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 工具栏 - 删除已选
 
-**配置删除行接口**：通过 `proxy-config`.`ajax`.delete 配置删除接口
+**工具栏 - 删除已选**：通过 `proxy-config`.`ajax`.delete 配置删除接口
 
 **补充说明**：内置功能 code：delete（删除选中）
 
@@ -35601,7 +36100,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动调用 - 删除已选
 
-**手动调用删除已选行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
+**手动调用 - 删除已选**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用删除已选行列表，通过调用提交代理 `commitProxy`(code) 方法
 
 ```vue
 <template>
@@ -35700,7 +36199,7 @@ const batchRemoveEvent = () => {
 
 #### 工具栏 - 批量标记删除
 
-**配置批量标记删除**：通过 `proxy-config`.`ajax`.save 保存接口
+**工具栏 - 批量标记删除**：通过 `proxy-config`.`ajax`.save 保存接口
 
 **补充说明**：内置功能 code：mark_cancel（标记/取消标记）save（保存）
 
@@ -35801,7 +36300,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动调用 - 标记删除状态
 
-**手动调用标记删除行**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用将指定行标记为删除状态，通过调用 `setPendingRow` 方法设置标记状态。最后通过调用提交代理 `commitProxy`(code) 方法保存。
+**手动调用 - 标记删除状态**：当需要对细节逻辑灵活的进行详细控制时，比如手动调用将指定行标记为删除状态，通过调用 `setPendingRow` 方法设置标记状态。最后通过调用提交代理 `commitProxy`(code) 方法保存。
 
 ```vue
 <template>
@@ -35910,7 +36409,7 @@ const saveEvent = () => {
 
 #### 工具栏 - 增删改查
 
-**增删改查**：配置数据代理，通用通用型表格，比如所有表格的格式和接口都是类似的，那么就只需要配置就能很简单的实现增删改查
+**工具栏 - 增删改查**：配置数据代理，通用通用型表格，比如所有表格的格式和接口都是类似的，那么就只需要配置就能很简单的实现增删改查
 
 ```vue
 <template>
@@ -36456,7 +36955,7 @@ loadList(500)
 
 #### 子任务纵向虚拟滚动
 
-**子任务**：启用子任务纵向虚拟滚动，与虚拟列表行为完全一致，区别是需要设置 `transform` 开启自动将列表转成树结构
+**子任务纵向虚拟滚动**：启用子任务纵向虚拟滚动，与虚拟列表行为完全一致，区别是需要设置 `transform` 开启自动将列表转成树结构
 
 ```vue
 <template>
@@ -36611,7 +37110,7 @@ onMounted(() => {
 
 ##### 滚动条样式
 
-**滚动条宽度**：通过 `scrollbar-config`.`width` 或者 `scrollbar-config`.`height` 设置任意一个都会同步滚动条宽度和高度
+**滚动条样式**：通过 `scrollbar-config`.`width` 或者 `scrollbar-config`.`height` 设置任意一个都会同步滚动条宽度和高度
 
 ```vue
 <template>
@@ -36738,7 +37237,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'scrollbarCo
 
 ##### 滚动条位置
 
-**调整滚动条位置**：通过 `scrollbar-config`.`xConfig`.`position` 和 `scrollbar-config`.`yConfig`.`position` 设置滚动条的位置
+**滚动条位置**：通过 `scrollbar-config`.`xConfig`.`position` 和 `scrollbar-config`.`yConfig`.`position` 设置滚动条的位置
 
 ```vue
 <template>
@@ -36836,7 +37335,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 使用滚动条
 
-**虚拟滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
+**使用滚动条**：默认是使用原生滚动条，可以通过 `use-scrollbar` 使用虚拟滚动条
 
 ```vue
 <template>
@@ -37072,7 +37571,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'scrollbarCo
 
 ##### 滚动条颜色
 
-**滚动条背景色**：可以通过 css 变量修改滚动条背景色
+**滚动条颜色**：可以通过 css 变量修改滚动条背景色
 
 ```vue
 <template>
@@ -37515,7 +38014,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'scrollbarCo
 
 #### 自定义布局模板
 
-**自定义插槽模板**：通过自定义插槽模板自由组合甘特图各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
+**自定义布局模板**：通过自定义插槽模板自由组合甘特图各区域的内容，支持 form、toolbar、top、bottom、left、right、asideLeft、asideRight、pager 等插槽
 
 **自定义布局模板**：`form`：自定义表单模板 `toolbar`：自定义工具栏模板 `top`：自定义顶部模板 `bottom`：自定义底部模板 `left`：自定义左边模板 `right`：自定义右边模板 `asideLeft`：自定义左侧模板 `asideRight`：自定义右侧模板 `pager`：自定义分页模板
 
@@ -37933,7 +38432,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义表单模板
 
-**自定义表单插槽模板**：表单模板，使用插槽 `form` 来自定义模板
+**自定义表单模板**：表单模板，使用插槽 form 来自定义模板
 
 ```vue
 <template>
@@ -38021,7 +38520,7 @@ const formEvents: VxeFormListeners<RowVO> = {
 
 #### 自定义单元格模板
 
-**单元格模板**：单元格模板，使用插槽 `default` 来自定义模板
+**自定义单元格模板**：单元格模板，使用插槽 `default` 来自定义模板
 
 **自定义单元格模板**：渲染性能：提前转换好数据给data=[{...}]（最优） > `formatter`格式化，field值发生变化时调用（优） > `slots`自定义插槽模板，实时响应调用（差）
 
@@ -38129,7 +38628,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义表头模板
 
-**表头单元格模板**：表头单元格模板，使用插槽 `header` 来自定义模板
+**自定义表头模板**：表头单元格模板，使用插槽 `header` 来自定义模板
 
 ```vue
 <template>
@@ -38232,7 +38731,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义表尾模板
 
-**表尾单元格模板**：表尾单元格模板，使用插槽 `footer` 来自定义模板
+**自定义表尾模板**：表尾单元格模板，使用插槽 `footer` 来自定义模板
 
 ```vue
 <template>
@@ -38368,7 +38867,7 @@ const footerData = computed(() => {
 
 #### 自定义单元格提示模板
 
-**单元格提示模板**：单元格文本溢出提示模板，使用 header-tooltip、tooltip、footer-tooltip 插槽来自定义模板
+**自定义单元格提示模板**：单元格文本溢出提示模板，使用 header-tooltip、tooltip、footer-tooltip 插槽来自定义模板
 
 ```vue
 <template>
@@ -38589,7 +39088,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义分页模板
 
-**自定义分页插槽模板**：分页模板，使用插槽 `pager` 来自定义模板
+**自定义分页模板**：分页模板，使用插槽 pager 来自定义模板
 
 ```vue
 <template>
@@ -38655,7 +39154,7 @@ const pageEvent: VxePagerEvents.PageChange = () => {
 
 #### 自定义此刻线模板
 
-**自定义此刻线**：通过设置 `taskNowLine` 插槽来自定义模板
+**自定义此刻线模板**：通过设置 `taskNowLine` 插槽来自定义模板
 
 ```vue
 <template>
@@ -38715,7 +39214,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义任务条模板
 
-**自定义任务条**：通过设置 `taskBar` 插槽来自定义模板
+**自定义任务条模板**：通过设置 `taskBar` 插槽来自定义模板
 
 ```vue
 <template>
@@ -38854,7 +39353,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义任务条提示模板
 
-**自定义任务条提示**：通过设置 `taskBarTooltip` 插槽来自定义模板
+**自定义任务条提示模板**：通过设置 `taskBarTooltip` 插槽来自定义模板
 
 ```vue
 <template>
@@ -38918,7 +39417,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义复选框模板
 
-**复选框模板**：复选框模板，使用插槽 `checkbox` 来自定义模板
+**自定义复选框模板**：复选框模板，使用插槽 `checkbox` 来自定义模板
 
 ```vue
 <template>
@@ -39164,7 +39663,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义单选框模板
 
-**单选框模板**：单选框模板，使用插槽 `radio` 来自定义模板
+**自定义单选框模板**：单选框模板，使用插槽 `radio` 来自定义模板
 
 ```vue
 <template>
@@ -39231,7 +39730,7 @@ const setSelectRow = (row: RowVO) => {
 
 #### 自定义筛选模板
 
-**筛选模板**：筛选模板，使用插槽 `filter` 来自定义模板
+**自定义筛选模板**：筛选模板，使用插槽 `filter` 来自定义模板
 
 ```vue
 <template>
@@ -39382,7 +39881,7 @@ const changeFilterEvent = (option: any) => {
 
 #### 自定义编辑模板
 
-**可编辑模板**：可编辑模板，使用插槽 `edit` 来自定义模板
+**自定义编辑模板**：可编辑模板，使用插槽 `edit` 来自定义模板
 
 ```vue
 <template>
@@ -39494,7 +39993,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 自定义单元格校验模板
 
-**自定义插槽模板**：校验提示模板，使用插槽 `valid` 来自定义模板
+**自定义单元格校验模板**：校验提示模板，使用插槽 `valid` 来自定义模板
 
 ```vue
 <template>
@@ -39732,7 +40231,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 实现任务拆分双进度条
 
-**实现双进度条**：通过构建结构数据，用行内展示子任务来实现双进度条
+**实现任务拆分双进度条**：通过构建结构数据，用行内展示子任务来实现双进度条
 
 ```vue
 <template>
@@ -40109,7 +40608,7 @@ loadList()
 
 #### 实现拆分多个任务条
 
-**实现多个任务条**：实现计划进度和实际进度多个任务条，以此为例，不管是三层进度、四层进度都能轻松实现；该方式只能对一级任务进行拆分，无法再拆分子级
+**实现拆分多个任务条**：实现计划进度和实际进度多个任务条，以此为例，不管是三层进度、四层进度都能轻松实现；该方式只能对一级任务进行拆分，无法再拆分子级
 
 **小提示**：该方式只能实现一级任务拆分，无法继续拆分更细层级的子任务
 
@@ -40675,7 +41174,7 @@ loadList()
 
 #### 实现子任务拆分多个任务条
 
-**实现子任务多个任务条**：实现支持子级多个任务条，对于需要实现多层级子任务也要同时展示计划日期和实际日期，同时父级行汇总子任务的进度同样显示也要双进度场景就非常有用了
+**实现子任务拆分多个任务条**：实现支持子级多个任务条，对于需要实现多层级子任务也要同时展示计划日期和实际日期，同时父级行汇总子任务的进度同样显示也要双进度场景就非常有用了
 
 ```vue
 <template>
@@ -41269,7 +41768,7 @@ setTimeout(() => {
 
 #### 数据筛选
 
-**筛选**：通过 `filters` 开启筛选功能
+**数据筛选**：通过 `filters` 开启筛选功能
 
 **小提示**：当表格被放置在滚动条的容器中，可能会导致筛选面板被遮挡，可以通过设置 `filter-config`.`transfer` 参数解决
 
@@ -41391,7 +41890,7 @@ const getDataEvent = () => {
 
 #### 实现表尾合计
 
-**实线表尾合计**：使用 `footer-data` 来实现表尾合计。
+**实现表尾合计**：使用 `footer-data` 来实现表尾合计。
 
 ```vue
 <template>
@@ -41786,7 +42285,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 显示隐藏图标
 
-**筛选图标**：通过 `filter-config`.`iconVisibleMethod` 可以精确控制指定列的显示与隐藏筛选按钮图标
+**显示隐藏图标**：通过 `filter-config`.`iconVisibleMethod` 可以精确控制指定列的显示与隐藏筛选按钮图标
 
 ```vue
 <template>
@@ -42216,7 +42715,7 @@ loadList()
 
 #### 树结构
 
-**树结构筛选**：通过 `sort-config`.`isDeep`=true 设置深层筛选，树结构会同时对每个层级的子节点进行筛选，如果父节点被匹配则子节点也被匹配
+**树结构**：通过 `filter-config`.`isDeep`=true 设置深层筛选，树结构会同时对每个层级的子节点进行筛选，如果父节点被匹配则子节点也被匹配
 
 **注意事项**：需要注意仅支持 `tree-config`.`transform` 模式
 
@@ -42515,7 +43014,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 手动弹出
 
-**手动触发弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
+**手动弹出**：通过调用 `openFilter` 与 `closeFilter` 手动触发或关闭筛选面板
 
 **补充说明**：如果是有筛选图标按钮，则弹出面板先对于筛选图标按钮居中，否则相对于单元格居中
 
@@ -42632,7 +43131,7 @@ const closeFilters = () => {
 
 #### 手动筛选
 
-**手动调用筛选**：手动操作本地筛选，调用 `setFilter` 或 `setFilterByEvent` 方法
+**手动筛选**：手动操作本地筛选，调用 `setFilter` 或 `setFilterByEvent` 方法
 
 **注意事项**：需要注意调用 `setFilter` 方法是不会触发任何事件的
 
@@ -42919,7 +43418,7 @@ findList()
 
 ##### VxeInput
 
-**vxe-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
+**VxeInput**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -42986,7 +43485,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### VxeNumberInput
 
-**vxe-number-input**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
+**VxeNumberInput**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -43052,7 +43551,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### VxeSelect
 
-**vxe-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
+**VxeSelect**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -43141,7 +43640,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### VxeDatePicker
 
-**vxe-date-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
+**VxeDatePicker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -43209,7 +43708,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### VxeDateRangePicker
 
-**vxe-date-range-picker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
+**VxeDateRangePicker**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-date-range-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -43275,7 +43774,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### VxeTreeSelect
 
-**vxe-tree-select**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
+**VxeTreeSelect**：通过 `floating-filter-config` 开启浮动筛选，使用 vxe-tree-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -43647,7 +44146,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 ##### 分组表头
 
-**分组表头场景下使用浮动筛选**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
+**分组表头**：分组表头场景下通过 `floating-filter-config` 开启浮动筛选
 
 ```vue
 <template>
@@ -44349,7 +44848,7 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'filterConfi
 
 ##### 自定义筛选内容模板
 
-**筛选模板**：筛选模板，使用插槽 `filter` 来自定义模板
+**自定义筛选内容模板**：筛选模板，使用插槽 `filter` 来自定义模板
 
 ```vue
 <template>
@@ -44517,7 +45016,7 @@ const changeNameFilterEvent = (option: any) => {
 
 #### VxeInput
 
-**vxe-input**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
+**VxeInput**：通过列配置 `filter-render` 使用 vxe-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -44582,7 +45081,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeNumberInput
 
-**vxe-number-input**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
+**VxeNumberInput**：通过列配置 `filter-render` 使用 vxe-number-input 作为筛选输入组件
 
 ```vue
 <template>
@@ -44647,7 +45146,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSelect
 
-**vxe-select**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
+**VxeSelect**：通过列配置 `filter-render` 使用 vxe-select 作为筛选输入组件
 
 ```vue
 <template>
@@ -44716,7 +45215,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeDatePicker
 
-**vxe-date-picker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
+**VxeDatePicker**：通过列配置 `filter-render` 使用 vxe-date-picker 作为筛选输入组件
 
 ```vue
 <template>
@@ -44783,7 +45282,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeInput
 
-**vxe-input**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
+**VxeInput**：在筛选插槽中使用 vxe-input 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -44872,7 +45371,7 @@ const changeNameFilter = (option: any) => {
 
 #### VxeSelect
 
-**vxe-select**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
+**VxeSelect**：在筛选插槽中使用 vxe-select 渲染自定义筛选面板
 
 ```vue
 <template>
@@ -44968,7 +45467,7 @@ const changeSexFilter = (option: any) => {
 
 #### input 原生-输入框
 
-**input**：使用原生 input 渲染编辑框，渲染性能最优
+**input 原生-输入框**：使用原生 input 渲染编辑框，渲染性能最优
 
 ```vue
 <template>
@@ -45053,7 +45552,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### select 原生-下拉框
 
-**select**：使用原生 select 渲染下拉编辑框
+**select 原生-下拉框**：使用原生 select 渲染下拉编辑框
 
 ```vue
 <template>
@@ -45241,7 +45740,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeInput 单行输入框
 
-**文本输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -45323,7 +45822,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeNumberInput 数值输入
 
-**数值输入框**：查看 `number-input` 文档 API
+**VxeNumberInput 数值输入**：查看 `number-input` 文档 API
 
 ```vue
 <template>
@@ -45471,7 +45970,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeIconPicker 图标选择
 
-**图标选择**：查看 `icon-picker` 文档 API
+**VxeIconPicker 图标选择**：查看 `icon-picker` 文档 API
 
 ```vue
 <template>
@@ -45540,7 +46039,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeColorPicker 颜色选择
 
-**颜色选择**：查看 `color-picker` 文档 API
+**VxeColorPicker 颜色选择**：查看 `color-picker` 文档 API
 
 ```vue
 <template>
@@ -45609,7 +46108,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeDatePicker 日期选择
 
-**日期选择**：查看 `date-picker` 文档 API
+**VxeDatePicker 日期选择**：查看 `date-picker` 文档 API
 
 ```vue
 <template>
@@ -45746,7 +46245,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeDateRangePicker 日期范围选择
 
-**日期范围选择**：查看 `date-range-picker` 文档 API
+**VxeDateRangePicker 日期范围选择**：查看 `date-range-picker` 文档 API
 
 ```vue
 <template>
@@ -45808,7 +46307,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSelect 下拉选择
 
-**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+**VxeSelect 下拉选择**：查看 `select` 文档 API，支持流畅的加载大数据量选项
 
 ```vue
 <template>
@@ -46135,7 +46634,7 @@ loadSexList()
 
 #### VxeTreeSelect 下拉树选择
 
-**下拉树选择器**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -46251,7 +46750,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -46367,7 +46866,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTableSelect 下拉表格选择
 
-**下拉表格选择器**：查看 `table-select` 文档 API
+**VxeTableSelect 下拉表格选择**：查看 `table-select` 文档 API
 
 ```vue
 <template>
@@ -46469,7 +46968,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 启用与关闭
 
-**启用编辑**：通过 `editRender`.`enabled` 方式禁用控件，实现表格编辑中对列的权限控制
+**启用与关闭**：通过 `edit-render`.`enabled` 方式禁用控件，实现表格编辑中对列的权限控制
 
 ```vue
 <template>
@@ -47403,7 +47902,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### input 原生-输入框
 
-**input**：在编辑插槽中使用原生 input 渲染输入框
+**input 原生-输入框**：在编辑插槽中使用原生 input 渲染输入框
 
 ```vue
 <template>
@@ -47490,7 +47989,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### select 原生-下拉框
 
-**select**：在编辑插槽中使用原生 select 渲染下拉框
+**select 原生-下拉框**：在编辑插槽中使用原生 select 渲染下拉框
 
 ```vue
 <template>
@@ -47649,7 +48148,7 @@ setTimeout(() => {
 
 #### VxeButton 按钮
 
-**按钮**：查看 `button` 文档 API
+**VxeButton 按钮**：查看 `button` 文档 API
 
 ```vue
 <template>
@@ -47734,7 +48233,7 @@ const rejectionRow = (row: RowVO) => {
 
 #### VxeInput 单行输入框
 
-**文本输入框**：查看 `input` 文档 API
+**VxeInput 单行输入框**：查看 `input` 文档 API
 
 ```vue
 <template>
@@ -47807,7 +48306,7 @@ const roleInput = (eventParams, row, column) => {
 
 #### VxeNumberInput 数值输入
 
-**数值输入**：查看 `number-input` 文档 API
+**VxeNumberInput 数值输入**：查看 `number-input` 文档 API
 
 ```vue
 <template>
@@ -47894,7 +48393,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeIconPicker 图标选择
 
-**图标选择**：查看 `icon-picker` 文档 API
+**VxeIconPicker 图标选择**：查看 `icon-picker` 文档 API
 
 ```vue
 <template>
@@ -47967,7 +48466,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeDatePicker 日期选择
 
-**日期选择**：查看 `date-picker` 文档 API
+**VxeDatePicker 日期选择**：查看 `date-picker` 文档 API
 
 ```vue
 <template>
@@ -48094,7 +48593,7 @@ const formatWeekLabel = (date: string) => {
 
 #### VxeDateRangePicker 日期范围选择
 
-**日期范围选择**：查看 `date-range-picker` 文档 API
+**VxeDateRangePicker 日期范围选择**：查看 `date-range-picker` 文档 API
 
 ```vue
 <template>
@@ -48167,7 +48666,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeSelect 下拉选择
 
-**下拉框**：查看 `select` 文档 API，支持流畅的加载大数据量选项
+**VxeSelect 下拉选择**：查看 `select` 文档 API，支持流畅的加载大数据量选项
 
 ```vue
 <template>
@@ -48489,7 +48988,7 @@ setTimeout(() => {
 
 #### VxeTreeSelect 下拉树选择
 
-**下拉树选择器**：查看 `tree-select` 文档 API
+**VxeTreeSelect 下拉树选择**：查看 `tree-select` 文档 API
 
 ```vue
 <template>
@@ -48624,7 +49123,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeCascader 级联选择
 
-**级联选择**：查看 `cascader` 文档 API
+**VxeCascader 级联选择**：查看 `cascader` 文档 API
 
 ```vue
 <template>
@@ -48759,7 +49258,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxeTableSelect 下拉表格选择
 
-**下拉表格选择器**：查看 `table-select` 文档 API
+**VxeTableSelect 下拉表格选择**：查看 `table-select` 文档 API
 
 ```vue
 <template>
@@ -48882,7 +49381,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### VxePulldown 下拉容器
 
-**下拉容器**：查看 `pulldown` 文档 API
+**VxePulldown 下拉容器**：查看 `pulldown` 文档 API
 
 **注意事项**：需要注意，示例中的组件是全局安装的，非全局需自行导入对应的组件
 
@@ -49155,7 +49654,7 @@ const focusEvent = () => {
 
 #### VxeModal 弹窗
 
-**弹窗**：查看 `modal` 文档 API
+**VxeModal 弹窗**：查看 `modal` 文档 API
 
 ```vue
 <template>
@@ -49311,7 +49810,7 @@ const confirmSubEvent = () => {
 
 #### VxeDrawer 抽屉
 
-**抽屉**：查看 `drawer` 文档 API
+**VxeDrawer 抽屉**：查看 `drawer` 文档 API
 
 ```vue
 <template>
@@ -49896,7 +50395,7 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 
 #### 数据加载事件
 
-**数据渲染事件**：可以通过 `data-change`、`init-rendered`、`data-rendered` 等监听数据变化事件
+**数据加载事件**：可以通过 `data-change`、`init-rendered`、`data-rendered` 等监听数据变化事件
 
 ```vue
 <template>
@@ -49980,7 +50479,7 @@ const loadList = (size: number) => {
 
 #### 点击/双击事件
 
-**点击事件**：可以通过 `cell-click`、`cell-dblclick` 监听单元格的点击、行点击事件，双击事件等事件
+**点击/双击事件**：可以通过 `cell-click`、`cell-dblclick` 监听单元格的点击、行点击事件，双击事件等事件
 
 ```vue
 <template>
