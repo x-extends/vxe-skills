@@ -1,8 +1,8 @@
 # vxe-ui-v3 组件库技能包
 
-基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 6 个企业扩展插件的官方示例。
+基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
 
-3.21.31 为参考版本，向下兼容低版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.21.31`、`vxe-table ~3.26.17`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.1`。
+以 3.21.31 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.21.31`、`vxe-table ~3.26.17`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.1`。
 
 ## 组件清单
 
@@ -12,7 +12,7 @@
 | vxe-anchor | Anchor 锚点：页面内锚点导航、滚动监听定位 | references/anchor.md |
 | vxe-avatar | Avatar 头像：用户头像、图标/文字头像、徽标计数 | references/avatar.md |
 | vxe-backtop | Backtop 回到顶部：页面滚动后回到顶部按钮 | references/backtop.md |
-| vxe-badge | Badge 微标：图标/数字右上角徽标计数、小红点 | references/badge.md |
+| vxe-badge | Badge 徽标：图标/数字右上角徽标计数、小红点 | references/badge.md |
 | vxe-breadcrumb | Breadcrumb 面包屑：页面路径面包屑导航 | references/breadcrumb.md |
 | vxe-button | Button 按钮：按钮、按钮组、下拉按钮、图标/加载/禁用按钮 | references/button.md |
 | vxe-calendar | Calendar 日历：日历面板、日期展示、日程标记 | references/calendar.md |
@@ -96,15 +96,15 @@
 
 1. 将本目录（`vxe-ui-v3/`）放入 Agent 技能目录。
 2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）读 `references/guide-*.md`。
-3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）；table/grid/gantt 另含「扩展插件（企业版）」章节。API 表即 vxe 组件 API 的白名单，禁止使用未列出的 vxe API；不限制其他组件库共存使用。
+3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、（如有）「扩展插件（企业版）」、完整 API 表、已知差异（如有）；table/grid/gantt 的插件章节置于 API 表之前。API 表即 vxe 组件 API 的白名单：只用表中列出的 Props/Methods/Events/Slots，禁止猜测或套用其他 vxe 组件的 API，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分的常规 DOM/JS 不受限）；不限制其他组件库共存，其他库 API 不受本白名单约束。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
-5. v3 语法为 `<script lang="ts">` + `Vue.extend` + Options API，挂载用 `new Vue(App).$mount('#app')`；禁止混入 v4 的 `<script setup>`/Composition API。若目标项目是 Vue 3 / vxe-pc-ui 4.x，改用 vxe-ui-v4 技能包。
+5. v3 示例为纯 JS + `Vue.extend` + Options API，挂载用 `new Vue(App).$mount('#app')`；禁止混入 v4 的 `<script setup>`/Composition API、TS 类型标注或 `import Vue`。若目标项目是 Vue 3 / vxe-pc-ui 4.x，改用 vxe-ui-v4 技能包。
 
 ## 数据来源
 
-- API 表数据取自官方 `vxe-pc-ui-v3/api/*.json`（本地 `D:\gitee\xe-api-create\dist`），由脚本展开嵌套项生成，说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
-- 示例取自官方文档仓库 `vxe-ui-docs/v3/src/views/<组件>/` 的 `CodeExample.vue` 与 `DemoN.vue`，按功能归类改写。
-- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v3/src/views/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v3/src/views/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
+- API 表数据取自官方 API 数据仓库 `xe-api-create/dist/vxe-pc-ui-v3/api/vxe-*.json`，由脚本展开嵌套项、按同层去重生成；说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
+- 示例取自官方文档仓库编译产物 `vxe-ui-docs/v3/dist/example/js/`，按功能归类照抄官方 Demo（纯 JS 版，经 oxfmt 格式化），不重写语法；场景标题与说明参考 `CodeExample.vue` 的 `#tip` 与导航配置。
+- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v3/dist/example/js/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v3/dist/example/js/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
 - 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v3/dist/example/js/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
 - 安装/按需引入/CDN 信息取自官方文档仓库 `v3/src/views/start/`（useUI/useTable/useGantt/useDesign 安装页）、`v3/package.json` 与官方站点 CDN 示例资源（vxeui.com/resource/useCdn/*.html）。
 - 版本数据截至 `vxe-pc-ui ~3.21.31` / `vxe-table ~3.26.17`（2026-12）。
@@ -188,6 +188,11 @@
 - 官方示例使用 `status` 属性设置状态颜色（`primary/success/info/warning/error`），API Props 表未列出该属性，以示例为准。
 - 官方示例使用默认插槽自定义提示内容，API 表无 Slots 章节，以示例为准。
 
+### vxe-grid
+
+- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/groupFields/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/mode/Demo1、rowGroup/checkbox/base/Demo1、rowGroup/radio/base/Demo1 等共 36 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
+- `columns[].rowResize`（列属性，行高拖拽触发，如 rowResizable/base/Demo1、rowResizable/rowResize/Demo1、rowResizable/tree/Demo1、base/resizableHeight/Demo1～Demo2、rowResizable/fixed/Demo1 等共 11 个示例）在官方示例中使用，但 API 表未列出（表中仅有 `columns[].resizable` 与 `row-config.resizable`）；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowResize?` 列属性，以示例为准。
+
 ### vxe-gantt
 
 - `columns[].rowResize`（列属性，行高拖拽，如 gantt/base/resizableHeight/Demo1～Demo2、gantt/rowResizable/base/Demo1、gantt/rowResizable/fixed/Demo1 等）在官方示例中使用，但 API 表未列出（表中仅有 `columns[].resizable` 与 `row-config.resizable`）；组件 TS 类型中存在对应的 `rowResize?` 列属性，以示例为准。
@@ -195,14 +200,13 @@
 - `task-view-config.scales[].titleFormat`（自定义时间轴标题日期格式，如 gantt/scales/titleFormat/Demo1、gantt/scales/default/Demo2）在官方示例中使用，但 API 表未列出（表中仅有 `titleMethod`）；组件 TS 类型中存在对应的 `titleFormat?`，以示例为准。
 - `task-config.typeField`（任务类型字段，如 gantt/subview/inline/Demo1、gantt/other/doubleBar/Demo1～Demo2、gantt/other/multiBar/Demo1～Demo3 等示例中用于标识 milestone/subview 类型）在官方示例中使用，但 API 表未列出；组件 TS 类型中存在对应的 `typeField?`，以示例为准。
 
-### vxe-grid
-
-- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/groupFields/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/mode/Demo1、rowGroup/checkbox/base/Demo1、rowGroup/radio/base/Demo1 等共 36 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
-- `columns[].rowResize`（列属性，行高拖拽触发，如 rowResizable/base/Demo1、rowResizable/rowResize/Demo1、rowResizable/tree/Demo1、base/resizableHeight/Demo1～Demo2、rowResizable/fixed/Demo1 等共 11 个示例）在官方示例中使用，但 API 表未列出（表中仅有 `columns[].resizable` 与 `row-config.resizable`）；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowResize?` 列属性，以示例为准。
-
 ### vxe-icon
 
 - 官方示例在图标组件内放置文字内容（如 `<vxe-icon name="home" size="xlarge">特大尺寸</vxe-icon>`，见 `icon/size/Demo1.vue`），API 表无 Slots 章节，以示例为准。
+
+### vxe-image
+
+- 官方示例使用 `show-print-button` 属性（默认显示打印按钮，设置为 `false` 隐藏），API Props 表未列出该属性，以示例为准。
 
 ### vxe-image-group
 
@@ -213,10 +217,6 @@
 
 - 官方示例通过 `VxeUI.previewImage(params)` 方法打开预览（参数为驼峰写法，对应组件的 kebab-case 属性，如 `urlList`、`activeIndex`、`urlField`、`maskClosable`、`showPrintButton`、`showDownloadButton`），API 表无 Methods 章节且未列出该方法，以示例为准。
 - 官方示例通过 `previewImage` 的 `events` 参数传入 `change`、`rotate` 事件监听，API 表仅将其列为组件事件，以示例为准。
-
-### vxe-image
-
-- 官方示例使用 `show-print-button` 属性（默认显示打印按钮，设置为 `false` 隐藏），API Props 表未列出该属性，以示例为准。
 
 ### vxe-layout
 
@@ -290,16 +290,16 @@
 - 官方示例使用 `v-model` 绑定当前进度，API 表未列出该属性；库类型 `VxeStepsPropTypes` 中存在 `modelValue?: string | number | null`，以示例为准。
 - 官方示例在 `options` 列表项中附加 `status` 字段（如 `status: 'error'`、`status: 'finish'`）设置单个步骤的状态颜色，API 表的 `options` 类型仅列出 `{ title, content }[]`；子组件 `vxe-step-item` 存在 `status` 属性，以示例为准。
 
+### vxe-table
+
+- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/groupFields/Demo1、rowGroup/handleSet/Demo1、rowGroup/spanMethod/Demo1、rowGroup/template/groupContent/Demo1、rowGroup/template/groupValues/Demo1、rowGroup/total/Demo1～Demo2 共 10 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
+
 ### vxe-table-select
 
 - 顶层 `loading`（按钮加载中）、`remote`、`remote-config` 在官方示例（table-select/base/loading/Demo1、table-select/remote/autoLoad/Demo1）中使用，API Props 表未列出这三个属性；组件 TS 类型中存在 `loading?: VxeTableSelectPropTypes.Loading`、`remote?: VxeTableSelectPropTypes.Remote`、`remoteConfig?: VxeTableSelectPropTypes.RemoteConfig`（含 `queryMethod`），以示例为准。
 - 官方 proxy/pager 的 tip 文案写「多加一个分页配置项 page-config」，但示例与 API 表实际均为 `grid-config.pager-config`，正文以示例为准写作 pager-config。
 - API 数据无 Slots/Methods 章节；Events 为 `change`、`clear`、`blur`、`focus`、`visible-change`（3.21.27）、`page-change`（3.4.26）、`form-submit`（3.4.26）、`form-reset`（3.4.26）。
 - `grid-config` 的组件 TS 类型定义为 `Omit<VxeGridProps, 'data' | 'height' | 'maxHeight' | 'minHeight' | 'size'>`，即继承 vxe-grid 的全部配置（API 表已展开 grid-config 子键）；`filterable`、`filter-config` 自 3.20.17 起提供。
-
-### vxe-table
-
-- `columns[].row-group-node`（列属性，设置为分组节点，配合 `aggregate-config` 使用，如 rowGroup/basic/Demo1、rowGroup/count/Demo1～Demo2、rowGroup/groupFields/Demo1、rowGroup/handleSet/Demo1、rowGroup/spanMethod/Demo1、rowGroup/template/groupContent/Demo1、rowGroup/template/groupValues/Demo1、rowGroup/total/Demo1～Demo2 共 10 个示例）在官方示例中使用，但 API 表未列出；组件 TS 类型的 ColumnPropTypes 中存在对应的 `rowGroupNode?` 列属性，以示例为准。
 
 ### vxe-tag
 
@@ -313,12 +313,6 @@
 
 - 官方示例（tooltip/style/Demo2）使用 `#content` 插槽自定义提示内容，API Slots 章节仅列出 `default` 插槽；组件 TS 类型 `VxeTooltipSlots` 中同时存在 `default` 与 `content`（参数均为 `DefaultSlotParams`），以示例为准。
 
-### vxe-tree-select
-
-- `loading`（组件属性，如 tree-select/base/loading/Demo1）、`tree-config.loading`（tree-select/base/loading/Demo2）、`show-close-button`（tree-select/operBtn/all/Demo1、tree-select/operBtn/checked/Demo1、tree-select/other/region/Demo2 等）、`remote` 与 `remote-config`（tree-select/remote/autoLoad/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `loading?`、`showCloseButton?`、`remote?`、`remoteConfig?`（含 `queryMethod`），以示例为准。
-- API 表列出 `checkbox-config.strict`，但官方示例（tree-select/checkbox/checkStrictly/Demo1）与组件 TS 类型 `VxeTreePropTypes.CheckboxConfig.checkStrictly` 均使用 `checkStrictly`，以示例为准。
-- 官方 search/filterMethod 的 tip 文案写作「通过 [tree-method] 自定义过滤方法」，示例实际使用 `filter-config.filter-method`（API 表已列出），以示例为准。
-
 ### vxe-tree
 
 - `loading`（加载中状态）与 `loading-config.icon`、`loading-config.text`（加载配置，如 tree/base/loading/Demo1～Demo3）在官方示例中使用，但 API Props 表未列出（表中仅有 loading 插槽）；组件 TS 类型中存在对应的 `loading?`、`loadingConfig?`，以示例为准。
@@ -326,6 +320,12 @@
 - API Props 表中复选框配置为 `checkbox-config.strict`（严格模式），与官方示例不符：示例（tree/checkbox/checkStrictly/Demo1）与组件 TS 类型的 CheckboxConfig 均使用 `checkStrictly`（TS 类型中 `strict` 属于 RadioConfig），以示例为准。
 - `footer` 插槽（自定义树底部区域，如 tree/template/footer/Demo1）在官方示例中使用，但 API Slots 表未列出；组件 TS 类型中存在对应的 `footer?` 插槽，以示例为准。
 - `tooltip-config.enterable`（是否允许鼠标进入提示框内，如 tree/tooltip/enterable/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `enterable?`，以示例为准。
+
+### vxe-tree-select
+
+- `loading`（组件属性，如 tree-select/base/loading/Demo1）、`tree-config.loading`（tree-select/base/loading/Demo2）、`show-close-button`（tree-select/operBtn/all/Demo1、tree-select/operBtn/checked/Demo1、tree-select/other/region/Demo2 等）、`remote` 与 `remote-config`（tree-select/remote/autoLoad/Demo1）在官方示例中使用，但 API Props 表未列出；组件 TS 类型中存在对应的 `loading?`、`showCloseButton?`、`remote?`、`remoteConfig?`（含 `queryMethod`），以示例为准。
+- API 表列出 `checkbox-config.strict`，但官方示例（tree-select/checkbox/checkStrictly/Demo1）与组件 TS 类型 `VxeTreePropTypes.CheckboxConfig.checkStrictly` 均使用 `checkStrictly`，以示例为准。
+- 官方 search/filterMethod 的 tip 文案写作「通过 [tree-method] 自定义过滤方法」，示例实际使用 `filter-config.filter-method`（API 表已列出），以示例为准。
 
 ### vxe-upload
 

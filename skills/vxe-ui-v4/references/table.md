@@ -62335,8 +62335,8 @@ const tableData = ref<RowVO[]>([
 | getParams() | any |  |  | 4.7.32 | 用于 params，获取自定义的参数 |
 | getRowSeq(row) | string \| number | row: Row |  | 4.1.9 | 根据 row 获取表格内置的行序号 |
 | getRowIndex(row) | number | row: Row |  |  | 根据 row 获取相对于 data 中的索引 |
-| getVTRowIndex(row) | number | row: Row |  |  | 根据 row 获取相对于 data 的索引 |
-| getVMRowIndex(row) | number | row: Row |  |  | 根据 row 获取 Html td 相对于 tr 的索引 |
+| getVTRowIndex(row) | number | row: Row |  |  | 根据 row 获取相对于当前数据中的索引 |
+| getVMRowIndex(row) | number | row: Row |  |  | 根据 row 获取渲染中的虚拟索引 |
 | getTreeRowChildren(rowOrRowid) | any[] | rowOrRowid: string \| Row |  | 4.9.11 | 只对 tree-config 有效，用于树形结构，获取指定行的子级 |
 | getTreeRowLevel(rowOrRowid) | any | rowOrRowid: string \| Row |  | 4.9.11 | 只对 tree-config 有效，用于树形结构，获取指定行的层级 |
 | getTreeParentRow(rowOrRowid) | number | rowOrRowid: string \| Row |  | 4.16.0 | 只对 tree-config 有效，用于树形结构，获取指定行的父级 |
@@ -62350,8 +62350,8 @@ const tableData = ref<RowVO[]>([
 | getTableColumn() | {collectColumn, fullColumn, visibleColumn, tableColumn} |  |  |  | 获取当前表格的列（收集到的全量列、全量表头列、处理条件之后的全量表头列、当前渲染中的表头列） |
 | getFullColumns() | Column[] |  |  | 4.9.19 | 获取表格的全量列 |
 | getColumnIndex(column) | number | column: ColumnConfig |  |  | 根据 column 获取相对于 columns 中的索引 |
-| getVMColumnIndex(column) | number | column |  |  | 根据 column 获取 Html td 相对于 tr 的索引 |
-| getVTColumnIndex(column) | number | column |  |  | 根据 column 获取相对于当前表格列中的索引 |
+| getVMColumnIndex(column) | number | column |  |  | 根据 column 获取渲染中的虚拟索引 |
+| getVTColumnIndex(column) | number | column |  |  | 根据 column 获取相对于当前表格列中的索引（分组表头可能会用到） |
 | getColumnNode(cell) | {item, items, index, parent} | cell: HTMLTableDataCellElement \| HTMLTableHeaderCellElement |  |  | 根据 th/td 元素获取对应的 column 信息 |
 | getSortColumns() | any[] |  |  |  | 获取当前排序的所有列信息 |
 | getCheckedFilters() | any[] |  |  |  | 获取当前筛选的所有列信息 |

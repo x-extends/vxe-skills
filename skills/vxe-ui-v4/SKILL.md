@@ -1,11 +1,11 @@
 ---
 name: vxe-ui-v4
-description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-design）编写组件代码，覆盖 71 个组件：vxe-alert、vxe-anchor、vxe-avatar、vxe-backtop、vxe-badge、vxe-breadcrumb、vxe-button、vxe-calendar、vxe-card、vxe-carousel、vxe-cascader、vxe-checkbox、vxe-collapse、vxe-color-picker、vxe-context-menu、vxe-countdown、vxe-date-picker、vxe-divider、vxe-drawer、vxe-empty、vxe-form、vxe-form-design、vxe-flow-design、vxe-grid、vxe-gantt、vxe-icon、vxe-icon-picker、vxe-image、vxe-image-group、vxe-image-preview、vxe-input、vxe-layout、vxe-link、vxe-list、vxe-list-design、vxe-loading、vxe-menu、vxe-modal、vxe-notice-bar、vxe-number-input、vxe-pager、vxe-password-input、vxe-print、vxe-pulldown、vxe-radio、vxe-rate、vxe-result、vxe-row、vxe-scrollbar、vxe-segmented、vxe-select、vxe-slider、vxe-space、vxe-splitter、vxe-steps、vxe-switch、vxe-table、vxe-table-select、vxe-tabs、vxe-tag、vxe-text、vxe-text-ellipsis、vxe-textarea、vxe-timeline、vxe-tip、vxe-toolbar、vxe-tooltip、vxe-tree、vxe-tree-select、vxe-upload、vxe-watermark；另含 5 个全局功能指南（guide-config 全局参数/主题/滚动条/z-index、guide-i18n 国际化翻译、guide-icon 全局图标、guide-permission 权限码、guide-extend 全局格式化/校验/命令/菜单/拦截器/渲染器）。vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业插件的官方示例与安装授权说明。当用户要求使用这些 vxe-* 组件创建或修改 UI 代码（属性、事件、插槽、方法、配置式 options），或要求调整 vxe 全局参数、主题、国际化、图标、权限、全局扩展功能时使用。不适用于本技能未列出的组件、v3（Vue 2）版本（改用 vxe-ui-v3 技能包），以及未收录的其他扩展插件（如右键菜单、图表、导出等独立插件）。
+description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-design）编写组件代码，覆盖 71 个组件：vxe-alert、vxe-anchor、vxe-avatar、vxe-backtop、vxe-badge、vxe-breadcrumb、vxe-button、vxe-calendar、vxe-card、vxe-carousel、vxe-cascader、vxe-checkbox、vxe-collapse、vxe-color-picker、vxe-context-menu、vxe-countdown、vxe-date-picker、vxe-divider、vxe-drawer、vxe-empty、vxe-form、vxe-form-design、vxe-flow-design、vxe-grid、vxe-gantt、vxe-icon、vxe-icon-picker、vxe-image、vxe-image-group、vxe-image-preview、vxe-input、vxe-layout、vxe-link、vxe-list、vxe-list-design、vxe-loading、vxe-menu、vxe-modal、vxe-notice-bar、vxe-number-input、vxe-pager、vxe-password-input、vxe-print、vxe-pulldown、vxe-radio、vxe-rate、vxe-result、vxe-row、vxe-scrollbar、vxe-segmented、vxe-select、vxe-slider、vxe-space、vxe-splitter、vxe-steps、vxe-switch、vxe-table、vxe-table-select、vxe-tabs、vxe-tag、vxe-text、vxe-text-ellipsis、vxe-textarea、vxe-timeline、vxe-tip、vxe-toolbar、vxe-tooltip、vxe-tree、vxe-tree-select、vxe-upload、vxe-watermark；另含 5 个全局功能指南（guide-config 全局参数/主题/滚动条/z-index、guide-i18n 国际化翻译、guide-icon 全局图标、guide-permission 权限码、guide-extend 全局格式化/校验/命令/菜单/拦截器/渲染器）与 6 个企业扩展插件示例（vxe-table/vxe-grid/vxe-gantt 内的「扩展插件（企业版）」章节，收录单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展）。当用户要求使用这些 vxe-* 组件创建或修改 UI 代码（属性、事件、插槽、方法、配置式 options），或要求调整 vxe 全局参数、主题、国际化、图标、权限、全局扩展功能时使用。不适用于本技能未列出的组件、v3（Vue 2）版本（改用 vxe-ui-v3 技能包），以及未收录的其他扩展插件（如右键菜单、图表、导出等独立插件）。
 ---
 
 # vxe-ui-v4 组件库技能
 
-基于 vxe-pc-ui 4.x（Vue 3）的组件代码生成技能。vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 与示例适用于整个 4.x 系列，4.21.31 为参考版本。依赖参考版本：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
+基于 vxe-pc-ui 4.x（Vue 3）的组件代码生成技能。以 vxe-pc-ui 4.21.31 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
 
 ## 工作流程
 
@@ -15,7 +15,7 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
    - image、image-group、image-preview 各自独立成文件；toolbar 独立成文件（vxe-table 内置）。
 2. **定位全局功能**：需求不落在单一组件上时查「全局功能指南」表——全局参数/主题/滚动条/z-index 读 `references/guide-config.md`；国际化/翻译读 `references/guide-i18n.md`；全局图标替换读 `references/guide-icon.md`；权限码读 `references/guide-permission.md`；全局格式化/校验/命令/菜单/拦截器/渲染器读 `references/guide-extend.md`。
 3. **加载文档**：读取对应 `references/<组件>.md` 或 `references/guide-*.md`，重点看「最小示例」「关键用法模式」「API」表。table/grid/gantt 三个文件含「扩展插件（企业版）」章节，企业插件需求（单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展）直接读取对应章节。
-4. **核对版本**：确认目标项目为 Vue 3 + vxe-pc-ui 4.x（4.x 系列向下兼容，任意 4.x 版本均可用本技能的 API 与示例）。若目标项目是 Vue 2 / vxe-pc-ui 3.x，停止生成并提示改用 vxe-ui-v3 技能包，禁止混写两版语法。
+4. **核对版本**：确认目标项目为 Vue 3 + vxe-pc-ui 4.x（以 4.21.31 为参考版本，兼容 4.x 系列更早次版本；若与目标版本差异较大，请先核对 API 表的「版本」列）。若目标项目是 Vue 2 / vxe-pc-ui 3.x，停止生成并提示改用 vxe-ui-v3 技能包，禁止混写两版语法。
 5. **生成代码**：按「关键用法模式」改写为可运行代码，遵循「全局约定」（kebab-case 模板、类型导入、status/size 值域、图标前缀）。
 6. **自检**：核对所用 vxe 组件的 Props/Methods/Events/Slots 均在 API 表白名单内；模板 kebab-case；无编造 vxe API；代码风格 2 空格、单引号、无分号。
 
@@ -36,7 +36,7 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
 
 ## 安装与导入
 
-依赖参考版本（vxe-pc-ui 4.x 系列向下兼容，4.21.31 为参考版本；package.json 官方建议用 `~` 锁定次版本，更可控）：
+依赖参考版本（以 4.21.31 为参考版本；package.json 官方建议用 `~` 锁定次版本，`xe-utils` 按官方声明用 `^`）：
 
 ```json
 {
@@ -75,7 +75,7 @@ import 'vxe-design/lib/style.css'
 createApp(App).use(VxeUIBase).use(VxeUITable).use(VxeUIGantt).use(VxeUIDesign).mount('#app')
 ```
 
-按需 `use`：只用表格时去掉 `VxeUIGantt`/`VxeUIDesign` 两行即可。可用 `console.log(\`UI=${VxeUI.uiVersion} Table=${VxeUI.tableVersion} Gantt=${VxeUI.ganttVersion} Design=${VxeUI.designVersion}\`)` 打印各库版本号。
+按实际需求取舍：只用表格时去掉 `VxeUIGantt`/`VxeUIDesign` 两行即可。可用 `console.log(\`UI=${VxeUI.uiVersion} Table=${VxeUI.tableVersion} Gantt=${VxeUI.ganttVersion} Design=${VxeUI.designVersion}\`)` 打印各库版本号。
 
 ### 按需引入
 
@@ -95,7 +95,7 @@ VxeUI.setLanguage('zh-CN')
 
 ### CDN
 
-引入锁定版本的 JS/CSS（模板一律 kebab-case；注意 CSS 文件名是 `style.mini.css`）：
+引入锁定版本的 JS/CSS（CDN 场景组件标签与属性一律 kebab-case；注意 CSS 文件名是 `style.mini.css`）：
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.21.31/lib/style.mini.css">
@@ -110,7 +110,7 @@ VxeUI.setLanguage('zh-CN')
 <script src="https://cdn.jsdelivr.net/npm/vxe-design@4.1.15/lib/index.umd.min.js"></script>
 ```
 
-UMD 全局对象为 `VxeUIBase`（vxe-pc-ui）、`VxeUITable`（vxe-table）、`VxeUIGantt`（vxe-gantt）、`VxeUIDesign`（vxe-design），挂载用 `Vue.createApp(App).use(VxeUIBase).use(VxeUITable).use(VxeUIGantt).use(VxeUIDesign).mount('#app')`（按需取用）。不建议将不受信任的第三方 CDN 用于正式环境，务必锁定版本号。
+UMD 全局对象为 `VxeUIBase`（vxe-pc-ui）、`VxeUITable`（vxe-table）、`VxeUIGantt`（vxe-gantt）、`VxeUIDesign`（vxe-design），挂载用 `Vue.createApp(App).use(VxeUIBase).use(VxeUITable).use(VxeUIGantt).use(VxeUIDesign).mount('#app')`（按需取用）。生产环境务必锁定依赖版本号，建议将静态资源自托管以降低外部 CDN 可用性风险。
 
 ## 全局约定
 
@@ -127,10 +127,10 @@ UMD 全局对象为 `VxeUIBase`（vxe-pc-ui）、`VxeUITable`（vxe-table）、`
 | --- | --- |
 | 危险按钮用 `status="danger"` | 用 `status="error"` |
 | 模板写 camelCase 属性（CDN 场景） | 模板一律 kebab-case |
-| 猜测未列出的 vxe API / 操作 DOM 绕过 vxe 组件功能 | 只用 API 表白名单内项（非 vxe 部分不受限） |
+| 猜测未列出的 vxe API / 套用其他 vxe 组件的 API / 操作 DOM 绕过 vxe 组件功能 | 只用 API 表白名单内项，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分不受限）；不限制其他组件库共存 |
 | grid/table 类型从 `vxe-pc-ui` 导入 | table/grid/toolbar 类型从 `vxe-table` 导入，gantt 从 `vxe-gantt`，form-design/list-design/flow-design 从 `vxe-design` 导入 |
 | v3 语法（`Vue.extend`、Options API）写入 v4 | v4 用 `<script setup>` + Composition API |
-| 版本号用 `^` 或 latest | 官方建议用 `~` 锁定次版本更可控（4.x 虽向下兼容，`~` 更易管理） |
+| 版本号用 `^` 或 latest | 官方建议用 `~` 锁定次版本更可控（`xe-utils` 例外，按官方声明用 `^`） |
 | 大数据量一次性渲染 | 用虚拟滚动/虚拟列表配置 |
 
 ## References
@@ -143,7 +143,7 @@ UMD 全局对象为 `VxeUIBase`（vxe-pc-ui）、`VxeUITable`（vxe-table）、`
 | vxe-anchor | references/anchor.md | Anchor 锚点：页面内锚点导航、滚动监听定位 |
 | vxe-avatar | references/avatar.md | Avatar 头像：用户头像、图标/文字头像、徽标计数 |
 | vxe-backtop | references/backtop.md | Backtop 回到顶部：页面滚动后回到顶部按钮 |
-| vxe-badge | references/badge.md | Badge 微标：图标/数字右上角徽标计数、小红点 |
+| vxe-badge | references/badge.md | Badge 徽标：图标/数字右上角徽标计数、小红点 |
 | vxe-breadcrumb | references/breadcrumb.md | Breadcrumb 面包屑：页面路径面包屑导航 |
 | vxe-button | references/button.md | Button 按钮：按钮、按钮组、下拉按钮、图标/加载/禁用按钮 |
 | vxe-calendar | references/calendar.md | Calendar 日历：日历面板、日期展示、日程标记 |

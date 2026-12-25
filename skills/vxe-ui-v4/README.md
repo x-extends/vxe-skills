@@ -1,8 +1,8 @@
 # vxe-ui-v4 组件库技能包
 
-基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 6 个企业扩展插件的官方示例。
+基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
 
-vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 与示例适用于整个 4.x 系列，4.21.31 为参考版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
+以 vxe-pc-ui 4.21.31 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
 
 ## 组件清单
 
@@ -12,7 +12,7 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 | vxe-anchor | Anchor 锚点：页面内锚点导航、滚动监听定位 | references/anchor.md |
 | vxe-avatar | Avatar 头像：用户头像、图标/文字头像、徽标计数 | references/avatar.md |
 | vxe-backtop | Backtop 回到顶部：页面滚动后回到顶部按钮 | references/backtop.md |
-| vxe-badge | Badge 微标：图标/数字右上角徽标计数、小红点 | references/badge.md |
+| vxe-badge | Badge 徽标：图标/数字右上角徽标计数、小红点 | references/badge.md |
 | vxe-breadcrumb | Breadcrumb 面包屑：页面路径面包屑导航 | references/breadcrumb.md |
 | vxe-button | Button 按钮：按钮、按钮组、下拉按钮、图标/加载/禁用按钮 | references/button.md |
 | vxe-calendar | Calendar 日历：日历面板、日期展示、日程标记 | references/calendar.md |
@@ -94,17 +94,17 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 ## 使用方式
 
-1. 将本目录（`vxe-ui-v4/`）放入 Agent 技能目录，或解压 `vxe-ui-v4.zip` 得到同名顶层目录。
+1. 将本目录（`vxe-ui-v4/`）放入 Agent 技能目录；产出目录即技能包本体，不打包 zip。
 2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）读 `references/guide-*.md`。
-3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）；table/grid/gantt 另含「扩展插件（企业版）」章节。API 表即 vxe 组件 API 的白名单，禁止使用未列出的 vxe API；不限制其他组件库共存使用。
+3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、（如有）「扩展插件（企业版）」、完整 API 表、已知差异（如有）；table/grid/gantt 的插件章节置于 API 表之前。API 表即 vxe 组件 API 的白名单：只用表中列出的 Props/Methods/Events/Slots，禁止猜测或套用其他 vxe 组件的 API，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分的常规 DOM/JS 不受限）；不限制其他组件库共存，其他库 API 不受本白名单约束。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
 5. v4 语法为 `<script lang="ts" setup>` + Composition API；禁止混入 v3 的 `Vue.extend`/Options API。若目标项目是 Vue 2 / vxe-pc-ui 3.x，改用 vxe-ui-v3 技能包。
 
 ## 数据来源
 
-- API 表数据取自官方 `vxe-pc-ui-v4/api/*.json`（本地 `D:\gitee\xe-api-create\dist`），由脚本展开嵌套项生成，说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
-- 示例取自官方文档仓库 `vxe-ui-docs/v4/src/views/<组件>/` 的 `CodeExample.vue` 与 `DemoN.vue`，按功能归类改写。
-- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v4/src/views/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v4/src/views/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
+- API 表数据取自官方 API 数据仓库 `xe-api-create/dist/vxe-pc-ui-v4/api/vxe-*.json`，由脚本展开嵌套项、按同层去重生成；说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
+- 示例取自官方文档仓库编译产物 `vxe-ui-docs/v4/dist/example/ts/`，按功能归类照抄官方 Demo（TS 版），不重写语法；场景标题与说明参考 `CodeExample.vue` 的 `#tip` 与导航配置。
+- 全局功能指南（guide-*.md）内容取自官方文档仓库 `v4/dist/example/ts/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v4/dist/example/ts/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
 - 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v4/dist/example/ts/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
 - 版本数据截至 `vxe-pc-ui ~4.21.31` / `vxe-table ~4.24.17`（2026-12）。
 
@@ -189,6 +189,10 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 - 官方示例在图标组件内放置文字内容（如 `<vxe-icon name="home" size="xlarge">特大尺寸</vxe-icon>`，见 `icon/size/Demo1.vue`），API 表无 Slots 章节，以示例为准。
 
+### vxe-image
+
+- 官方示例使用 `show-print-button` 属性（默认显示打印按钮，设置为 `false` 隐藏），API Props 表未列出该属性，以示例为准。
+
 ### vxe-image-group
 
 - 官方示例的 `url-list` 也可传入对象数组（默认按 `url` 字段取图片链接），API Props 表类型仅列出 `string[]`，以示例为准。
@@ -198,10 +202,6 @@ vxe-pc-ui 4.x 系列向下兼容（如 4.21.31 兼容 4.x），本技能的 API 
 
 - 官方示例通过 `VxeUI.previewImage(params)` 方法打开预览（参数为驼峰写法，对应组件的 kebab-case 属性，如 `urlList`、`activeIndex`、`urlField`、`maskClosable`、`showPrintButton`、`showDownloadButton`），API 表无 Methods 章节且未列出该方法，以示例为准。
 - 官方示例通过 `previewImage` 的 `events` 参数传入 `change`、`rotate` 事件监听，API 表仅将其列为组件事件，以示例为准。
-
-### vxe-image
-
-- 官方示例使用 `show-print-button` 属性（默认显示打印按钮，设置为 `false` 隐藏），API Props 表未列出该属性，以示例为准。
 
 ### vxe-layout
 

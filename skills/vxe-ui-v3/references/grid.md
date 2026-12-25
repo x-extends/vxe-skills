@@ -98647,18 +98647,18 @@ export default {
 | focus() | Promise<any> |  |  |  | 使表格获取焦点 |
 | blur() | Promise<any> |  |  |  | 使表格失去焦点 |
 | commitProxy(code, ...arguments) |  | code: string |  |  | 给数据代理提交指令（支持额外的参数，例如：手动调用触发查询、保存等方法） |
-| commitProxy(code, ...arguments).initial |  |  |  | 3.17.0 |  |
-| commitProxy(code, ...arguments).reload |  |  |  |  |  |
-| commitProxy(code, ...arguments).query |  |  |  |  |  |
-| commitProxy(code, ...arguments).delete |  |  |  |  |  |
-| commitProxy(code, ...arguments).save |  |  |  |  |  |
-| commitProxy(code, ...arguments).insert |  |  |  |  |  |
+| commitProxy(code, ...arguments).initial |  |  |  | 3.17.0 | 重新初始化，恢复到初始状态，触发对应的 ajax.query |
+| commitProxy(code, ...arguments).reload |  |  |  |  | 重新加载，如果有分页，返回第一页，触发对应的 ajax.query |
+| commitProxy(code, ...arguments).query |  |  |  |  | 刷新当前页，触发对应的 ajax.query |
+| commitProxy(code, ...arguments).delete |  |  |  |  | 直接删除，触发对应的 ajax.delete |
+| commitProxy(code, ...arguments).save |  |  |  |  | 保存数据，触发对应的 ajax.save |
+| commitProxy(code, ...arguments).insert |  |  |  |  | 从顶部插入临时数据 |
 | commitProxy(code, ...arguments).insert_edit |  |  |  |  |  |
 | commitProxy(code, ...arguments).mark_cancel |  |  |  |  |  |
-| commitProxy(code, ...arguments).remove |  |  |  |  |  |
-| commitProxy(code, ...arguments).import |  |  |  |  |  |
+| commitProxy(code, ...arguments).remove |  |  |  |  | 移除选中数据 |
+| commitProxy(code, ...arguments).import |  |  |  |  | 直接导入 |
 | commitProxy(code, ...arguments).open_import |  |  |  | 3.16.0 |  |
-| commitProxy(code, ...arguments).export |  |  |  |  |  |
+| commitProxy(code, ...arguments).export |  |  |  |  | 直接导出（当导出全量数据时会触发对应的 ajax.queryAll） |
 | commitProxy(code, ...arguments).open_export |  |  |  | 3.16.0 |  |
 | commitProxy(code, ...arguments).reset_custom |  |  |  |  |  |
 | resetForm() | Promise<any> |  |  | 3.17.0 | 只对 form-config 有效，重置表单 |
