@@ -1,6 +1,6 @@
 # vxe-ui-v4 组件库技能包
 
-基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 5 个全局功能指南，提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
+基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 71 个组件与 6 个全局功能指南（含后台管理系统模板指南 guide-admin-template，整理 vxe-admin-template v4 的布局、权限、页签缓存、CRUD 页面与新增业务模块规则），提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
 
 以 vxe-pc-ui 4.21.31 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.21.31`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.1`。
 
@@ -91,11 +91,12 @@
 | guide-icon | 全局图标：setIcon 全组件图标映射表替换内置图标 | references/guide-icon.md |
 | guide-permission | 权限码：permissionMethod 全局校验、permission-code 属性、VxeUI.permission 的 js 校验 | references/guide-permission.md |
 | guide-extend | 全局扩展：formats 格式化、validators 校验器、commands 命令、menus 右键菜单、interceptor 拦截器、renderer 渲染器（table/form/form-design/button/icon-picker） | references/guide-extend.md |
+| guide-admin-template | 后台管理系统模板（vxe-admin-template v4）：启动注册、三层布局（Login/User/Route）、PageView、keep-alive 页签缓存、routeList 权限体系、VxeUI.setConfig 全局参数、axios 拦截与接口约定、vxe-grid 标准 CRUD 页面、五种交互范式、新增业务模块流程 | references/guide-admin-template.md |
 
 ## 使用方式
 
 1. 将本目录（`vxe-ui-v4/`）放入 Agent 技能目录；产出目录即技能包本体，不打包 zip。
-2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）读 `references/guide-*.md`。
+2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）与后台管理模板（guide-admin-template）读 `references/guide-*.md`。
 3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、（如有）「扩展插件（企业版）」、完整 API 表、已知差异（如有）；table/grid/gantt 的插件章节置于 API 表之前。API 表即 vxe 组件 API 的白名单：只用表中列出的 Props/Methods/Events/Slots，禁止猜测或套用其他 vxe 组件的 API，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分的常规 DOM/JS 不受限）；不限制其他组件库共存，其他库 API 不受本白名单约束。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
 5. v4 语法为 `<script lang="ts" setup>` + Composition API；禁止混入 v3 的 `Vue.extend`/Options API。若目标项目是 Vue 2 / vxe-pc-ui 3.x，改用 vxe-ui-v3 技能包。
