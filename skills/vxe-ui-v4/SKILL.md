@@ -45,7 +45,7 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
   "vxe-gantt": "~4.10.2",
   "vxe-design": "~4.1.15",
   "vue": "3.5.16",
-  "xe-utils": "^4.4.1"
+  "xe-utils": "^4.4.2"
 }
 ```
 
