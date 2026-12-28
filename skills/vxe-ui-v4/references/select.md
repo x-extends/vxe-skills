@@ -2460,6 +2460,34 @@ const selectOptions = reactive<VxeSelectProps>({
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-select v-model="val1" placeholder="请选择" permission-code="HomePage" title="有权限">
+      <vxe-option v-for="num in 3" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val2" placeholder="请选择" permission-code="AddUserBtn1" title="权限被禁用">
+      <vxe-option v-for="num in 3" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+    <vxe-select v-model="val3" placeholder="请选择" permission-code="UserDownloadPage" title="无权限显示">
+      <vxe-option v-for="num in 3" :key="num" :value="num" :label="`选项${num}`"></vxe-option>
+    </vxe-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+const val2 = ref()
+const val3 = ref()
+</script>
+```
+
 ## API
 
 ### vxe-select Props
@@ -2472,7 +2500,7 @@ const selectOptions = reactive<VxeSelectProps>({
 | max | string \| number |  |  |  | 限制最大可选数量，默认无限制 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | multiple | boolean |  | false |  | 是否多选 |  |
-| multi-char-overflow | number, string | 默认 8，继承 setConfig.select.multiCharOverflow |  |  | 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭 |  |
+| multi-char-overflow | number, string | 默认 8，继承 setConfig.select.multiCharOverflow |  |  | 只对 multiple 有效，设置多选中每个选项显示值的最大个数，如果超出显示省略号；如果为 -1 则关闭 |  |
 | clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
 | placeholder | string | 请选择 |  |  | 空值显示的占位符 |  |
 | show-radio | boolean | false |  | 4.14.18 | 是否显示单选框 |  |
@@ -2568,6 +2596,8 @@ const selectOptions = reactive<VxeSelectProps>({
 | scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-select Slots
 

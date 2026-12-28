@@ -3375,13 +3375,81 @@ export default {
 </script>
 ```
 
+### 12. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-tree-select v-model="val1" :options="treeList" permission-code="HomePage" title="有权限"></vxe-tree-select>
+    <vxe-tree-select v-model="val2" :options="treeList" permission-code="AddUserBtn1" title="权限被禁用"></vxe-tree-select>
+    <vxe-tree-select v-model="val3" :options="treeList" permission-code="UserDownloadPage" title="无权限显示"></vxe-tree-select>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = null
+    const val2 = null
+    const val3 = null
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      val2,
+      val3,
+      treeList
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-tree-select Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |  |
+| value | any |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | multiple | boolean |  | false |  | 是否多选 |  |
 | clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
@@ -3604,12 +3672,12 @@ export default {
 | tree-config.scrollbarConfig.yConfig |  |  |  |  |  |  |
 | tree-config.scrollbarConfig.yConfig.width | number |  |  |  |  |  |
 | tree-config.scrollbarConfig.yConfig.visible | boolean | true |  |  |  |  |
-| tree-config.scrollbarConfig.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| tree-config.scrollbarConfig.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | tree-config.scrollbarConfig.yConfig.autoHide | boolean | false |  |  |  |  |
 | tree-config.slots |  |  |  | 3.11.37 | 自定义树节点插槽模板 |  |
-| tree-config.slots.title |  | { node, isExpand } |  | 4.0.60 | 自定义树节点标题的模板 |  |
-| tree-config.slots.icon |  | { node, isExpand } |  | 4.5.19 | 自定义树节点图标模板 |  |
-| tree-config.slots.extra |  | { node, isExpand } |  | 4.0.62 | 自定义树节点右侧模板 |  |
+| tree-config.slots.title |  | { node, isExpand } |  | 3.0.60 | 自定义树节点标题的模板 |  |
+| tree-config.slots.icon |  | { node, isExpand } |  | 3.5.19 | 自定义树节点图标模板 |  |
+| tree-config.slots.extra |  | { node, isExpand } |  | 3.0.62 | 自定义树节点右侧模板 |  |
 | transfer | boolean | 默认 false，继承 setConfig.treeSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer |  |
 | menu-config | VxeTreeSelectPropTypes.MenuConfig |  |  | 3.12.0 | 右键菜单配置项 |  |
 | menu-config.enabled | boolean | false |  |  | 是否启用 |  |
@@ -3656,6 +3724,8 @@ export default {
 | menu-config.options.slots |  |  |  |  |  |  |
 | menu-config.options.slots.content |  | { option } |  |  |  |  |
 | menu-config.visibleMethod | ({ node, options }) => boolean |  |  |  | 该函数的返回值用来决定是否允许显示右键菜单（对于需要对菜单进行权限控制时可能会用到） |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tree-select Slots
 

@@ -331,6 +331,19 @@ const closeAlert = () => {
 </template>
 ```
 
+### 8. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-alert permission-code="HomePage">这是一段内容提示（有权限）</vxe-alert>
+    <vxe-alert permission-code="UserDownloadPage">这是一段内容提示（无权限显示）</vxe-alert>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-alert Props
@@ -344,6 +357,8 @@ const closeAlert = () => {
 | show-icon | boolean |  |  |  | 是否显示图标 |  |
 | show-close | boolean |  |  |  | 是否显示关闭按钮 |  |
 | icon | string |  |  |  | 图标 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ## 已知差异
 

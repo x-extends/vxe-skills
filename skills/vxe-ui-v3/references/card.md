@@ -592,7 +592,7 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |

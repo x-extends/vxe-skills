@@ -521,6 +521,28 @@ const btnOptions = [
 </script>
 ```
 
+### 14. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-radio v-model="val1" checked-value="1" permission-code="HomePage">选项1（有权限）</vxe-radio>
+    <vxe-radio v-model="val2" checked-value="2" permission-code="AddUserBtn1">选项2（权限被禁用）</vxe-radio>
+    <vxe-radio v-model="val3" checked-value="3" permission-code="UserDownloadPage">选项3（无权限显示）</vxe-radio>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('1')
+const val2 = ref('2')
+const val3 = ref('3')
+</script>
+```
+
 ## API
 
 ### vxe-radio Props
@@ -535,6 +557,8 @@ const btnOptions = [
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | strict | boolean | true |  |  | 严格模式，选中后不能取消 |  |
 | name | string |  |  |  | 原生 name 属性 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-radio Slots
 
@@ -564,6 +588,8 @@ const btnOptions = [
 | option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |  |
 | default-config | VxeRadioGroupPropTypes.DefaultConfig |  |  | 4.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |  |
 | default-config.selectMode | string |  | first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-radio-group Slots
 
@@ -588,6 +614,8 @@ const btnOptions = [
 | content | string \| number |  |  |  | 显示内容 |  |
 | disabled | boolean |  |  |  | 是否禁用 |  |
 | strict | boolean | true |  |  | 严格模式，选中后不能取消 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-radio-button Events
 

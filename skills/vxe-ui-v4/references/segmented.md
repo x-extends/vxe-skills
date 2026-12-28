@@ -377,6 +377,42 @@ const optList = [
 </script>
 ```
 
+### 8. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-segmented v-model="val1" :options="optList" permission-code="HomePage" title="有权限"></vxe-segmented>
+    </p>
+
+    <p>
+      <vxe-segmented v-model="val2" :options="optList" permission-code="AddUserBtn1" title="权限被禁用"></vxe-segmented>
+    </p>
+
+    <p>
+      <vxe-segmented v-model="val3" :options="optList" permission-code="UserDownloadPage" title="无权限显示"></vxe-segmented>
+    </p>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('1')
+const val2 = ref('2')
+const val3 = ref('3')
+
+const optList = [
+  { label: '选项1', value: '1' },
+  { label: '选项2', value: '2' },
+  { label: '选项3', value: '3' }
+]
+</script>
+```
+
 ## API
 
 ### vxe-segmented Props
@@ -398,6 +434,8 @@ const optList = [
 | options[].icon | string |  |  | 4.11.30 | 图标 |  |
 | option-config | object |  |  |  | 选项配置 |  |
 | option-config.width | string \| number |  |  |  | 所有选项的默认宽度 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-segmented Slots
 

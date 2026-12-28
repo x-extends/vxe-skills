@@ -834,7 +834,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| Date \| number |  |  |  | v-model 绑定值 |  |
+| value | string \| Date \| number |  |  |  | v-model 绑定值 |  |
 | height | string \| number | 540 |  |  | 高度 |  |
 | width | string \| number |  |  |  | 宽度 |  |
 | type | string | date | date \|  week \|  month \|  quarter \|  year |  | 类型 |  |
@@ -894,8 +894,8 @@ export default {
 | --- | --- | --- | --- | --- | --- |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
 | view-change |  | { viewType, viewDates, $event } |  | 3.3.47 | 在日历视图发生改变时触发该事件 |
-| cell-menu |  | { date, viewType, viewDates, $event } |  | 4.12.1 | 只对 menu-config 配置时有效，日历单元格被鼠标右键时触发该事件 |
-| menu-click |  | { date, viewType, viewDates, menu, $event } |  | 4.12.1 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
+| cell-menu |  | { date, viewType, viewDates, $event } |  | 3.12.1 | 只对 menu-config 配置时有效，日历单元格被鼠标右键时触发该事件 |
+| menu-click |  | { date, viewType, viewDates, menu, $event } |  | 3.12.1 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
 
 ## 已知差异
 

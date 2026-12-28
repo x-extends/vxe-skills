@@ -356,7 +356,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| number |  |  |  | v-model 绑定值 |  |
+| value | string \| number |  |  |  | v-model 绑定值 |  |
 | options | any[] |  |  |  | 图片列表配置 |  |
 | options[].name | string \| number |  |  |  | 用来标识这一项 |  |
 | options[].url | string |  |  |  | 图片链接 |  |

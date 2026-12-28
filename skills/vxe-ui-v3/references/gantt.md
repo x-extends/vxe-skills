@@ -58458,6 +58458,7 @@ export default {
 | toolbar-config.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.buttons[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.buttons[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.buttons[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -58531,6 +58532,7 @@ export default {
 | toolbar-config.buttons[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.buttons[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.buttons[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.buttons[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.buttons[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.buttons[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.buttons[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -58591,6 +58593,7 @@ export default {
 | toolbar-config.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.tools[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.tools[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.tools[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -58658,6 +58661,7 @@ export default {
 | toolbar-config.tools[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.tools[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.tools[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.tools[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.tools[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.tools[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.tools[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

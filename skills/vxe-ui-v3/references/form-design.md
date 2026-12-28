@@ -100,11 +100,11 @@ vxe-design 提供的零代码表单设计器，拖拉拽直接生成表单 JSON 
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| widget-click |  | { widget, $event } |  | 4.1.0 | 点击选中控件设会触发该事件 |
-| widget-add |  | { newWidget, $event } |  | 4.1.0 | 点击新增控件设会触发该事件 |
-| widget-copy |  | { widget, newWidget, $event } |  | 4.1.0 | 点击复制控件设会触发该事件 |
-| widget-remove |  | { widget, $event } |  | 4.1.0 | 点击删除控件设会触发该事件 |
-| widget-drag |  | { widget, $event } |  | 4.1.0 | 拖拽控件设会触发该事件 |
+| widget-click |  | { widget, $event } |  | 3.1.0 | 点击选中控件设会触发该事件 |
+| widget-add |  | { newWidget, $event } |  | 3.1.0 | 点击新增控件设会触发该事件 |
+| widget-copy |  | { widget, newWidget, $event } |  | 3.1.0 | 点击复制控件设会触发该事件 |
+| widget-remove |  | { widget, $event } |  | 3.1.0 | 点击删除控件设会触发该事件 |
+| widget-drag |  | { widget, $event } |  | 3.1.0 | 拖拽控件设会触发该事件 |
 | widget-menu |  | { widget, $event } |  | 3.12.1 | 只对 menu-config 配置时有效，控件被鼠标右键时触发该事件 |
 | menu-click |  | { widget, menu, $event } |  | 3.12.1 | 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件 |
 

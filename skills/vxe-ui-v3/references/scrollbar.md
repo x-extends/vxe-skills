@@ -854,7 +854,7 @@ export default {
 | y-config | VxeScrollbarPropTypes.YConfig |  |  |  | 纵向滚动条配置项 |  |
 | y-config.width | number |  |  |  | 滚动条宽度 |  |
 | y-config.visible | boolean | true |  |  | 滚动条可视类型 |  |
-| y-config.position | left,right | right |  | 4.19.5 | 显示位置 |  |
+| y-config.position | left,right | right |  | 3.19.5 | 显示位置 |  |
 | y-config.autoHide | boolean | false |  |  | 是否自动隐藏 |  |
 | class-name | string |  |  |  | 给容器附加 className |  |
 | view-attrs | string |  |  | 3.19.0 | 给视图元素附加属性 |  |

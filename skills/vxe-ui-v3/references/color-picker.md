@@ -590,13 +590,39 @@ export default {
 </script>
 ```
 
+### 9. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-color-picker v-model="val1" permission-code="HomePage" title="有权限"></vxe-color-picker>
+    <vxe-color-picker v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-color-picker>
+    <vxe-color-picker v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-color-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '#5467D6',
+      val2: '#5467D6',
+      val3: '#5467D6'
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-color-picker Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | default-color | string |  |  | 3.17.7 | 默认值 |  |
 | clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |  |
 | type | string | rgb | hex,rgb |  | 颜色类型，支持 hex 和 rgb |  |
@@ -615,9 +641,11 @@ export default {
 | z-index | number |  |  | 3.9.21 | 请使用 popup-config.placement |  |
 | transfer | boolean | false |  |  | 请使用 popup-config.transfer |  |
 | append-to | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 |  |  |
-| popup-config | VxeColorPickerPropTypes.PopupConfig |  |  | 4.12.0 | 下拉面板配置项 |  |
+| popup-config | VxeColorPickerPropTypes.PopupConfig |  |  | 3.12.0 | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
-| popup-config.defaultPlacement | string | bottom | top, bottom | 4.13.18 | 默认显示下拉面板的方向 |  |
+| popup-config.defaultPlacement | string | bottom | top, bottom | 3.13.18 | 默认显示下拉面板的方向 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-color-picker Events
 

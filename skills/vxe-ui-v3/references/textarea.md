@@ -406,6 +406,32 @@ export default {
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-textarea v-model="val1" placeholder="请输入内容" permission-code="HomePage" title="有权限"></vxe-textarea>
+    <vxe-textarea v-model="val2" placeholder="请输入内容" permission-code="AddUserBtn1" title="权限被禁用"></vxe-textarea>
+    <vxe-textarea v-model="val3" placeholder="请输入内容" permission-code="UserDownloadPage" title="无权限显示"></vxe-textarea>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      val2: '',
+      val3: ''
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-textarea Props
@@ -433,6 +459,8 @@ export default {
 | show-word-count | boolean | false |  |  | 是否显示字数统计 |  |
 | count-position | string | inside-bottom | inside-top,inside-bottom,outside-top,outside-bottom | 3.21.23 | 只对 showWordCount 有效，字数统计的显示位置 |  |
 | count-method | ({ value }) => number |  |  |  | 只对 showWordCount 有效，自定义字数计算方法 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-textarea Events
 
@@ -442,7 +470,7 @@ export default {
 | keydown |  | { value, $event } |  |  | 在键盘输入按下时触发该事件 |
 | keyup |  | { value, $event } |  |  | 在键盘输入按下弹起时触发该事件 |
 | change |  | { value, $event } |  |  | 在值发生改变时触发该事件 |
-| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
+| lazy-change |  | { value, $event } |  | 3.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
 | focus |  | { value, $event } |  |  | 在聚焦时触发该事件 |
 | blur |  | { value, $event } |  |  | 在失焦时触发该事件 |
 

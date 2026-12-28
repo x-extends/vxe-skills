@@ -358,15 +358,35 @@ export default {
 </script>
 ```
 
+### 9. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-tooltip content="hover 提示内容" permission-code="HomePage">
+      <vxe-button>Hover 触发（有权限）</vxe-button>
+    </vxe-tooltip>
+    <vxe-tooltip content="hover 提示内容" permission-code="AddUserBtn1">
+      <vxe-button>Hover 触发（权限被禁用）</vxe-button>
+    </vxe-tooltip>
+    <vxe-tooltip content="hover 提示内容" permission-code="UserDownloadPage">
+      <vxe-button>Hover 触发（无权限显示）</vxe-button>
+    </vxe-tooltip>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-tooltip Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | boolean | false |  |  | 是否显示 |  |
+| value | boolean | false |  |  | 是否显示 |  |
 | content | string \| number |  |  |  | 显示内容 |  |
-| use-html | boolean | false |  | 4.14.10 | 显示为 HTML 标签 |  |
+| use-html | boolean | false |  | 3.14.10 | 显示为 HTML 标签 |  |
 | width | number |  |  | 3.9.19 | 宽度 |  |
 | height | number |  |  | 3.9.19 | 高度 |  |
 | min-width | number |  |  | 3.9.19 | 最小宽度 |  |
@@ -400,12 +420,14 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tooltip Slots
 

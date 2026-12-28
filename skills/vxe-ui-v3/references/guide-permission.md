@@ -7,7 +7,7 @@ description: vxe-pc-ui 3.x 组件权限码控制。通过 VxeUI.setConfig 的 pe
 
 命名约定与易混点：
 
-- 只对支持权限码的组件有效（如 button、link），不是全局指令。
+- 只对支持权限码的组件有效，不是全局指令；具体以各组件 API 表的 `permission-code` / `permission-method` 为准（3.22.1 起已覆盖 alert、button、input、select、table-select 等 26 个以上组件）。
 - `permission-code` 支持多个权限码，分隔符为 `|`（或）：`checkVisible` 任意一个为可视则可视；`checkDisable` 任意一个禁用则禁用。
 - permissionMethod 返回 `{ visible, disabled }`：visible 控制是否可视，disabled 控制是否禁用；无权限时组件被自动隐藏。
 

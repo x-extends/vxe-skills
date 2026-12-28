@@ -74,6 +74,118 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写提示代码。当用户要求
 </template>
 ```
 
+### 4. 基础
+**基础**：用于在页面中显示各种提示
+
+```vue
+<template>
+  <div>
+    <vxe-tip title="标题"></vxe-tip>
+  </div>
+</template>
+```
+
+**设置内容**：通过 `content` 设置提示内容
+
+```vue
+<template>
+  <div>
+    <vxe-tip title="标题" content="这是一段内容提示"></vxe-tip>
+  </div>
+</template>
+```
+
+
+### 5. 可关闭
+**可关闭**：通过 `show-close` 显示关闭按钮，通过开关控制显示隐藏
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-switch v-model="showClose"></vxe-switch>
+    </div>
+    <vxe-tip title="标题" :show-close="showClose"> 显示关闭按钮 </vxe-tip>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      showClose: true
+    }
+  }
+}
+</script>
+```
+
+**状态颜色**：同时显示状态，通过 `status` 设置状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-tip title="带标题" status="success" show-icon show-close>成功颜色</vxe-tip>
+    <vxe-tip title="带标题" status="info" show-icon show-close>信息颜色</vxe-tip>
+    <vxe-tip title="带标题" status="warning" show-icon show-close>警告颜色</vxe-tip>
+    <vxe-tip title="带标题" status="error" show-icon show-close>错误颜色</vxe-tip>
+  </div>
+</template>
+```
+
+**关闭事件**：监听 `close` 事件，通过开关控制显示隐藏
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-switch v-model="showTip"></vxe-switch>
+    </div>
+    <vxe-tip v-if="showTip" title="标题" status="info" show-icon show-close @close="closeTip"> 监听 close 事件后，通过开关控制显示隐藏 </vxe-tip>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      showTip: true
+    }
+  },
+  methods: {
+    closeTip() {
+      this.showTip = false
+    }
+  }
+}
+</script>
+```
+
+
+### 6. 图标显隐
+**图标显隐**：通过 `show-icon` 控制图标显示隐藏
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-switch v-model="showIcon"></vxe-switch>
+    </div>
+    <vxe-tip status="primary" title="主题色" :show-icon="showIcon"> 通过开关控制图标显示 </vxe-tip>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      showIcon: true
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-tip Props
@@ -85,11 +197,21 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写提示代码。当用户要求
 | content | string |  |  |  | 内容 |  |
 | status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
 | icon | string |  |  |  | 图标 |  |
+| show-icon | boolean | true |  | 3.22.0 | 是否显示图标 |  |
+| show-close | boolean | false |  | 3.22.0 | 是否显示关闭按钮 |  |
 | permission-code | string |  |  |  | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tip Slots
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 | default |  | {} |  |  | 自定义内容插槽 |
+| title |  | {} |  |  | 自定义标题插槽 |
 | icon |  | {} |  |  | 自定义图标插槽 |
+
+### vxe-tip Events
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| close | {} |  |  | 3.22.0 | 点击关闭按钮时会触发该事件 |

@@ -1768,7 +1768,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | expand-all | boolean | false |  |  | 默认展开全部 |  |
 | expand-keys | string[] |  |  | 3.16.11 | 默认展开指定菜单项（只会在初始化时被触发一次） |  |
@@ -1786,7 +1786,7 @@ export default {
 | options[].slots.icon |  | { option, collapsed } |  | 3.9.4 | 自定义菜单图标模板 |  |
 | options[].slots.title |  | { option, collapsed } |  | 3.9.4 | 自定义菜单标题模板 |  |
 | options[].slots.default |  | { option, collapsed } |  | 3.4.0 | 自定义菜单项模板 |  |
-| option-props | VxeMenuPropTypes.OptionProps |  |  | 4.16.12 | 属性配置 |  |
+| option-props | VxeMenuPropTypes.OptionProps |  |  | 3.16.12 | 属性配置 |  |
 | option-props.name | string | name |  |  | 自定义唯一标识字段名 |  |
 | option-props.title | string | title |  |  | 自定义标题字段名 |  |
 | option-props.icon | string | icon |  |  | 自定义图标字段名 |  |
@@ -1852,7 +1852,7 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
@@ -1867,8 +1867,8 @@ export default {
 | option |  | { option, collapsed } |  | 3.4.0 | 自定义菜单项模板 |
 | option-icon |  | { option, collapsed } |  | 3.9.4 | 自定义菜单图标模板 |
 | option-title |  | { option, collapsed } |  | 3.9.4 | 自定义菜单标题模板 |
-| header |  | { collapsed } |  | 4.7.13 | 自定义头部模板 |
-| footer |  | { collapsed } |  | 4.7.13 | 窗口底部的模板 |
+| header |  | { collapsed } |  | 3.7.13 | 自定义头部模板 |
+| footer |  | { collapsed } |  | 3.7.13 | 窗口底部的模板 |
 
 ### vxe-menu Events
 

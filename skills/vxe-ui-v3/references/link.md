@@ -265,6 +265,7 @@ export default {
 | underline | boolean | true |  |  | 下划线 |  |
 | content | string |  |  |  | 内容 |  |
 | permission-code | string |  |  |  | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-link Slots
 

@@ -3426,6 +3426,42 @@ const imgList = ref([
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1" permission-code="HomePage" title="有权限"></vxe-upload>
+    </p>
+
+    <p>
+      <vxe-upload v-model="fileList2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-upload>
+    </p>
+
+    <p>
+      <vxe-upload v-model="fileList3" permission-code="UserDownloadPage" title="无权限显示"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const fileList1 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+const fileList2 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+const fileList3 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-upload Props
@@ -3438,7 +3474,7 @@ const imgList = ref([
 | show-list | boolean | true |  | 4.0.24 | 显示已上传的文件列表 |  |
 | readonly | boolean | false |  |  | 是否只读 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
-| drag-placeholder | string |  |  | 3.10.31 | 自定义拖拽时显示的提示语 |  |
+| drag-placeholder | string |  |  | 4.10.31 | 自定义拖拽时显示的提示语 |  |
 | drag-to-upload | boolean | true，继承 setConfig.upload.dragToUpload |  | 4.3.1 | 启用拖拽上传功能 |  |
 | paste-to-upload | boolean | true，继承 setConfig.upload.pasteToUpload |  | 4.3.1 | 启用粘贴上传功能 |  |
 | directory | boolean | false |  | 4.21.34 | 是否支持文件夹上传，需配合 multiple 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件 |  |
@@ -3460,6 +3496,8 @@ const imgList = ref([
 | preview-image-config.beforeDownloadMethod | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  | 4.1.9 |  |  |
 | preview-image-config.downloadMethod | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  | 4.1.0 |  |  |
 | preview-image-config.size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  |  |  |
+| preview-image-config.permissionCode | string |  |  | 4.22.1 |  |  |
+| preview-image-config.permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | more-config | VxeUploadPropTypes.MoreConfig |  |  | 4.1.0 | 显示更多的配置项，当文件超过指定数量时，自动收起，显示更多按钮，点击后可以显示全部 |  |
 | more-config.maxCount | number |  |  |  | 最大显示数量 |  |
 | more-config.showMoreButton | boolean | true |  |  | 是否显示更多按钮 |  |
@@ -3504,6 +3542,8 @@ const imgList = ref([
 | preview-method | (params: { file, option }): Promise<any> |  |  |  | 自定义文件预览，用于重写默认的预览方法 |  |
 | get-url-method | (params: { option }): string |  |  |  | 自定义获取文件路径的方法，默认取值 url-field 字段名 |  |
 | get-thumbnail-url-method | (params: { option }): string |  |  | 4.0.83 | 用于 mode=image，自定义获取图片缩略图路径的方法，默认取值 url-field 字段名 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-upload Slots
 

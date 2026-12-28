@@ -118,3 +118,4 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本省略代码。当用户要�
 | router-link | {name,query,params} |  |  | 4.3.86 | 对应 vue-router 路由配置 |  |
 | underline | boolean | true |  | 4.3.86 | 下划线 |  |
 | permission-code | string |  |  | 4.3.86 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |

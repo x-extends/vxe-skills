@@ -2195,13 +2195,53 @@ export default {
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-table-select v-model="val1" :columns="columnList" :options="tableData" permission-code="HomePage" title="有权限"></vxe-table-select>
+    <vxe-table-select v-model="val2" :columns="columnList" :options="tableData" permission-code="AddUserBtn1" title="权限被禁用"></vxe-table-select>
+    <vxe-table-select v-model="val3" :columns="columnList" :options="tableData" permission-code="UserDownloadPage" title="无权限显示"></vxe-table-select>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const columnList = [
+      { field: 'label', title: 'Name' },
+      { field: 'role', title: 'Role' },
+      { field: 'sex', title: 'Sex' },
+      { field: 'address', title: 'Address' }
+    ]
+    const tableData = [
+      { value: 10001, label: 'Test1', role: 'Develop', sex: 'Man', age: 28, address: 'test abc' },
+      { value: 10002, label: 'Test2', role: 'Test', sex: 'Women', age: 22, address: 'Guangzhou' },
+      { value: 10003, label: 'Test3', role: 'PM', sex: 'Man', age: 32, address: 'Shanghai' },
+      { value: 10004, label: 'Test4', role: 'Designer', sex: 'Women', age: 24, address: 'Shanghai' }
+    ]
+    return {
+      val1: null,
+      val2: 10002,
+      val3: null,
+      columnList,
+      tableData
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-table-select Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |  |
+| value | any |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | multiple | boolean |  | false |  | 是否多选 |  |
 | clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
@@ -3633,6 +3673,7 @@ export default {
 | grid-config.toolbarConfig.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.buttons[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.buttons[].permissionCode | string |  |  |  |  |  |
+| grid-config.toolbarConfig.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-config.toolbarConfig.buttons[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-config.toolbarConfig.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -3706,6 +3747,7 @@ export default {
 | grid-config.toolbarConfig.buttons[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.buttons[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.buttons[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| grid-config.toolbarConfig.buttons[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-config.toolbarConfig.buttons[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-config.toolbarConfig.buttons[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.buttons[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -3766,6 +3808,7 @@ export default {
 | grid-config.toolbarConfig.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.tools[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.tools[].permissionCode | string |  |  |  |  |  |
+| grid-config.toolbarConfig.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-config.toolbarConfig.tools[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-config.toolbarConfig.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -3833,6 +3876,7 @@ export default {
 | grid-config.toolbarConfig.tools[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.tools[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.tools[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| grid-config.toolbarConfig.tools[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-config.toolbarConfig.tools[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-config.toolbarConfig.tools[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.tools[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -3953,6 +3997,8 @@ export default {
 | grid-config.zoomConfig.escRestore | boolean | true |  |  | 是否允许通过按下 ESC 键还原 |  |
 | grid-config.layouts | string[][] | 默认 [[Form], [Toolbar, Top, Table, Bottom, Pager]]，继承 setConfig.grid.layouts | Form, Toolbar, Top, Table, Bottom, Pager | 3.12.1 |  |  |
 | transfer | boolean | 默认 false，继承 setConfig.tableSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-table-select Events
 

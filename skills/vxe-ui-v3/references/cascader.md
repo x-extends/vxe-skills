@@ -1571,13 +1571,81 @@ export default {
 </script>
 ```
 
+### 7. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" :options="treeList" permission-code="HomePage" title="有权限"></vxe-cascader>
+    <vxe-cascader v-model="val2" :options="treeList" permission-code="AddUserBtn1" title="权限被禁用"></vxe-cascader>
+    <vxe-cascader v-model="val3" :options="treeList" permission-code="UserDownloadPage" title="无权限显示"></vxe-cascader>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = ''
+    const val2 = ''
+    const val3 = ''
+    const treeList = [
+      { label: '节点2', value: '2' },
+      {
+        label: '节点3',
+        value: '3',
+        children: [
+          { label: '节点3-1', value: '31' },
+          { label: '节点3-2', value: '32' },
+          {
+            label: '节点3-3',
+            value: '33',
+            children: [
+              { label: '节点3-3-1', value: '331' },
+              { label: '节点3-3-2', value: '332' },
+              { label: '节点3-3-3', value: '333' }
+            ]
+          },
+          { label: '节点3-4', value: '34' }
+        ]
+      },
+      {
+        label: '节点4',
+        value: '4',
+        children: [
+          { label: '节点4-1', value: '41' },
+          { label: '节点4-2', value: '42' },
+          {
+            label: '节点4-3',
+            value: '43',
+            children: [
+              { label: '节点4-3-1', value: '431' },
+              { label: '节点4-3-2', value: '432' }
+            ]
+          }
+        ]
+      },
+      { label: '节点5', value: '5' }
+    ]
+    return {
+      val1,
+      val2,
+      val3,
+      treeList
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-cascader Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |  |
+| value | any |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | multiple | boolean |  | false |  | 是否多选 |  |
 | clearable | boolean |  | false |  | 当有值时，是否在右侧显示清除按钮 |  |
@@ -1593,13 +1661,13 @@ export default {
 | separator | string | / |  |  | 用于分隔选项的字符 |  |
 | options | any[] |  |  |  | 下拉选项列表 |  |
 | option-props | any | { value, label, children } |  |  | 选项属性参数配置 |  |
-| filterable | boolean | false |  | 4.15.4 | 是否启用过滤功能 |  |
+| filterable | boolean | false |  | 3.15.4 | 是否启用过滤功能 |  |
 | filter-config | object |  |  | 3.15.4 | 搜索配置项 |  |
 | filter-config.autoExpandMode | string | first | first,last |  | 过滤后是否自动展开节点的方式 |  |
 | filter-config.filterMethod | (params: { node, filterValue }) => boolean |  |  |  | 自定义查找方法，当触发过滤时会调用该函数，返回是否有效 |  |
 | filter-config.beforeFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之前的方法 |  |
 | filter-config.afterFilterMethod | (params: { node, filterValue }) => void |  |  |  | 过滤之后的方法 |  |
-| popup-config | any |  |  | 4.7.95 | 下拉面板配置项 |  |
+| popup-config | any |  |  | 3.7.95 | 下拉面板配置项 |  |
 | popup-config.placement | string |  | top, bottom |  | 固定显示下拉面板的方向 |  |
 | popup-config.defaultPlacement | string | bottom | top, bottom |  | 默认显示下拉面板的方向 |  |
 | popup-config.trigger | string | default | default \| icon \| manual |  | 触发方式 |  |
@@ -1609,11 +1677,13 @@ export default {
 | popup-config.transfer | boolean |  |  |  | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 附加 className |  |
 | tree-config | any |  |  |  | 树形结构配置项 |  |
-| tree-config.slots |  |  |  | 4.11.37 | 自定义树节点插槽模板 |  |
+| tree-config.slots |  |  |  | 3.11.37 | 自定义树节点插槽模板 |  |
 | tree-config.slots.title |  | { node, isExpand } |  |  | 自定义树节点标题的模板 |  |
 | tree-config.slots.icon |  | { node, isExpand } |  |  | 自定义树节点图标模板 |  |
 | checked-closable | boolean | false |  |  | 点击全选按钮是否自动关闭下拉面板 |  |
 | clear-closable | boolean | false |  |  | 点击清除按钮是否自动关闭下拉面板 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ## 已知差异
 

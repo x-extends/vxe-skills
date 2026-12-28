@@ -1466,6 +1466,7 @@ const blurEvent = () => {
 | status | string | 继承 button-group.status | primary, success, info, warning, error |  | 按钮的状态 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | permission-code | string |  |  | 4.0.40 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 | router-link | {name,query,params} |  |  | 4.0.89 | 对应 vue-router 路由配置 |  |
 | class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | popup-class-name | string \| (({}) => string) |  |  |  | 不建议使用，请使用 popup-config.className | ⚠️不建议使用 |
@@ -1536,6 +1537,7 @@ const blurEvent = () => {
 | vertical | boolean | false |  | 4.3.62 | 使用垂直布局 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | permission-code | string |  |  | 4.0.40 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 | class-name | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | options | array |  |  |  | 按钮列表 |  |
 | options[].content | string |  |  |  |  |  |
@@ -1578,6 +1580,7 @@ const blurEvent = () => {
 | options[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | options[].disabled | boolean | false |  |  |  |  |
 | options[].permissionCode | string |  |  |  |  |  |
+| options[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | options[].routerLink | {name,query,params} |  |  |  |  |  |
 | options[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | options[].loading | boolean | false |  |  |  |  |

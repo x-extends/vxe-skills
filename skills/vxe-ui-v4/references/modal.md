@@ -3613,6 +3613,45 @@ const gridOptions4 = reactive<VxeGridProps<RowVO>>({
 </script>
 ```
 
+### 8. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-button content="点击弹出（有权限）" @click="val1 = true"></vxe-button>
+    <vxe-modal v-model="val1" :width="600" :height="400" permission-code="HomePage">
+      <template #default>
+        <div>基础窗口使用</div>
+      </template>
+    </vxe-modal>
+
+    <vxe-button content="点击弹出（权限被禁用）" @click="val2 = true"></vxe-button>
+    <vxe-modal v-model="val2" :width="600" :height="400" permission-code="AddUserBtn1">
+      <template #default>
+        <div>基础窗口使用</div>
+      </template>
+    </vxe-modal>
+
+    <vxe-button content="点击弹出（无权限显示）" @click="val3 = true"></vxe-button>
+    <vxe-modal v-model="val3" :width="600" :height="400" permission-code="UserDownloadPage">
+      <template #default>
+        <div>基础窗口使用</div>
+      </template>
+    </vxe-modal>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(false)
+const val2 = ref(false)
+const val3 = ref(false)
+</script>
+```
+
 ## API
 
 ### vxe-modal Props
@@ -3659,7 +3698,7 @@ const gridOptions4 = reactive<VxeGridProps<RowVO>>({
 | show-close | Boolean | true |  |  | 是否显示关闭按钮 |  |
 | resize | boolean | false |  |  | 是否允许窗口边缘拖动调整窗口大小 |  |
 | margin-size | number | 默认 0，继承 setConfig.modal.marginSize |  |  | 只对 resize 启用后有效，用于设置可拖动界限范围，如果为负数则允许拖动超出屏幕边界 |  |
-| duration | number \| string | 3000 |  |  | 只对 type=message 有效，自动关闭的延时，如果为 -1 禁用自动关闭 |  |
+| duration | number \| string | 3000 |  |  | 只对 type=message\|notification 有效，自动关闭的延时，如果为 -1 禁用自动关闭 |  |
 | width | number \| string |  |  |  | 窗口的宽度 |  |
 | height | number \| string |  |  |  | 窗口的高度 |  |
 | min-width | number \| string |  |  |  | 窗口的最小宽度 |  |
@@ -3704,6 +3743,8 @@ const gridOptions4 = reactive<VxeGridProps<RowVO>>({
 | scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-modal Slots
 

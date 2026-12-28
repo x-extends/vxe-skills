@@ -442,7 +442,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | format | string |  |  |  | 显示格式 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 

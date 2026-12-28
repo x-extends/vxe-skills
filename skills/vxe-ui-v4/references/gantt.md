@@ -62138,6 +62138,7 @@ const resultEvent2 = () => {
 | toolbar-config.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.buttons[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.buttons[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.buttons[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -62214,6 +62215,7 @@ const resultEvent2 = () => {
 | toolbar-config.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.tools[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.tools[].permissionCode | string |  |  |  |  |  |
+| toolbar-config.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | toolbar-config.tools[].routerLink | {name,query,params} |  |  |  |  |  |
 | toolbar-config.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -62374,7 +62376,7 @@ const resultEvent2 = () => {
 | task-now-line-config.width | number |  |  | 4.5.3 | 线宽度 |  |
 | task-view-config | VxeGanttPropTypes.TaskViewConfig |  |  |  | 任务视图配置项 |  |
 | task-view-config.showNowLine | boolean | true |  | 4.0.10 | 是否高亮此刻线 |  |
-| task-view-config.gridding |  |  |  | 3.1.9 | 网格样式 |  |
+| task-view-config.gridding |  |  |  | 4.1.9 | 网格样式 |  |
 | task-view-config.gridding.leftSpacing | number | 1 |  |  | 左侧间距多少列 |  |
 | task-view-config.gridding.rightSpacing | number | 1 |  |  | 右侧间距多少列 |  |
 | task-view-config.scales | string[] \| VxeGanttDefines.ColumnScaleConfig[] |  | second,minute,hour,date,day,week,month,quarter,year | 4.0.5 | 日期轴配置项 |  |
@@ -63140,12 +63142,12 @@ const resultEvent2 = () => {
 | getFormItemByField(field) | any | field: string |  |  |  |
 | getProxyInfo() | {data, filter, form, sort, pager, pendingRecords} |  |  |  | 获取数据代理信息 |
 | refreshTaskView() |  |  |  |  | 手动刷新任务视图 |
-| hasTableViewVisible() |  |  |  | 3.0.2 | 判断表格视图是否显示 |
-| showTableView() |  |  |  | 3.0.2 | 手动设置显示表格视图 |
-| hideTableView() |  |  |  | 3.0.2 | 手动设置隐藏表格视图 |
-| hasTaskViewVisible() |  |  |  | 3.0.2 | 判断任务视图是否显示 |
-| showTaskView() |  |  |  | 3.0.2 | 手动设置显示任务视图 |
-| hideTaskView() |  |  |  | 3.0.2 | 手动设置隐藏任务视图 |
+| hasTableViewVisible() |  |  |  | 4.0.2 | 判断表格视图是否显示 |
+| showTableView() |  |  |  | 4.0.2 | 手动设置显示表格视图 |
+| hideTableView() |  |  |  | 4.0.2 | 手动设置隐藏表格视图 |
+| hasTaskViewVisible() |  |  |  | 4.0.2 | 判断任务视图是否显示 |
+| showTaskView() |  |  |  | 4.0.2 | 手动设置显示任务视图 |
+| hideTaskView() |  |  |  | 4.0.2 | 手动设置隐藏任务视图 |
 | setTaskLinks(links) |  | links: VxeGanttPropTypes.Link[] |  | ExtendGanttChart@4.0.0 | 设置任务依赖线 |
 | getTaskLinks() |  |  |  | ExtendGanttChart@4.0.0 | 获取任务依赖线 |
 | clearTaskLinks() |  |  |  | ExtendGanttChart@4.0.0 | 清除所有任务依赖线 |

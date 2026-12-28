@@ -277,6 +277,28 @@ const val2 = ref([10, 40])
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="val1" permission-code="HomePage" title="有权限"></vxe-slider>
+    <vxe-slider v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-slider>
+    <vxe-slider v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(10)
+const val2 = ref(30)
+const val3 = ref(50)
+</script>
+```
+
 ## API
 
 ### vxe-slider Props
@@ -304,6 +326,8 @@ const val2 = ref([10, 40])
 | tooltip-config.useHTML | boolean | false |  |  |  |  |
 | tooltip-config.enterDelay | number | 0 |  |  |  |  |
 | tooltip-config.leaveDelay | number | 300 |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-slider Events
 

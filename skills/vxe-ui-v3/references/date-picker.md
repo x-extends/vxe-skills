@@ -9801,13 +9801,66 @@ export default {
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-date-picker v-model="val1" placeholder="选择日期" permission-code="HomePage" title="有权限"></vxe-date-picker>
+    <vxe-date-picker v-model="val2" placeholder="选择日期" permission-code="AddUserBtn1" title="权限被禁用"></vxe-date-picker>
+    <vxe-date-picker v-model="val3" placeholder="选择日期" permission-code="UserDownloadPage" title="无权限显示"></vxe-date-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '2026-08-15',
+      val2: '2026-08-15',
+      val3: '2026-08-15'
+    }
+  }
+}
+</script>
+```
+
+
+### 11. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-date-range-picker v-model="val1" placeholder="选择日期范围" permission-code="HomePage" title="有权限"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val2" placeholder="选择日期范围" permission-code="AddUserBtn1" title="权限被禁用"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val3" placeholder="选择日期范围" permission-code="UserDownloadPage" title="无权限显示"></vxe-date-range-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '2026-08-15,2026-09-02',
+      val2: '2026-08-15,2026-09-02',
+      val3: '2026-08-15,2026-09-02'
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-date-picker Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | type | string |  | "date" \| "time" \| "datetime" \| "week" \| "month" \| "quarter" \| "year" |  | 类型 |  |
 | clearable | boolean |  |  |  | 当有值时，是否在右侧显示清除按钮 |  |
 | placeholder | string |  |  |  | 当值为空时，显示的占位符 |  |
@@ -9887,6 +9940,7 @@ export default {
 | shortcut-config.options[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | shortcut-config.options[].disabled | boolean | false |  |  |  |  |
 | shortcut-config.options[].permissionCode | string |  |  |  |  |  |
+| shortcut-config.options[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | shortcut-config.options[].routerLink | {name,query,params} |  |  |  |  |  |
 | shortcut-config.options[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | shortcut-config.options[].loading | boolean | false |  |  |  |  |
@@ -9919,6 +9973,8 @@ export default {
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-date-picker Slots
 
@@ -9956,14 +10012,14 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | type | string |  | "date" \| "time" \| "datetime" \| "week" \| "month" \| "quarter" \| "year" |  | 类型 |  |
 | clearable | boolean |  |  |  | 当有值时，是否在右侧显示清除按钮 |  |
 | placeholder | string |  |  |  | 当值为空时，显示的占位符 |  |
 | multiple | boolean |  |  |  | 是否多选 |  |
-| limit-count | number |  |  | 4.3.95 | 限制选择数量 |  |
+| limit-count | number |  |  | 3.3.95 | 限制选择数量 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
-| readonly | boolean | false |  | 4.0.50 | 是否只读 |  |
+| readonly | boolean | false |  | 3.0.50 | 是否只读 |  |
 | cell-class-name | string \| ({ data, viewType, type }) => string |  |  | 3.14.28 | 给日期面板的单元格附加 className |  |
 | label-format | string |  |  |  | 自定义显示的日期格式 |  |
 | value-format | string |  |  |  | 自定义绑定值的返回格式 |  |
@@ -9998,7 +10054,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| array |  |  |  | v-model 绑定值 |  |
+| value | string \| array |  |  |  | v-model 绑定值 |  |
 | start-value | string \| Date |  |  |  | 双向绑定起始值 |  |
 | end-value | string \| Date |  |  |  | 双向绑定结束值 |  |
 | type | string |  | "date" \| "time" \| "datetime" \| "week" \| "month" \| "quarter" \| "year" |  | 类型 |  |
@@ -10009,7 +10065,7 @@ export default {
 | label-format | string |  |  |  | 自定义显示的日期格式 |  |
 | value-format | string |  |  |  | 自定义绑定值的返回格式 |  |
 | time-format | string |  |  | 3.6.26 | 只对 time,datetime 有效，自定义显示时间的格式 |  |
-| value-type | string | auto | auto,array,string | 4.9.25 | 绑定值类型，支持字符串和数组，默认自动识别 |  |
+| value-type | string | auto | auto,array,string | 3.9.25 | 绑定值类型，支持字符串和数组，默认自动识别 |  |
 | auto-close | boolean | true |  |  | 是否在选择完成后自动关闭日期面板 |  |
 | default-date | Date \| string \| Date[] \| string[] |  |  | 3.10.22 | 设置日期面板的默认日期 |  |
 | default-time | Date \| string \| Date[] \| string[] |  |  | 3.10.22 | 设置日期面板的默认时间 |  |
@@ -10069,6 +10125,7 @@ export default {
 | shortcut-config.options[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | shortcut-config.options[].disabled | boolean | false |  |  |  |  |
 | shortcut-config.options[].permissionCode | string |  |  |  |  |  |
+| shortcut-config.options[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | shortcut-config.options[].routerLink | {name,query,params} |  |  |  |  |  |
 | shortcut-config.options[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | shortcut-config.options[].loading | boolean | false |  |  |  |  |
@@ -10101,6 +10158,8 @@ export default {
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-date-range-picker Slots
 

@@ -555,6 +555,32 @@ export default {
 </script>
 ```
 
+### 14. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-input v-model="val1" placeholder="请输入内容" permission-code="HomePage" title="有权限"></vxe-input>
+    <vxe-input v-model="val2" placeholder="请输入内容" permission-code="AddUserBtn1" title="权限被禁用"></vxe-input>
+    <vxe-input v-model="val3" placeholder="请输入内容" permission-code="UserDownloadPage" title="无权限显示"></vxe-input>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      val2: '',
+      val3: ''
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-input Props
@@ -620,6 +646,8 @@ export default {
 | tooltip-config.useHtml | boolean | false |  |  |  |  |
 | tooltip-config.enterDelay | number | 0 |  |  |  |  |
 | tooltip-config.leaveDelay | number | 300 |  |  |  |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-input Slots
 
@@ -634,7 +662,7 @@ export default {
 | --- | --- | --- | --- | --- | --- |
 | input |  | { value, $event } |  |  | 在键盘输入时触发该事件 |
 | change |  | { value, $event } |  |  | 在键盘输入时值发生变化时触发该事件 |
-| lazy-change |  | { value, $event } |  | 4.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
+| lazy-change |  | { value, $event } |  | 3.9.38 | 与 change 的区别是不会实时触发，与原生输入框事件行为一致 |
 | keydown |  | { value, $event } |  |  | 在键盘输入按下时触发该事件 |
 | keyup |  | { value, $event } |  |  | 在键盘输入按下弹起时触发该事件 |
 | click |  | { value, $event } |  |  | 在点击输入框时触发该事件 |

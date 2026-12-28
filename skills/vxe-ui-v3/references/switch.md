@@ -291,13 +291,39 @@ export default {
 </script>
 ```
 
+### 7. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" permission-code="HomePage" title="有权限"></vxe-switch>
+    <vxe-switch v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-switch>
+    <vxe-switch v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: false,
+      val3: false
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-switch Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
+| value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | readonly | boolean | false |  |  | 是否只读 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
@@ -309,6 +335,8 @@ export default {
 | close-icon | string |  |  |  | 关闭时的图标 |  |
 | open-active-icon | string |  |  |  | 自定义打开时动作图标 |  |
 | close-active-icon | string |  |  |  | 自定义关闭时动作图标 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-switch Events
 

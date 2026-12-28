@@ -2430,6 +2430,53 @@ loadDataAndColumns(20)
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-table-select v-model="val1" :columns="columnList" :options="tableData" permission-code="HomePage" title="有权限"></vxe-table-select>
+    <vxe-table-select v-model="val2" :columns="columnList" :options="tableData" permission-code="AddUserBtn1" title="权限被禁用"></vxe-table-select>
+    <vxe-table-select v-model="val3" :columns="columnList" :options="tableData" permission-code="UserDownloadPage" title="无权限显示"></vxe-table-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTableSelectPropTypes } from 'vxe-pc-ui'
+
+interface RowVO {
+  value: number
+  label: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const val1 = ref()
+const val2 = ref(10002)
+const val3 = ref()
+
+const columnList = ref<VxeTableSelectPropTypes.Columns>([
+  { type: 'radio', width: 70 },
+  { field: 'label', title: 'Name' },
+  { field: 'role', title: 'Role' },
+  { field: 'sex', title: 'Sex' },
+  { field: 'address', title: 'Address' }
+])
+
+const tableData = ref<RowVO[]>([
+  { value: 10001, label: 'Test1', role: 'Develop', sex: 'Man', age: 28, address: 'test abc' },
+  { value: 10002, label: 'Test2', role: 'Test', sex: 'Women', age: 22, address: 'Guangzhou' },
+  { value: 10003, label: 'Test3', role: 'PM', sex: 'Man', age: 32, address: 'Shanghai' },
+  { value: 10004, label: 'Test4', role: 'Designer', sex: 'Women', age: 24, address: 'Shanghai' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-table-select Props
@@ -3510,7 +3557,7 @@ loadDataAndColumns(20)
 | grid-config.editConfig.beforeEditAsyncMethod | ({ row, rowIndex, column, columnIndex }) => boolean \| Promise<boolean> |  |  | 4.23.18 | 自定义编辑之前逻辑，该方法的返回值用来决定该单元格是否允许编辑,支持异步，不支持按键编辑功能 |  |
 | grid-config.editConfig.afterEditMethod | ({ row, rowIndex, column, columnIndex }) => void |  |  | 4.6.0 | 自定义激活编辑之后逻辑（激活编辑是单元格转为编辑状态之后，并不是指编辑完成） |  |
 | grid-config.editConfig.isReuseKeep | boolean | true |  | 4.21.0 |  |  |
-| grid-config.editConfig.cache | boolean | true |  | 3.23.0 |  |  |
+| grid-config.editConfig.cache | boolean | true |  | 4.23.0 |  |  |
 | grid-config.editConfig.icon | string \| (({}) => JSX) |  |  |  | 自定义可编辑列的状态图标 |  |
 | grid-config.editDirtyConfig |  |  |  | 4.20.0 |  |  |
 | grid-config.editDirtyConfig.extraFields | string[] |  |  | 4.19.14 |  |  |
@@ -3870,6 +3917,7 @@ loadDataAndColumns(20)
 | grid-config.toolbarConfig.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.buttons[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.buttons[].permissionCode | string |  |  | 4.0.40 |  |  |
+| grid-config.toolbarConfig.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | grid-config.toolbarConfig.buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | grid-config.toolbarConfig.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -3946,6 +3994,7 @@ loadDataAndColumns(20)
 | grid-config.toolbarConfig.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-config.toolbarConfig.tools[].disabled | boolean | false |  |  |  |  |
 | grid-config.toolbarConfig.tools[].permissionCode | string |  |  | 4.0.40 |  |  |
+| grid-config.toolbarConfig.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | grid-config.toolbarConfig.tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | grid-config.toolbarConfig.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-config.toolbarConfig.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -4076,6 +4125,8 @@ loadDataAndColumns(20)
 | grid-config.zoomConfig.escRestore | boolean | true |  |  | 是否允许通过按下 ESC 键还原 |  |
 | grid-config.layouts | string[][] | 默认 [[Form], [Toolbar, Top, Table, Bottom, Pager]]，继承 setConfig.grid.layouts | Form, Toolbar, Top, Table, Bottom, Pager | 4.5.19,4.10.1 |  |  |
 | transfer | boolean | 默认 false，继承 setConfig.tableSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-table-select Events
 

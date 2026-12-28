@@ -538,7 +538,7 @@ export default {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | width | number |  |  |  | 宽度 |  |
-| loading | boolan | false |  |  | 加载中 |  |
+| loading | boolean | false |  |  | 加载中 |  |
 | collapsed | boolean |  |  |  | 是否折叠 |  |
 | collapse-width | number \| string |  |  |  | 折叠的宽度 |  |
 | padding | boolean |  |  |  | 显示边距 |  |
@@ -554,7 +554,7 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
@@ -607,7 +607,7 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |

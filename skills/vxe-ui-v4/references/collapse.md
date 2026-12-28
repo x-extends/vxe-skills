@@ -489,6 +489,7 @@ const itemList = ref<VxeCollapsePropTypes.Options>([
 | options.titleWidth | string |  |  |  | 标题宽度 |  |
 | options.titleAlign | string |  |  |  | 对齐方式 |  |
 | options.preload | boolean | false |  | 4.0.90 | 是否预加载 |  |
+| options.disabled | boolean | false |  | 4.22.0 |  |  |
 | options.permissionCode | string |  |  | 4.0.40 | 权限码 |  |
 
 ### vxe-collapse Events

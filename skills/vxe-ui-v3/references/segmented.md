@@ -454,13 +454,56 @@ export default {
 </script>
 ```
 
+### 8. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-segmented v-model="val1" :options="optList" permission-code="HomePage" title="有权限"></vxe-segmented>
+    </p>
+
+    <p>
+      <vxe-segmented v-model="val2" :options="optList" permission-code="AddUserBtn1" title="权限被禁用"></vxe-segmented>
+    </p>
+
+    <p>
+      <vxe-segmented v-model="val3" :options="optList" permission-code="UserDownloadPage" title="无权限显示"></vxe-segmented>
+    </p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const val1 = '1'
+    const val2 = '2'
+    const val3 = '3'
+    const optList = [
+      { label: '选项1', value: '1' },
+      { label: '选项2', value: '2' },
+      { label: '选项3', value: '3' }
+    ]
+    return {
+      val1,
+      val2,
+      val3,
+      optList
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-segmented Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| number |  |  |  | v-model 绑定值 |  |
+| value | string \| number |  |  |  | v-model 绑定值 |  |
 | width | string \| number |  |  |  | 宽度 |  |
 | height | string \| number |  |  |  | 高度 |  |
 | status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
@@ -475,6 +518,8 @@ export default {
 | options[].icon | string |  |  | 3.11.30 | 图标 |  |
 | option-config | object |  |  |  | 选项配置 |  |
 | option-config.width | string \| number |  |  |  | 所有选项的默认宽度 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-segmented Slots
 

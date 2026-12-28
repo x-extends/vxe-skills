@@ -1949,6 +1949,28 @@ const val1 = ref(null)
 </script>
 ```
 
+### 5. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-number-input v-model="val1" placeholder="请输入数字" permission-code="HomePage" title="有权限"></vxe-number-input>
+    <vxe-number-input v-model="val2" placeholder="请输入数字" permission-code="AddUserBtn1" title="权限被禁用"></vxe-number-input>
+    <vxe-number-input v-model="val3" placeholder="请输入数字" permission-code="UserDownloadPage" title="无权限显示"></vxe-number-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref()
+const val2 = ref()
+const val3 = ref()
+</script>
+```
+
 ## API
 
 ### vxe-number-input Props
@@ -2004,6 +2026,8 @@ const val1 = ref(null)
 | suffix-config.icon | string |  |  |  | 图标 |  |
 | suffix-config.content | string |  |  |  | 文本 |  |
 | suffix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-number-input Slots
 

@@ -251,6 +251,28 @@ const val3 = ref(false)
 </script>
 ```
 
+### 7. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" permission-code="HomePage" title="有权限"></vxe-switch>
+    <vxe-switch v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-switch>
+    <vxe-switch v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-switch>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(true)
+const val2 = ref(false)
+const val3 = ref(false)
+</script>
+```
+
 ## API
 
 ### vxe-switch Props
@@ -269,6 +291,8 @@ const val3 = ref(false)
 | close-icon | string |  |  |  | 关闭时的图标 |  |
 | open-active-icon | string |  |  |  | 自定义打开时动作图标 |  |
 | close-active-icon | string |  |  |  | 自定义关闭时动作图标 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-switch Events
 

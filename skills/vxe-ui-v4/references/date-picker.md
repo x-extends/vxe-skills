@@ -8604,6 +8604,51 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 </script>
 ```
 
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-date-picker v-model="val1" placeholder="选择日期" permission-code="HomePage" title="有权限"></vxe-date-picker>
+    <vxe-date-picker v-model="val2" placeholder="选择日期" permission-code="AddUserBtn1" title="权限被禁用"></vxe-date-picker>
+    <vxe-date-picker v-model="val3" placeholder="选择日期" permission-code="UserDownloadPage" title="无权限显示"></vxe-date-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('2026-08-15')
+const val2 = ref('2026-08-15')
+const val3 = ref('2026-08-15')
+</script>
+```
+
+
+### 11. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-date-range-picker v-model="val1" placeholder="选择日期范围" permission-code="HomePage" title="有权限"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val2" placeholder="选择日期范围" permission-code="AddUserBtn1" title="权限被禁用"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val3" placeholder="选择日期范围" permission-code="UserDownloadPage" title="无权限显示"></vxe-date-range-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('2026-08-15,2026-09-02')
+const val2 = ref('2026-08-15,2026-09-02')
+const val3 = ref('2026-08-15,2026-09-02')
+</script>
+```
+
 ## API
 
 ### vxe-date-picker Props
@@ -8690,6 +8735,7 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | shortcut-config.options[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | shortcut-config.options[].disabled | boolean | false |  |  |  |  |
 | shortcut-config.options[].permissionCode | string |  |  |  |  |  |
+| shortcut-config.options[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | shortcut-config.options[].routerLink | {name,query,params} |  |  |  |  |  |
 | shortcut-config.options[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | shortcut-config.options[].loading | boolean | false |  |  |  |  |
@@ -8722,6 +8768,8 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-date-picker Slots
 
@@ -8872,6 +8920,7 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | shortcut-config.options[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | shortcut-config.options[].disabled | boolean | false |  |  |  |  |
 | shortcut-config.options[].permissionCode | string |  |  |  |  |  |
+| shortcut-config.options[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  |  |  |  |
 | shortcut-config.options[].routerLink | {name,query,params} |  |  |  |  |  |
 | shortcut-config.options[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | shortcut-config.options[].loading | boolean | false |  |  |  |  |
@@ -8904,6 +8953,8 @@ const festivalCalendarMethod: VxeDateRangePickerPropTypes.FestivalMethod = (para
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-date-range-picker Slots
 

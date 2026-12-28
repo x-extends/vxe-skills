@@ -657,13 +657,39 @@ export default {
 </script>
 ```
 
+### 15. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-checkbox v-model="val1" permission-code="HomePage">选项1（有权限）</vxe-checkbox>
+    <vxe-checkbox v-model="val2" permission-code="AddUserBtn1">选项2（权限被禁用）</vxe-checkbox>
+    <vxe-checkbox v-model="val3" permission-code="UserDownloadPage">选项3（无权限显示）</vxe-checkbox>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: false,
+      val3: false
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-checkbox Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
+| value | string \| number \| boolean |  |  |  | v-model 绑定值 |  |
 | label | string |  |  |  | 已废弃，请使用 checked-value | ❌ 已废弃 |
 | content | string |  |  |  | 内容（支持开启国际化） |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
@@ -672,6 +698,8 @@ export default {
 | indeterminate | boolean | false |  |  | 是否不确定状态 |  |
 | checked-value | string \| number \| boolean | true |  |  | 选中时的值 |  |
 | unchecked-value | string \| number \| boolean | false |  |  | 未选中时的值 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-checkbox Slots
 
@@ -689,7 +717,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any[] |  |  |  | v-model 绑定值 |  |
+| value | any[] |  |  |  | v-model 绑定值 |  |
 | type | string |  | default,button | 3.16.9 | 渲染类型 |  |
 | max | string, number |  |  |  | 限制最大可选数量，默认无限制 |  |
 | vertical | boolean | false |  | 3.21.12 | 使用垂直布局 |  |
@@ -701,6 +729,8 @@ export default {
 | option-props | any | { value, label, disabled } |  |  | 选项属性参数配置 |  |
 | default-config | VxeCheckboxGroupPropTypes.DefaultConfig |  |  | 3.10.41 | 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为） |  |
 | default-config.selectMode | string |  | all,first,last |  | 默认选择模式，默认选中行为只会在初始化时触发一次 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-checkbox-group Slots
 
@@ -719,12 +749,14 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |  |
+| value | any |  |  |  | v-model 绑定值 |  |
 | label | string \| number |  |  |  | 已废弃，请使用 checked-value | ❌ 已废弃 |
 | checked-value | string \| number |  |  | 3.15.0 | 选中时的值 |  |
 | unchecked-value | string \| number |  |  | 3.15.0 | 未选中时的值 |  |
 | content | string \| number |  |  |  | 显示内容 |  |
 | disabled | boolean |  |  |  | 是否禁用 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-checkbox-button Events
 

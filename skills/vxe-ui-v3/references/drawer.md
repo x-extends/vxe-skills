@@ -1292,13 +1292,56 @@ export default {
 </script>
 ```
 
+### 23. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-button content="点击弹出（有权限）" @click="val1 = true"></vxe-button>
+    <vxe-drawer v-model="val1" :width="600" permission-code="HomePage">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+
+    <vxe-button content="点击弹出（权限被禁用）" @click="val2 = true"></vxe-button>
+    <vxe-drawer v-model="val2" :width="600" permission-code="AddUserBtn1">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+
+    <vxe-button content="点击弹出（无权限显示）" @click="val3 = true"></vxe-button>
+    <vxe-drawer v-model="val3" :width="600" permission-code="UserDownloadPage">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: false,
+      val2: false,
+      val3: false
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-drawer Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any |  |  |  | v-model 绑定值 |  |
+| value | any |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | loading | boolean | false |  |  | 是否加载中 |  |
 | border | boolean | true |  | 3.17.28 | 显示边框 |  |
@@ -1317,7 +1360,7 @@ export default {
 | lock-view | boolean | true |  |  | 是否锁住页面，不允许抽屉之外的任何操作 |  |
 | lock-scroll | boolean | true |  |  | 是否锁住滚动条，不允许页面滚动 |  |
 | mask | boolean | true |  |  | 是否显示遮罩层 |  |
-| resize | { type, $event } |  |  | 4.3.19 | 是否允许抽屉边缘拖动调整抽屉大小 |  |
+| resize | { type, $event } |  |  | 3.3.19 | 是否允许抽屉边缘拖动调整抽屉大小 |  |
 | mask-closable | boolean | false |  |  | 是否允许点击遮罩层关闭抽屉 |  |
 | esc-closable | boolean | false |  |  | 是否允许按 Esc 键关闭抽屉 |  |
 | confirm-closable | boolean | true |  | 3.1.1 | 点击确认按钮时自动关闭抽屉 |  |
@@ -1351,12 +1394,14 @@ export default {
 | scrollbar-config.yConfig |  |  |  |  |  |  |
 | scrollbar-config.yConfig.width | number |  |  |  |  |  |
 | scrollbar-config.yConfig.visible | boolean | true |  |  |  |  |
-| scrollbar-config.yConfig.position | left,right | right |  | 4.19.5 |  |  |
+| scrollbar-config.yConfig.position | left,right | right |  | 3.19.5 |  |  |
 | scrollbar-config.yConfig.autoHide | boolean | false |  |  |  |  |
 | scrollbar-config.className | string |  |  |  |  |  |
 | scrollbar-config.viewAttrs | string |  |  | 3.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-drawer Slots
 

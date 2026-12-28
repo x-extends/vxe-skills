@@ -5143,6 +5143,62 @@ const tabList = ref<VxeTabsPropTypes.Options>([
 </script>
 ```
 
+### 20. 禁用
+**禁用**：通过 `disabled` 设置页签禁用
+
+```vue
+<template>
+  <div>
+    <vxe-tabs>
+      <vxe-tab-pane title="标题1" name="1">
+        <template #default>内容1</template>
+      </vxe-tab-pane>
+      <vxe-tab-pane title="标题2（禁用）" name="2" disabled>
+        <template #default>内容2</template>
+      </vxe-tab-pane>
+      <vxe-tab-pane title="标题3" name="3">
+        <template #default>内容3</template>
+      </vxe-tab-pane>
+      <vxe-tab-pane title="标题4（禁用）" name="4" disabled>
+        <template #default>内容4</template>
+      </vxe-tab-pane>
+      <vxe-tab-pane title="标题5" name="5">
+        <template #default>内容5</template>
+      </vxe-tab-pane>
+    </vxe-tabs>
+  </div>
+</template>
+```
+
+**配置式**：演示 的配置式禁用页签
+
+```vue
+<template>
+  <div>
+    <vxe-tabs :options="tabList">
+      <template #default1>内容1</template>
+      <template #default2>内容2</template>
+      <template #default3>内容3</template>
+      <template #default4>内容4</template>
+      <template #default5>内容5</template>
+    </vxe-tabs>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTabsPropTypes } from 'vxe-pc-ui'
+
+const tabList = ref<VxeTabsPropTypes.Options>([
+  { name: '1', title: '标题1', slots: { default: 'default1' } },
+  { name: '2', title: '标题2（禁用）', disabled: true, slots: { default: 'default2' } },
+  { name: '3', title: '标题3', slots: { default: 'default3' } },
+  { name: '4', title: '标题4（禁用）', disabled: true, slots: { default: 'default4' } },
+  { name: '5', title: '标题5', slots: { default: 'default5' } }
+])
+</script>
+```
+
 ## API
 
 ### vxe-tabs Props
@@ -5158,6 +5214,7 @@ const tabList = ref<VxeTabsPropTypes.Options>([
 | options.titleWidth | string |  |  |  | 标题宽度 |  |
 | options.titleAlign | string |  |  |  | 对齐方式 |  |
 | options.preload | boolean | false |  | 4.0.90 | 是否预加载 |  |
+| options.disabled | boolean | false |  | 4.22.0 |  |  |
 | options.permissionCode | string |  |  | 4.0.40 | 权限码 |  |
 | width | number \| string |  |  | 4.6.36 | 宽度 |  |
 | height | number \| string |  |  |  | 高度 |  |
@@ -5243,6 +5300,7 @@ const tabList = ref<VxeTabsPropTypes.Options>([
 | title-width | string |  |  |  | 标题宽度 |  |
 | title-align | string |  |  |  | 标题对齐方式 |  |
 | preload | boolean | false |  | 4.0.90 | 是否预加载 |  |
+| disabled | boolean | false |  | 4.22.0 | 是否禁用 |  |
 | permission-code | string |  |  | 4.0.40 | 权限码 |  |
 
 ### vxe-tab-pane Slots

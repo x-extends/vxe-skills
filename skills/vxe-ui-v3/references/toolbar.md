@@ -765,6 +765,7 @@ export default {
 | buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | buttons[].disabled | boolean | false |  |  |  |  |
 | buttons[].permissionCode | string |  |  |  |  |  |
+| buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | buttons[].routerLink | {name,query,params} |  |  |  |  |  |
 | buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -832,6 +833,7 @@ export default {
 | buttons[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | buttons[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | buttons[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| buttons[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | buttons[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | buttons[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | buttons[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -892,6 +894,7 @@ export default {
 | tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | tools[].disabled | boolean | false |  |  |  |  |
 | tools[].permissionCode | string |  |  |  |  |  |
+| tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | tools[].routerLink | {name,query,params} |  |  |  |  |  |
 | tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -959,6 +962,7 @@ export default {
 | tools[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | tools[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | tools[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| tools[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | tools[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | tools[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | tools[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

@@ -526,7 +526,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | options | array |  |  |  | 配置列表 |  |
 | container | string \| Element \| ((params) => Element) |  |  |  | 指定容器 |  |
 | show-marker | boolean | true |  |  | 是否显示锚点标记 |  |

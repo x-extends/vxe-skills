@@ -61992,7 +61992,7 @@ const tableData = ref<RowVO[]>([
 | edit-config.beforeEditAsyncMethod | ({ row, rowIndex, column, columnIndex }) => boolean \| Promise<boolean> |  |  | 4.23.18 | 自定义编辑之前逻辑，该方法的返回值用来决定该单元格是否允许编辑，支持异步，不支持按键编辑功能 |  |
 | edit-config.afterEditMethod | ({ row, rowIndex, column, columnIndex }) => void |  |  | 4.6.0 | 自定义激活编辑之后逻辑（激活编辑是单元格转为编辑状态之后，并不是指编辑完成） |  |
 | edit-config.isReuseKeep | boolean | true |  | 4.21.0 | 启用可复用渲染模式，对于全键盘方式编辑单元格时对中文输入法兼容性较好 |  |
-| edit-config.cache | boolean | true |  | 3.23.0 | 是否启用缓存，启用后渲染性能的大幅提升，数据越大提升越好 |  |
+| edit-config.cache | boolean | true |  | 4.23.0 | 是否启用缓存，启用后渲染性能的大幅提升，数据越大提升越好 |  |
 | edit-config.icon | string \| (({}) => JSX) |  |  |  | 自定义可编辑列的状态图标 |  |
 | edit-dirty-config | VxeTablePropTypes.EditDirtyConfig |  |  | 4.20.0 | 数据状态监听配置项 |  |
 | edit-dirty-config.extraFields | string[] |  |  | 4.19.14 | 监听数据额外的列的字段，如果同时指定 includeFields 则会被覆盖 |  |

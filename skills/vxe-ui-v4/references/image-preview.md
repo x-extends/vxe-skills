@@ -234,6 +234,32 @@ const clickEvent = () => {
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-image-preview v-model="val1" permission-code="HomePage" title="有权限" :url-list="urlList" style="height: 300px"></vxe-image-preview>
+    <vxe-image-preview v-model="val3" permission-code="UserDownloadPage" title="无权限显示" :url-list="urlList" style="height: 300px"></vxe-image-preview>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(0)
+const val3 = ref(0)
+
+const urlList = ref([
+  'https://vxeui.com/resource/img/fj573.jpeg',
+  'https://vxeui.com/resource/img/fj562.png',
+  'https://vxeui.com/resource/img/fj187.jpg'
+])
+</script>
+```
+
 ## API
 
 ### vxe-image-preview Props
@@ -252,6 +278,8 @@ const clickEvent = () => {
 | before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  | 4.1.9 | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |  |
 | download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  | 4.1.0 | 自定义图片下载，用于重写默认的下载方法 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-image-preview Events
 

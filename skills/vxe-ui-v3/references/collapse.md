@@ -444,10 +444,10 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string[] |  |  |  | v-model 绑定值 |  |
+| value | string[] |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | padding | boolean | true |  |  | 显示边距 |  |
-| border | boolean | false |  | 4.15.5 | 显示边框 |  |
+| border | boolean | false |  | 3.15.5 | 显示边框 |  |
 | options | VxeCollapsePropTypes.Options |  |  |  | 列表配置 |  |
 | options.title | string |  |  |  | 标题 |  |
 | options.name | string |  |  |  | 唯一 Name |  |
@@ -455,6 +455,7 @@ export default {
 | options.titleWidth | string |  |  |  | 标题宽度 |  |
 | options.titleAlign | string |  |  |  | 对齐方式 |  |
 | options.preload | boolean | false |  |  | 是否预加载 |  |
+| options.disabled | boolean | false |  | 3.22.0 |  |  |
 | options.permissionCode | string |  |  |  | 权限码 |  |
 
 ### vxe-collapse Events

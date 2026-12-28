@@ -360,7 +360,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | boolean |  |  |  | v-model 绑定值 |  |
+| value | boolean |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | icon | string |  |  |  | 图标 |  |
 | text | string | 加载中 |  |  | 内容 |  |

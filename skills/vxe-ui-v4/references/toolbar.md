@@ -384,6 +384,7 @@ const tableData = ref<RowVO[]>([
 | buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | buttons[].disabled | boolean | false |  |  |  |  |
 | buttons[].permissionCode | string |  |  | 4.0.40 |  |  |
+| buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -454,6 +455,7 @@ const tableData = ref<RowVO[]>([
 | tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | tools[].disabled | boolean | false |  |  |  |  |
 | tools[].permissionCode | string |  |  | 4.0.40 |  |  |
+| tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

@@ -1217,6 +1217,45 @@ const showPopup = ref(false)
 </script>
 ```
 
+### 23. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-button content="点击弹出（有权限）" @click="val1 = true"></vxe-button>
+    <vxe-drawer v-model="val1" :width="600" permission-code="HomePage">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+
+    <vxe-button content="点击弹出（权限被禁用）" @click="val2 = true"></vxe-button>
+    <vxe-drawer v-model="val2" :width="600" permission-code="AddUserBtn1">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+
+    <vxe-button content="点击弹出（无权限显示）" @click="val3 = true"></vxe-button>
+    <vxe-drawer v-model="val3" :width="600" permission-code="UserDownloadPage">
+      <template #default>
+        <div>抽屉内容</div>
+      </template>
+    </vxe-drawer>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(false)
+const val2 = ref(false)
+const val3 = ref(false)
+</script>
+```
+
 ## API
 
 ### vxe-drawer Props
@@ -1283,6 +1322,8 @@ const showPopup = ref(false)
 | scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-drawer Slots
 

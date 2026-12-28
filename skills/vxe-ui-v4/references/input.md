@@ -480,6 +480,28 @@ const val6 = ref('')
 </script>
 ```
 
+### 14. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-input v-model="val1" placeholder="请输入内容" permission-code="HomePage" title="有权限"></vxe-input>
+    <vxe-input v-model="val2" placeholder="请输入内容" permission-code="AddUserBtn1" title="权限被禁用"></vxe-input>
+    <vxe-input v-model="val3" placeholder="请输入内容" permission-code="UserDownloadPage" title="无权限显示"></vxe-input>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('')
+const val2 = ref('')
+const val3 = ref('')
+</script>
+```
+
 ## API
 
 ### vxe-input Props
@@ -545,6 +567,8 @@ const val6 = ref('')
 | tooltip-config.useHtml | boolean | false |  |  |  |  |
 | tooltip-config.enterDelay | number | 0 |  |  |  |  |
 | tooltip-config.leaveDelay | number | 300 |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-input Slots
 

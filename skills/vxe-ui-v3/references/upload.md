@@ -3586,13 +3586,50 @@ export default {
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <p>
+      <vxe-upload v-model="fileList1" permission-code="HomePage" title="有权限"></vxe-upload>
+    </p>
+
+    <p>
+      <vxe-upload v-model="fileList2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-upload>
+    </p>
+
+    <p>
+      <vxe-upload v-model="fileList3" permission-code="UserDownloadPage" title="无权限显示"></vxe-upload>
+    </p>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const fileList1 = [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }]
+    const fileList2 = [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }]
+    const fileList3 = [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }]
+    return {
+      fileList1,
+      fileList2,
+      fileList3
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-upload Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | any[] |  |  |  | v-model 绑定值 |  |
+| value | any[] |  |  |  | v-model 绑定值 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | key-field | string | 默认 _X_KEY，继承 setConfig.upload.keyField |  |  | 主键字段名 |  |
 | show-list | boolean | true |  |  | 显示已上传的文件列表 |  |
@@ -3601,7 +3638,7 @@ export default {
 | drag-placeholder | string |  |  | 3.10.31 | 自定义拖拽时显示的提示语 |  |
 | drag-to-upload | boolean | true，继承 setConfig.upload.dragToUpload |  | 3.3.1 | 启用拖拽上传功能 |  |
 | paste-to-upload | boolean | true，继承 setConfig.upload.pasteToUpload |  | 3.3.1 | 启用粘贴上传功能 |  |
-| directory | boolean | false |  | 4.21.34 | 是否支持文件夹上传，需配合 multiple 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件 |  |
+| directory | boolean | false |  | 3.21.34 | 是否支持文件夹上传，需配合 multiple 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件 |  |
 | image-types | string[] | ['jpg', 'jpeg', 'png', 'gif'] |  |  | 用于 mode=image，指定图片的类型列表 |  |
 | image-style | object |  |  |  | 已废弃，请使用 image-config | ❌ 已废弃 |
 | image-style.width | number, string |  |  |  | 图片宽度 |  |
@@ -3611,7 +3648,7 @@ export default {
 | image-config.width | number, string |  |  |  | 图片宽度 |  |
 | image-config.height | number, string |  |  |  | 图片高度 |  |
 | preview-image-config | object |  |  | 3.12.36 | 预览图片配置项 |  |
-| preview-image-config.modelValue | number |  |  |  |  |  |
+| preview-image-config.value | number |  |  |  |  |  |
 | preview-image-config.urlList | string[] |  |  |  |  |  |
 | preview-image-config.urlField | string |  |  |  |  |  |
 | more-config | VxeUploadPropTypes.MoreConfig |  |  |  | 显示更多的配置项，当文件超过指定数量时，自动收起，显示更多按钮，点击后可以显示全部 |  |
@@ -3658,6 +3695,8 @@ export default {
 | preview-method | (params: { file, option }): Promise<any> |  |  |  | 自定义文件预览，用于重写默认的预览方法 |  |
 | get-url-method | (params: { option }): string |  |  |  | 自定义获取文件路径的方法，默认取值 url-field 字段名 |  |
 | get-thumbnail-url-method | (params: { option }): string |  |  |  | 用于 mode=image，自定义获取图片缩略图路径的方法，默认取值 url-field 字段名 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-upload Slots
 

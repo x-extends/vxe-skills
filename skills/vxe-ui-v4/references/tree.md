@@ -8600,15 +8600,15 @@ const resultEvent2 = () => {
 | drag-config.isToChildDrag | boolean | false |  |  | 是否允许拖拽成目标节点的子级 |  |
 | drag-config.isSelfToChildDrag | boolean | false |  |  | 是否允许将自己拖拽到子孙节点中 |  |
 | drag-config.isCrossTreeDrag | boolean | false |  |  | 是否允许在不同树之间进行拖拽 |  |
-| drag-config.isAutoLazyLoadToChild | boolean | false |  | 3.21.10 | 需要 isToChildDrag 启用有效，只对 lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略 |  |
-| drag-config.isAutoExpandToChild | boolean | false |  | 3.21.10 | 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点 |  |
+| drag-config.isAutoLazyLoadToChild | boolean | false |  | 4.21.10 | 需要 isToChildDrag 启用有效，只对 lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略 |  |
+| drag-config.isAutoExpandToChild | boolean | false |  | 4.21.10 | 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点 |  |
 | drag-config.showGuidesStatus | boolean | true |  |  | 是否显示拖拽辅助状态显示 |  |
 | drag-config.disabledMethod | ({ node }) => boolean |  |  |  | 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态 |  |
 | drag-config.visibleMethod | ({ node }) => boolean |  |  |  | 是否显示拖拽按钮，该返回值决定该行是否显示拖拽按钮 |  |
 | drag-config.animation | boolean | true |  |  | 是否显示拖拽动画 |  |
 | drag-config.dragStartMethod | ({ node }) => boolean |  |  |  | 拖拽开始时，可以通过返回值是否允许拖拽 |  |
 | drag-config.dragEndMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => Promise<boolean> \| boolean |  |  |  | 拖拽结束时，可以通过返回值是否插入目标位置 |  |
-| drag-config.dragToChildMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => boolean |  |  | 3.12.10 | 用于 isToChildDrag，在拖拽完成后，该方法的返回值用于决定是否拖拽成子级 |  |
+| drag-config.dragToChildMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => boolean |  |  | 4.12.10 | 用于 isToChildDrag，在拖拽完成后，该方法的返回值用于决定是否拖拽成子级 |  |
 | drag-config.tooltipMethod | ({ node }) => string |  |  |  | 自定义提示内容 |  |
 | show-radio | boolean | false |  |  | 是否显示单选框 |  |
 | check-node-key | string |  |  | 4.0.60 | 双向绑定单选框值 |  |

@@ -422,6 +422,28 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>(['add', 'add-sub', 'add-user'
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" permission-code="HomePage" title="有权限"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-icon-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref('vxe-icon-home')
+const val2 = ref('vxe-icon-home')
+const val3 = ref('vxe-icon-home')
+</script>
+```
+
 ## API
 
 ### vxe-icon-picker Props
@@ -462,6 +484,8 @@ const iconList = ref<VxeIconPickerPropTypes.Icons>(['add', 'add-sub', 'add-user'
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 4.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-icon-picker Events
 

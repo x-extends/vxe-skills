@@ -214,6 +214,77 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 </template>
 ```
 
+### 8. 向上滚动
+**小提示**：横向支持左右滚动
+**小提示**：垂直支持上下滚动
+**向上滚动**：通过 `vertical` 和 `direction` 设置向上滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar vertical direction="top" style="height: 80px" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**向下滚动**：通过 `vertical` 和 `direction` 设置向下滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar vertical direction="bottom" style="height: 80px" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+
+### 9. 向上滚动
+**向上滚动**：通过 `loop` 和 `vertical` 设置向上循环滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar loop vertical direction="top" style="height: 80px" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+**向下滚动**：通过 `loop` 和 `vertical` 设置向下循环滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar loop vertical direction="bottom" style="height: 80px" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+
+### 10. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar content="这是一段内容提示（有权限）" permission-code="HomePage"></vxe-notice-bar>
+    <vxe-notice-bar content="这是一段内容提示（无权限显示）" permission-code="UserDownloadPage"></vxe-notice-bar>
+  </div>
+</template>
+```
+
+
+### 11. 垂直滚动
+**垂直滚动**：通过 `vertical` 开启垂直滚动
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar vertical style="height: 80px" content="vxe-table 企业级表格组件库、专业的表格库、高性能实现表格的复杂功能；vxe-pc-ui 企业级桌面端组件库，高性能的组件库；vxe-gantt 企业级甘特图，支持任务多维度、里程碑、可拖拽、连接线；vxe-design 可视化设计器，功能强大表单、列表设计器；快速搭建低代码平台、后台管理系统等。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-notice-bar Props
@@ -221,10 +292,13 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
+| vertical | boolean | false |  | 4.22.0 | 是否垂直滚动 |  |
 | direction | boolean | "left" | "left" \| "right" |  | 滚动方向 |  |
 | loop | boolean | false |  |  | 是否循环滚动 |  |
 | speed | string |  | "default" \| "fast" \| "slow" |  | 滚动速度 |  |
 | duration | string \| number |  |  |  | 自定义动画时间（例如：'15s'） |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-notice-bar Slots
 

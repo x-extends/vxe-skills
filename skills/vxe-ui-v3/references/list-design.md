@@ -1197,6 +1197,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.toolbarConfig.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.buttons[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.buttons[].permissionCode | string |  |  |  |  |  |
+| grid-options.toolbarConfig.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-options.toolbarConfig.buttons[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-options.toolbarConfig.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -1270,6 +1271,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.toolbarConfig.buttons[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.buttons[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.buttons[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| grid-options.toolbarConfig.buttons[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-options.toolbarConfig.buttons[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-options.toolbarConfig.buttons[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.buttons[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -1330,6 +1332,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.toolbarConfig.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.tools[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.tools[].permissionCode | string |  |  |  |  |  |
+| grid-options.toolbarConfig.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-options.toolbarConfig.tools[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-options.toolbarConfig.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -1397,6 +1400,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.toolbarConfig.tools[].dropdowns[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.tools[].dropdowns[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.tools[].dropdowns[].permissionCode | string |  |  |  |  |  |
+| grid-options.toolbarConfig.tools[].dropdowns[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 |  |  |
 | grid-options.toolbarConfig.tools[].dropdowns[].routerLink | {name,query,params} |  |  |  |  |  |
 | grid-options.toolbarConfig.tools[].dropdowns[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.tools[].dropdowns[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

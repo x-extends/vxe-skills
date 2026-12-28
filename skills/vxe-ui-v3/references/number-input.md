@@ -2085,13 +2085,39 @@ export default {
 </script>
 ```
 
+### 5. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-number-input v-model="val1" placeholder="请输入数字" permission-code="HomePage" title="有权限"></vxe-number-input>
+    <vxe-number-input v-model="val2" placeholder="请输入数字" permission-code="AddUserBtn1" title="权限被禁用"></vxe-number-input>
+    <vxe-number-input v-model="val3" placeholder="请输入数字" permission-code="UserDownloadPage" title="无权限显示"></vxe-number-input>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: null,
+      val2: null,
+      val3: null
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-number-input Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | number |  |  |  | v-model 绑定值 |  |
+| value | number |  |  |  | v-model 绑定值 |  |
 | type | string | number | number,integer,float,amount | 3.3.26 | 类型 |  |
 | width | string \| number |  |  | 3.18.4 | 宽度 |  |
 | align | string | left | left,right,center | 3.3.26 | 对齐方式 |  |
@@ -2140,6 +2166,8 @@ export default {
 | suffix-config.icon | string |  |  |  | 图标 |  |
 | suffix-config.content | string |  |  |  | 文本 |  |
 | suffix-config.status | string |  | primary, success, info, warning, error |  | 状态颜色 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-number-input Slots
 

@@ -418,13 +418,39 @@ export default {
 </script>
 ```
 
+### 12. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-password-input v-model="pawd1" placeholder="请输入密码" permission-code="HomePage" title="有权限"></vxe-password-input>
+    <vxe-password-input v-model="pawd2" placeholder="请输入密码" permission-code="AddUserBtn1" title="权限被禁用"></vxe-password-input>
+    <vxe-password-input v-model="pawd3" placeholder="请输入密码" permission-code="UserDownloadPage" title="无权限显示"></vxe-password-input>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      pawd1: 'abc123456',
+      pawd2: 'abc123456',
+      pawd3: 'abc123456'
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-password-input Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | width | string \| number |  |  | 3.18.4 | 宽度 |  |
 | clearable | boolean | 默认 false，继承 setConfig.passwordInput.clearable |  |  | 当有值时，是否在右侧显示清除按钮 |  |
 | placeholder | string | 请输入 |  |  | 当值为空时，显示的占位符 |  |
@@ -445,6 +471,8 @@ export default {
 | tooltip-config.leaveDelay | number | 300 |  |  |  |  |
 | prefix-icon | string |  |  |  | 前缀图标 |  |
 | suffix-icon | string |  |  |  | 后缀图标 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-password-input Slots
 

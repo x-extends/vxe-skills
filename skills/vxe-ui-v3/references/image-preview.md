@@ -232,13 +232,39 @@ export default {
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-image-preview v-model="val1" permission-code="HomePage" title="有权限" :url-list="urlList" style="height: 300px"></vxe-image-preview>
+    <vxe-image-preview v-model="val3" permission-code="UserDownloadPage" title="无权限显示" :url-list="urlList" style="height: 300px"></vxe-image-preview>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const urlList = ['https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png', 'https://vxeui.com/resource/img/fj187.jpg']
+    return {
+      val1: 0,
+      val3: 0,
+      urlList
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-image-preview Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | number |  |  |  | v-model 绑定值 |  |
+| value | number |  |  |  | v-model 绑定值 |  |
 | url-list | string[] |  |  |  | 链接列表 |  |
 | url-field | string |  |  |  | 路径取值字段 |  |
 | z-index | number |  |  | 3.9.21 | 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到） |  |
@@ -250,6 +276,8 @@ export default {
 | before-download-method | (params: { url, index }): boolean \| Promise<boolean> | 继承 setConfig.imagePreview.beforeDownloadMethod |  |  | 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载 |  |
 | download-method | (params: { url, index }): Promise<any> | 继承 setConfig.imagePreview.downloadMethod |  |  | 自定义图片下载，用于重写默认的下载方法 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-image-preview Events
 

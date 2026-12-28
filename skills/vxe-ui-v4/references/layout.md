@@ -517,7 +517,7 @@ const openLoading = () => {
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | width | number |  |  |  | 宽度 |  |
-| loading | boolan | false |  |  | 加载中 |  |
+| loading | boolean | false |  |  | 加载中 |  |
 | collapsed | boolean |  |  |  | 是否折叠 |  |
 | collapse-width | number \| string |  |  |  | 折叠的宽度 |  |
 | padding | boolean |  |  |  | 显示边距 |  |

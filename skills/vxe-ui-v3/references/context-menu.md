@@ -749,7 +749,7 @@ export default {
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | boolean |  |  |  | v-model 绑定值 |  |
+| value | boolean |  |  |  | v-model 绑定值 |  |
 | x | number | 0 |  |  | X 坐标 |  |
 | y | number | 0 |  |  | Y 坐标 |  |
 | class-name | string |  |  |  | 附加 className |  |

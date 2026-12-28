@@ -350,6 +350,26 @@ const cellMouseleaveEvent: any = () => {
 </script>
 ```
 
+### 9. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-tooltip content="hover 提示内容" permission-code="HomePage">
+      <vxe-button>Hover 触发（有权限）</vxe-button>
+    </vxe-tooltip>
+    <vxe-tooltip content="hover 提示内容" permission-code="AddUserBtn1">
+      <vxe-button>Hover 触发（权限被禁用）</vxe-button>
+    </vxe-tooltip>
+    <vxe-tooltip content="hover 提示内容" permission-code="UserDownloadPage">
+      <vxe-button>Hover 触发（无权限显示）</vxe-button>
+    </vxe-tooltip>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-tooltip Props
@@ -399,6 +419,8 @@ const cellMouseleaveEvent: any = () => {
 | scrollbar-config.viewAttrs | string |  |  | 4.19.0 |  |  |
 | scrollbar-config.viewClassName | string |  |  |  |  |  |
 | scrollbar-config.viewInnerClassName | string |  |  |  |  |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tooltip Slots
 

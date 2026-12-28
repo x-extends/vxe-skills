@@ -701,13 +701,39 @@ export default {
 </script>
 ```
 
+### 4. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" permission-code="HomePage" title="有权限"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val2" permission-code="AddUserBtn1" title="权限被禁用"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val3" permission-code="UserDownloadPage" title="无权限显示"></vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: 'vxe-icon-home',
+      val2: 'vxe-icon-home',
+      val3: 'vxe-icon-home'
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-icon-picker Props
 
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
-| model-value | string |  |  |  | v-model 绑定值 |  |
+| value | string |  |  |  | v-model 绑定值 |  |
 | clearable | boolean | false |  |  | 当有值时，是否在右侧显示清除按钮 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸 |  |
 | filterable | boolean | false |  | 3.15.14 | 是否启用过滤功能 |  |
@@ -741,6 +767,8 @@ export default {
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-icon-picker Events
 

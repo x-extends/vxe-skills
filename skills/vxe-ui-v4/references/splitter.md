@@ -1579,7 +1579,7 @@ const splitOptions2 = reactive<VxeSplitterProps>({
 | padding | boolean | false |  | 4.5.3 | 显示边距 |  |
 | resize | boolean | true |  | 4.5.12 | 是否允许拖拽 |  |
 | height | number \| string |  | px,%,vh,vw | 4.5.1 | 高度 |  |
-| items | array |  |  | 3.5.5 | 面板列表 |  |
+| items | array |  |  | 4.5.5 | 面板列表 |  |
 | items[].name | number \| string |  |  |  | 面板唯一 Name |  |
 | items[].width | number \| string |  | px,%,vh,vw |  | 面板的宽度 |  |
 | items[].height | number \| string |  | px,%,vh,vw |  | 面板的高度 |  |

@@ -1020,6 +1020,67 @@ const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
 </script>
 ```
 
+### 13. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-pulldown v-model="showPull1" permission-code="HomePage" :popup-config="{ trigger: 'click' }">
+      <template #default>
+        <vxe-button mode="text" icon="vxe-icon-arrow-down">下拉菜单（有权限）</vxe-button>
+      </template>
+      <template #dropdown>
+        <div>
+          <vxe-link @click="clickEvent(1)">菜单1</vxe-link>
+          <vxe-link @click="clickEvent(2)">菜单2</vxe-link>
+        </div>
+      </template>
+    </vxe-pulldown>
+
+    <vxe-pulldown v-model="showPull2" permission-code="AddUserBtn1" :popup-config="{ trigger: 'click' }">
+      <template #default>
+        <vxe-button mode="text" icon="vxe-icon-arrow-down">下拉菜单（权限被禁用）</vxe-button>
+      </template>
+      <template #dropdown>
+        <div>
+          <vxe-link @click="clickEvent(1)">菜单1</vxe-link>
+          <vxe-link @click="clickEvent(2)">菜单2</vxe-link>
+        </div>
+      </template>
+    </vxe-pulldown>
+
+    <vxe-pulldown v-model="showPull3" permission-code="UserDownloadPage" :popup-config="{ trigger: 'click' }">
+      <template #default>
+        <vxe-button mode="text" icon="vxe-icon-arrow-down">下拉菜单（无权限显示）</vxe-button>
+      </template>
+      <template #dropdown>
+        <div>
+          <vxe-link @click="clickEvent(1)">菜单1</vxe-link>
+          <vxe-link @click="clickEvent(2)">菜单2</vxe-link>
+        </div>
+      </template>
+    </vxe-pulldown>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const showPull1 = ref(false)
+const showPull2 = ref(false)
+const showPull3 = ref(false)
+
+const clickEvent = (num: number) => {
+  showPull1.value = false
+  showPull2.value = false
+  showPull3.value = false
+  console.log(num)
+}
+</script>
+```
+
 ## API
 
 ### vxe-pulldown Props
@@ -1049,6 +1110,8 @@ const optionClickEvent: VxePulldownEvents.OptionClick = ({ option }) => {
 | popup-config.transfer | boolean |  |  | 4.12.0 | 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true） |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 请使用 popup-config.transfer |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-pulldown Slots
 

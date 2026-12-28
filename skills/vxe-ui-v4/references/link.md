@@ -262,6 +262,7 @@ const clickEvent: VxeLinkEvents.Click = () => {
 | underline | boolean | true |  |  | 下划线 |  |
 | content | string |  |  |  | 内容 |  |
 | permission-code | string |  |  | 4.0.40 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-link Slots
 

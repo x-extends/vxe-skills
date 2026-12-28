@@ -3480,6 +3480,68 @@ loadList()
 </script>
 ```
 
+### 12. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-tree-select v-model="val1" :options="treeList" permission-code="HomePage" title="有权限"></vxe-tree-select>
+    <vxe-tree-select v-model="val2" :options="treeList" permission-code="AddUserBtn1" title="权限被禁用"></vxe-tree-select>
+    <vxe-tree-select v-model="val3" :options="treeList" permission-code="UserDownloadPage" title="无权限显示"></vxe-tree-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTreeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+const val2 = ref()
+const val3 = ref()
+
+const treeList = ref<VxeTreeSelectPropTypes.Options>([
+  { label: '节点2', value: '2' },
+  {
+    label: '节点3',
+    value: '3',
+    children: [
+      { label: '节点3-1', value: '31' },
+      { label: '节点3-2', value: '32' },
+      {
+        label: '节点3-3',
+        value: '33',
+        children: [
+          { label: '节点3-3-1', value: '331' },
+          { label: '节点3-3-2', value: '332' },
+          { label: '节点3-3-3', value: '333' }
+        ]
+      },
+      { label: '节点3-4', value: '34' }
+    ]
+  },
+  {
+    label: '节点4',
+    value: '4',
+    children: [
+      { label: '节点4-1', value: '41' },
+      { label: '节点4-2', value: '42' },
+      {
+        label: '节点4-3',
+        value: '43',
+        children: [
+          { label: '节点4-3-1', value: '431' },
+          { label: '节点4-3-2', value: '432' }
+        ]
+      }
+    ]
+  },
+  { label: '节点5', value: '5' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-tree-select Props
@@ -3593,15 +3655,15 @@ loadList()
 | tree-config.dragConfig.isToChildDrag | boolean | false |  |  | 需要 isCrossDrag，只对 tree-config 启用有效，是否允许拖拽成目标行的子级 |  |
 | tree-config.dragConfig.isSelfToChildDrag | boolean | false |  |  | 需要 isCrossDrag，只对 tree-config 启用有效，是否允许将自己拖拽到子级行中 |  |
 | tree-config.dragConfig.isCrossTreeDrag | boolean | false |  |  | 是否允许在不同树之间进行拖拽 |  |
-| tree-config.dragConfig.isAutoLazyLoadToChild | boolean | false |  | 3.21.10 | 需要 isToChildDrag 启用有效，只对 lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略 |  |
-| tree-config.dragConfig.isAutoExpandToChild | boolean | false |  | 3.21.10 | 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点 |  |
+| tree-config.dragConfig.isAutoLazyLoadToChild | boolean | false |  | 4.21.10 | 需要 isToChildDrag 启用有效，只对 lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略 |  |
+| tree-config.dragConfig.isAutoExpandToChild | boolean | false |  | 4.21.10 | 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点 |  |
 | tree-config.dragConfig.showGuidesStatus | boolean | true |  |  | 是否显示拖拽辅助状态显示 |  |
 | tree-config.dragConfig.disabledMethod | ({ node }) => boolean |  |  |  | 是否禁用拖拽按钮 |  |
 | tree-config.dragConfig.visibleMethod | ({ node }) => boolean |  |  |  | 是否显示拖拽按钮 |  |
 | tree-config.dragConfig.animation | boolean | true |  |  | 是否显示拖拽动画 |  |
 | tree-config.dragConfig.dragStartMethod | ({ node }) => boolean |  |  |  |  |  |
 | tree-config.dragConfig.dragEndMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => Promise<boolean> \| boolean |  |  |  |  |  |
-| tree-config.dragConfig.dragToChildMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => boolean |  |  | 3.12.10 |  |  |
+| tree-config.dragConfig.dragToChildMethod | ({ newNode, oldNode, dragNode, dragPos, dragToChild }) => boolean |  |  | 4.12.10 |  |  |
 | tree-config.dragConfig.tooltipMethod | ({ node }) => string |  |  |  |  |  |
 | tree-config.showRadio | boolean | false |  |  |  |  |
 | tree-config.radioConfig | any |  |  | 4.0.60 |  |  |
@@ -3762,6 +3824,8 @@ loadList()
 | menu-config.options.slots |  |  |  |  |  |  |
 | menu-config.options.slots.content |  | { option } |  |  |  |  |
 | menu-config.visibleMethod | ({ node, options }) => boolean |  |  |  | 该函数的返回值用来决定是否允许显示右键菜单（对于需要对菜单进行权限控制时可能会用到） |  |
+| permission-code | string |  |  | 4.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tree-select Slots
 

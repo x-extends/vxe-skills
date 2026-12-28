@@ -105437,7 +105437,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | edit-config.beforeEditAsyncMethod | ({ row, rowIndex, column, columnIndex }) => boolean \| Promise<boolean> |  |  | 4.23.18 | 自定义编辑之前逻辑，该方法的返回值用来决定该单元格是否允许编辑,支持异步，不支持按键编辑功能 |  |
 | edit-config.afterEditMethod | ({ row, rowIndex, column, columnIndex }) => void |  |  | 4.6.0 | 自定义激活编辑之后逻辑（激活编辑是单元格转为编辑状态之后，并不是指编辑完成） |  |
 | edit-config.isReuseKeep | boolean | true |  | 4.21.0 |  |  |
-| edit-config.cache | boolean | true |  | 3.23.0 |  |  |
+| edit-config.cache | boolean | true |  | 4.23.0 |  |  |
 | edit-config.icon | string \| (({}) => JSX) |  |  |  | 自定义可编辑列的状态图标 |  |
 | edit-dirty-config | VxeGridPropTypes.EditDirtyConfig |  |  | 4.20.0 |  |  |
 | edit-dirty-config.extraFields | string[] |  |  | 4.19.14 |  |  |
@@ -105797,6 +105797,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | toolbar-config.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.buttons[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.buttons[].permissionCode | string |  |  | 4.0.40 |  |  |
+| toolbar-config.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | toolbar-config.buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | toolbar-config.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -105873,6 +105874,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | toolbar-config.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | toolbar-config.tools[].disabled | boolean | false |  |  |  |  |
 | toolbar-config.tools[].permissionCode | string |  |  | 4.0.40 |  |  |
+| toolbar-config.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | toolbar-config.tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | toolbar-config.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | toolbar-config.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

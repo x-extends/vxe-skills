@@ -118,3 +118,4 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写文本省略代码。当用户
 | router-link | {name,query,params} |  |  | 3.3.90 | 对应 vue-router 路由配置 |  |
 | underline | boolean | true |  | 3.3.90 | 下划线 |  |
 | permission-code | string |  |  | 3.3.90 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |

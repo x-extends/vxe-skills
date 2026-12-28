@@ -1060,7 +1060,7 @@ const listViewEvent = () => {
 | grid-options.editConfig.beforeEditAsyncMethod | ({ row, rowIndex, column, columnIndex }) => boolean \| Promise<boolean> |  |  | 4.23.18 | 自定义编辑之前逻辑，该方法的返回值用来决定该单元格是否允许编辑,支持异步，不支持按键编辑功能 |  |
 | grid-options.editConfig.afterEditMethod | ({ row, rowIndex, column, columnIndex }) => void |  |  | 4.6.0 | 自定义激活编辑之后逻辑（激活编辑是单元格转为编辑状态之后，并不是指编辑完成） |  |
 | grid-options.editConfig.isReuseKeep | boolean | true |  | 4.21.0 |  |  |
-| grid-options.editConfig.cache | boolean | true |  | 3.23.0 |  |  |
+| grid-options.editConfig.cache | boolean | true |  | 4.23.0 |  |  |
 | grid-options.editConfig.icon | string \| (({}) => JSX) |  |  |  | 自定义可编辑列的状态图标 |  |
 | grid-options.editDirtyConfig |  |  |  | 4.20.0 |  |  |
 | grid-options.editDirtyConfig.extraFields | string[] |  |  | 4.19.14 |  |  |
@@ -1420,6 +1420,7 @@ const listViewEvent = () => {
 | grid-options.toolbarConfig.buttons[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.buttons[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.buttons[].permissionCode | string |  |  | 4.0.40 |  |  |
+| grid-options.toolbarConfig.buttons[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | grid-options.toolbarConfig.buttons[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | grid-options.toolbarConfig.buttons[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.buttons[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |
@@ -1496,6 +1497,7 @@ const listViewEvent = () => {
 | grid-options.toolbarConfig.tools[].status | string | 继承 button-group.status | primary, success, info, warning, error |  |  |  |
 | grid-options.toolbarConfig.tools[].disabled | boolean | false |  |  |  |  |
 | grid-options.toolbarConfig.tools[].permissionCode | string |  |  | 4.0.40 |  |  |
+| grid-options.toolbarConfig.tools[].permissionMethod | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 |  |  |
 | grid-options.toolbarConfig.tools[].routerLink | {name,query,params} |  |  | 4.0.89 |  |  |
 | grid-options.toolbarConfig.tools[].className | string \| (({}) => string) |  |  |  | 给展示容器附加 className |  |
 | grid-options.toolbarConfig.tools[].popupClassName | string \| (({}) => string) |  |  |  | 给下拉容器附加 className | ⚠️不建议使用 |

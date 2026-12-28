@@ -401,6 +401,20 @@ export default {
 </template>
 ```
 
+### 12. 权限码
+**权限控制**：查看全局权限控制
+**权限码**：会根据权限自动隐藏
+
+```vue
+<template>
+  <div>
+    <vxe-tag status="primary" permission-code="HomePage" content="标签1（有权限）"></vxe-tag>
+    <vxe-tag status="primary" permission-code="AddUserBtn1" content="标签2（权限被禁用）"></vxe-tag>
+    <vxe-tag status="primary" permission-code="UserDownloadPage" content="标签3（无权限显示）"></vxe-tag>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-tag Props
@@ -418,6 +432,8 @@ export default {
 | round | boolean | false |  | 3.8.25 | 圆角边框 |  |
 | border | boolean | false |  | 3.9.41 | 显示边框 |  |
 | color | string |  | gray,orangered,orange,green,blue,purple,pinkpurple,magenta,chocolate,cyan | 3.9.41 | 自定义颜色 |  |
+| permission-code | string |  |  | 3.22.1 | 权限码 |  |
+| permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 
 ### vxe-tag Slots
 
