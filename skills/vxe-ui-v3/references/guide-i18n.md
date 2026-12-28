@@ -15,6 +15,8 @@ description: vxe-pc-ui 3.x 国际化与翻译。覆盖内置语言包注册与�
 
 ## 最小示例
 
+如果是完整引入本身已经包含中文，无需重复引入
+
 ```javascript
 import { VxeUI } from 'vxe-pc-ui'
 
