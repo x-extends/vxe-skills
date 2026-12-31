@@ -98,7 +98,7 @@ export default {
 
 #### 可清除
 
-**可清除**：通过 `clearable` 开启可清除状态
+**可清除**：通过 `clearable` 开启可清除状态，鼠标悬停在输入框上时才会显示清除按钮
 
 ```vue
 <template>
@@ -1045,7 +1045,7 @@ export default {
 
 #### 可清除
 
-**可清除**：演示 `select` 的可清除
+**可清除**：演示 `select` 的可清除，通过 `clearable` 开启后，鼠标悬停在输入框上时才会显示清除按钮
 
 ```vue
 <template>

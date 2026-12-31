@@ -478,6 +478,7 @@ vxe-design 提供的可视化列表设计器，拖拉拽生成列表 JSON 数据
 | grid-options.checkboxConfig.checkAll | boolean | false |  |  | 默认勾选所有（只会在初始化时被触发一次） |  |
 | grid-options.checkboxConfig.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | grid-options.checkboxConfig.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
+| grid-options.checkboxConfig.cascadeChild | boolean | false |  | 3.27.0 |  |  |
 | grid-options.checkboxConfig.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
 | grid-options.checkboxConfig.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
 | grid-options.checkboxConfig.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |

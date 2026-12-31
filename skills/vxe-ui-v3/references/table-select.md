@@ -2954,6 +2954,7 @@ export default {
 | grid-config.checkboxConfig.checkAll | boolean | false |  |  | 默认勾选所有（只会在初始化时被触发一次） |  |
 | grid-config.checkboxConfig.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | grid-config.checkboxConfig.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
+| grid-config.checkboxConfig.cascadeChild | boolean | false |  | 3.27.0 |  |  |
 | grid-config.checkboxConfig.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
 | grid-config.checkboxConfig.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
 | grid-config.checkboxConfig.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |

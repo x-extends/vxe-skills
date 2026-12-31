@@ -37567,28 +37567,6 @@ interface RowVO {
 
 const gridRef = ref<VxeGridInstance<RowVO>>()
 
-const getTreeExpansionEvent = () => {
-  const $grid = gridRef.value
-  if ($grid) {
-    const treeExpandRecords = $grid.getTreeExpandRecords()
-    VxeUI.modal.alert(treeExpandRecords.length)
-  }
-}
-
-const expandAllEvent = () => {
-  const $grid = gridRef.value
-  if ($grid) {
-    $grid.setAllTreeExpand(true)
-  }
-}
-
-const clearExpandEvent = () => {
-  const $grid = gridRef.value
-  if ($grid) {
-    $grid.clearTreeExpand()
-  }
-}
-
 const gridOptions = reactive<VxeGridProps<RowVO>>({
   border: 'inner',
   columnConfig: {
@@ -37626,6 +37604,28 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
     { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01' }
   ]
 })
+
+const getTreeExpansionEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const treeExpandRecords = $grid.getTreeExpandRecords()
+    VxeUI.modal.alert(treeExpandRecords.length)
+  }
+}
+
+const expandAllEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.clearTreeExpand()
+  }
+}
 
 const gridEvents: VxeGridListeners<RowVO> = {
   toggleTreeExpand (params) {
@@ -57975,7 +57975,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
   columns: [
     { type: 'checkbox', width: 60 },
     { type: 'seq', width: 70 },
-    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' }, slots: { default: 'name_default' } },
+    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' }, slots: { edit: 'name_default' } },
     { field: 'role', title: '岗位', editRender: { name: 'VxeInput' } },
     { field: 'sex', title: '性别', editRender: { name: 'VxeInput' } },
     { field: 'age', title: '年龄', editRender: { name: 'VxeInput' } },
@@ -70113,7 +70113,7 @@ loadList(500)
 
 **冻结列 + 复杂渲染**：冻结列是影响卡顿的最大因素，建议避免同时开启左右两边冻结列
 
-**注意事项**：渲染的流畅度取决于渲染量，当渲染量太多复杂时就会卡，具体由单元格渲染。计算逻辑等因素影响
+**注意事项**：理论上限：纵向最大可以支持 30w 行，当 `gt` 为 0 时为总是启用。 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
 
 ```vue
 <template>
@@ -82450,6 +82450,486 @@ const loadList = () => {
 }
 
 loadList()
+</script>
+```
+
+### 47. 父子不关联与单向联动
+**父子不关联与单向联动**：只对 `checkbox-config`.`checkStrictly` 和 `checkbox-config`.`cascadeChild` 有效，开启后，勾选或取消勾选父节点时，会自动同步勾选或取消其所有子孙节点；但勾选或取消子节点时，不会影响父节点及祖先节点的选中状态
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+  childList?: RowVO[]
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  treeConfig: {
+    transform: true,
+    mapChildrenField: 'childList'
+  },
+  checkboxConfig: {
+    labelField: 'name',
+    showHeader: true,
+    checkStrictly: true,
+    cascadeChild: true
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', width: 280, treeNode: true },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: [
+    { id: 10000, parentId: null, name: '张三1', type: 'mp3', size: 1024, date: '2020-08-01' },
+    { id: 10050, parentId: null, name: '李四2', type: 'mp4', size: 0, date: '2021-04-01' },
+    { id: 24300, parentId: 10050, name: '王五3', type: 'avi', size: 1024, date: '2020-03-01' },
+    { id: 20045, parentId: 24300, name: '赵六4', type: 'html', size: 600, date: '2021-04-01' },
+    { id: 10053, parentId: 24300, name: '张三5', type: 'avi', size: 0, date: '2021-04-01' },
+    { id: 24330, parentId: 10053, name: '李四6', type: 'txt', size: 25, date: '2021-10-01' },
+    { id: 21011, parentId: 10053, name: '王五7', type: 'pdf', size: 512, date: '2020-01-01' },
+    { id: 22200, parentId: 10053, name: '赵六8', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23666, parentId: null, name: '张三9', type: 'xlsx', size: 2048, date: '2020-11-01' },
+    { id: 23677, parentId: 23666, name: '李四10', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23671, parentId: 23677, name: '王五11', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23672, parentId: 23677, name: '赵六12', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23688, parentId: 23666, name: '张三13', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23681, parentId: 23688, name: '李四14', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 23682, parentId: 23688, name: '王五15', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 24555, parentId: null, name: '赵六16', type: 'avi', size: 224, date: '2020-10-01' },
+    { id: 24566, parentId: 24555, name: '张三17', type: 'js', size: 1024, date: '2021-06-01' },
+    { id: 24577, parentId: 24555, name: '李四18', type: 'js', size: 1024, date: '2021-06-01' }
+  ]
+})
+</script>
+```
+
+
+### 48. 多树节点列表
+**小提示**：树节点达到十几层且每层子项较多时，数据量可能快速膨胀至几十万甚至上百万行，超出表格可渲染上限。建议做好分页、懒加载或数据量限制
+**多树节点列表**：展示15级树节点列表
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="expandAllEvent">展开所有</vxe-button>
+      <vxe-button @click="clearExpandEvent">关闭所有</vxe-button>
+    </div>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+// 模拟数据
+function createDemoTreeData (maxNodes = 30000): RowVO[] {
+  const ROOT_MIN = 4
+  const ROOT_MAX = 5
+  const MAX_DEPTH = 15 // 根为第 1 级，最深到第 15 级
+  const CHILD_MIN = 1
+  const CHILD_MAX = 2
+
+  const rows: RowVO[] = []
+  let id = 10000
+  const types = ['css', 'scss', 'less', 'html', 'txt', 'pdf', 'js', 'xlsx']
+
+  const randInt = (min: number, max: number) =>
+    Math.floor(Math.random() * (max - min + 1)) + min
+
+  interface NodeRef {
+    id: number
+    name: string
+  }
+
+  const pushRow = (parentId: number | null, depth: number, name: string) => {
+    const currentId = id++
+    rows.push({
+      id: currentId,
+      parentId,
+      name,
+      type: types[(currentId + depth) % types.length],
+      size: randInt(0, 2048),
+      date: `2024-${String(randInt(1, 12)).padStart(2, '0')}-${String(randInt(1, 28)).padStart(2, '0')}`
+    })
+    return currentId
+  }
+
+  let currentLevel: NodeRef[] = []
+  const rootCount = randInt(ROOT_MIN, ROOT_MAX)
+  for (let i = 1; i <= rootCount; i++) {
+    const name = `根节点${i}`
+    const currentId = pushRow(null, 1, name)
+    currentLevel.push({ id: currentId, name })
+  }
+
+  for (let depth = 2; depth <= MAX_DEPTH; depth++) {
+    if (currentLevel.length === 0 || rows.length >= maxNodes) break
+
+    const nextLevel: NodeRef[] = []
+
+    for (const parent of currentLevel) {
+      if (rows.length >= maxNodes) break
+
+      const childCount = randInt(CHILD_MIN, CHILD_MAX)
+      for (let i = 1; i <= childCount; i++) {
+        if (rows.length >= maxNodes) break
+
+        const name = `${parent.name}-${i}`
+        const currentId = pushRow(parent.id, depth, name)
+        nextLevel.push({ id: currentId, name })
+      }
+    }
+
+    if (nextLevel.length === 0 && rows.length < maxNodes) {
+      const parent = currentLevel[0]
+      const name = `${parent.name}-1`
+      const currentId = pushRow(parent.id, depth, name)
+      nextLevel.push({ id: currentId, name })
+    }
+
+    currentLevel = nextLevel
+  }
+
+  console.log(`生成 ${rows.length} 行数据`)
+
+  return rows
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  height: 800,
+  columnConfig: {
+    resizable: true
+  },
+  treeConfig: {
+    transform: true,
+    rowField: 'id',
+    parentField: 'parentId'
+  },
+  checkboxConfig: {
+    labelField: 'name'
+  },
+  virtualYConfig: {
+    enabled: true,
+    gt: 0
+  },
+  columns: [
+    { type: 'checkbox', title: '姓名', minWidth: 500, treeNode: true },
+    { field: 'id', title: 'ID' },
+    { field: 'size', title: '尺寸' },
+    { field: 'type', title: '类型' },
+    { field: 'date', title: '日期' }
+  ],
+  data: createDemoTreeData()
+})
+
+const expandAllEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.clearTreeExpand()
+  }
+}
+</script>
+```
+
+
+### 49. 自动清除校验
+**自动清除校验**：当点击表格之外时，默认会自动清除校验状态，可以通过 `valid-config`.`msgMode`='full' 开启同时显示多个错误提示模式，并配合 `valid-config`.`autoClear` 关闭自动清除校验状态
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeGridProps, VxeGridInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  height: 300,
+  columnConfig: {
+    resizable: true
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  validConfig: {
+    msgMode: 'full',
+    autoClear: false
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    role: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' } },
+    { field: 'role', title: '岗位', editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', editRender: { name: 'VxeInput' } },
+    { field: 'date', title: '日期', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+    { id: 10005, name: '', role: '', sex: '1', age: 30, address: '上海市浦东新区' },
+    { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+  ]
+})
+
+const addEvent = async () => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    sex: '1',
+    date12: '2021-01-01'
+  }
+  const { row: newRow } = await $grid.insertAt(record)
+  await $grid.setEditRow(newRow)
+  await $grid.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  const errMap = await $grid.fullValidate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
+</script>
+```
+
+**实现强制编辑**：默认不会强制用户编辑，如果希望校验不通过时强制用户完成编辑，可以通过 `edit-config`.`trigger`=manual 开启手动编辑模式，并配合 `edit-config`.`autoClear` 关闭自动清除来实现
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #action="{ row }">
+        <vxe-button v-if="hasEditStatus(row)" mode="text" status="success" @click="saveRowEvent(row)">保存</vxe-button>
+        <vxe-button v-else mode="text" status="primary" @click="editRowEvent(row)">编辑</vxe-button>
+        <vxe-button mode="text" status="error" @click="delRowEvent(row)">删除</vxe-button>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeGridProps, VxeGridInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  height: 300,
+  columnConfig: {
+    resizable: true
+  },
+  editConfig: {
+    trigger: 'manual',
+    mode: 'row',
+    showStatus: true,
+    autoClear: false
+  },
+  validConfig: {
+    msgMode: 'full',
+    autoClear: false
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    role: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', editRender: { name: 'VxeInput' } },
+    { field: 'role', title: '岗位', editRender: { name: 'VxeInput' } },
+    { field: 'sex', title: '性别', editRender: { name: 'VxeInput' } },
+    { field: 'age', title: '年龄', editRender: { name: 'VxeInput' } },
+    { field: 'date', title: '日期', editRender: { name: 'VxeInput' } },
+    { field: 'action', title: '操作', slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+    { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+    { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '上海市浦东新区' },
+    { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+    { id: 10005, name: '', role: '', sex: '1', age: 30, address: '上海市浦东新区' },
+    { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+  ]
+})
+
+const hasEditStatus = (row: RowVO) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    return $grid.isEditByRow(row)
+  }
+}
+
+const editRowEvent = async (row: RowVO) => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  // 校验行
+  const errMap = await $grid.validate(true)
+  if (errMap) {
+    return
+  }
+  await $grid.setEditRow(row)
+}
+
+const saveRowEvent = async (row: RowVO) => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  // 校验行
+  const errMap = await $grid.validate(row)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  $grid.clearEdit()
+  VxeUI.modal.message({ status: 'success', content: '保存成功！' })
+}
+
+const delRowEvent = async (row: RowVO) => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  await $grid.remove(row)
+}
+
+const addEvent = async () => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  // 校验行
+  const errMap = await $grid.validate(true)
+  if (errMap) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    sex: '1',
+    date12: '2021-01-01'
+  }
+  const { row: newRow } = await $grid.insertAt(record)
+  await $grid.setEditRow(newRow)
+  await $grid.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $grid = gridRef.value
+  if (!$grid) {
+    return
+  }
+  const errMap = await $grid.validate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
 </script>
 ```
 
@@ -103896,6 +104376,273 @@ setTimeout(() => {
 </script>
 ```
 
+##### 虚拟滚动（超大数据量表格）
+
+**纵向虚拟滚动**
+
+通过 `virtual-y-config`.`enabled` 与 `virtual-y-config`.`gt` 组合开启，其中 `enabled` 为总开关，`gt` 是指当总行数大于指定行数时自动开启。
+
+理论上限：纵向最大可以支持 30w 行，当 `gt` 为 0 时为总是启用。 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
+
+**小提示**：启用纵向虚拟滚动，建议开启 `show-overflow` 获得最高渲染性能
+
+            | Arrow Up ↑ | 匀速向上滚动数据 |
+            | Arrow Down ↓ | 匀速向下滚动数据 |
+            | Arrow Left ← | 匀速向左滚动数据 |
+            | Arrow Right → | 匀速向右滚动数据 |
+            | Page Up | 向上翻页滚动 |
+            | Page Down | 向下翻页滚动 |
+            | Spacebar | 翻页滚动 |
+            | Home | 滚动到顶部 |
+            | End | 滚动到底部 |
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  showHeaderOverflow: true,
+  showFooterOverflow: true,
+  height: 1000,
+  virtualYConfig: {
+    enabled: true,
+    gt: 0
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '姓名', filterRender: { name: 'FilterCombination' } },
+    { field: 'nickname', title: '昵称' },
+    { field: 'role', title: '岗位', filterRender: { name: 'FilterCombination' } },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' },
+    { field: 'date', title: '日期' },
+    { field: 'address', title: '地址' }
+  ],
+  data: []
+})
+
+// 模拟行数据
+const loadList = (size = 200) => {
+  const dataList: RowVO[] = []
+  for (let i = 0; i < size; i++) {
+    dataList.push({
+      id: 10000 + i,
+      name: ['张三', '李四', '王五', '赵六'][i % 4] + (i + 1),
+      nickname: 'Name' + i,
+      role: ['开发工程师', '产品经理', '测试', '设计师'][i % 4],
+      sex: '男',
+      age: 18,
+      date: '2018-01-01',
+      address: '上海市浦东新区'
+    })
+  }
+  gridOptions.data = dataList
+}
+
+loadList(500)
+</script>
+```
+
+**横向虚拟滚动**
+
+通过 `virtual-x-config`.`enabled` 与 `virtual-x-config`.`gt` 组合开启，其中 `enabled` 为总开关，`gt` 是指当总列数大于指定列数时自动开启。
+
+理论上限：横向平均上限支持 8w 列（最大上限 20w 列）。当 gt 为 0 时为总是启用。 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
+
+**小提示**：启用横向虚拟滚动，建议开启 `show-header-overflow` 和 `show-footer-overflow`获得最高渲染性能
+
+            | Arrow Up ↑ | 匀速向上滚动数据 |
+            | Arrow Down ↓ | 匀速向下滚动数据 |
+            | Arrow Left ← | 匀速向左滚动数据 |
+            | Arrow Right → | 匀速向右滚动数据 |
+            | Page Up | 向上翻页滚动 |
+            | Page Down | 向下翻页滚动 |
+            | Spacebar | 翻页滚动 |
+            | Home | 滚动到顶部 |
+            | End | 滚动到底部 |
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeGridProps, VxeGridPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  [key: string]: string | number
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  showHeaderOverflow: true,
+  showFooterOverflow: true,
+  height: 1000,
+  columnConfig: {
+    resizable: true
+  },
+  virtualXConfig: {
+    enabled: true,
+    gt: 0
+  },
+  columns: [
+    { title: '列0', field: 'col0', width: 160, filterRender: { name: 'FilterCombination' } },
+    { title: '列1', field: 'col1', width: 100, filterRender: { name: 'FilterCombination' } },
+    { title: '列2', field: 'col2', width: 160 },
+    { title: '列3', field: 'col3', width: 200 },
+    { title: '列4', field: 'col4', width: 140 },
+    { title: '列5', field: 'col5', width: 300 },
+    { title: '列6', field: 'col6', width: 160 },
+    { title: '列7', field: 'col7', width: 120 },
+    { title: '列8', field: 'col8', width: 400 },
+    { title: '列9', field: 'col9', width: 160 },
+    { title: '列10', field: 'col10', width: 160 },
+    { title: '列11', field: 'col11', width: 180 },
+    { title: '列12', field: 'col12', width: 160 },
+    { title: '列13', field: 'col13', width: 80 },
+    { title: '列14', field: 'col14', width: 120 },
+    { title: '列15', field: 'col15', width: 360 },
+    { title: '列16', field: 'col16', width: 150 },
+    { title: '列17', field: 'col17', width: 380 },
+    { title: '列18', field: 'col18', width: 100 },
+    { title: '列19', field: 'col19', width: 290 },
+    { title: '列20', field: 'col20', width: 80 },
+    { title: '列21', field: 'col21', width: 100 },
+    { title: '列22', field: 'col22', width: 120 },
+    { title: '列23', field: 'col23', width: 270 },
+    { title: '列24', field: 'col24', width: 330 },
+    { title: '列25', field: 'col25', width: 460 },
+    { title: '列26', field: 'col26', width: 280 },
+    { title: '列27', field: 'col27', width: 220 },
+    { title: '列28', field: 'col28', width: 120 },
+    { title: '列29', field: 'col29', width: 180 },
+    { title: '列30', field: 'col30', width: 500 },
+    { title: '列31', field: 'col31', width: 600 },
+    { title: '列32', field: 'col32', width: 100 },
+    { title: '列33', field: 'col33', width: 490 },
+    { title: '列34', field: 'col34', width: 100 },
+    { title: '列35', field: 'col35', width: 150 },
+    { title: '列36', field: 'col36', width: 800 },
+    { title: '列37', field: 'col37', width: 400 },
+    { title: '列38', field: 'col38', width: 800 },
+    { title: '列39', field: 'col39', width: 360 },
+    { title: '列40', field: 'col40', width: 420 },
+    { title: '列41', field: 'col41', width: 100 },
+    { title: '列42', field: 'col42', width: 120 },
+    { title: '列43', field: 'col43', width: 280 },
+    { title: '列44', field: 'col44', width: 170 },
+    { title: '列45', field: 'col45', width: 370 },
+    { title: '列46', field: 'col46', width: 420 },
+    { title: '列47', field: 'col47', width: 170 },
+    { title: '列48', field: 'col48', width: 400 },
+    { title: '列49', field: 'col49', width: 220 },
+    { title: '列50', field: 'col50', width: 170 },
+    { title: '列51', field: 'col51', width: 160 },
+    { title: '列52', field: 'col52', width: 500 },
+    { title: '列53', field: 'col53', width: 280 },
+    { title: '列54', field: 'col54', width: 170 },
+    { title: '列55', field: 'col55', width: 370 },
+    { title: '列56', field: 'col56', width: 120 },
+    { title: '列57', field: 'col57', width: 170 },
+    { title: '列58', field: 'col58', width: 400 },
+    { title: '列59', field: 'col59', width: 220 },
+    { title: '列60', field: 'col60', width: 650 },
+    { title: '列61', field: 'col61', width: 600 },
+    { title: '列62', field: 'col62', width: 100 },
+    { title: '列63', field: 'col63', width: 490 },
+    { title: '列64', field: 'col64', width: 100 },
+    { title: '列65', field: 'col65', width: 150 },
+    { title: '列66', field: 'col66', width: 800 },
+    { title: '列67', field: 'col67', width: 400 },
+    { title: '列68', field: 'col68', width: 800 },
+    { title: '列69', field: 'col69', width: 360 },
+    { title: '列70', field: 'col70', width: 650 },
+    { title: '列71', field: 'col71', width: 600 },
+    { title: '列72', field: 'col72', width: 100 },
+    { title: '列73', field: 'col73', width: 490 },
+    { title: '列74', field: 'col74', width: 100 },
+    { title: '列75', field: 'col75', width: 150 },
+    { title: '列76', field: 'col76', width: 800 },
+    { title: '列77', field: 'col77', width: 400 },
+    { title: '列78', field: 'col78', width: 800 },
+    { title: '列79', field: 'col79', width: 360 },
+    { title: '列80', field: 'col80', width: 650 },
+    { title: '列81', field: 'col81', width: 600 },
+    { title: '列82', field: 'col82', width: 100 },
+    { title: '列83', field: 'col83', width: 490 },
+    { title: '列84', field: 'col84', width: 100 },
+    { title: '列85', field: 'col85', width: 150 },
+    { title: '列86', field: 'col86', width: 800 },
+    { title: '列87', field: 'col87', width: 400 },
+    { title: '列88', field: 'col88', width: 800 },
+    { title: '列89', field: 'col89', width: 360 },
+    { title: '列90', field: 'col90', width: 650 },
+    { title: '列91', field: 'col91', width: 600 },
+    { title: '列92', field: 'col92', width: 100 },
+    { title: '列93', field: 'col93', width: 490 },
+    { title: '列94', field: 'col94', width: 100 },
+    { title: '列95', field: 'col95', width: 150 },
+    { title: '列96', field: 'col96', width: 800 },
+    { title: '列97', field: 'col97', width: 400 },
+    { title: '列98', field: 'col98', width: 800 },
+    { title: '列99', field: 'col99', width: 360 },
+    { title: '列100', field: 'col100', width: 360 }
+  ],
+  data: []
+})
+
+// 模拟行与列数据
+const loadDataAndColumns = (rowSize: number, colSize: number) => {
+  const colList: VxeGridPropTypes.Columns = []
+  for (let i = 0; i < colSize; i++) {
+    colList.push({
+      field: `col${i}`,
+      title: `标题${i}`,
+      width: 160
+    })
+  }
+  const dataList: RowVO[] = []
+  for (let i = 0; i < rowSize; i++) {
+    const item: RowVO = {
+      id: 10000 + i
+    }
+    for (let j = 0; j < colList.length; j++) {
+      item[`col${j}`] = `值_${i}_${j}`
+    }
+    dataList.push(item)
+  }
+  gridOptions.data = dataList
+}
+
+loadDataAndColumns(50, 120)
+</script>
+```
+
 ### 复杂输入筛选（filters-complex-input）
 
 **安装与授权**：企业扩展插件在基础组件库之上提供增强能力，需额外安装并授权。
@@ -105077,6 +105824,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 | checkbox-config.checkAll | boolean | false |  |  | 默认勾选所有（只会在初始化时被触发一次） |  |
 | checkbox-config.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | checkbox-config.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
+| checkbox-config.cascadeChild | boolean | false |  | 4.25.0 |  |  |
 | checkbox-config.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
 | checkbox-config.visibleMethod | ({ row }) => boolean |  |  | 4.1.3 | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
 | checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |

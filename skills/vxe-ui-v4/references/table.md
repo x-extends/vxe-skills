@@ -33556,7 +33556,122 @@ const fullValidEvent = async () => {
 
 ##### 自定义校验规则
 
-**自定义校验**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。如果是异步时，并发校验的先后顺序是不确定的
+**自定义校验**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。
+
+**注意事项**：如果是异步时，并发校验的先后顺序是不确定的，不建议使用异步校验
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :edit-config="{trigger: 'click', mode: 'row', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '深圳市南山区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '深圳市南山区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, content: '必须填写' },
+    {
+      validator ({ row, column, cellValue }) {
+        console.log(row.id + '触发校验：' + column.field)
+        if (cellValue && (cellValue.length < 3 || cellValue.length > 50)) {
+          return new Error('名称长度在 3 到 50 个字符之间')
+        }
+      }
+    }
+  ],
+  role: [
+    {
+      validator ({ column, row }) {
+        console.log(row.id + '触发校验：' + column.field)
+        const cellValue = row.role
+        // 模拟服务端校验
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            if (cellValue && !['开发工程师', '测试工程师', '产品经理'].includes(cellValue)) {
+              reject(new Error('角色不正确'))
+            } else {
+              resolve()
+            }
+          }, 100)
+        })
+      }
+    }
+  ]
+})
+
+const validEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+**单元格编辑**：单元格编辑模式下使用自定义校验方法，支持同步或异步校验
 
 ```vue
 <template>
@@ -33615,7 +33730,8 @@ const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
   name: [
     { required: true, content: '必须填写' },
     {
-      validator ({ cellValue }) {
+      validator ({ row, column, cellValue }) {
+        console.log(row.id + '触发校验：' + column.field)
         if (cellValue && (cellValue.length < 3 || cellValue.length > 50)) {
           return new Error('名称长度在 3 到 50 个字符之间')
         }
@@ -33624,7 +33740,8 @@ const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
   ],
   role: [
     {
-      validator ({ row }) {
+      validator ({ column, row }) {
+        console.log(row.id + '触发校验：' + column.field)
         const cellValue = row.role
         // 模拟服务端校验
         return new Promise((resolve, reject) => {
@@ -33759,7 +33876,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**同时多个错误提示模式**：通过设置 `valid-config`.`mode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
+**同时多个错误提示模式**：通过设置 `valid-config`.`msgMode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
 
 ```vue
 <template>
@@ -33782,7 +33899,11 @@ const fullValidEvent = async () => {
     >
       <vxe-column type="checkbox" width="60"></vxe-column>
       <vxe-column type="seq" width="70"></vxe-column>
-      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{}">
+        <template #edit="{ row }">
+          <vxe-input v-model="row.name"></vxe-input>
+        </template>
+      </vxe-column>
       <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
       <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
       <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
@@ -33869,8 +33990,8 @@ const fullValidEvent = async () => {
         <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
       </vxe-radio-group>
 
-      <vxe-button @click="validEvent">校验变动数据</vxe-button>
-      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+      <vxe-button @click="validEvent">单个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">单个校验全量数据</vxe-button>
     </div>
 
     <vxe-table
@@ -33947,7 +34068,7 @@ const validEvent = async () => {
 const fullValidEvent = async () => {
   const $table = tableRef.value
   if ($table) {
-    const errMap = await $table.fullValidate(true)
+    const errMap = await $table.validate(true)
     if (errMap) {
       VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
     } else {
@@ -33958,7 +34079,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**错误提示样式**：通过设置 `valid-config`.`msgMode`='full'，同时显示多个错误提示，调用 fullValidate 方法校验，用法是一样的。
+**错误提示样式**：同时显示多个错误提示，调用 fullValidate 方法校验，用法是一样的。
 
 ```vue
 <template>
@@ -33969,8 +34090,8 @@ const fullValidEvent = async () => {
         <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
       </vxe-radio-group>
 
-      <vxe-button @click="validEvent">校验变动数据</vxe-button>
-      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+      <vxe-button @click="validEvent">多个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">多个校验全量数据</vxe-button>
     </div>
 
     <vxe-table
@@ -34059,6 +34180,109 @@ const fullValidEvent = async () => {
 </script>
 ```
 
+**错误提示样式**：通过设置 `valid-config`.`showErrorBackground` 显示校验错误单元格背景色
+
+```vue
+<template>
+  <div>
+    <div>
+      校验背景色:<vxe-switch v-model="validConfig.showErrorBackground"></vxe-switch>
+      校验主题色:<vxe-radio-group v-model="validConfig.theme">
+        <vxe-radio-button checked-value="normal" content="简化"></vxe-radio-button>
+        <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
+      </vxe-radio-group>
+
+      <vxe-button @click="validEvent">多个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">多个校验全量数据</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :valid-config="validConfig"
+      :edit-config="{trigger: 'click', mode: 'row', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '深圳市南山区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '深圳市南山区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, message: '必须填写' }
+  ],
+  role: [
+    { required: true, message: '必须填写' }
+  ]
+})
+
+const validConfig = reactive<VxeTablePropTypes.ValidConfig<RowVO>>({
+  msgMode: 'full',
+  theme: 'beautify',
+  showErrorBackground: true
+})
+
+const validEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.fullValidate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.fullValidate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
 ##### 自定义插槽模板
 
 ###### 自定义编辑模板
@@ -34079,7 +34303,7 @@ const fullValidEvent = async () => {
       border
       show-overflow
       keep-source
-      height="300"
+      height="400"
       :data="tableData"
       :edit-rules="validRules"
       :edit-config="{trigger: 'click', mode: 'row', showStatus: true}"
@@ -41474,6 +41698,731 @@ const loadRightList = () => {
 }
 
 loadRightList()
+</script>
+```
+
+### 2. 多树节点列表
+**小提示**：树节点达到十几层且每层子项较多时，数据量可能快速膨胀至几十万甚至上百万行，超出表格可渲染上限。建议做好分页、懒加载或数据量限制
+**多树节点列表**：展示15级树节点列表
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="expandAllEvent">展开所有</vxe-button>
+      <vxe-button @click="clearExpandEvent">关闭所有</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      :height="800"
+      :column-config="columnConfig"
+      :tree-config="treeConfig"
+      :checkbox-config="checkboxConfig"
+      :virtual-y-config="virtualYConfig"
+      :data="tableData"
+    >
+      <vxe-column type="checkbox" title="姓名" min-width="500" tree-node></vxe-column>
+      <vxe-column field="id" title="ID"></vxe-column>
+      <vxe-column field="size" title="尺寸"></vxe-column>
+      <vxe-column field="type" title="类型"></vxe-column>
+      <vxe-column field="date" title="日期"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  parentId: number | null
+  name: string
+  type: string
+  size: number
+  date: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+// 模拟数据
+function createDemoTreeData (maxNodes = 30000): RowVO[] {
+  const ROOT_MIN = 4
+  const ROOT_MAX = 5
+  const MAX_DEPTH = 15 // 根为第 1 级，最深到第 15 级
+  const CHILD_MIN = 1
+  const CHILD_MAX = 2
+
+  const rows: RowVO[] = []
+  let id = 10000
+  const types = ['css', 'scss', 'less', 'html', 'txt', 'pdf', 'js', 'xlsx']
+
+  const randInt = (min: number, max: number) =>
+    Math.floor(Math.random() * (max - min + 1)) + min
+
+  interface NodeRef {
+    id: number
+    name: string
+  }
+
+  const pushRow = (parentId: number | null, depth: number, name: string) => {
+    const currentId = id++
+    rows.push({
+      id: currentId,
+      parentId,
+      name,
+      type: types[(currentId + depth) % types.length],
+      size: randInt(0, 2048),
+      date: `2024-${String(randInt(1, 12)).padStart(2, '0')}-${String(randInt(1, 28)).padStart(2, '0')}`
+    })
+    return currentId
+  }
+
+  let currentLevel: NodeRef[] = []
+  const rootCount = randInt(ROOT_MIN, ROOT_MAX)
+  for (let i = 1; i <= rootCount; i++) {
+    const name = `根节点${i}`
+    const currentId = pushRow(null, 1, name)
+    currentLevel.push({ id: currentId, name })
+  }
+
+  for (let depth = 2; depth <= MAX_DEPTH; depth++) {
+    if (currentLevel.length === 0 || rows.length >= maxNodes) break
+
+    const nextLevel: NodeRef[] = []
+
+    for (const parent of currentLevel) {
+      if (rows.length >= maxNodes) break
+
+      const childCount = randInt(CHILD_MIN, CHILD_MAX)
+      for (let i = 1; i <= childCount; i++) {
+        if (rows.length >= maxNodes) break
+
+        const name = `${parent.name}-${i}`
+        const currentId = pushRow(parent.id, depth, name)
+        nextLevel.push({ id: currentId, name })
+      }
+    }
+
+    if (nextLevel.length === 0 && rows.length < maxNodes) {
+      const parent = currentLevel[0]
+      const name = `${parent.name}-1`
+      const currentId = pushRow(parent.id, depth, name)
+      nextLevel.push({ id: currentId, name })
+    }
+
+    currentLevel = nextLevel
+  }
+
+  console.log(`生成 ${rows.length} 行数据`)
+
+  return rows
+}
+
+const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
+  resizable: true
+})
+
+const treeConfig = reactive<VxeTablePropTypes.TreeConfig>({
+  transform: true,
+  rowField: 'id',
+  parentField: 'parentId'
+})
+
+const checkboxConfig = reactive<VxeTablePropTypes.CheckboxConfig>({
+  labelField: 'name'
+})
+
+const virtualYConfig = reactive<VxeTablePropTypes.VirtualYConfig>({
+  enabled: true,
+  gt: 0
+})
+
+const tableData = ref<RowVO[]>(createDemoTreeData())
+
+const expandAllEvent = () => {
+  const $table = tableRef.value
+  if ($table) {
+    $table.setAllTreeExpand(true)
+  }
+}
+
+const clearExpandEvent = () => {
+  const $table = tableRef.value
+  if ($table) {
+    $table.clearTreeExpand()
+  }
+}
+</script>
+```
+
+
+### 3. 自动清除校验
+**自动清除校验**：当点击表格之外时，默认会自动清除校验状态，可以通过 `valid-config`.`msgMode`='full' 开启同时显示多个错误提示模式，并配合 `valid-config`.`autoClear` 关闭自动清除校验状态
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :valid-config="validConfig"
+      :edit-config="{trigger: 'click', mode: 'row', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '上海市浦东新区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '上海市浦东新区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, message: '必须填写' }
+  ],
+  role: [
+    { required: true, message: '必须填写' }
+  ]
+})
+
+const validConfig = reactive<VxeTablePropTypes.ValidConfig<RowVO>>({
+  msgMode: 'full',
+  autoClear: false
+})
+
+const addEvent = async () => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    sex: '1',
+    date12: '2021-01-01'
+  }
+  const { row: newRow } = await $table.insertAt(record)
+  await $table.setEditRow(newRow)
+  await $table.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  const errMap = await $table.fullValidate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
+</script>
+```
+
+**实现强制编辑**：默认不会强制用户编辑，如果希望校验不通过时强制用户完成编辑，可以通过 `edit-config`.`trigger`=manual 开启手动编辑模式，并配合 `edit-config`.`autoClear` 关闭自动清除来实现
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :valid-config="validConfig"
+      :edit-config="{trigger: 'manual', mode: 'row', showStatus: true, autoClear: false}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="action" title="操作">
+        <template #default="{ row }">
+          <vxe-button v-if="hasEditStatus(row)" mode="text" status="success" @click="saveRowEvent(row)">保存</vxe-button>
+          <vxe-button v-else mode="text" status="primary" @click="editRowEvent(row)">编辑</vxe-button>
+          <vxe-button mode="text" status="error" @click="delRowEvent(row)">删除</vxe-button>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '开发工程师', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', role: '产品经理', sex: '', age: 32, address: '上海市浦东新区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '上海市浦东新区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, message: '必须填写' }
+  ],
+  role: [
+    { required: true, message: '必须填写' }
+  ]
+})
+
+const validConfig = reactive<VxeTablePropTypes.ValidConfig<RowVO>>({
+  msgMode: 'full',
+  autoClear: false
+})
+
+const hasEditStatus = (row: RowVO) => {
+  const $table = tableRef.value
+  if ($table) {
+    return $table.isEditByRow(row)
+  }
+}
+
+const editRowEvent = async (row: RowVO) => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  // 校验行
+  const errMap = await $table.validate(true)
+  if (errMap) {
+    return
+  }
+  await $table.setEditRow(row)
+}
+
+const saveRowEvent = async (row: RowVO) => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  // 校验行
+  const errMap = await $table.validate(row)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  $table.clearEdit()
+  VxeUI.modal.message({ status: 'success', content: '保存成功！' })
+}
+
+const delRowEvent = async (row: RowVO) => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  await $table.remove(row)
+}
+
+const addEvent = async () => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  // 校验行
+  const errMap = await $table.validate(true)
+  if (errMap) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    sex: '1',
+    date12: '2021-01-01'
+  }
+  const { row: newRow } = await $table.insertAt(record)
+  await $table.setEditRow(newRow)
+  await $table.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $table = tableRef.value
+  if (!$table) {
+    return
+  }
+  const errMap = await $table.validate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
+</script>
+```
+
+
+### 4. 多关联字段校验规则
+**多关联字段校验规则**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `editRules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :edit-config="{trigger: 'click', mode: 'row', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="_startAndEnd" title="多字段校验" :edit-render="{name: 'VxeDateRangePicker', startField: 'startDate', endField: 'endDate'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', startDate: '', endDate: '', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', startDate: '2026-03-01', endDate: '2026-04-01', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '王五3', startDate: '', endDate: '', sex: '', age: 32, address: '深圳市南山区' },
+  { id: 10004, name: '赵六4', startDate: '2026-01-01', endDate: '2026-01-10', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', startDate: '2026-08-14', endDate: '2026-08-26', sex: '1', age: 30, address: '深圳市南山区' },
+  { id: 10006, name: '李四6', startDate: '2026-10-10', endDate: '026-12-10', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  _startAndEnd: [
+    { field: 'startDate', required: true, message: '请选择开始时间' },
+    { field: 'endDate', required: true, message: '请选择结束时间' }
+  ]
+})
+
+const validEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 5. 校验指定单元格
+**校验指定单元格**：通过调用 validateField 校验指定的单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="batchValidField('role')">校验一整列 role</vxe-button>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column title="操作" width="260">
+        <template #default="{ row }">
+          <vxe-button mode="text" status="primary" @click="validField(row)">校验 role</vxe-button>
+          <vxe-button mode="text" status="primary" @click="validMultiFiled(row)">校验 name,role</vxe-button>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '', role: '', sex: '', age: 32, address: '深圳市南山区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '深圳市南山区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, message: '必须填写' }
+  ],
+  role: [
+    { required: true, message: '必须填写' }
+  ]
+})
+
+const validField = async (row: RowVO) => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validateField(row, 'role')
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const validMultiFiled = async (row: RowVO) => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.validateField(row, ['name', 'role'])
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const batchValidField = async (field: string) => {
+  const $table = tableRef.value
+  if ($table) {
+    const data = $table.getFullData()
+    const errMap = await $table.validateField(data, field)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+**校验指定单元格**：通过调用 fullValidateField 批量校验的单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="batchValidField('role')">校验一整列 role</vxe-button>
+
+    <vxe-table
+      ref="tableRef"
+      border
+      show-overflow
+      keep-source
+      height="300"
+      :data="tableData"
+      :edit-rules="validRules"
+      :valid-config="validConfig"
+      :edit-config="{trigger: 'click', mode: 'cell', showStatus: true}"
+    >
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="role" title="岗位" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="sex" title="性别" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="age" title="年龄" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column field="date" title="日期" :edit-render="{name: 'VxeInput'}"></vxe-column>
+      <vxe-column title="操作" width="260">
+        <template #default="{ row }">
+          <vxe-button mode="text" status="primary" @click="validField(row)">校验 role</vxe-button>
+          <vxe-button mode="text" status="primary" @click="validMultiFiled(row)">校验 name,role</vxe-button>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="tsx" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI, VxeTableInstance, VxeTablePropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const tableRef = ref<VxeTableInstance<RowVO>>()
+
+const tableData = ref<RowVO[]>([
+  { id: 10001, name: '张三1', role: '', sex: '0', age: 28, address: '上海市浦东新区' },
+  { id: 10002, name: '', role: '测试工程师', sex: '1', age: 22, address: '广州市天河区' },
+  { id: 10003, name: '', role: '', sex: '', age: 32, address: '深圳市南山区' },
+  { id: 10004, name: '赵六4', role: '设计师', sex: '', age: 23, address: '上海市浦东新区' },
+  { id: 10005, name: '', role: '', sex: '1', age: 30, address: '深圳市南山区' },
+  { id: 10006, name: '李四6', role: '设计师', sex: '1', age: 21, address: '上海市浦东新区' }
+])
+
+const validRules = ref<VxeTablePropTypes.EditRules<RowVO>>({
+  name: [
+    { required: true, message: '必须填写' }
+  ],
+  role: [
+    { required: true, message: '必须填写' }
+  ]
+})
+
+const validConfig = reactive<VxeTablePropTypes.ValidConfig<RowVO>>({
+  msgMode: 'full'
+})
+
+const validField = async (row: RowVO) => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.fullValidateField(row, 'role')
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const validMultiFiled = async (row: RowVO) => {
+  const $table = tableRef.value
+  if ($table) {
+    const errMap = await $table.fullValidateField(row, ['name', 'role'])
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const batchValidField = async (field: string) => {
+  const $table = tableRef.value
+  if ($table) {
+    const data = $table.getFullData()
+    const errMap = await $table.fullValidateField(data, field)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
 </script>
 ```
 
@@ -60548,6 +61497,285 @@ setTimeout(() => {
 </script>
 ```
 
+##### 虚拟滚动（超大数据量表格）
+
+**纵向虚拟滚动**
+
+通过 `virtual-y-config`.`enabled` 与 `virtual-y-config`.`gt` 组合开启，其中 `enabled` 为总开关，`gt` 是指当总行数大于指定行数时自动开启。
+
+理论上限：纵向最大可以支持 30w 行，当 `gt` 为 0 时为总是启用。 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
+
+**小提示**：启用纵向虚拟滚动，建议开启 `show-overflow` 获得最高渲染性能
+
+            | Arrow Up ↑ | 匀速向上滚动数据 |
+            | Arrow Down ↓ | 匀速向下滚动数据 |
+            | Arrow Left ← | 匀速向左滚动数据 |
+            | Arrow Right → | 匀速向右滚动数据 |
+            | Page Up | 向上翻页滚动 |
+            | Page Down | 向下翻页滚动 |
+            | Spacebar | 翻页滚动 |
+            | Home | 滚动到顶部 |
+            | End | 滚动到底部 |
+
+```vue
+<template>
+  <div>
+    <vxe-table
+      border
+      show-overflow
+      show-header-overflow
+      show-footer-overflow
+      height="1000"
+      :virtual-y-config="virtualYConfig"
+      :data="tableData"
+    >
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="姓名" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column field="nickname" title="昵称"></vxe-column>
+      <vxe-column field="role" title="岗位" :filter-render="roleFilterRender"></vxe-column>
+      <vxe-column field="sex" title="性别"></vxe-column>
+      <vxe-column field="age" title="年龄"></vxe-column>
+      <vxe-column field="date" title="日期"></vxe-column>
+      <vxe-column field="address" title="地址"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeTablePropTypes, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  date: string
+  address: string
+}
+
+const tableData = ref<RowVO[]>([])
+
+const virtualYConfig = reactive<VxeTablePropTypes.VirtualYConfig>({
+  enabled: true,
+  gt: 0
+})
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'FilterCombination'
+})
+
+const roleFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'FilterCombination'
+})
+
+// 模拟行数据
+const loadList = (size = 200) => {
+  const dataList: RowVO[] = []
+  for (let i = 0; i < size; i++) {
+    dataList.push({
+      id: 10000 + i,
+      name: ['张三', '李四', '王五', '赵六'][i % 4] + (i + 1),
+      nickname: 'Name' + i,
+      role: ['开发工程师', '产品经理', '测试', '设计师'][i % 4],
+      sex: '男',
+      age: 18,
+      date: '2018-01-01',
+      address: '上海市浦东新区'
+    })
+  }
+  tableData.value = dataList
+}
+
+loadList(500)
+</script>
+```
+
+**横向虚拟滚动**
+
+通过 `virtual-x-config`.`enabled` 与 `virtual-x-config`.`gt` 组合开启，其中 `enabled` 为总开关，`gt` 是指当总列数大于指定列数时自动开启。
+
+理论上限：横向平均上限支持 8w 列（最大上限 20w 列）。当 gt 为 0 时为总是启用。 可视区数量是指实际渲染的单元格数量（行*列=单元格数量）。 流畅度说明： 小于160（极致流畅） 小于400（流畅） 大于400（影响流畅度） 大于600（影响卡顿） 大于1400（严重卡顿）
+
+**小提示**：启用横向虚拟滚动，建议开启 `show-header-overflow` 和 `show-footer-overflow`获得最高渲染性能
+
+            | Arrow Up ↑ | 匀速向上滚动数据 |
+            | Arrow Down ↓ | 匀速向下滚动数据 |
+            | Arrow Left ← | 匀速向左滚动数据 |
+            | Arrow Right → | 匀速向右滚动数据 |
+            | Page Up | 向上翻页滚动 |
+            | Page Down | 向下翻页滚动 |
+            | Spacebar | 翻页滚动 |
+            | Home | 滚动到顶部 |
+            | End | 滚动到底部 |
+
+```vue
+<template>
+  <div>
+    <vxe-table
+      border
+      show-overflow
+      show-header-overflow
+      show-footer-overflow
+      height="1000"
+      :column-config="columnConfig"
+      :virtual-x-config="virtualXConfig"
+      :data="tableData"
+    >
+      <vxe-column field="col0" title="列0" width="160" :filter-render="col0FilterRender"></vxe-column>
+      <vxe-column field="col1" title="列1" width="100" :filter-render="col1FilterRender"></vxe-column>
+      <vxe-column field="col2" title="列2" width="160"></vxe-column>
+      <vxe-column field="col3" title="列3" width="200"></vxe-column>
+      <vxe-column field="col4" title="列4" width="140"></vxe-column>
+      <vxe-column field="col5" title="列5" width="300"></vxe-column>
+      <vxe-column field="col6" title="列6" width="160"></vxe-column>
+      <vxe-column field="col7" title="列7" width="120"></vxe-column>
+      <vxe-column field="col8" title="列8" width="400"></vxe-column>
+      <vxe-column field="col9" title="列9" width="160"></vxe-column>
+      <vxe-column field="col10" title="列10" width="160"></vxe-column>
+      <vxe-column field="col11" title="列11" width="180"></vxe-column>
+      <vxe-column field="col12" title="列12" width="160"></vxe-column>
+      <vxe-column field="col13" title="列13" width="80"></vxe-column>
+      <vxe-column field="col14" title="列14" width="120"></vxe-column>
+      <vxe-column field="col15" title="列15" width="360"></vxe-column>
+      <vxe-column field="col16" title="列16" width="150"></vxe-column>
+      <vxe-column field="col17" title="列17" width="380"></vxe-column>
+      <vxe-column field="col18" title="列18" width="100"></vxe-column>
+      <vxe-column field="col19" title="列19" width="290"></vxe-column>
+      <vxe-column field="col20" title="列20" width="80"></vxe-column>
+      <vxe-column field="col21" title="列21" width="100"></vxe-column>
+      <vxe-column field="col22" title="列22" width="120"></vxe-column>
+      <vxe-column field="col23" title="列23" width="270"></vxe-column>
+      <vxe-column field="col24" title="列24" width="330"></vxe-column>
+      <vxe-column field="col25" title="列25" width="460"></vxe-column>
+      <vxe-column field="col26" title="列26" width="280"></vxe-column>
+      <vxe-column field="col27" title="列27" width="220"></vxe-column>
+      <vxe-column field="col28" title="列28" width="120"></vxe-column>
+      <vxe-column field="col29" title="列29" width="180"></vxe-column>
+      <vxe-column field="col30" title="列30" width="500"></vxe-column>
+      <vxe-column field="col31" title="列31" width="600"></vxe-column>
+      <vxe-column field="col32" title="列32" width="100"></vxe-column>
+      <vxe-column field="col33" title="列33" width="490"></vxe-column>
+      <vxe-column field="col34" title="列34" width="100"></vxe-column>
+      <vxe-column field="col35" title="列35" width="150"></vxe-column>
+      <vxe-column field="col36" title="列36" width="800"></vxe-column>
+      <vxe-column field="col37" title="列37" width="400"></vxe-column>
+      <vxe-column field="col38" title="列38" width="800"></vxe-column>
+      <vxe-column field="col39" title="列39" width="360"></vxe-column>
+      <vxe-column field="col40" title="列40" width="420"></vxe-column>
+      <vxe-column field="col41" title="列41" width="100"></vxe-column>
+      <vxe-column field="col42" title="列42" width="120"></vxe-column>
+      <vxe-column field="col43" title="列43" width="280"></vxe-column>
+      <vxe-column field="col44" title="列44" width="170"></vxe-column>
+      <vxe-column field="col45" title="列45" width="370"></vxe-column>
+      <vxe-column field="col46" title="列46" width="420"></vxe-column>
+      <vxe-column field="col47" title="列47" width="170"></vxe-column>
+      <vxe-column field="col48" title="列48" width="400"></vxe-column>
+      <vxe-column field="col49" title="列49" width="220"></vxe-column>
+      <vxe-column field="col50" title="列50" width="170"></vxe-column>
+      <vxe-column field="col51" title="列51" width="160"></vxe-column>
+      <vxe-column field="col52" title="列52" width="500"></vxe-column>
+      <vxe-column field="col53" title="列53" width="280"></vxe-column>
+      <vxe-column field="col54" title="列54" width="170"></vxe-column>
+      <vxe-column field="col55" title="列55" width="370"></vxe-column>
+      <vxe-column field="col56" title="列56" width="120"></vxe-column>
+      <vxe-column field="col57" title="列57" width="170"></vxe-column>
+      <vxe-column field="col58" title="列58" width="400"></vxe-column>
+      <vxe-column field="col59" title="列59" width="220"></vxe-column>
+      <vxe-column field="col60" title="列60" width="650"></vxe-column>
+      <vxe-column field="col61" title="列61" width="600"></vxe-column>
+      <vxe-column field="col62" title="列62" width="100"></vxe-column>
+      <vxe-column field="col63" title="列63" width="490"></vxe-column>
+      <vxe-column field="col64" title="列64" width="100"></vxe-column>
+      <vxe-column field="col65" title="列65" width="150"></vxe-column>
+      <vxe-column field="col66" title="列66" width="800"></vxe-column>
+      <vxe-column field="col67" title="列67" width="400"></vxe-column>
+      <vxe-column field="col68" title="列68" width="800"></vxe-column>
+      <vxe-column field="col69" title="列69" width="360"></vxe-column>
+      <vxe-column field="col70" title="列70" width="650"></vxe-column>
+      <vxe-column field="col71" title="列71" width="600"></vxe-column>
+      <vxe-column field="col72" title="列72" width="100"></vxe-column>
+      <vxe-column field="col73" title="列73" width="490"></vxe-column>
+      <vxe-column field="col74" title="列74" width="100"></vxe-column>
+      <vxe-column field="col75" title="列75" width="150"></vxe-column>
+      <vxe-column field="col76" title="列76" width="800"></vxe-column>
+      <vxe-column field="col77" title="列77" width="400"></vxe-column>
+      <vxe-column field="col78" title="列78" width="800"></vxe-column>
+      <vxe-column field="col79" title="列79" width="360"></vxe-column>
+      <vxe-column field="col80" title="列80" width="650"></vxe-column>
+      <vxe-column field="col81" title="列81" width="600"></vxe-column>
+      <vxe-column field="col82" title="列82" width="100"></vxe-column>
+      <vxe-column field="col83" title="列83" width="490"></vxe-column>
+      <vxe-column field="col84" title="列84" width="100"></vxe-column>
+      <vxe-column field="col85" title="列85" width="150"></vxe-column>
+      <vxe-column field="col86" title="列86" width="800"></vxe-column>
+      <vxe-column field="col87" title="列87" width="400"></vxe-column>
+      <vxe-column field="col88" title="列88" width="800"></vxe-column>
+      <vxe-column field="col89" title="列89" width="360"></vxe-column>
+      <vxe-column field="col90" title="列90" width="650"></vxe-column>
+      <vxe-column field="col91" title="列91" width="600"></vxe-column>
+      <vxe-column field="col92" title="列92" width="100"></vxe-column>
+      <vxe-column field="col93" title="列93" width="490"></vxe-column>
+      <vxe-column field="col94" title="列94" width="100"></vxe-column>
+      <vxe-column field="col95" title="列95" width="150"></vxe-column>
+      <vxe-column field="col96" title="列96" width="800"></vxe-column>
+      <vxe-column field="col97" title="列97" width="400"></vxe-column>
+      <vxe-column field="col98" title="列98" width="800"></vxe-column>
+      <vxe-column field="col99" title="列99" width="360"></vxe-column>
+      <vxe-column field="col100" title="列100" width="360"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeTablePropTypes, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  [key: string]: string | number
+}
+
+const tableData = ref<RowVO[]>([])
+
+const columnConfig = reactive<VxeTablePropTypes.ColumnConfig>({
+  resizable: true
+})
+
+const virtualXConfig = reactive<VxeTablePropTypes.VirtualXConfig>({
+  enabled: true,
+  gt: 0
+})
+
+const col0FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'FilterCombination'
+})
+
+const col1FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'FilterCombination'
+})
+
+// 模拟行与列数据
+const loadDataAndColumns = (rowSize: number, colSize: number) => {
+  const dataList: RowVO[] = []
+  for (let i = 0; i < rowSize; i++) {
+    const item: RowVO = {
+      id: 10000 + i
+    }
+    for (let j = 0; j < colSize; j++) {
+      item[`col${j}`] = `值_${i}_${j}`
+    }
+    dataList.push(item)
+  }
+  tableData.value = dataList
+}
+
+loadDataAndColumns(50, 120)
+</script>
+```
+
 ### 复杂输入筛选（filters-complex-input）
 
 **安装与授权**：企业扩展插件在基础组件库之上提供增强能力，需额外安装并授权。
@@ -61632,6 +62860,7 @@ const tableData = ref<RowVO[]>([
 | checkbox-config.checkAll | boolean | false |  |  | 默认勾选所有（只会在初始化时被触发一次） |  |
 | checkbox-config.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | checkbox-config.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
+| checkbox-config.cascadeChild | boolean | false |  | 4.25.0 | 只对 checkStrictly=true 有效，开启后，勾选或取消勾选父节点时，会自动同步勾选或取消其所有子孙节点；但勾选或取消子节点时，不会影响父节点及祖先节点的选中状态 |  |
 | checkbox-config.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
 | checkbox-config.visibleMethod | ({ row }) => boolean |  |  | 4.1.3 | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示 |  |
 | checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选 |  |

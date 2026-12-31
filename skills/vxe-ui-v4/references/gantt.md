@@ -22039,7 +22039,7 @@ const confirmEvent = async () => {
 
 #### 校验模式
 
-**校验模式**：通过校验配置切换错误提示模式，可选择单个错误提示或全部错误提示
+**校验模式**：校验失败时只显示单个错误提示，为默认校验模式
 
 ```vue
 <template>
@@ -22065,12 +22065,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22083,9 +22077,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   keepSource: true,
   height: 300,
-  columnConfig: {
-    resizable: true
-  },
   editConfig: {
     trigger: 'click',
     mode: 'row',
@@ -22113,11 +22104,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   },
   taskBarConfig: {
     showProgress: true,
-    showContent: true,
-    barStyle: {
-      bgColor: '#f56565',
-      completedBgColor: '#65c16f'
-    }
+    showContent: true
   },
   taskViewConfig: {
     tableStyle: {
@@ -22137,16 +22124,16 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     { field: 'updateDate', title: '更新时间', width: 140 }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 100, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 73, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 85, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 87, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 83, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 78, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 90, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 85, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 77, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 96, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -22176,7 +22163,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**校验模式**：通过设置 `valid-config`.`mode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
+**校验模式**：通过设置 `valid-config`.`msgMode`='full' 设置为同时多个错误提示模式，调用 fullValidate 方法校验，用法是一样的。
 
 ```vue
 <template>
@@ -22185,7 +22172,11 @@ const fullValidEvent = async () => {
       <vxe-button @click="validEvent">校验变动数据</vxe-button>
       <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
     </div>
-    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #name_default="{ row }">
+        <vxe-input v-model="row.name"></vxe-input>
+      </template>
+    </vxe-gantt>
   </div>
 </template>
 
@@ -22202,12 +22193,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22220,9 +22205,6 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
   border: true,
   keepSource: true,
   height: 300,
-  columnConfig: {
-    resizable: true
-  },
   editConfig: {
     trigger: 'click',
     mode: 'row',
@@ -22251,13 +22233,17 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     endField: 'endDate',
     progressField: 'progress'
   },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
   taskViewConfig: {
     tableStyle: {
       width: 380
     }
   },
   columns: [
-    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' }, slots: { edit: 'name_default' } },
     { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
     { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
     { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
@@ -22269,16 +22255,16 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     { field: 'updateDate', title: '更新时间', width: 140 }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 93, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 95, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 99, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 98, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 83, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 72, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 80, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 80, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 91, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -22339,12 +22325,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22376,15 +22356,15 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
       { required: true, message: '必须填写' }
     ]
   },
-  taskBarConfig: {
-    showProgress: true,
-    showContent: true
-  },
   taskConfig: {
     titleField: 'name',
     startField: 'startDate',
     endField: 'endDate',
     progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
   },
   taskViewConfig: {
     tableStyle: {
@@ -22401,19 +22381,20 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     { field: 'createBy', title: '创建人', width: 160 },
     { field: 'updateBy', title: '最后更新人', width: 180 },
     { field: 'createDate', title: '创建时间', width: 140 },
-    { field: 'updateDate', title: '更新时间', width: 140 }
+    { field: 'updateDate', title: '更新时间', width: 140 },
+    { field: 'action', title: '操作', width: 260, slots: { default: 'action' } }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 94, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 82, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 95, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 82, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 99, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 91, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 76, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 100, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 70, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 97, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -22461,7 +22442,7 @@ const batchValidField = async (field: string) => {
 ```vue
 <template>
   <div>
-    <vxe-button status="primary" @click="batchValidField('name')">校验一整列 role</vxe-button>
+    <vxe-button status="primary" @click="batchValidField('name')">校验一整列 name</vxe-button>
 
     <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
       <template #action="{ row }">
@@ -22485,12 +22466,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22525,15 +22500,15 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
       { required: true, message: '必须填写' }
     ]
   },
-  taskBarConfig: {
-    showProgress: true,
-    showContent: true
-  },
   taskConfig: {
     titleField: 'name',
     startField: 'startDate',
     endField: 'endDate',
     progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
   },
   taskViewConfig: {
     tableStyle: {
@@ -22550,19 +22525,20 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
     { field: 'createBy', title: '创建人', width: 160 },
     { field: 'updateBy', title: '最后更新人', width: 180 },
     { field: 'createDate', title: '创建时间', width: 140 },
-    { field: 'updateDate', title: '更新时间', width: 140 }
+    { field: 'updateDate', title: '更新时间', width: 140 },
+    { field: 'action', title: '操作', width: 260, slots: { default: 'action' } }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 98, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 100, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 86, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 86, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 79, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 74, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 80, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 80, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 86, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 76, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -22620,8 +22596,8 @@ const batchValidField = async (field: string) => {
         <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
       </vxe-radio-group>
 
-      <vxe-button @click="validEvent">校验变动数据</vxe-button>
-      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+      <vxe-button @click="validEvent">单个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">单个校验全量数据</vxe-button>
     </div>
     <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
   </div>
@@ -22640,12 +22616,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22680,15 +22650,15 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig
       { required: true, message: '必须填写' }
     ]
   },
-  taskBarConfig: {
-    showProgress: true,
-    showContent: true
-  },
   taskConfig: {
     titleField: 'name',
     startField: 'startDate',
     endField: 'endDate',
     progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
   },
   taskViewConfig: {
     tableStyle: {
@@ -22708,16 +22678,16 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig
     { field: 'updateDate', title: '更新时间', width: 140 }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 98, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 74, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 94, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 70, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 99, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 97, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 78, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 88, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 75, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 79, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -22747,7 +22717,7 @@ const fullValidEvent = async () => {
 </script>
 ```
 
-**错误提示样式**：通过设置 `valid-config`.`msgMode`='full'，同时显示多个错误提示，调用 fullValidate 方法校验，用法是一样的。
+**错误提示样式**：同时显示多个错误提示，调用 fullValidate 方法校验，用法是一样的。
 
 ```vue
 <template>
@@ -22758,8 +22728,8 @@ const fullValidEvent = async () => {
         <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
       </vxe-radio-group>
 
-      <vxe-button @click="validEvent">校验变动数据</vxe-button>
-      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+      <vxe-button @click="validEvent">多个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">多个校验全量数据</vxe-button>
     </div>
     <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
   </div>
@@ -22778,12 +22748,6 @@ interface RowVO {
   progress: number
   responsibleBy: string
   description: string
-  imgList: string[]
-  fileList: {
-    name: string
-    size: number
-    url: string
-  }[]
   createBy: string
   updateBy: string
   createDate: string
@@ -22819,15 +22783,15 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig
       { required: true, message: '必须填写' }
     ]
   },
-  taskBarConfig: {
-    showProgress: true,
-    showContent: true
-  },
   taskConfig: {
     titleField: 'name',
     startField: 'startDate',
     endField: 'endDate',
     progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
   },
   taskViewConfig: {
     tableStyle: {
@@ -22847,16 +22811,151 @@ const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig
     { field: 'updateDate', title: '更新时间', width: 140 }
   ],
   data: [
-    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 87, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq475.gif'], fileList: [{ name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg', size: 6054 }] },
-    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 93, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/bq673.gif'], fileList: [] },
-    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 71, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [{ name: 'bq987.gif', url: 'https://vxeui.com/resource/img/bq987.gif', size: 6054 }] },
-    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 80, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj577.jpg'], fileList: [] },
-    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 80, responsibleBy: '小李', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 83, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj124.jpeg'], fileList: [{ name: 'fj586.pn', url: 'https://vxeui.com/resource/img/fj586.png', size: 75064 }] },
-    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 74, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj581.jpeg'], fileList: [] },
-    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 90, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj586.png'], fileList: [{ name: 'fj843.jpg', url: 'https://vxeui.com/resource/img/fj843.jpg', size: 10240 }] },
-    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 95, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: [], fileList: [] },
-    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 81, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', imgList: ['https://vxeui.com/resource/img/fj843.jpg'], fileList: [] }
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.fullValidate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.fullValidate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+**错误提示样式**：通过设置 `valid-config`.`showErrorBackground` 显示校验错误单元格背景色
+
+```vue
+<template>
+  <div>
+    <div>
+      校验背景色:<vxe-switch v-model="ganttOptions.validConfig.showErrorBackground"></vxe-switch>
+      校验主题色:<vxe-radio-group v-model="ganttOptions.validConfig.theme">
+        <vxe-radio-button checked-value="normal" content="简化"></vxe-radio-button>
+        <vxe-radio-button checked-value="beautify" content="高亮"></vxe-radio-button>
+      </vxe-radio-group>
+
+      <vxe-button @click="validEvent">多个校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">多个校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance, VxeWithRequired } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeWithRequired<VxeGanttProps<RowVO>, 'validConfig'>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  validConfig: {
+    msgMode: 'full',
+    theme: 'beautify',
+    showErrorBackground: true
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
   ]
 })
 
@@ -50652,6 +50751,1787 @@ const ganttEvents: VxeGanttListeners<RowVO> = {
 </script>
 ```
 
+### 43. 数组校验规则
+**数组校验规则**：支持数组类型的校验，可以用于校验数组的长度
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSelectProps, VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+import { VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+  tagList: string[]
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const tagListEditRender = reactive<VxeColumnPropTypes.EditRender<RowVO, VxeSelectProps>>({
+  name: 'VxeSelect',
+  props: {
+    multiple: true
+  },
+  options: [
+    { label: '开发工程师', value: 'develop' },
+    { label: '测试工程师', value: 'test' },
+    { label: '产品经理', value: 'pm' }
+  ]
+})
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    tagList: [
+      { required: true, type: 'array', message: '至少选一个' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'tagList', title: '标签', width: 220, editRender: tagListEditRender },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop'] },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop', 'test'] },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['pm'] },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop'] },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: [] },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop'] },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop', 'test'] },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['pm'] },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['develop'] },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', tagList: ['pm'] }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 44. 自动清除校验
+**自动清除校验**：当点击表格之外时，默认会自动清除校验状态，可以通过 `valid-config`.`msgMode`='full' 开启同时显示多个错误提示模式，并配合 `valid-config`.`autoClear` 关闭自动清除校验状态
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  validConfig: {
+    msgMode: 'full',
+    autoClear: false
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const addEvent = async () => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    startDate: '2024-03-01',
+    endDate: '2024-03-05',
+    progress: 50,
+    responsibleBy: ''
+  }
+  const { row: newRow } = await $gantt.insertAt(record)
+  await $gantt.setEditRow(newRow)
+  await $gantt.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  const errMap = await $gantt.fullValidate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
+</script>
+```
+
+**实现强制编辑**：默认不会强制用户编辑，如果希望校验不通过时强制用户完成编辑，可以通过 `edit-config`.`trigger`=manual 开启手动编辑模式，并配合 `edit-config`.`autoClear` 关闭自动清除来实现
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="addEvent">新增</vxe-button>
+      <vxe-button status="success" @click="saveEvent">保存</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #action="{ row }">
+        <vxe-button v-if="hasEditStatus(row)" mode="text" status="success" @click="saveRowEvent(row)">保存</vxe-button>
+        <vxe-button v-else mode="text" status="primary" @click="editRowEvent(row)">编辑</vxe-button>
+        <vxe-button mode="text" status="error" @click="delRowEvent(row)">删除</vxe-button>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'manual',
+    mode: 'row',
+    showStatus: true,
+    autoClear: false
+  },
+  validConfig: {
+    msgMode: 'full',
+    autoClear: false
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 },
+    { field: 'action', title: '操作', width: 260, slots: { default: 'action' } }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const hasEditStatus = (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    return $gantt.isEditByRow(row)
+  }
+}
+
+const editRowEvent = async (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  // 校验行
+  const errMap = await $gantt.validate(true)
+  if (errMap) {
+    return
+  }
+  await $gantt.setEditRow(row)
+}
+
+const saveRowEvent = async (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  // 校验行
+  const errMap = await $gantt.validate(row)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  $gantt.clearEdit()
+  VxeUI.modal.message({ status: 'success', content: '保存成功！' })
+}
+
+const delRowEvent = async (row: RowVO) => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  await $gantt.remove(row)
+}
+
+const addEvent = async () => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  // 校验行
+  const errMap = await $gantt.validate(true)
+  if (errMap) {
+    return
+  }
+  const record = {
+    name: `Name${Date.now()}`,
+    startDate: '2024-03-01',
+    endDate: '2024-03-05',
+    progress: 50,
+    responsibleBy: ''
+  }
+  const { row: newRow } = await $gantt.insertAt(record)
+  await $gantt.setEditRow(newRow)
+  await $gantt.validate(newRow)
+}
+
+const saveEvent = async () => {
+  const $gantt = ganttRef.value
+  if (!$gantt) {
+    return
+  }
+  const errMap = await $gantt.validate(true)
+  if (errMap) {
+    VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    return
+  }
+  VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+}
+</script>
+```
+
+
+### 45. 自定义校验规则
+**注意事项**：如果是异步时，并发校验的先后顺序是不确定的，不建议使用异步校验
+**自定义校验规则**：支持同步/异步自定义方法校验，自定义校验比较灵活，适合用于多字段组合校验。
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, content: '必须填写' },
+      {
+        validator ({ row, column, cellValue }) {
+          console.log(row.id + '触发校验：' + column.field)
+          if (cellValue && (cellValue.length < 3 || cellValue.length > 50)) {
+            return new Error('名称长度在 3 到 50 个字符之间')
+          }
+        }
+      }
+    ],
+    responsibleBy: [
+      {
+        validator ({ column, row }) {
+          console.log(row.id + '触发校验：' + column.field)
+          const cellValue = row.responsibleBy
+          // 模拟服务端校验
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+              if (cellValue && !['张三', '李四', '小陈', '王五'].includes(cellValue)) {
+                reject(new Error('负责人不正确'))
+              } else {
+                resolve()
+              }
+            }, 100)
+          })
+        }
+      }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+**单元格编辑**：单元格编辑模式下使用自定义校验方法，支持同步或异步校验
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, content: '必须填写' },
+      {
+        validator ({ row, column, cellValue }) {
+          console.log(row.id + '触发校验：' + column.field)
+          if (cellValue && (cellValue.length < 3 || cellValue.length > 50)) {
+            return new Error('名称长度在 3 到 50 个字符之间')
+          }
+        }
+      }
+    ],
+    responsibleBy: [
+      {
+        validator ({ column, row }) {
+          console.log(row.id + '触发校验：' + column.field)
+          const cellValue = row.responsibleBy
+          // 模拟服务端校验
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+              if (cellValue && !['张三', '李四', '小陈', '王五'].includes(cellValue)) {
+                reject(new Error('负责人不正确'))
+              } else {
+                resolve()
+              }
+            }, 100)
+          })
+        }
+      }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 46. 多关联字段校验规则
+**多关联字段校验规则**：当一个控件有多个绑定值或者一个控件与多个控件值存在关联时，可以通过 `editRules`.`field` 给每个规则指定对应的字段来校验复杂多字段场景
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  start: string
+  end: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    _startAndEnd: [
+      { field: 'startDate', required: true, message: '请选择开始时间' },
+      { field: 'endDate', required: true, message: '请选择结束时间' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: '_startAndEnd', title: '多字段校验', width: 280, editRender: { name: 'VxeDateRangePicker', startField: 'startDate', endField: 'endDate' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '', endDate: '', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-01', end: '2024-03-04' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-03', end: '2024-03-08' },
+    { id: 10003, name: '', startDate: '', endDate: '', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-03', end: '2024-03-11' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-05', end: '2024-03-11' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-08', end: '2024-03-15' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-10', end: '2024-03-21' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-15', end: '2024-03-24' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-20', end: '2024-03-29' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-19', end: '2024-03-20' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02', start: '2024-03-12', end: '2024-03-20' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 47. 数值校验规则
+**数值校验规则**：支持数值类型的校验，可用于校验数值的最小值与最大值
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    progress: [
+      { required: true, type: 'number', min: 20, max: 80, message: '数值范围20~80' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 48. 正则校验规则
+**正则校验规则**：在 `edit-rules` 中通过 pattern 配置正则表达式进行校验
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, pattern: '^[a-zA-Z]\\w{4,9}$', message: '字母开头5~10位数' }
+    ],
+    responsibleBy: [
+      { pattern: '^[A-Z]\\w{1,11}$', message: '大写字母开头，2~12位数' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 49. 校验规则配置
+**校验规则配置**：单元格编辑场景下通过 `edit-rules` 配置校验规则
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button status="primary" @click="setRule1">修改规则1</vxe-button>
+      <vxe-button status="primary" @click="setRule2">修改规则2</vxe-button>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const setRule1 = () => {
+  ganttOptions.editRules = {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  }
+}
+
+const setRule2 = () => {
+  ganttOptions.editRules = {
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  }
+}
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+**行编辑的校验**：行编辑场景下通过 `edit-rules` 配置校验规则
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    startDate: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 50. 字符串校验规则
+**字符串校验规则**：支持字符串类型的校验，可用于校验字符串的长度
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions"></vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 300,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' } },
+    { field: 'description', title: '备注', width: 200, editRender: { name: 'VxeInput' } },
+    { field: 'createBy', title: '创建人', width: 160 },
+    { field: 'updateBy', title: '最后更新人', width: 180 },
+    { field: 'createDate', title: '创建时间', width: 140 },
+    { field: 'updateDate', title: '更新时间', width: 140 }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 51. 自定义编辑模板
+**注意事项**：使用自定义渲染需要配合 `updateStatus` 方法使用，在对应单元格的值发生改变时调用更新校验状态。
+**自定义编辑模板**：通过插槽自定义编辑态的模板内容
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #nameEdit="slotParams">
+        <vxe-input v-model="slotParams.row.name" @change="changeEditEvent(slotParams)"></vxe-input>
+      </template>
+      <template #responsibleByEdit="slotParams">
+        <vxe-input v-model="slotParams.row.responsibleBy" clearable @change="changeEditEvent(slotParams)"></vxe-input>
+      </template>
+      <template #descriptionEdit="slotParams">
+        <vxe-input v-model="slotParams.row.description" clearable @change="changeEditEvent(slotParams)"></vxe-input>
+      </template>
+      <template #progressEdit="slotParams">
+        <vxe-input v-model="slotParams.row.progress" @change="changeEditEvent(slotParams)"></vxe-input>
+      </template>
+      <template #endDateEdit="slotParams">
+        <vxe-date-picker v-model="slotParams.row.endDate" @change="changeEditEvent(slotParams)"></vxe-date-picker>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 400,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ],
+    description: [
+      { required: true, message: '必须填写' }
+    ],
+    progress: [
+      { required: true, message: '必须填写' }
+    ],
+    endDate: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: {}, slots: { edit: 'nameEdit' } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: {}, slots: { edit: 'responsibleByEdit' } },
+    { field: 'description', title: '备注', width: 200, editRender: {}, slots: { edit: 'descriptionEdit' } },
+    { field: 'progress', title: '进度', width: 110, editRender: {}, slots: { edit: 'progressEdit' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: {}, slots: { edit: 'endDateEdit' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const changeEditEvent = (slotParams: any) => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    $gantt.updateStatus(slotParams)
+  }
+}
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+```
+
+
+### 52. 自定义错误提示模板
+**自定义错误提示模板**：通过插槽自定义校验错误提示的模板
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button @click="validEvent">校验变动数据</vxe-button>
+      <vxe-button @click="fullValidEvent">校验全量数据</vxe-button>
+    </div>
+    <vxe-gantt ref="ganttRef" v-bind="ganttOptions">
+      <template #nameValid="{ content }">
+        <div class="col-error-tip">错误：{{ content }}</div>
+      </template>
+      <template #responsibleByValid="{ content }">
+        <div class="col-error-tip">错误：{{ content }}</div>
+      </template>
+    </vxe-gantt>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import { VxeGanttProps, VxeGanttInstance } from 'vxe-gantt'
+
+interface RowVO {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  progress: number
+  responsibleBy: string
+  description: string
+  createBy: string
+  updateBy: string
+  createDate: string
+  updateDate: string
+}
+
+const ganttRef = ref<VxeGanttInstance<RowVO>>()
+
+const ganttOptions = reactive<VxeGanttProps<RowVO>>({
+  border: true,
+  keepSource: true,
+  height: 400,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    name: [
+      { required: true, message: '必须填写' }
+    ],
+    responsibleBy: [
+      { required: true, message: '必须填写' }
+    ]
+  },
+  taskConfig: {
+    titleField: 'name',
+    startField: 'startDate',
+    endField: 'endDate',
+    progressField: 'progress'
+  },
+  taskBarConfig: {
+    showProgress: true,
+    showContent: true
+  },
+  taskViewConfig: {
+    tableStyle: {
+      width: 380
+    }
+  },
+  columns: [
+    { field: 'name', title: '任务名称', minWidth: 160, editRender: { name: 'VxeInput' }, slots: { valid: 'nameValid' } },
+    { field: 'responsibleBy', title: '负责人', width: 140, editRender: { name: 'VxeInput' }, slots: { valid: 'responsibleByValid' } },
+    { field: 'startDate', title: '开始时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'endDate', title: '结束时间', width: 140, editRender: { name: 'VxeDatePicker' } },
+    { field: 'progress', title: '进度', width: 110, editRender: { name: 'VxeNumberInput', props: { type: 'integer', min: 0, max: 100 } } }
+  ],
+  data: [
+    { id: 10001, name: '', startDate: '2024-03-01', endDate: '2024-03-04', progress: 90, responsibleBy: '张三', description: '', createBy: '小明', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10002, name: '需求确认', startDate: '2024-03-03', endDate: '2024-03-08', progress: 77, responsibleBy: '小徐', description: '', createBy: '小徐', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10003, name: '', startDate: '2024-03-03', endDate: '2024-03-11', progress: 88, responsibleBy: '李四', description: '不备注', createBy: '李四', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10004, name: '方案评审', startDate: '2024-03-05', endDate: '2024-03-11', progress: 77, responsibleBy: '小陈', description: '', createBy: '小红', updateBy: '小陈', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10005, name: '界面设计', startDate: '2024-03-08', endDate: '2024-03-15', progress: 73, responsibleBy: '', description: '备注描述', createBy: '小李', updateBy: '小李', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10006, name: '前端实现', startDate: '2024-03-10', endDate: '2024-03-21', progress: 96, responsibleBy: '老六', description: '任务备注备注备注', createBy: '小陈', updateBy: '王五', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10007, name: '后端实现', startDate: '2024-03-15', endDate: '2024-03-24', progress: 99, responsibleBy: '小红', description: '', createBy: '张三', updateBy: '小红', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10008, name: '接口联调', startDate: '2024-03-20', endDate: '2024-03-29', progress: 99, responsibleBy: '王五', description: '', createBy: '小明', updateBy: '小徐', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10009, name: '测试用例编制', startDate: '2024-03-19', endDate: '2024-03-20', progress: 73, responsibleBy: '老黄', description: '备注信息备注信息', createBy: '李四', updateBy: '小明', createDate: '2024-03-01', updateDate: '2024-03-02' },
+    { id: 10010, name: '功能验收', startDate: '2024-03-12', endDate: '2024-03-20', progress: 74, responsibleBy: '小明', description: '', createBy: '王五', updateBy: '老黄', createDate: '2024-03-01', updateDate: '2024-03-02' }
+  ]
+})
+
+const validEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate()
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+
+const fullValidEvent = async () => {
+  const $gantt = ganttRef.value
+  if ($gantt) {
+    const errMap = await $gantt.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({ status: 'error', content: '校验不通过！' })
+    } else {
+      VxeUI.modal.message({ status: 'success', content: '校验成功！' })
+    }
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.col-error-tip {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 8px 12px;
+  color: #fff;
+  background-color: #ef54c7;
+}
+</style>
+```
+
 ## 扩展插件（企业版）
 
 企业版扩展插件在基础组件库之上提供增强能力，需单独授权安装。本章按官方插件文档收录各扩展示例：每个插件先给出安装与授权要点，再按导航分组给出场景示例。插件 demo 与主组件示例写法一致（v4 为 `<script lang="ts" setup>`，v3 为纯 JS 选项式）。
@@ -61433,6 +63313,7 @@ const resultEvent2 = () => {
 | checkbox-config.checkAll | boolean | false |  |  | 默认勾选所有（只会在初始化时被触发一次） |  |
 | checkbox-config.checkRowKeys | string[] |  |  |  | 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField） |  |
 | checkbox-config.checkStrictly | boolean | false |  |  | 是否严格的遵循父子不互相关联的做法 |  |
+| checkbox-config.cascadeChild | boolean | false |  |  |  |  |
 | checkbox-config.strict | boolean | true |  |  | 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态 |  |
 | checkbox-config.visibleMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示 |  |
 | checkbox-config.checkMethod | ({ row }) => boolean |  |  |  | 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选 |  |
@@ -62637,8 +64518,6 @@ const resultEvent2 = () => {
 | task-cell-dblclick |  | { row, column, $event } |  |  | 当手动双击表格单元格时会后触发该事件 |
 | task-bar-click |  | { row, $event } |  |  | 当手动点击任务条时会后触发该事件 |
 | task-bar-dblclick |  | { row, $event } |  |  | 当手动双击任务条时会后触发该事件 |
-| task-view-cell-click |  | { row, column, $event } |  | 4.0.6 | 当手动点击任务视图单元格时会后触发该事件 |
-| task-view-cell-dblclick |  | { row, column, $event } |  | 4.0.6 | 当手动双击任务视图单元格时会后触发该事件 |
 | task-move-start |  | { row, startDate, endDate, $event } |  | ExtendGanttChart@4.0.0 | 拖拽任务条开始移动时会触发该事件 |
 | task-move-drag |  | { row, startDate, endDate, targetStartDate, targetEndDate, offsetSize, $event } |  | ExtendGanttChart@4.0.0 | 拖拽任务条移动过程中会触发该事件 |
 | task-move-end |  | { row, startDate, endDate, targetStartDate, targetEndDate, $event } |  | ExtendGanttChart@4.0.0 | 拖拽任务条结束移动时会触发该事件 |

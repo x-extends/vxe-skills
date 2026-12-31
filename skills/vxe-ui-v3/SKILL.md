@@ -5,7 +5,7 @@ description: 基于 vxe-pc-ui 3.x（Vue 2，配套 vxe-table / vxe-gantt / vxe-d
 
 # vxe-ui-v3 组件库技能
 
-基于 vxe-pc-ui 3.x（Vue 2）的组件代码生成技能，以 3.22.1 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本：`vxe-pc-ui ~3.22.1`、`vxe-table ~3.26.18`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.2`。
+基于 vxe-pc-ui 3.x（Vue 2）的组件代码生成技能，以 3.22.2 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本：`vxe-pc-ui ~3.22.2`、`vxe-table ~3.26.18`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.2`。
 
 ## 工作流程
 
@@ -36,11 +36,11 @@ description: 基于 vxe-pc-ui 3.x（Vue 2，配套 vxe-table / vxe-gantt / vxe-d
 
 ## 安装与导入
 
-依赖参考版本（以 3.22.1 为参考版本；package.json 官方建议用 `~` 锁定次版本，将 `^` 改成 `~` 避免自动升级，`xe-utils` 按官方声明保留 `^`）：
+依赖参考版本（以 3.22.2 为参考版本；package.json 官方建议用 `~` 锁定次版本，将 `^` 改成 `~` 避免自动升级，`xe-utils` 按官方声明保留 `^`）：
 
 ```json
 {
-  "vxe-pc-ui": "~3.22.1",
+  "vxe-pc-ui": "~3.22.2",
   "vxe-table": "~3.26.18",
   "vxe-gantt": "~3.10.2",
   "vxe-design": "~3.0.3",
@@ -71,7 +71,7 @@ Vue.use(VxeUIBase)
 Vue.use(VxeUITable)
 ```
 
-官方甘特图/设计器安装页对 vxe-gantt/vxe-design 样式同样用 `lib/style.css`，并分别 `Vue.use(VxeUIGantt)` / `Vue.use(VxeUIDesign)` 注册。可用 `console.log(\`UI=${VxeUI.uiVersion} Table=${VxeUI.tableVersion} Gantt=${VxeUI.ganttVersion} Design=${VxeUI.designVersion}\`)` 打印各库版本号。仅表格安装（`npm install vxe-table @vxe-ui/core`）依赖 core 核心库，不包含任何 UI 基础组件，不能使用高级功能；TS 项目可改装 `vxe-pc-ui` 代替 `@vxe-ui/core` 获得类型提示（两者二选一，安装后自动加载类型，本身不导入任何 UI 组件代码）。
+官方甘特图/设计器安装页对 vxe-gantt/vxe-design 样式同样用 `lib/style.css`，并分别 `Vue.use(VxeUIGantt)` / `Vue.use(VxeUIDesign)` 注册。可用 `console.log(\`UI=${VxeUI.uiVersion} Table=${VxeUI.tableVersion} Gantt=${VxeUI.ganttVersion} Design=${VxeUI.designVersion}\`)` 打印各库版本号。仅表格安装（`npm install vxe-table @vxe-ui/core`）依赖 core 核心库，不包含任何 UI 基础组件，不能使用高级功能；需要注意 core 和 vxe-pc-ui 不能同时安装，vxe-pc-ui 本身已包含 core，两者二选一即可。TS 项目可改装 `vxe-pc-ui` 代替 `@vxe-ui/core` 获得类型提示（两者二选一，安装后自动加载类型，本身不导入任何 UI 组件代码）。
 
 ### 按需引入
 
@@ -105,13 +105,13 @@ VxeUI.setLanguage('zh-CN')
 引入锁定版本的 JS/CSS（官方 CDN 示例；CDN 场景组件标签与属性一律 kebab-case；注意 CSS 文件名是 `style.mini.css`）：
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@3.22.1/lib/style.mini.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@3.22.2/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@3.26.18/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-gantt@3.10.2/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-design@3.0.3/lib/style.mini.css">
 <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xe-utils/lib/index.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@3.22.1/lib/index.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@3.22.2/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-table@3.26.18/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-gantt@3.10.2/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-design@3.0.3/lib/index.umd.min.js"></script>
