@@ -32,6 +32,8 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写文本显示代码。当用户要�
 ```vue
 <template>
   <div>
+    <vxe-text size="xlarge">特大尺寸</vxe-text>
+    <vxe-text size="large">大型尺寸</vxe-text>
     <vxe-text>默认尺寸</vxe-text>
     <vxe-text size="medium">中等尺寸</vxe-text>
     <vxe-text size="small">小型尺寸</vxe-text>

@@ -31,6 +31,8 @@ description: 基于 vxe-pc-ui 3.x（Vue 2）编写文字链接代码。当用户
 ```vue
 <template>
   <div>
+    <vxe-link href="https://vxeui.com" size="xlarge">特大尺寸</vxe-link>
+    <vxe-link href="https://vxeui.com" size="large">大型尺寸</vxe-link>
     <vxe-link href="https://vxeui.com">默认尺寸</vxe-link>
     <vxe-link href="https://vxeui.com" size="medium">中等尺寸</vxe-link>
     <vxe-link href="https://vxeui.com" size="small">小型尺寸</vxe-link>

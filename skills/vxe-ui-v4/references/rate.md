@@ -93,16 +93,22 @@ const changeEvent = (params: VxeRateDefines.RateEventParams & { value: number })
 <template>
   <div>
     <div>
-      <vxe-rate v-model="val1"></vxe-rate>
+      <vxe-rate v-model="val1" size="xlarge"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val2" size="medium"></vxe-rate>
+      <vxe-rate v-model="val2" size="large"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val3" size="small"></vxe-rate>
+      <vxe-rate v-model="val3"></vxe-rate>
     </div>
     <div>
-      <vxe-rate v-model="val4" size="mini"></vxe-rate>
+      <vxe-rate v-model="val4" size="medium"></vxe-rate>
+    </div>
+    <div>
+      <vxe-rate v-model="val5" size="small"></vxe-rate>
+    </div>
+    <div>
+      <vxe-rate v-model="val6" size="mini"></vxe-rate>
     </div>
   </div>
 </template>
@@ -112,8 +118,10 @@ import { ref } from 'vue'
 
 const val1 = ref(1)
 const val2 = ref(2)
-const val3 = ref(3)
-const val4 = ref(4)
+const val3 = ref(1)
+const val4 = ref(2)
+const val5 = ref(3)
+const val6 = ref(4)
 </script>
 ```
 
@@ -197,6 +205,95 @@ const val3 = ref(2)
 </script>
 ```
 
+### 6. 允许半选
+**允许半选**：通过 `allow-half` 开启半选，可配合 `max` 使用，示例中为 10 颗星、3.5 分
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" allow-half :max="10"></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3.5)
+</script>
+```
+
+
+### 7. 可清空
+**可清空**：通过 `clearable` 设置可清空，再次点击当前分值即可清空评分
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" clearable></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3)
+</script>
+```
+
+
+### 8. 星星总数
+**星星总数**：通过 `max` 设置星星总数，默认 5 颗，示例中为 10 颗
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" :max="10"></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3)
+</script>
+```
+
+
+### 9. 显示分数文本
+**显示分数文本**：通过 `show-text` 显示当前分数文本
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val1" show-text></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(3)
+</script>
+```
+
+**自定义文本**：通过 `format-method` 自定义分数文本内容
+
+```vue
+<template>
+  <div>
+    <vxe-rate v-model="val2" show-text :format-method="formatMethod"></vxe-rate>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val2 = ref(4)
+
+const formatMethod = ({ value }: { value: number }) => `${value} 分`
+</script>
+```
+
 ## API
 
 ### vxe-rate Props
@@ -204,6 +301,11 @@ const val3 = ref(2)
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | model-value | number \| string |  |  |  | v-model 绑定值 |  |
+| max | number \| string | 5 |  | 4.22.3 | 星星总数 |  |
+| allow-half | boolean | false |  | 4.22.3 | 是否允许半选 |  |
+| clearable | boolean | false |  | 4.22.3 | 是否可清空 |  |
+| show-text | boolean | false |  | 4.22.3 | 是否显示当前分数文本 |  |
+| format-method | ({ $rate, value }) => string \| number |  |  | 4.22.3 | 自定义分数文本内容 |  |
 | disabled | boolean | false |  |  | 是否禁用 |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |

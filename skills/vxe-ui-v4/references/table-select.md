@@ -63,10 +63,12 @@ const tableData: RowVO[] = [
 ```vue
 <template>
   <div>
-    <vxe-table-select v-model="val1" :columns="columnList" :options="tableData"></vxe-table-select>
-    <vxe-table-select v-model="val2" :columns="columnList" :options="tableData" size="medium"></vxe-table-select>
-    <vxe-table-select v-model="val3" :columns="columnList" :options="tableData" size="small"></vxe-table-select>
-    <vxe-table-select v-model="val4" :columns="columnList" :options="tableData" size="mini"></vxe-table-select>
+    <vxe-table-select v-model="val1" :columns="columnList" :options="tableData" size="xlarge"></vxe-table-select>
+    <vxe-table-select v-model="val2" :columns="columnList" :options="tableData" size="large"></vxe-table-select>
+    <vxe-table-select v-model="val3" :columns="columnList" :options="tableData"></vxe-table-select>
+    <vxe-table-select v-model="val4" :columns="columnList" :options="tableData" size="medium"></vxe-table-select>
+    <vxe-table-select v-model="val5" :columns="columnList" :options="tableData" size="small"></vxe-table-select>
+    <vxe-table-select v-model="val6" :columns="columnList" :options="tableData" size="mini"></vxe-table-select>
   </div>
 </template>
 
@@ -84,9 +86,11 @@ interface RowVO {
 }
 
 const val1 = ref()
-const val2 = ref(10002)
+const val2 = ref()
 const val3 = ref()
-const val4 = ref(10004)
+const val4 = ref(10002)
+const val5 = ref()
+const val6 = ref(10004)
 
 const columnList = ref<VxeTableSelectPropTypes.Columns>([
   { type: 'radio', width: 70 },
@@ -2477,6 +2481,78 @@ const tableData = ref<RowVO[]>([
 </script>
 ```
 
+### 11. 空状态
+**空状态**：通过 `empty-text` 设置空数据时显示的文字，或通过 #empty 插槽自定义空数据模板
+
+```vue
+<template>
+  <div>
+    <vxe-table-select v-model="val1" placeholder="请选择" :columns="columnList" :options="[]" empty-text="暂无数据" style="margin-bottom: 8px;"></vxe-table-select>
+    <vxe-table-select v-model="val2" placeholder="请选择" :columns="columnList" :options="[]">
+      <template #empty>
+        <div>自定义空数据模板</div>
+      </template>
+    </vxe-table-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTableSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref()
+const val2 = ref()
+
+const columnList: VxeTableSelectPropTypes.Columns = [
+  { field: 'label', title: 'Name' },
+  { field: 'role', title: 'Role' }
+]
+</script>
+```
+
+
+### 12. 最大可选数量
+**最大可选数量**：通过 `max` 限制最大可选数量，支持逐项勾选及全选，超出时提示并保留前 max 项
+
+```vue
+<template>
+  <div>
+    <vxe-table-select v-model="val1" :columns="columnList" :options="tableData" :option-props="{ value: 'value', label: 'label' }" :max="2" multiple></vxe-table-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTableSelectPropTypes } from 'vxe-pc-ui'
+
+interface RowVO {
+  value: number
+  label: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const val1 = ref([])
+
+const columnList: VxeTableSelectPropTypes.Columns = [
+  { type: 'checkbox', width: 70 },
+  { field: 'label', title: 'Name' },
+  { field: 'role', title: 'Role' },
+  { field: 'sex', title: 'Sex' },
+  { field: 'address', title: 'Address' }
+]
+
+const tableData: RowVO[] = [
+  { value: 10001, label: 'Test1', role: 'Develop', sex: 'Man', age: 28, address: 'test abc' },
+  { value: 10002, label: 'Test2', role: 'Test', sex: 'Women', age: 22, address: 'Guangzhou' },
+  { value: 10003, label: 'Test3', role: 'PM', sex: 'Man', age: 32, address: 'Shanghai' },
+  { value: 10004, label: 'Test4', role: 'Designer', sex: 'Women', age: 24, address: 'Shanghai' }
+]
+</script>
+```
+
 ## API
 
 ### vxe-table-select Props
@@ -4126,8 +4202,16 @@ const tableData = ref<RowVO[]>([
 | grid-config.zoomConfig.escRestore | boolean | true |  |  | 是否允许通过按下 ESC 键还原 |  |
 | grid-config.layouts | string[][] | 默认 [[Form], [Toolbar, Top, Table, Bottom, Pager]]，继承 setConfig.grid.layouts | Form, Toolbar, Top, Table, Bottom, Pager | 4.5.19,4.10.1 |  |  |
 | transfer | boolean | 默认 false，继承 setConfig.tableSelect.transfer |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| empty-text | string |  |  | 4.22.3 | 当没有选项时，显示的文字 |  |
+| max | string \| number |  |  | 4.22.3 | 限制最大可选数量，默认无限制 |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
+
+### vxe-table-select Slots
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| empty |  | {} |  | 4.22.3 | 自定义空数据时显示模板 |
 
 ### vxe-table-select Events
 

@@ -44,10 +44,12 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-date-picker v-model="val1" placeholder="默认尺寸"></vxe-date-picker>
-    <vxe-date-picker v-model="val2" placeholder="中等尺寸" size="medium"></vxe-date-picker>
-    <vxe-date-picker v-model="val3" placeholder="小型尺寸" size="small"></vxe-date-picker>
-    <vxe-date-picker v-model="val4" placeholder="超小尺寸" size="mini"></vxe-date-picker>
+    <vxe-date-picker v-model="val1" placeholder="特大尺寸" size="xlarge"></vxe-date-picker>
+    <vxe-date-picker v-model="val2" placeholder="大型尺寸" size="large"></vxe-date-picker>
+    <vxe-date-picker v-model="val3" placeholder="默认尺寸"></vxe-date-picker>
+    <vxe-date-picker v-model="val4" placeholder="中等尺寸" size="medium"></vxe-date-picker>
+    <vxe-date-picker v-model="val5" placeholder="小型尺寸" size="small"></vxe-date-picker>
+    <vxe-date-picker v-model="val6" placeholder="超小尺寸" size="mini"></vxe-date-picker>
   </div>
 </template>
 
@@ -58,7 +60,9 @@ export default {
       val1: '2026-08-15',
       val2: '2026-08-15',
       val3: '2026-08-15',
-      val4: '2026-08-15'
+      val4: '2026-08-15',
+      val5: '2026-08-15',
+      val6: '2026-08-15'
     }
   }
 }
@@ -1458,10 +1462,12 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-date-picker v-model="val1" type="time" placeholder="默认尺寸"></vxe-date-picker>
-    <vxe-date-picker v-model="val2" type="time" placeholder="中等尺寸" size="medium"></vxe-date-picker>
-    <vxe-date-picker v-model="val3" type="time" placeholder="小型尺寸" size="small"></vxe-date-picker>
-    <vxe-date-picker v-model="val4" type="time" placeholder="超小尺寸" size="mini"></vxe-date-picker>
+    <vxe-date-picker v-model="val1" type="time" placeholder="特大尺寸" size="xlarge"></vxe-date-picker>
+    <vxe-date-picker v-model="val2" type="time" placeholder="大型尺寸" size="large"></vxe-date-picker>
+    <vxe-date-picker v-model="val3" type="time" placeholder="默认尺寸"></vxe-date-picker>
+    <vxe-date-picker v-model="val4" type="time" placeholder="中等尺寸" size="medium"></vxe-date-picker>
+    <vxe-date-picker v-model="val5" type="time" placeholder="小型尺寸" size="small"></vxe-date-picker>
+    <vxe-date-picker v-model="val6" type="time" placeholder="超小尺寸" size="mini"></vxe-date-picker>
   </div>
 </template>
 
@@ -1472,7 +1478,9 @@ export default {
       val1: '',
       val2: '',
       val3: '',
-      val4: ''
+      val4: '',
+      val5: '',
+      val6: ''
     }
   }
 }
@@ -5881,10 +5889,12 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-date-range-picker v-model="val1" placeholder="默认尺寸"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val2" placeholder="中等尺寸" size="medium"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val3" placeholder="小型尺寸" size="small"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val4" placeholder="超小尺寸" size="mini"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val1" placeholder="特大尺寸" size="xlarge"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val2" placeholder="大型尺寸" size="large"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val3" placeholder="默认尺寸"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val4" placeholder="中等尺寸" size="medium"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val5" placeholder="小型尺寸" size="small"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val6" placeholder="超小尺寸" size="mini"></vxe-date-range-picker>
   </div>
 </template>
 
@@ -5895,7 +5905,9 @@ export default {
       val1: '2026-08-15,2026-09-02',
       val2: '2026-08-15,2026-09-02',
       val3: '2026-08-15,2026-09-02',
-      val4: '2026-08-15,2026-09-02'
+      val4: '2026-08-15,2026-09-02',
+      val5: '2026-08-15,2026-09-02',
+      val6: '2026-08-15,2026-09-02'
     }
   }
 }
@@ -6820,10 +6832,12 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-date-range-picker v-model="val1" type="time" placeholder="默认尺寸"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val2" type="time" placeholder="中等尺寸" size="medium"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val3" type="time" placeholder="小型尺寸" size="small"></vxe-date-range-picker>
-    <vxe-date-range-picker v-model="val4" type="time" placeholder="超小尺寸" size="mini"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val1" type="time" placeholder="特大尺寸" size="xlarge"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val2" type="time" placeholder="大型尺寸" size="large"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val3" type="time" placeholder="默认尺寸"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val4" type="time" placeholder="中等尺寸" size="medium"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val5" type="time" placeholder="小型尺寸" size="small"></vxe-date-range-picker>
+    <vxe-date-range-picker v-model="val6" type="time" placeholder="超小尺寸" size="mini"></vxe-date-range-picker>
   </div>
 </template>
 
@@ -6834,7 +6848,9 @@ export default {
       val1: '',
       val2: '',
       val3: '',
-      val4: ''
+      val4: '',
+      val5: '',
+      val6: ''
     }
   }
 }

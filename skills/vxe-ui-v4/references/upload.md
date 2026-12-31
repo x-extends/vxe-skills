@@ -129,16 +129,22 @@ const saveFile2Event = () => {
 <template>
   <div>
     <p>
-      <vxe-upload v-model="fileList1"></vxe-upload>
+      <vxe-upload v-model="fileList1" size="xlarge"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="fileList2" size="medium"></vxe-upload>
+      <vxe-upload v-model="fileList2" size="large"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="fileList3" size="small"></vxe-upload>
+      <vxe-upload v-model="fileList3"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="fileList4" size="mini"></vxe-upload>
+      <vxe-upload v-model="fileList4" size="medium"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList5" size="small"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="fileList6" size="mini"></vxe-upload>
     </p>
   </div>
 </template>
@@ -162,6 +168,16 @@ const fileList3 = ref([
 ])
 
 const fileList4 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+])
+
+const fileList5 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+])
+
+const fileList6 = ref([
   { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
   { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
 ])
@@ -1727,16 +1743,22 @@ const fileList = ref([
 <template>
   <div>
     <p>
-      <vxe-upload v-model="imgList1" mode="image"></vxe-upload>
+      <vxe-upload v-model="imgList1" mode="image" size="xlarge"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="imgList2" mode="image" size="medium"></vxe-upload>
+      <vxe-upload v-model="imgList2" mode="image" size="large"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="imgList3" mode="image" size="small"></vxe-upload>
+      <vxe-upload v-model="imgList3" mode="image"></vxe-upload>
     </p>
     <p>
-      <vxe-upload v-model="imgList4" mode="image" size="mini"></vxe-upload>
+      <vxe-upload v-model="imgList4" mode="image" size="medium"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList5" mode="image" size="small"></vxe-upload>
+    </p>
+    <p>
+      <vxe-upload v-model="imgList6" mode="image" size="mini"></vxe-upload>
     </p>
   </div>
 </template>
@@ -1757,6 +1779,14 @@ const imgList3 = ref([
   { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
 ])
 const imgList4 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+])
+const imgList5 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
+  { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
+])
+const imgList6 = ref([
   { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' },
   { name: 'fj581.jpeg', url: 'https://vxeui.com/resource/img/fj581.jpeg' }
 ])
@@ -3462,6 +3492,45 @@ const fileList3 = ref([
 </script>
 ```
 
+### 5. 附加类名
+**附加类名**：通过 `class-name` 给上传组件根容器附加类名，支持字符串或函数，示例分别演示字符串与函数写法
+
+```vue
+<template>
+  <div>
+    <vxe-upload v-model="fileList" class-name="demo-custom-upload" style="margin-bottom: 12px;"></vxe-upload>
+    <vxe-upload v-model="fileList2" :class-name="classNameMethod"></vxe-upload>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeUploadPropTypes } from 'vxe-pc-ui'
+
+const fileList = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+const fileList2 = ref([
+  { name: 'fj577.jpg', url: 'https://vxeui.com/resource/img/fj577.jpg' }
+])
+
+const classNameMethod: VxeUploadPropTypes.ClassName = () => 'demo-custom-upload-fn'
+</script>
+
+<style lang="scss" scoped>
+.demo-custom-upload {
+  padding: 8px;
+  border: 1px dashed #dcdcdc;
+  border-radius: 4px;
+}
+.demo-custom-upload-fn {
+  padding: 8px;
+  border: 1px dashed #7db7ff;
+  border-radius: 4px;
+}
+</style>
+```
+
 ## API
 
 ### vxe-upload Props
@@ -3469,6 +3538,7 @@ const fileList3 = ref([
 | 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 | 弃用标识 |
 | --- | --- | --- | --- | --- | --- | --- |
 | model-value | any[] |  |  |  | v-model 绑定值 |  |
+| class-name | string \| ((params: { $upload }) => string) |  |  | 4.22.3 | 附加 className |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.0.78 | 尺寸 |  |
 | key-field | string | 默认 _X_KEY，继承 setConfig.upload.keyField |  | 4.1.15 | 主键字段名 |  |
 | show-list | boolean | true |  | 4.0.24 | 显示已上传的文件列表 |  |

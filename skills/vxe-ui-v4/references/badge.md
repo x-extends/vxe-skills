@@ -105,6 +105,17 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 </template>
 ```
 
+**徽标图标**：通过 `icon` 设置徽标显示的图标
+
+```vue
+<template>
+  <div>
+    <vxe-badge icon="vxe-icon-bell"></vxe-badge>
+    <vxe-badge icon="vxe-icon-user"></vxe-badge>
+  </div>
+</template>
+```
+
 ### 4. 小圆点
 
 **小圆点**：通过 `dot` 显示小圆点样式，通过 content 设置徽章内容，适用于只需提示、无需显示具体数量的场景
@@ -130,6 +141,62 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 </template>
 ```
 
+### 6. 徽标偏移
+**徽标偏移**：通过 `offset` 设置徽标偏移量，支持 [x, y] 或 { x, y } 格式
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" :count="5" :offset="[8, 4]"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" :offset="{ x: -4, y: -4 }"></vxe-badge>
+  </div>
+</template>
+```
+
+
+### 7. 徽标位置
+**徽标位置**：通过 `placement` 设置徽标的位置
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" :count="5" placement="top-left"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" placement="top-right"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" placement="bottom-left"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" placement="bottom-right"></vxe-badge>
+  </div>
+</template>
+```
+
+
+### 8. 显示零值
+**显示零值**：通过 `show-zero` 设置数量为 0 时是否显示徽标
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" :count="0"></vxe-badge>
+    <vxe-badge content="项目数" :count="0" show-zero></vxe-badge>
+  </div>
+</template>
+```
+
+
+### 9. 状态颜色
+**状态颜色**：通过 `status` 设置徽标的状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-badge content="项目数" :count="5" status="primary"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" status="success"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" status="info"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" status="warning"></vxe-badge>
+    <vxe-badge content="项目数" :count="5" status="error"></vxe-badge>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-badge Props
@@ -140,6 +207,11 @@ description: 基于 vxe-pc-ui 的 Vue 3 编写徽标计数代码。当用户要�
 | count | number |  |  |  | 显示徽标数量 |  |
 | dot | boolean | false |  |  | 显示小圆点 |  |
 | max | number | 99 |  | 4.20.16 | 只对 count 有效，最大值，超过最大值会显示 {max}+ |  |
+| icon | string |  |  | 4.22.3 | 徽标图标 |  |
+| show-zero | boolean | false |  | 4.22.3 | 数量为 0 时是否显示徽标 |  |
+| status | string |  | primary, success, info, warning, error | 4.22.3 | 状态颜色 |  |
+| placement | string | top-right | top-right, top-left, bottom-right, bottom-left | 4.22.3 | 徽标位置 |  |
+| offset | [x, y] \| { x, y } |  |  | 4.22.3 | 徽标偏移量，[x, y] 或 { x, y } |  |
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 
 ## 已知差异

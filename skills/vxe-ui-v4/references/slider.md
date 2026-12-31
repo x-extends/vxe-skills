@@ -299,6 +299,81 @@ const val3 = ref(50)
 </script>
 ```
 
+### 11. 自定义提示
+**自定义提示**：通过 `format-tooltip` 自定义提示内容
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="val1" show-tooltip :format-tooltip="formatTooltip"></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeSliderPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref(40)
+
+const formatTooltip: VxeSliderPropTypes.FormatTooltip = ({ value }) => `${value}%`
+</script>
+```
+
+
+### 12. 输入框
+**输入框**：通过 `show-input` 在滑块右侧显示输入框，并可通过 `input-config` 配置输入框的宽度、占位符、最小/最大值、步长等
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="val1" show-input style="margin-bottom: 12px;"></vxe-slider>
+    <vxe-slider v-model="val2" range show-input style="margin-bottom: 12px;"></vxe-slider>
+    <vxe-slider v-model="val3" show-input :input-config="{ width: 90, placeholder: '请输入' }" style="margin-bottom: 12px;"></vxe-slider>
+    <vxe-slider v-model="val4" show-input :input-config="{ width: 100, min: 0, max: 100, step: 10 }"></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const val1 = ref(30)
+const val2 = ref([10, 60])
+const val3 = ref(50)
+const val4 = ref(30)
+</script>
+```
+
+
+### 13. 刻度标记
+**刻度标记**：通过 `marks` 设置刻度标记，键为刻度值，值为文字或包含 label、style 的配置项
+
+```vue
+<template>
+  <div>
+    <vxe-slider v-model="val1" :marks="marks"></vxe-slider>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeSliderPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref(30)
+
+const marks = reactive<VxeSliderPropTypes.Marks>({
+  0: '0%',
+  25: '25%',
+  50: {
+    label: '50%',
+    style: {
+      color: '#f56c6c'
+    }
+  },
+  100: '100%'
+})
+</script>
+```
+
 ## API
 
 ### vxe-slider Props
@@ -326,6 +401,16 @@ const val3 = ref(50)
 | tooltip-config.useHTML | boolean | false |  |  |  |  |
 | tooltip-config.enterDelay | number | 0 |  |  |  |  |
 | tooltip-config.leaveDelay | number | 300 |  |  |  |  |
+| show-input | boolean | false |  | 4.22.3 | 是否在滑块右侧显示输入框 |  |
+| input-config | VxeSliderPropTypes.InputConfig |  |  | 4.22.3 | 输入框配置项 |  |
+| input-config.width | number \| string |  |  | 4.22.3 | 输入框宽度 |  |
+| input-config.size | string | 继承上下文 | xlarge,large,default,medium,small,mini | 4.22.3 | 输入框尺寸 |  |
+| input-config.placeholder | string |  |  | 4.22.3 | 占位符 |  |
+| input-config.min | number \| string |  |  | 4.22.3 | 最小值 |  |
+| input-config.max | number \| string |  |  | 4.22.3 | 最大值 |  |
+| input-config.step | number \| string |  |  | 4.22.3 | 步长 |  |
+| format-tooltip | ({ $slider, value }) => string \| number |  |  | 4.22.3 | 自定义提示内容 |  |
+| marks | { [key]: string \| number \| { label, style } } |  |  | 4.22.3 | 刻度标记 |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 

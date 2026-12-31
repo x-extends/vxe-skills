@@ -285,6 +285,44 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 </template>
 ```
 
+### 12. 关闭按钮
+**关闭按钮**：通过 `show-close` 显示关闭按钮，点击后隐藏并触发 close 事件
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar v-if="visible" show-close content="点击右侧关闭按钮可关闭通知栏并触发 close 事件。" @close="closeEvent"></vxe-notice-bar>
+    <div v-else>通知栏已关闭</div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const visible = ref(true)
+
+const closeEvent = () => {
+  visible.value = false
+}
+</script>
+```
+
+
+### 13. 状态颜色
+**状态颜色**：通过 `status` 设置状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-notice-bar status="primary" content="主要颜色，vxe-table 企业级表格组件库，高性能实现表格的复杂功能。"></vxe-notice-bar>
+    <vxe-notice-bar status="success" content="成功颜色，vxe-table 企业级表格组件库，高性能实现表格的复杂功能。"></vxe-notice-bar>
+    <vxe-notice-bar status="info" content="信息颜色，vxe-table 企业级表格组件库，高性能实现表格的复杂功能。"></vxe-notice-bar>
+    <vxe-notice-bar status="warning" content="警告颜色，vxe-table 企业级表格组件库，高性能实现表格的复杂功能。"></vxe-notice-bar>
+    <vxe-notice-bar status="error" content="错误颜色，vxe-table 企业级表格组件库，高性能实现表格的复杂功能。"></vxe-notice-bar>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-notice-bar Props
@@ -297,6 +335,9 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 | loop | boolean | false |  |  | 是否循环滚动 |  |
 | speed | string |  | "default" \| "fast" \| "slow" |  | 滚动速度 |  |
 | duration | string \| number |  |  |  | 自定义动画时间（例如：'15s'） |  |
+| status | string |  | primary, success, info, warning, error | 4.22.3 | 状态颜色 |  |
+| show-close | boolean | false |  | 4.22.3 | 是否显示关闭按钮 |  |
+| closable | boolean | false |  | 4.22.3 | 已废弃，请使用 show-close |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
@@ -314,6 +355,7 @@ description: 基于 vxe-pc-ui 的 Vue 3 通知滚动条代码。当用户要求�
 | --- | --- | --- | --- | --- | --- |
 | start |  | { status, $event } |  | 4.9.28 | 在动画滚动开始时会触发该事件 |
 | end |  | { status, $event } |  | 4.9.28 | 在动画滚动结束时会触发该事件 |
+| close |  | { $event } |  | 4.22.3 | 在关闭时会触发该事件 |
 
 ## 已知差异
 

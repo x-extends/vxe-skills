@@ -60,10 +60,12 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 ```vue
 <template>
   <div>
-    <vxe-cascader v-model="val1" :options="treeList"></vxe-cascader>
-    <vxe-cascader v-model="val2" :options="treeList" size="medium"></vxe-cascader>
-    <vxe-cascader v-model="val3" :options="treeList" size="small"></vxe-cascader>
-    <vxe-cascader v-model="val4" :options="treeList" size="mini"></vxe-cascader>
+    <vxe-cascader v-model="val1" :options="treeList" size="xlarge"></vxe-cascader>
+    <vxe-cascader v-model="val2" :options="treeList" size="large"></vxe-cascader>
+    <vxe-cascader v-model="val3" :options="treeList"></vxe-cascader>
+    <vxe-cascader v-model="val4" :options="treeList" size="medium"></vxe-cascader>
+    <vxe-cascader v-model="val5" :options="treeList" size="small"></vxe-cascader>
+    <vxe-cascader v-model="val6" :options="treeList" size="mini"></vxe-cascader>
   </div>
 </template>
 
@@ -75,6 +77,8 @@ const val1 = ref()
 const val2 = ref()
 const val3 = ref()
 const val4 = ref()
+const val5 = ref()
+const val6 = ref()
 
 const treeList = ref<VxeCascaderPropTypes.Options>([
   { label: '节点2', value: '2' },
@@ -1671,6 +1675,56 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 </script>
 ```
 
+### 8. 空状态
+**空状态**：通过 `empty-text` 设置空数据时显示的文字，或通过 #empty 插槽自定义空数据模板
+
+```vue
+<template>
+  <div>
+    <vxe-cascader placeholder="请选择" :options="[]" empty-text="暂无数据" style="margin-bottom: 8px;"></vxe-cascader>
+    <vxe-cascader placeholder="请选择" :options="[]">
+      <template #empty>
+        <div>自定义空数据模板</div>
+      </template>
+    </vxe-cascader>
+  </div>
+</template>
+```
+
+
+### 9. 最大可选数量
+**最大可选数量**：通过 `max` 限制最大可选数量，超出时提示并保留前 max 项
+
+```vue
+<template>
+  <div>
+    <vxe-cascader v-model="val1" placeholder="最多选择 2 项" :options="treeList" :max="2" multiple show-checkbox clearable></vxe-cascader>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeCascaderPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref([])
+
+const treeList = ref<VxeCascaderPropTypes.Options>([
+  { label: '节点2', value: '2' },
+  {
+    label: '节点3',
+    value: '3',
+    children: [
+      { label: '节点3-1', value: '31' },
+      { label: '节点3-2', value: '32' },
+      { label: '节点3-3', value: '33' }
+    ]
+  },
+  { label: '节点4', value: '4' },
+  { label: '节点5', value: '5' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-cascader Props
@@ -1714,8 +1768,16 @@ const treeList = ref<VxeCascaderPropTypes.Options>([
 | tree-config.slots.icon |  | { node, isExpand } |  |  | 自定义树节点图标模板 |  |
 | checked-closable | boolean | false |  |  | 点击全选按钮是否自动关闭下拉面板 |  |
 | clear-closable | boolean | false |  |  | 点击清除按钮是否自动关闭下拉面板 |  |
+| empty-text | string |  |  | 4.22.3 | 当没有选项时，显示的文字 |  |
+| max | string \| number |  |  | 4.22.3 | 限制最大可选数量，默认无限制 |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
+
+### vxe-cascader Slots
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| empty |  | {} |  | 4.22.3 | 自定义空数据时显示模板 |
 
 ## 已知差异
 

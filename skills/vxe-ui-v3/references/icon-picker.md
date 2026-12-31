@@ -50,10 +50,12 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-icon-picker v-model="val1"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val2" size="medium"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val3" size="small"></vxe-icon-picker>
-    <vxe-icon-picker v-model="val4" size="mini"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val1" size="xlarge"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val2" size="large"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val3"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val4" size="medium"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val5" size="small"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val6" size="mini"></vxe-icon-picker>
   </div>
 </template>
 
@@ -64,7 +66,9 @@ export default {
       val1: 'vxe-icon-home',
       val2: 'vxe-icon-home',
       val3: 'vxe-icon-home',
-      val4: 'vxe-icon-home'
+      val4: 'vxe-icon-home',
+      val5: 'vxe-icon-home',
+      val6: 'vxe-icon-home'
     }
   }
 }
@@ -727,6 +731,33 @@ export default {
 </script>
 ```
 
+### 5. 空状态
+**空状态**：通过 `empty-text` 设置空图标时显示的文字，或通过 #empty 插槽自定义空数据模板
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="[]" empty-text="暂无图标" style="margin-bottom: 8px"></vxe-icon-picker>
+    <vxe-icon-picker v-model="val2" :icons="[]">
+      <template #empty>
+        <div>自定义空数据模板</div>
+      </template>
+    </vxe-icon-picker>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: '',
+      val2: ''
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-icon-picker Props
@@ -767,8 +798,15 @@ export default {
 | popup-config.appendTo | string \| HTMLElement \| (() => string \| HTMLElement) | body |  | 3.16.18 | 挂载到指定元素下，默认 body |  |
 | popup-config.className | string \| (({}) => string) |  |  |  | 弹框容器附加 className |  |
 | transfer | boolean | false |  |  | 不建议使用，请使用 popup-config.transfer | ⚠️不建议使用 |
+| empty-text | string |  |  | 3.22.3 | 当没有图标时，显示的文字 |  |
 | permission-code | string |  |  | 3.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
+
+### vxe-icon-picker Slots
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| empty |  | {} |  | 3.22.3 | 自定义空数据时显示模板 |
 
 ### vxe-icon-picker Events
 

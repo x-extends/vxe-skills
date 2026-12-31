@@ -2,7 +2,7 @@
 
 基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 72 个组件与 6 个全局功能指南（含后台管理系统模板指南 guide-admin-template，整理 vxe-admin-template v3 的 Vue 2 布局、Vuex 权限体系、页签缓存、CRUD 页面与新增业务模块规则），提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
 
-以 3.22.2 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.22.2`、`vxe-table ~3.26.18`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.2`。
+以 3.22.3 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.22.3`、`vxe-table ~3.26.18`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.2`。
 
 ## 组件清单
 
@@ -111,7 +111,7 @@
 - 后台管理模板指南（guide-admin-template.md）取自 v3 后台模板仓库 `vxe-admin-template` v3（Vue 2 + Vuex + vue-router 3 + vue-cli）：main.js 全局注册、三层布局、PageView、Vue 2 keep-alive 页签缓存、Vuex 与 routeList 权限链路、VxeUI.setConfig 全局参数、axios 拦截与 `VUE_APP_*` 接口约定、vxe-grid 标准 CRUD 页面、五种交互范式与新增业务模块流程；组件级 API 仍以对应 `references/<组件>.md` 为准。
 - 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v3/dist/example/js/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
 - 安装/按需引入/CDN 信息取自官方文档仓库 `v3/src/views/start/`（useUI/useTable/useGantt/useDesign 安装页）、`v3/package.json` 与官方站点 CDN 示例资源（vxeui.com/resource/useCdn/*.html）。
-- 版本数据截至 `vxe-pc-ui ~3.22.2` / `vxe-table ~3.26.18`（2026-12）。
+- 版本数据截至 `vxe-pc-ui ~3.22.3` / `vxe-table ~3.26.18`（2026-12）。
 
 ## 已知差异与说明
 

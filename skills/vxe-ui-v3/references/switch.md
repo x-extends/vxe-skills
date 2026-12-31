@@ -317,6 +317,95 @@ export default {
 </script>
 ```
 
+### 8. 切换前拦截
+**切换前拦截**：通过 `before-change-method` 在切换前进行拦截，返回 false 或 Promise.resolve(false) 时阻止切换
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" :before-change-method="beforeChangeMethod"></vxe-switch>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  data() {
+    const beforeChangeMethod = ({ value }) => {
+      return VxeUI.modal
+        .confirm({
+          content: value ? '请确认是否打开？' : '请确认是否关闭？'
+        })
+        .then((type) => {
+          if (type === 'confirm') {
+            return true
+          }
+          return false
+        })
+    }
+    return {
+      val1: false,
+      beforeChangeMethod
+    }
+  }
+}
+</script>
+```
+
+
+### 9. 加载状态
+**加载状态**：通过 `loading` 设置加载状态，加载中时显示加载图标并禁止切换
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" loading></vxe-switch>
+    <vxe-switch v-model="val2" loading></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: false
+    }
+  }
+}
+</script>
+```
+
+
+### 10. 状态颜色
+**状态颜色**：通过 `status` 设置开关的状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-switch v-model="val1" status="primary"></vxe-switch>
+    <vxe-switch v-model="val2" status="success"></vxe-switch>
+    <vxe-switch v-model="val3" status="info"></vxe-switch>
+    <vxe-switch v-model="val4" status="warning"></vxe-switch>
+    <vxe-switch v-model="val5" status="error"></vxe-switch>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      val1: true,
+      val2: true,
+      val3: true,
+      val4: true,
+      val5: true
+    }
+  }
+}
+</script>
+```
+
 ## API
 
 ### vxe-switch Props
@@ -335,6 +424,9 @@ export default {
 | close-icon | string |  |  |  | 关闭时的图标 |  |
 | open-active-icon | string |  |  |  | 自定义打开时动作图标 |  |
 | close-active-icon | string |  |  |  | 自定义关闭时动作图标 |  |
+| loading | boolean | false |  | 3.22.3 | 是否加载中 |  |
+| status | string |  | primary, success, info, warning, error | 3.22.3 | 状态颜色 |  |
+| before-change-method | ({ $switch, value, oldValue }) => boolean \| Promise<boolean> |  |  | 3.22.3 | 切换前回调方法，返回 false 或 Promise.resolve(false) 时阻止切换 |  |
 | permission-code | string |  |  | 3.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 3.22.1 | 自定义权限判断方法 |  |
 

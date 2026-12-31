@@ -3542,6 +3542,56 @@ const treeList = ref<VxeTreeSelectPropTypes.Options>([
 </script>
 ```
 
+### 13. 空状态
+**空状态**：通过 `empty-text` 设置空数据时显示的文字，或通过 #empty 插槽自定义空数据模板
+
+```vue
+<template>
+  <div>
+    <vxe-tree-select placeholder="请选择" :options="[]" empty-text="暂无数据" style="margin-bottom: 8px;"></vxe-tree-select>
+    <vxe-tree-select placeholder="请选择" :options="[]">
+      <template #empty>
+        <div>自定义空数据模板</div>
+      </template>
+    </vxe-tree-select>
+  </div>
+</template>
+```
+
+
+### 14. 最大可选数量
+**最大可选数量**：通过 `max` 限制最大可选数量，支持逐项勾选、级联勾选及全选，超出时提示并保留前 max 项
+
+```vue
+<template>
+  <div>
+    <vxe-tree-select v-model="val1" placeholder="最多选择 2 项" :options="treeList" :max="2" multiple show-checkbox show-checked-button clearable></vxe-tree-select>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTreeSelectPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref([])
+
+const treeList = ref<VxeTreeSelectPropTypes.Options>([
+  { label: '节点2', value: '2' },
+  {
+    label: '节点3',
+    value: '3',
+    children: [
+      { label: '节点3-1', value: '31' },
+      { label: '节点3-2', value: '32' },
+      { label: '节点3-3', value: '33' }
+    ]
+  },
+  { label: '节点4', value: '4' },
+  { label: '节点5', value: '5' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-tree-select Props
@@ -3824,6 +3874,8 @@ const treeList = ref<VxeTreeSelectPropTypes.Options>([
 | menu-config.options.slots |  |  |  |  |  |  |
 | menu-config.options.slots.content |  | { option } |  |  |  |  |
 | menu-config.visibleMethod | ({ node, options }) => boolean |  |  |  | 该函数的返回值用来决定是否允许显示右键菜单（对于需要对菜单进行权限控制时可能会用到） |  |
+| empty-text | string |  |  | 4.22.3 | 当没有选项时，显示的文字 |  |
+| max | string \| number |  |  | 4.22.3 | 限制最大可选数量，默认无限制 |  |
 | permission-code | string |  |  | 4.22.1 | 权限码 |  |
 | permission-method | ({ code }) => boolean \| { visible, disabled } |  |  | 4.22.1 | 自定义权限判断方法 |  |
 
@@ -3833,6 +3885,7 @@ const treeList = ref<VxeTreeSelectPropTypes.Options>([
 | --- | --- | --- | --- | --- | --- |
 | header |  | {} |  |  | 自定义头部模板 |
 | footer |  | {} |  |  | 自定义尾部模板 |
+| empty |  | {} |  | 4.22.3 | 自定义空数据时显示模板 |
 
 ### vxe-tree-select Events
 

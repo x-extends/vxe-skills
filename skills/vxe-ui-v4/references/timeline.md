@@ -187,6 +187,110 @@ const dataList = ref([
 </script>
 ```
 
+### 5. 点击事件
+**点击事件**：点击节点时触发 click 事件，可获取当前节点数据及索引
+
+```vue
+<template>
+  <div>
+    <vxe-timeline :options="dataList" @click="clickEvent"></vxe-timeline>
+    <div v-if="clickedText" style="margin-top: 8px;">{{ clickedText }}</div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeTimelineEvents } from 'vxe-pc-ui'
+
+const dataList = ref([
+  { title: '需求', content: '收集并确认需求' },
+  { title: '设计', content: '完成交互与视觉' },
+  { title: '开发', content: '编码与联调' }
+])
+const clickedText = ref('')
+
+const clickEvent: VxeTimelineEvents.Click = ({ option, index }) => {
+  clickedText.value = `点击了第 ${index + 1} 项：${option.title}`
+}
+</script>
+```
+
+
+### 6. 节点图标
+**节点图标**：通过 `options` 选项中的 icon（或 `option-props` 自定义字段）设置节点图标
+
+```vue
+<template>
+  <div>
+    <vxe-timeline :options="dataList"></vxe-timeline>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const dataList = ref([
+  { title: '需求', content: '收集并确认需求', icon: 'vxe-icon-edit' },
+  { title: '设计', content: '完成交互与视觉', icon: 'vxe-icon-setting' },
+  { title: '开发', content: '编码与联调', icon: 'vxe-icon-comment' },
+  { title: '测试', content: '功能与回归测试', icon: 'vxe-icon-check' },
+  { title: '上线', content: '发布正式版本', icon: 'vxe-icon-send' }
+])
+</script>
+```
+
+
+### 7. 状态颜色
+**状态颜色**：通过 `options` 选项中的 status（或 `option-props` 自定义字段）设置节点状态颜色
+
+```vue
+<template>
+  <div>
+    <vxe-timeline :options="dataList"></vxe-timeline>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const dataList = ref([
+  { title: '需求', content: '收集并确认需求', status: 'primary' },
+  { title: '设计', content: '完成交互与视觉', status: 'success' },
+  { title: '开发', content: '编码与联调', status: 'info' },
+  { title: '测试', content: '功能与回归测试', status: 'warning' },
+  { title: '上线', content: '发布正式版本', status: 'error' }
+])
+</script>
+```
+
+
+### 8. 时间
+**时间**：通过 `options` 选项中的 time 设置时间，或通过 #time 插槽自定义时间内容
+
+```vue
+<template>
+  <div>
+    <vxe-timeline :options="dataList" style="margin-bottom: 16px;"></vxe-timeline>
+    <vxe-timeline :options="dataList">
+      <template #time="{ item }">
+        <div>{{ item.timeText }}</div>
+      </template>
+    </vxe-timeline>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const dataList = ref([
+  { title: '需求', content: '收集并确认需求', time: '2024-05-01', timeText: '05-01' },
+  { title: '设计', content: '完成交互与视觉', time: '2024-05-03', timeText: '05-03' },
+  { title: '开发', content: '编码与联调', time: '2024-05-06', timeText: '05-06' },
+  { title: '上线', content: '发布正式版本', time: '2024-05-10', timeText: '05-10' }
+])
+</script>
+```
+
 ## API
 
 ### vxe-timeline Props
@@ -196,7 +300,10 @@ const dataList = ref([
 | size | string | 继承上下文 | xlarge,large,default,medium,small,mini |  | 尺寸大小 |  |
 | vertical | boolean | true |  |  | 是否垂直布局 |  |
 | options | {title,content}[] |  |  |  | 配置列表 |  |
-| option-props | any | { title, content } |  |  | 选项属性参数配置 |  |
+| option-props | any | { title, content, status, icon, time } |  |  | 选项属性参数配置 |  |
+| option-props.status | string | status | primary, success, info, warning, error | 4.22.3 | 状态颜色 |  |
+| option-props.icon | string | icon |  | 4.22.3 | 图标 |  |
+| option-props.time | string | time |  | 4.22.3 | 时间 |  |
 | reverse | boolean | false |  |  | 是否逆序排序 |  |
 
 ### vxe-timeline Slots
@@ -205,6 +312,13 @@ const dataList = ref([
 | --- | --- | --- | --- | --- | --- |
 | title |  | { item } |  |  | 自定义标题插槽模板 |
 | content |  | { item } |  |  | 自定义内容插槽模板 |
+| time |  | { item } |  | 4.22.3 | 自定义时间插槽模板 |
+
+### vxe-timeline Events
+
+| 名称 | 类型 | 默认值 | 可选值 | 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| click |  | { item, option, index, $event } |  | 4.22.3 | 在点击节点时会触发该事件 |
 
 ### vxe-timeline-item Props
 
