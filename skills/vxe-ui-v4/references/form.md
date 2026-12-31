@@ -7828,7 +7828,7 @@ const formData = ref<FormDataVO>({
         </template>
       </vxe-form-item>
       <vxe-form-item default="center" span="24">
-        <template #action>
+        <template #default>
           <vxe-button type="reset">重置</vxe-button>
           <vxe-button type="submit" status="primary">提交</vxe-button>
         </template>
@@ -10747,13 +10747,13 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 ```vue
 <template>
   <div>
-    <vxe-form ref="formRef" v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
+    <vxe-form v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive } from 'vue'
-import { VxeUI, VxeFormInstance, VxeFormProps, VxeFormEvents } from 'vxe-pc-ui'
+import { reactive } from 'vue'
+import { VxeUI, VxeFormProps, VxeFormEvents } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
@@ -10761,8 +10761,6 @@ interface FormDataVO {
   age: string
   address: string
 }
-
-const formRef = ref<VxeFormInstance<FormDataVO>>()
 
 const formOptions = reactive<VxeFormProps<FormDataVO>>({
   data: {
@@ -11127,13 +11125,13 @@ const formEvents: VxeFormListeners<FormDataVO> = {
 ```vue
 <template>
   <div>
-    <vxe-form ref="formRef" v-bind="formOptions"></vxe-form>
+    <vxe-form v-bind="formOptions"></vxe-form>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive } from 'vue'
-import { VxeFormInstance, VxeFormProps } from 'vxe-pc-ui'
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
 
 interface FormDataVO {
   name: string
@@ -11145,8 +11143,6 @@ interface FormDataVO {
   createDate: string
   updateDate: string
 }
-
-const formRef = ref<VxeFormInstance<FormDataVO>>()
 
 const formOptions = reactive<VxeFormProps<FormDataVO>>({
   titleWidth: 100,

@@ -199,10 +199,10 @@ const watermarkGap = ref<VxeWatermarkPropTypes.Gap>([20, 20])
 </template>
 
 <script lang="ts" setup>
-import { reactive } from 'vue'
+import { ref } from 'vue'
 import { VxeWatermarkPropTypes } from 'vxe-pc-ui'
 
-const watermarkContent = reactive<VxeWatermarkPropTypes.Content[]>([
+const watermarkContent = ref<VxeWatermarkPropTypes.Content>([
   { textContent: 'Vxe UI' },
   { textContent: '企业级组件库' }
 ])

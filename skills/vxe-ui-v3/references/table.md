@@ -8364,7 +8364,7 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-table border ref="tableRef" :row-config="rowConfig" :data="tableData">
+    <vxe-table border :row-config="rowConfig" :data="tableData">
       <vxe-column field="name" title="姓名" drag-sort></vxe-column>
       <vxe-column field="role" title="岗位" drag-sort></vxe-column>
       <vxe-column field="sex" title="性别"></vxe-column>

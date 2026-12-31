@@ -1148,9 +1148,10 @@ const val2 = ref(100000000.88)
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { VxeComponentAlignType } from 'vxe-pc-ui'
 
 const val1 = ref(123)
-const align = ref('left')
+const align = ref<VxeComponentAlignType>('left')
 </script>
 ```
 

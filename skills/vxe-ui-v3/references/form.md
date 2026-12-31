@@ -6766,7 +6766,7 @@ export default {
         </template>
       </vxe-form-item>
       <vxe-form-item default="center" span="24">
-        <template #action>
+        <template #default>
           <vxe-button type="reset">重置</vxe-button>
           <vxe-button type="submit" status="primary">提交</vxe-button>
         </template>
@@ -9414,7 +9414,7 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-form ref="formRef" v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
+    <vxe-form v-bind="formOptions" @submit="submitEvent" @reset="resetEvent"></vxe-form>
   </div>
 </template>
 
@@ -9771,7 +9771,7 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-form ref="formRef" v-bind="formOptions"></vxe-form>
+    <vxe-form v-bind="formOptions"></vxe-form>
   </div>
 </template>
 

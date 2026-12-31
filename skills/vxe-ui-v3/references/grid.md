@@ -15128,7 +15128,7 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
   </div>
 </template>
 

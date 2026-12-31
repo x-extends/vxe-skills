@@ -3269,7 +3269,7 @@ export default {
         {
           field: 'describeHtml',
           title: '<span class=red>HTML 标签与筛选</span>',
-          type: '开发',
+          type: 'html',
           sortBy: 'describe',
           filters: [
             { label: '包含 aa', value: 'aa' },
@@ -3279,7 +3279,7 @@ export default {
             return row.describeHtml.indexOf(value) > -1
           }
         },
-        { field: 'responsibleBy', title: '<span class=green>HTML 标签与格式化</span>', type: '开发' }
+        { field: 'responsibleBy', title: '<span class=green>HTML 标签与格式化</span>', type: 'html' }
       ],
       data: [
         { title: 'xx1', describe: '字母 aa -1', describeHtml: '<span style="color: red">字母 <span style="color: blue">aa</span> -1</span>', responsibleBy: 'oo1', start: '2024-03-01', end: '2024-03-04', progress: 10 },
@@ -4371,7 +4371,7 @@ export default {
         { field: 'responsibleBy', title: '负责人' },
         { field: 'date', title: '日期' },
         { field: 'rate', title: '费率' },
-        { type: '开发', field: 'content', title: '内容', width: 200 }
+        { type: 'html', field: 'content', title: '内容', width: 200 }
       ],
       data: [
         { title: '项目立项', responsibleBy: '前端', date: '2020-02-28', rate: 5, content: 'xxxxx1<br>换行换行11111111111', start: '2024-03-01', end: '2024-03-04', progress: 10 },
@@ -7509,13 +7509,14 @@ export default {
       columns: [
         { type: 'seq', width: 70 },
         { field: 'title', title: '任务名称', minWidth: 200 },
+        { field: 'description', title: '备注', cellRender: descriptionCellRender },
         { field: 'responsibleBy', title: '负责人', width: 120, cellRender: roleCellRender }
       ],
       data: [
-        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师' }
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '任务备注说明' },
+        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '任务备注说明' },
+        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '任务备注说明' },
+        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师', description: '任务备注说明' }
       ]
     }
     return {
@@ -7576,13 +7577,14 @@ export default {
       columns: [
         { type: 'seq', width: 70 },
         { field: 'title', title: '任务名称', minWidth: 200 },
+        { field: 'description', title: '备注', cellRender: descriptionCellRender },
         { field: 'responsibleBy', title: '负责人', width: 120, cellRender: roleCellRender }
       ],
       data: [
-        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师' }
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '任务备注说明' },
+        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '任务备注说明' },
+        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '任务备注说明' },
+        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师', description: '任务备注说明' }
       ]
     }
     return {
@@ -8037,7 +8039,7 @@ export default {
               { content: '删除', status: 'error', name: 'del' }
             ],
             events: {
-              click(cellParams, params) {
+              click(_cellParams, params) {
                 VxeUI.modal.message({
                   content: `点击了 ${params.name}`,
                   status: 'success'
@@ -8076,13 +8078,13 @@ export default {
               }
             ],
             events: {
-              click(cellParams, params) {
+              click(_cellParams, params) {
                 VxeUI.modal.message({
                   content: `点击了 ${params.name}`,
                   status: 'success'
                 })
               },
-              dropdownClick(cellParams, params) {
+              dropdownClick(_cellParams, params) {
                 VxeUI.modal.message({
                   content: `点击了下拉按钮 ${params.name}`,
                   status: 'success'
@@ -8212,29 +8214,29 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '开发工程师',
+          responsibleBy: '开发工程师',
           imgList: ['https://vxeui.com/resource/img/fj581.jpeg']
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '测试工程师',
+          responsibleBy: '测试工程师',
           imgList: ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj581.jpeg', 'https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png']
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '产品经理',
+          responsibleBy: '产品经理',
           imgList: ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj573.jpeg']
         }
       ]
@@ -8290,17 +8292,18 @@ export default {
       },
       columns: [
         { type: 'seq', width: 70 },
-        { field: 'title', title: '任务名称' }
+        { field: 'title', title: '任务名称' },
+        { field: 'description', title: '备注', cellRender: descriptionCellRender }
       ],
       data: [
-        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师' },
-        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师' },
-        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师' }
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '任务备注说明' },
+        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '任务备注说明' },
+        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '任务备注说明' },
+        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师', description: '任务备注说明' },
+        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师', description: '任务备注说明' },
+        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '任务备注说明' },
+        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '任务备注说明' },
+        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '设计师', description: '任务备注说明' }
       ]
     }
     return {
@@ -8489,7 +8492,7 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
@@ -8497,32 +8500,32 @@ export default {
           imgList2: [],
           imgList3: [],
           imgList4: [],
-          fileList1: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList2: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList3: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList4: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
+          fileList1: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList2: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList3: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList4: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList3: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList4: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           fileList1: [],
           fileList2: [],
@@ -8531,33 +8534,33 @@ export default {
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          imgList1: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList2: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList3: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList4: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList1: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList2: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList3: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList4: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
           fileList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList3: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList4: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ]
         }
       ]
@@ -8705,7 +8708,7 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
@@ -8713,32 +8716,32 @@ export default {
           imgList2: [],
           imgList3: [],
           imgList4: [],
-          fileList1: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList2: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList3: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList4: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
+          fileList1: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList2: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList3: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList4: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList3: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList4: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           fileList1: [],
           fileList2: [],
@@ -8747,33 +8750,33 @@ export default {
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          imgList1: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList2: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList3: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList4: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList1: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList2: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList3: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList4: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
           fileList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList3: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList4: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ]
         }
       ]
@@ -8884,29 +8887,31 @@ export default {
       columns: [
         { type: 'seq', width: 70 },
         { field: 'title', title: '任务名称', minWidth: 200, cellRender: { name: 'VxeInput' } },
-        { field: 'responsibleBy', title: '负责人', width: 300, cellRender: { name: 'VxeInput' } }
+        { field: 'description', title: '备注', width: 300, cellRender: { name: 'VxeInput' } },
+        { field: 'responsibleBy', title: '负责人', width: 300, cellRender: { name: 'VxeInput' } },
+        { field: 'progress', title: '进度', width: 140, cellRender: { name: 'VxeNumberInput' } }
       ],
       data: [
-        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10009, title: '测试用例编制', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10010, title: '功能测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10011, title: '性能优化', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10012, title: '功能验收', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10013, title: '上线部署', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10014, title: '文档整理', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10015, title: '环境搭建', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10016, title: '数据迁移', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10017, title: '代码审查', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10018, title: '原型设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10019, title: '数据库设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10020, title: '安全测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' }
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '待方案确认' },
+        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '涉及两个模块' },
+        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' },
+        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '编写需求说明' },
+        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '完成原型评审' },
+        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '待方案确认' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '涉及两个模块' },
+        { id: 10010, title: '功能测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '已完成自测' },
+        { id: 10011, title: '性能优化', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10012, title: '功能验收', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10013, title: '上线部署', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '待方案确认' },
+        { id: 10014, title: '文档整理', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '涉及两个模块' },
+        { id: 10015, title: '环境搭建', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' },
+        { id: 10016, title: '数据迁移', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10017, title: '代码审查', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10018, title: '原型设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '待方案确认' },
+        { id: 10019, title: '数据库设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '涉及两个模块' },
+        { id: 10020, title: '安全测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' }
       ]
     }
     return {
@@ -10358,49 +10363,49 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [],
           imgList2: [],
-          fileList1: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList2: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
+          fileList1: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList2: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           fileList1: [],
           fileList2: []
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          imgList1: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList2: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList1: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList2: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
           fileList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ]
         }
       ]
@@ -10465,49 +10470,49 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [],
           imgList2: [],
-          fileList1: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
-          fileList2: [{ title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
+          fileList1: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }],
+          fileList2: [{ name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' }]
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
           imgList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           imgList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' }
           ],
           fileList1: [],
           fileList2: []
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          imgList1: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
-          imgList2: [{ title: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList1: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
+          imgList2: [{ name: 'fj577.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj577.jpg' }],
           fileList1: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ],
           fileList2: [
-            { title: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
-            { title: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
-            { title: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
+            { name: 'fj562.png', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj562.png' },
+            { name: 'fj573.jpeg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj573.jpeg' },
+            { name: 'fj187.jpg', start: '2024-03-01', end: '2024-03-05', progress: 50, url: 'https://vxeui.com/resource/img/fj187.jpg' }
           ]
         }
       ]
@@ -10838,29 +10843,29 @@ export default {
       data: [
         {
           id: 10001,
-          name: '项目经理',
+          title: '项目立项',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '开发工程师',
+          responsibleBy: '开发工程师',
           imgList: ['https://vxeui.com/resource/img/fj581.jpeg']
         },
         {
           id: 10002,
-          name: '前端工程师',
+          title: '需求确认',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '测试工程师',
+          responsibleBy: '测试工程师',
           imgList: ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj581.jpeg', 'https://vxeui.com/resource/img/fj573.jpeg', 'https://vxeui.com/resource/img/fj562.png']
         },
         {
           id: 10003,
-          name: '后端工程师',
+          title: '方案设计',
           start: '2024-03-01',
           end: '2024-03-05',
           progress: 50,
-          role: '产品经理',
+          responsibleBy: '产品经理',
           imgList: ['https://vxeui.com/resource/img/fj577.jpg', 'https://vxeui.com/resource/img/fj573.jpeg']
         }
       ]
@@ -11141,29 +11146,31 @@ export default {
       columns: [
         { type: 'seq', width: 70 },
         { field: 'title', title: '任务名称', minWidth: 200, slots: { default: 'name_default' } },
-        { field: 'responsibleBy', title: '负责人', width: 300, slots: { default: 'role_default' } }
+        { field: 'description', title: '备注', width: 300, slots: { default: 'nickname_default' } },
+        { field: 'responsibleBy', title: '负责人', width: 300, slots: { default: 'role_default' } },
+        { field: 'progress', title: '进度', width: 140, slots: { default: 'age_default' } }
       ],
       data: [
-        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10009, title: '测试用例编制', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10010, title: '功能测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10011, title: '性能优化', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10012, title: '功能验收', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10013, title: '上线部署', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10014, title: '文档整理', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10015, title: '环境搭建', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10016, title: '数据迁移', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10017, title: '代码审查', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' },
-        { id: 10018, title: '原型设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理' },
-        { id: 10019, title: '数据库设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师' },
-        { id: 10020, title: '安全测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师' }
+        { id: 10001, title: '项目立项', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10002, title: '需求确认', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10003, title: '方案评审', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '待方案确认' },
+        { id: 10004, title: '方案设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '涉及两个模块' },
+        { id: 10005, title: '界面设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' },
+        { id: 10006, title: '前端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '编写需求说明' },
+        { id: 10007, title: '后端实现', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '完成原型评审' },
+        { id: 10008, title: '接口联调', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '待方案确认' },
+        { id: 10009, title: '测试用例编制', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '涉及两个模块' },
+        { id: 10010, title: '功能测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '已完成自测' },
+        { id: 10011, title: '性能优化', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10012, title: '功能验收', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10013, title: '上线部署', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '待方案确认' },
+        { id: 10014, title: '文档整理', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '涉及两个模块' },
+        { id: 10015, title: '环境搭建', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' },
+        { id: 10016, title: '数据迁移', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '编写需求说明' },
+        { id: 10017, title: '代码审查', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '完成原型评审' },
+        { id: 10018, title: '原型设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '产品经理', description: '待方案确认' },
+        { id: 10019, title: '数据库设计', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '开发工程师', description: '涉及两个模块' },
+        { id: 10020, title: '安全测试', start: '2024-03-01', end: '2024-03-05', progress: 50, responsibleBy: '测试工程师', description: '已完成自测' }
       ]
     }
     return {
@@ -11193,7 +11200,7 @@ export default {
         <vxe-number-input v-model="row.progress"></vxe-number-input>
       </template>
       <template #sex_default="{ row }">
-        <vxe-input v-model="row.responsibleBy"></vxe-input>
+        <vxe-select v-model="row.participantList" multiple></vxe-select>
       </template>
     </vxe-gantt>
   </div>
@@ -11222,7 +11229,10 @@ export default {
       columns: [
         { type: 'seq', width: 70 },
         { field: 'title', title: '任务名称', minWidth: 200, slots: { default: 'name_default' } },
-        { field: 'responsibleBy', title: '负责人', width: 300, slots: { default: 'role_default' } }
+        { field: 'description', title: '备注', width: 300, slots: { default: 'nickname_default' } },
+        { field: 'responsibleBy', title: '负责人', width: 300, slots: { default: 'role_default' } },
+        { field: 'progress', title: '进度', width: 140, slots: { default: 'age_default' } },
+        { field: 'participantList', title: '参与人', width: 200, slots: { default: 'sex_default' } }
       ],
       data: []
     }
@@ -11239,7 +11249,7 @@ export default {
       setTimeout(() => {
         const list = []
         for (let i = 0; i < 1000; i++) {
-          list.push({ id: 10000 + i, title: '测试工程师' + i, responsibleBy: i % 3 ? '测试工程师' : '开发工程师', start: '2024-03-01', end: '2024-03-05', progress: 50 })
+          list.push({ id: 10000 + i, title: '测试工程师' + i, description: '任务备注' + i, responsibleBy: i % 3 ? '测试工程师' : '开发工程师', participantList: i % 2 ? ['前端', '测试'] : [], start: '2024-03-01', end: '2024-03-05', progress: 50 })
         }
         this.ganttOptions.data = list
         this.ganttOptions.loading = false
@@ -17796,7 +17806,7 @@ export default {
           { id: 20045, parentId: null, title: '数据库设计', type: '开发', size: 600, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
           { id: 20046, parentId: 20045, title: '数据迁移', type: '开发', size: 55, date: '2021-04-23', start: '2021-04-23', end: '2021-04-30', progress: 93 },
           { id: 26897, parentId: 1000, title: '方案评审', type: '部署', size: 1024, date: '2020-03-01', start: '2020-03-01', end: '2020-03-08', progress: 71 },
-          { id: 20146, parentId: 26897, title: 'test ab44c4', type: '开发', size: 67, date: '2021-04-22', start: '2021-04-22', end: '2021-04-29', progress: 92 },
+          { id: 20146, parentId: 26897, title: '安全测试', type: '开发', size: 67, date: '2021-04-22', start: '2021-04-22', end: '2021-04-29', progress: 92 },
           { id: 20356, parentId: 26897, title: '环境搭建', type: '开发', size: 55, date: '2021-05-23', start: '2021-05-23', end: '2021-05-30', progress: 93 },
           { id: 10053, parentId: null, title: '文档整理', type: '部署', size: 0, date: '2021-04-01', start: '2021-04-01', end: '2021-04-08', progress: 71 },
           { id: 24330, parentId: 10053, title: '安全测试', type: '文档', size: 25, date: '2021-10-01', start: '2021-10-01', end: '2021-10-08', progress: 71 },
@@ -18211,7 +18221,7 @@ export default {
 <template>
   <div>
     <vxe-button status="primary" @click="listToGroup()">取消分组</vxe-button>
-    <vxe-button status="primary" @click="listToGroup('name')">按名称+类型分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup('title')">按名称+类型分组</vxe-button>
     <vxe-button status="primary" @click="listToGroup('type')">按类型分组</vxe-button>
     <vxe-button status="primary" @click="listToGroup('date')">按时间分组</vxe-button>
 
@@ -18280,7 +18290,7 @@ export default {
         result.push({
           id: this.idKey++,
           parentId: null,
-          name: field,
+          title: field,
           type: '',
           size: '',
           date: '',
@@ -18381,7 +18391,7 @@ export default {
         result.push({
           id: this.idKey++,
           parentId: null,
-          name: field,
+          title: field,
           type: '',
           size: '',
           date: '',
@@ -18424,7 +18434,7 @@ export default {
 <template>
   <div>
     <vxe-button status="primary" @click="listToGroup()">取消分组</vxe-button>
-    <vxe-button status="primary" @click="listToGroup(['name', 'type'])">按名称+类型分组</vxe-button>
+    <vxe-button status="primary" @click="listToGroup(['title', 'type'])">按名称+类型分组</vxe-button>
     <vxe-button status="primary" @click="listToGroup(['type', 'date'])">按类型+时间分组</vxe-button>
 
     <vxe-gantt v-bind="ganttOptions"></vxe-gantt>
@@ -18493,7 +18503,7 @@ export default {
           result.push({
             id: this.idKey++,
             parentId: null,
-            name: field,
+            title: field,
             type: '',
             size: '',
             date: '',
@@ -40314,8 +40324,8 @@ export default {
 ```vue
 <template>
   <div>
-    <vxe-button @click="changeFilters()">只修改 role 条件</vxe-button>
-    <vxe-button @click="handleFilters">修改并触发 role 筛选</vxe-button>
+    <vxe-button @click="changeFilters()">只修改负责人条件</vxe-button>
+    <vxe-button @click="handleFilters">修改并触发负责人筛选</vxe-button>
     <vxe-button @click="handleClearEvent">清除筛选</vxe-button>
     <vxe-gantt ref="ganttRef" v-bind="ganttOptions" @filter-change="filterChangeEvent" @clear-all-filter="clearAllFilterEvent"> </vxe-gantt>
   </div>
@@ -40357,13 +40367,13 @@ export default {
           ]
         },
         {
-          field: 'responsibleBy',
-          title: '负责人',
+          field: 'progress',
+          title: '进度',
           filters: [
-            { label: '开发工程师', value: '开发工程师' },
-            { label: '测试工程师', value: '测试工程师' },
-            { label: '产品经理', value: '产品经理' },
-            { label: '设计师', value: '设计师' }
+            { label: '35%', value: 35 },
+            { label: '50%', value: 50 },
+            { label: '70%', value: 70 },
+            { label: '90%', value: 90 }
           ]
         }
       ],
@@ -40392,8 +40402,8 @@ export default {
           ]
           if (filterList && filterList.length) {
             const queryFilerMaps = {
-              role: [],
-              sex: []
+              responsibleBy: [],
+              progress: []
             }
             filterList.forEach((item) => {
               if (queryFilerMaps[item.field]) {
@@ -40401,8 +40411,8 @@ export default {
               }
             })
             const rest = mockList.filter((item) => {
-              const { role: roleValues, sex: sexValues } = queryFilerMaps
-              return roleValues.includes(item.role) && (!sexValues.length || sexValues.includes(item.sex))
+              const { responsibleBy: responsibleValues, progress: progressValues } = queryFilerMaps
+              return responsibleValues.includes(item.responsibleBy) && (!progressValues.length || progressValues.includes(item.progress))
             })
             this.ganttOptions.data = rest
             resolve(rest)
@@ -44205,7 +44215,7 @@ const rendererConfig = {
       return <vxe-input v-model={row[column.field]} clearable={props.clearable} />
     },
     // 可编辑显示模板
-    renderTableCell(h, renderOpts, renderParams) {
+    renderTableCell(h, _renderOpts, renderParams) {
       const { row, column } = renderParams
       return <span>内容：{row[column.field]}</span>
     }
@@ -44276,7 +44286,7 @@ const rendererConfig = {
       return <vxe-input v-model={row[column.field]} clearable={props.clearable} />
     },
     // 可编辑显示模板
-    renderTableCell(h, renderOpts, renderParams) {
+    renderTableCell(h, _renderOpts, renderParams) {
       const { row, column } = renderParams
       return <span>{row[column.field]}</span>
     }
@@ -44284,7 +44294,7 @@ const rendererConfig = {
   // 定义一个看染器1
   myLabel1: {
     // 默认显示模板
-    renderTableDefault(h, renderOpts, renderParams) {
+    renderTableDefault(h, _renderOpts, renderParams) {
       const { row, column } = renderParams
       const cellValue = row[column.field]
       return <span style="color: red;">{cellValue}</span>
@@ -44293,7 +44303,7 @@ const rendererConfig = {
   // 定义一个看染器2
   myLabel2: {
     // 默认显示模板
-    renderTableDefault(h, renderOpts, renderParams) {
+    renderTableDefault(h, _renderOpts, renderParams) {
       const { row, column } = renderParams
       const cellValue = row[column.field]
       return <span style="color: blue;">{cellValue}</span>
@@ -46534,7 +46544,9 @@ export default {
   methods: {
     readyEvent({ $gantt }) {
       console.log('ready 表格准备就绪')
-      $gantt.setCheckboxRowByKey('10002', true)
+      if ($gantt) {
+        $gantt.setCheckboxRowByKey('10002', true)
+      }
     }
   }
 }

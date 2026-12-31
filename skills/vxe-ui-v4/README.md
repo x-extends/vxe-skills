@@ -2,7 +2,7 @@
 
 基于 vxe-pc-ui 4.x（Vue 3）的 Agent 技能包，覆盖 72 个组件与 6 个全局功能指南（含后台管理系统模板指南 guide-admin-template，整理 vxe-admin-template v4 的布局、权限、页签缓存、CRUD 页面与新增业务模块规则），提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
 
-以 vxe-pc-ui 4.22.3 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.22.3`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.2`。
+以 vxe-pc-ui 4.22.4 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~4.22.4`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.2`。
 
 ## 组件清单
 
@@ -110,7 +110,7 @@
 - 全局功能指南（guide-*.md）内容取自官方文档仓库 `v4/dist/example/ts/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v4/dist/example/ts/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
 - 后台管理模板指南（guide-admin-template.md）取自后台模板仓库 `vxe-admin-template` v4（Vue 3 + vue-router 4 + Pinia）：启动注册与全局调用、三层布局、PageView、keep-alive 页签缓存、routeList 权限链路、VxeUI.setConfig 全局参数、axios 拦截与接口约定、vxe-grid 标准 CRUD 页面、五种交互范式与新增业务模块流程；组件级 API 仍以对应 `references/<组件>.md` 为准。
 - 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v4/dist/example/ts/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
-- 版本数据截至 `vxe-pc-ui ~4.22.3` / `vxe-table ~4.24.17`（2026-12）。
+- 版本数据截至 `vxe-pc-ui ~4.22.4` / `vxe-table ~4.24.17`（2026-12）。
 
 ## 已知差异与说明
 

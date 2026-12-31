@@ -1340,9 +1340,10 @@ export default {
 <script>
 export default {
   data() {
+    const align = 'left'
     return {
       val1: 123,
-      align: 'left'
+      align
     }
   }
 }

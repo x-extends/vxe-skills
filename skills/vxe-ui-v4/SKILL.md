@@ -5,7 +5,7 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
 
 # vxe-ui-v4 组件库技能
 
-基于 vxe-pc-ui 4.x（Vue 3）的组件代码生成技能。以 vxe-pc-ui 4.22.3 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本：`vxe-pc-ui ~4.22.3`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.2`。
+基于 vxe-pc-ui 4.x（Vue 3）的组件代码生成技能。以 vxe-pc-ui 4.22.4 为参考版本，API 与示例适用于 4.x 系列更早次版本。依赖参考版本：`vxe-pc-ui ~4.22.4`、`vxe-table ~4.24.17`、`vxe-gantt ~4.10.2`、`vxe-design ~4.1.15`、`vue 3.5.16`、`xe-utils ^4.4.2`。
 
 ## 工作流程
 
@@ -15,7 +15,7 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
    - image、image-group、image-preview 各自独立成文件；toolbar 独立成文件（vxe-table 内置）。
 2. **定位全局功能**：需求不落在单一组件上时查「全局功能指南」表——全局参数/主题/滚动条/z-index 读 `references/guide-config.md`；国际化/翻译读 `references/guide-i18n.md`；全局图标替换读 `references/guide-icon.md`；权限码读 `references/guide-permission.md`；全局格式化/校验/命令/菜单/拦截器/渲染器读 `references/guide-extend.md`；后台管理系统模板（vxe-admin-template 的启动注册、三层布局、PageView、keep-alive 页签缓存、routeList 权限体系、vxe-grid 标准 CRUD 页面、HTTP 拦截与新增业务模块流程）读 `references/guide-admin-template.md`。
 3. **加载文档**：读取对应 `references/<组件>.md` 或 `references/guide-*.md`，重点看「最小示例」「关键用法模式」「API」表。table/grid/gantt 三个文件含「扩展插件（企业版）」章节，企业插件需求（单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展）直接读取对应章节。
-4. **核对版本**：确认目标项目为 Vue 3 + vxe-pc-ui 4.x（以 4.22.3 为参考版本，兼容 4.x 系列更早次版本；若与目标版本差异较大，请先核对 API 表的「版本」列）。若目标项目是 Vue 2 / vxe-pc-ui 3.x，停止生成并提示改用 vxe-ui-v3 技能包，禁止混写两版语法。
+4. **核对版本**：确认目标项目为 Vue 3 + vxe-pc-ui 4.x（以 4.22.4 为参考版本，兼容 4.x 系列更早次版本；若与目标版本差异较大，请先核对 API 表的「版本」列）。若目标项目是 Vue 2 / vxe-pc-ui 3.x，停止生成并提示改用 vxe-ui-v3 技能包，禁止混写两版语法。
 5. **生成代码**：按「关键用法模式」改写为可运行代码，遵循「全局约定」（kebab-case 模板、类型导入、status/size 值域、图标前缀）。
 6. **自检**：核对所用 vxe 组件的 Props/Methods/Events/Slots 均在 API 表白名单内；模板 kebab-case；无编造 vxe API；代码风格 2 空格、单引号、无分号。
 
@@ -36,11 +36,11 @@ description: 基于 vxe-pc-ui 4.x（Vue 3，配套 vxe-table / vxe-gantt / vxe-d
 
 ## 安装与导入
 
-依赖参考版本（以 4.22.3 为参考版本；package.json 官方建议用 `~` 锁定次版本，`xe-utils` 按官方声明用 `^`）：
+依赖参考版本（以 4.22.4 为参考版本；package.json 官方建议用 `~` 锁定次版本，`xe-utils` 按官方声明用 `^`）：
 
 ```json
 {
-  "vxe-pc-ui": "~4.22.3",
+  "vxe-pc-ui": "~4.22.4",
   "vxe-table": "~4.24.17",
   "vxe-gantt": "~4.10.2",
   "vxe-design": "~4.1.15",
@@ -98,13 +98,13 @@ VxeUI.setLanguage('zh-CN')
 引入锁定版本的 JS/CSS（CDN 场景组件标签与属性一律 kebab-case；注意 CSS 文件名是 `style.mini.css`）：
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.22.3/lib/style.mini.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.22.4/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@4.24.17/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-gantt@4.10.2/lib/style.mini.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-design@4.1.15/lib/style.mini.css">
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.16/dist/vue.global.prod.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xe-utils/lib/index.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.22.3/lib/index.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4.22.4/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-table@4.24.17/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-gantt@4.10.2/lib/index.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vxe-design@4.1.15/lib/index.umd.min.js"></script>
