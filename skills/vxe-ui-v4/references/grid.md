@@ -1,13 +1,13 @@
 ---
 name: vxe-grid
-description: 基于 vxe-table 的 Vue 3 编写数据网格代码。当用户要求使用 vxe-grid 创建配置式数据网格，涉及表单集成（formConfig）、工具栏（toolbarConfig）、数据代理（proxyConfig）、分页（pagerConfig）、列个性化（customConfig）、导入导出打印（exportConfig/importConfig/printConfig）、无限加载、权限码等时使用。vxe-table 的列能力（排序/筛选/编辑/树/展开/虚拟滚动/右键菜单/合并单元格）对 grid 同样适用。不适用于纯展示简单表格或需要细粒度列插槽的场景（使用 vxe-table，见 table 文件）。
+description: 基于 vxe-table 的 Vue 3 编写 vxe-grid 配置式高级表格代码。当用户要求使用 vxe-grid 创建配置式高级表格，涉及表单集成（formConfig）、工具栏（toolbarConfig）、数据代理（proxyConfig）、分页（pagerConfig）、列个性化（customConfig）、导入导出打印（exportConfig/importConfig/printConfig）、无限加载、权限码等时使用。vxe-table 的列能力（排序/筛选/编辑/树/展开/虚拟滚动/右键菜单/合并单元格）对 grid 同样适用。不适用于纯展示简单表格或需要细粒度列插槽的场景（使用 vxe-table，见 table 文件）。
 ---
 
-# vxe-grid 数据网格
+# vxe-grid 配置式高级表格
 
 命名约定与易混点：
 
-- grid 是**配置式**表格：表格、表单、工具栏、分页、导出、导入、打印全部通过一个 `gridOptions` 响应式对象配置，`<vxe-grid v-bind="gridOptions">` 挂载。table 的全部功能（列类型、树结构、展开行、合并单元格、行分组、拖拽、虚拟滚动、右键菜单、编辑、校验等）都适用于 grid，配置项为 camelCase，写在 `gridOptions` 里。
+- grid 是**配置式高级表格**：表格、表单、工具栏、分页、导出、导入、打印全部通过一个 `gridOptions` 响应式对象配置，`<vxe-grid v-bind="gridOptions">` 挂载。table 的全部功能（列类型、树结构、展开行、合并单元格、行分组、拖拽、虚拟滚动、右键菜单、编辑、校验等）都适用于 grid，配置项为 camelCase，写在 `gridOptions` 里。
 - **类型从 `vxe-table` 导入**：`VxeGridProps`、`VxeGridListeners`、`VxeGridInstance`、`VxeGridPropTypes`、`VxeTablePropTypes`、`VxeWithRequired`、`VxeUI`（grid 场景下 `VxeUI` 也从 `vxe-table` 导入均可）。注意与 gantt（`vxe-gantt` 包）区分。
 - `columns` 是列配置数组（不是 `<vxe-column>` 标签），类型 `VxeGridPropTypes.Columns`；`columns` 与 `data` 都是双向同步的，直接修改 `gridOptions.columns`/`gridOptions.data` 即可刷新。
 - `formConfig.items[].itemRender.name` 用组件名字符串（`'VxeInput'`、`'VxeNumberInput'`、`'VxeDateRangePicker'`、`'VxeButtonGroup'` 等 PascalCase），不是标签名。
@@ -30664,7 +30664,7 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
 
 #### 完整功能
 
-**完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
+**完整功能**：配置式高级表格的工具栏、编辑、分页、校验等完整功能示例
 
 ```vue
 <template>
@@ -86374,7 +86374,7 @@ onMounted(() => {
 </script>
 ```
 
-#### Grid 配置式表格
+#### Grid 配置式高级表格
 
 ##### 基础功能
 
@@ -100047,7 +100047,7 @@ createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
 // ...
 ```
 
-#### Grid 配置式表格
+#### Grid 配置式高级表格
 
 ##### 分类与汇总
 
@@ -102209,7 +102209,7 @@ createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
 // ...
 ```
 
-#### Grid 配置式表格
+#### Grid 配置式高级表格
 
 **基础筛选**
 
@@ -104674,7 +104674,7 @@ createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
 // ...
 ```
 
-#### Grid 配置式表格
+#### Grid 配置式高级表格
 
 **基础筛选**
 
@@ -105095,7 +105095,7 @@ createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
 // ...
 ```
 
-#### Grid 配置式表格
+#### Grid 配置式高级表格
 
 **基础使用**
 
@@ -105259,6 +105259,6702 @@ const gridOptions = reactive<VxeGridProps<RowVO>>({
     { id: 10016, name: 'Test16', role: 'Test\nTest\nTest', sex: 'Women', num: 58, age: 16, attr1: '', attr2: '多行内容234', attr3: '多行内容', attr4: '', address: '这是一段多行文本' }
   ]
 })
+</script>
+```
+
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other4`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（TS 版），不重写语法。
+
+### 导出 PDF（plugin-export-pdf）
+
+**插件说明**：该插件用于支持在表格中导出 PDF 文件，基于 jspdf 实现
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+```
+
+**使用（方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+'<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.js"></script>'
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportPDF from '@vxe-ui/plugin-export-pdf'
+// ...
+
+// 确保 window.jsPDF 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginExportPDF, {
+  // 安装中文字体
+  // fontName: 'SourceHanSans-Normal',
+  // fonts: [
+  //   {
+  //     fontName: 'SourceHanSans-Normal',
+  //     fontUrl: 'https://cdn.jsdelivr.net/npm/@vxe-ui/plugin-export-pdf/fonts/source-han-sans-normal.js' // 字体库非常大，建议下载到项目本地
+  //   }
+  // ]
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportPDF from '@vxe-ui/plugin-export-pdf'
+import { jsPDF } from 'jspdf'
+// ...
+
+VxeUI.use(VxeUIPluginExportPDF, {
+  jsPDF,
+  // 安装中文字体
+  // fontName: 'SourceHanSans-Normal',
+  // fonts: [
+  //   {
+  //     fontName: 'SourceHanSans-Normal',
+  //     fontUrl: 'https://cdn.jsdelivr.net/npm/@vxe-ui/plugin-export-pdf/fonts/source-han-sans-normal.js' // 字体库非常大，建议下载到项目本地
+  //   }
+  // ]
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-export-pdf-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 该导出插件基于 jsPDF 库实现，具体开源协议请自行去查看对应的库
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 使用 NPM 安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+**导出 PDF 文件**
+
+通过手动调用 exportData 方法可以直接导出文件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">直接导出 PDF 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'age', title: '库存数量' },
+    { field: 'address', title: '发货地' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+    { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'pdf'
+    })
+  }
+}
+</script>
+```
+
+**使用工具栏**
+
+可以通过 export-config.type 设置默认选择类型
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  toolbarConfig: {
+    export: true
+  },
+  exportConfig: {
+    type: 'pdf'
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'age', title: '库存数量' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+    { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+  ]
+})
+</script>
+```
+
+**高级导出**
+
+通过调用 openExport 方法打开导出面板，可以自定义更多的设置
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">高级导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    type: 'pdf'
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'age', title: '库存数量' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+    { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: 666 }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openExport()
+  }
+}
+</script>
+```
+
+### 导入/导出 XLSX（plugin-export-xlsx）
+
+**插件说明**：该插件用于支持在表格中导出导入导出 XLSX 文件，基于 exceljs 实现
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+```
+
+**使用（使用 NPM 安装，方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx'
+// ...
+
+// 确保 window.ExcelJS 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginExportXLSX)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（使用 NPM 安装，方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx'
+import ExcelJS from 'exceljs'
+// ...
+
+VxeUI.use(VxeUIPluginExportXLSX, {
+  ExcelJS
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-export-xlsx-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 该导出插件基于 exceljs 库实现，具体开源协议请自行去查看对应的库
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+**导出 XLSX 文件**
+
+通过手动调用 exportData 方法可以直接导出文件，如果是需要字符串类型，可以通过 column.cell-type 设置
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+  cardNo1: string
+  cardNo2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    {
+      field: 'age',
+      title: '库存数量',
+      formatter ({ cellValue }) {
+        return `内容：${cellValue}`
+      },
+      footerFormatter ({ itemValue }) {
+        return `尾部：${itemValue}`
+      }
+    },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' },
+    { field: 'cardNo1', title: '交易流水号' },
+    { field: 'cardNo2', title: '交易流水号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '999', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**导入 XLSX 格式**
+
+导入数据时需要列字段匹配上，可以在导出时将参数设置为 original 源数据导出，支持自动识别表头 field 和 title 导入
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-button @click="importEvent">直接导入 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 500,
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'sex', title: '性别' },
+    { field: 'age', title: '年龄' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+    { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx',
+      original: true
+    })
+  }
+}
+
+const importEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.importData({
+      types: ['xlsx']
+    })
+  }
+}
+</script>
+```
+
+**单元格数据类型**
+
+通过设置 指定单元格的数据类型
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="openEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  num1: string
+  num2: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'num1', title: '自动类型（数值）' },
+    { field: 'num2', title: '转字符串（数值）', cellType: 'string' },
+    { field: 'date1', title: '上架日期' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', num1: '00123655', num2: '00123655', date1: '2025-01-01 12:30:20', date2: '2025-01-01 12:30:20' },
+    { id: 10002, name: '机械键盘', nickname: 'SKU-10002', num1: '3658000', num2: '3658000', date1: '2025-01-05 08:30:30', date2: '2025-01-05 08:30:30' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', num1: '1000000', num2: '1000000', date1: '2025-01-01 10:30:20', date2: '2025-01-01 10:30:20' },
+    { id: 10004, name: '智能手表', nickname: 'SKU-10004', num1: '009999.685', num2: '009999.685', date1: '2025-01-04 09:30:30', date2: '2025-01-04 09:30:30' }
+  ]
+})
+
+const openEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**格式化单元格内容**
+
+通过 可以格式化导出单元格的内容 优先级 > > ，两者区别是一个会显示在单元格中，一个不会显示在单元格中
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexCellRender = reactive({
+  name: 'FormatSelect',
+  options: [
+    { label: '线下', value: '0' },
+    { label: '线上', value: '1' }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道', cellRender: sexCellRender },
+    {
+      field: 'age',
+      title: '库存数量',
+      exportMethod ({ row }) {
+        return `内容：${row.age}`
+      },
+      footerExportMethod ({ row }) {
+        return `尾部：${row.age}`
+      }
+    },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '999', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexCellRender = reactive({
+  name: 'FormatSelect',
+  options: [
+    { label: '线下', value: '0' },
+    { label: '线上', value: '1' }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道', cellRender: sexCellRender },
+    {
+      field: 'age',
+      title: '库存数量',
+      formatter ({ row }) {
+        return `内容：${row.age}`
+      },
+      footerFormatter ({ row }) {
+        return `尾部：${row.age}`
+      }
+    },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '999', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**导出插槽模板内容**
+
+通过 来格式化导出单元格的内容
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #describe_default="{ row }">
+        <div>商品编号：{{ row.no1 }}</div>
+        <div>商品分类：{{ row.role }}</div>
+        <div>库存数量：{{ row.age }}</div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+  describe: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexCellRender = reactive({
+  name: 'FormatSelect',
+  options: [
+    { label: '线下', value: '0' },
+    { label: '线上', value: '1' }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  exportConfig: {
+    async sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow((excelRow, i) => {
+        // 设置行高
+        if (i > 2) {
+          excelRow.height = 80
+        }
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'sex', title: '销售渠道', cellRender: sexCellRender }
+      ]
+    },
+    {
+      field: 'describe',
+      title: '商品详情',
+      exportMethod ({ row }) {
+        return `自定义商品编号：${row.no1}\n自定义商品分类：${row.role}\n自定义库存数量：${row.age}`
+      },
+      slots: {
+        default: 'describe_default'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028', describe: '' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220', describe: '' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200', describe: '' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040', describe: '' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**使用工具栏**
+
+可以通过 export-config.type 设置默认选择类型
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  code: string
+  num1: number | null
+  num2: number | null
+  amount1: number | null
+  amount2: number | null
+  imgUrl: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const imgUrlCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImage',
+  props: {
+    width: 36,
+    height: 36
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  showOverflow: true,
+  columnConfig: {
+    resizable: true
+  },
+  toolbarConfig: {
+    export: true
+  },
+  mergeCells: [
+    { row: 0, col: 2, rowspan: 1, colspan: 2 },
+    { row: 2, col: 2, rowspan: 2, colspan: 1 }
+  ],
+  exportConfig: {
+    type: 'xlsx'
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 70 },
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'code', title: '商品编码', cellType: 'string' },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'num1', title: '利润', cellRender: { name: 'FormatNumberInput', props: { type: 'float' } } },
+        { field: 'num2', title: '利润（负数标红）', cellRender: { name: 'FormatNumberInput', showNegativeStatus: true, props: { type: 'float' } } }
+      ]
+    },
+    { field: 'amount1', title: '成交金额', cellRender: { name: 'FormatNumberInput', props: { type: 'amount', showCurrency: true } } },
+    { field: 'amount2', title: '成交金额（负数标红）', cellRender: { name: 'FormatNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } } },
+    { field: 'imgUrl', title: '图片', width: 80, cellRender: imgUrlCellRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' },
+    { id: 10002, name: '机械键盘', code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' },
+    { id: 10003, name: '4K 显示器', code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' },
+    { id: 10004, name: '智能手表', code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10005, name: '便携音箱', code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' },
+    { id: 10006, name: '移动电源', code: '000369877575', num1: 1000000000, num2: -990000, amount1: -0.11, amount2: -990000, imgUrl: 'https://vxeui.com/resource/img/fj124.jpeg' }
+  ],
+  footerData: [
+    { checkbox: '合计', name: '共 6 款', no1: 356 }
+  ]
+})
+</script>
+```
+
+**高级导出**
+
+通过调用 openExport 方法打开导出面板，可以自定义更多的设置 如果想导出图片，需确保图片是有效链接，且允许跨域获取，否则不支持导出图片
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">高级导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  code: string
+  num1: number | null
+  num2: number | null
+  amount1: number | null
+  amount2: number | null
+  imgUrl: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const imgUrlCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImage',
+  props: {
+    width: 36,
+    height: 36
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  showOverflow: true,
+  columnConfig: {
+    resizable: true
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  mergeCells: [
+    { row: 0, col: 2, rowspan: 1, colspan: 2 },
+    { row: 2, col: 2, rowspan: 2, colspan: 1 }
+  ],
+  exportConfig: {
+    type: 'xlsx'
+  },
+  menuConfig: {
+    body: {
+      options: [
+        [
+          { code: 'EXPORT_ALL', name: '导出.xlsx' }
+        ]
+      ]
+    }
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 70 },
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称', editRender: { name: 'VxeInput' } },
+    { field: 'code', title: '商品编码', cellType: 'string', editRender: { name: 'VxeInput' } },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'num1', title: '利润', editRender: { name: 'VxeNumberInput', props: { type: 'float' } } },
+        { field: 'num2', title: '利润（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'float' } } }
+      ]
+    },
+    { field: 'amount1', title: '成交金额', editRender: { name: 'VxeNumberInput', props: { type: 'amount', showCurrency: true } } },
+    { field: 'amount2', title: '成交金额（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } } },
+    { field: 'imgUrl', title: '图片', width: 80, cellRender: imgUrlCellRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' },
+    { id: 10002, name: '机械键盘', code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' },
+    { id: 10003, name: '4K 显示器', code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' },
+    { id: 10004, name: '智能手表', code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10005, name: '便携音箱', code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' },
+    { id: 10006, name: '移动电源', code: '000369877575', num1: 1000000000, num2: -990000, amount1: -0.11, amount2: -990000, imgUrl: 'https://vxeui.com/resource/img/fj124.jpeg' }
+  ],
+  footerData: [
+    { checkbox: '合计', name: '共 6 款', no1: 356 }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openExport()
+  }
+}
+</script>
+```
+
+**高级导入**
+
+通过调用 openImport 方法打开导入面板，可以自定义更多的设置 需要注意导入是不支持分组列头和表尾数据的，仅支持文本格式，不支持图片及特殊格式
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">高级导出</vxe-button>
+    <vxe-button status="primary" @click="importEvent">高级导入</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  code: string
+  num1: number | null
+  num2: number | null
+  amount1: number | null
+  amount2: number | null
+  imgUrl: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 500,
+  showOverflow: true,
+  keepSource: true,
+  columnConfig: {
+    resizable: true
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell',
+    showStatus: true
+  },
+  importConfig: {
+    types: ['xlsx'],
+    modes: ['covering', 'insertTop', 'insertBottom']
+  },
+  exportConfig: {
+    type: 'xlsx'
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称', editRender: { name: 'VxeInput' } },
+    { field: 'code', title: '商品编码', cellType: 'string', editRender: { name: 'VxeInput' } },
+    { field: 'num1', title: '利润', editRender: { name: 'VxeNumberInput', props: { type: 'float' } } },
+    { field: 'num2', title: '利润（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'float' } } },
+    { field: 'amount1', title: '成交金额', editRender: { name: 'VxeNumberInput', props: { type: 'amount', showCurrency: true } } },
+    { field: 'amount2', title: '成交金额（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' },
+    { id: 10002, name: '机械键盘', code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' },
+    { id: 10003, name: '4K 显示器', code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' },
+    { id: 10004, name: '智能手表', code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+    { id: 10005, name: '便携音箱', code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' },
+    { id: 10006, name: '移动电源', code: '000369877575', num1: 1000000000, num2: -990000, amount1: -0.11, amount2: -990000, imgUrl: 'https://vxeui.com/resource/img/fj124.jpeg' }
+  ]
+})
+
+const importEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openImport()
+  }
+}
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openExport()
+  }
+}
+</script>
+```
+
+**导出隐藏列**
+
+当导出表格数据时时，需要额外导出隐藏列时可以使用 . 额外设置导出隐藏的列，如果同时设置 . 或 . 则会被覆盖；哈还可以同时设置 . 来排除指定列
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出</vxe-button>
+    <vxe-button status="primary" @click="opentEvent">高级导出</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+  cardNo1: string
+  cardNo2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    type: 'xlsx',
+    extraFields: ['id']
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'id', title: 'ID', width: 80, visible: false },
+    {
+      title: '商品信息',
+      field: 'group1',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    {
+      field: 'age',
+      title: '库存数量',
+      formatter ({ cellValue }) {
+        return `内容：${cellValue}`
+      },
+      footerFormatter ({ itemValue }) {
+        return `尾部：${itemValue}`
+      }
+    },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' },
+    { field: 'cardNo1', title: '交易流水号' },
+    { field: 'cardNo2', title: '交易流水号（文本）', cellType: 'string', visible: false }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '999', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData()
+  }
+}
+
+const opentEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openExport()
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">导出指定列</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  age: number
+  no1: string
+  no2: string
+  cardNo1: string
+  cardNo2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'id', title: 'ID', width: 80, visible: false },
+    {
+      title: '商品信息',
+      field: 'group1',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    {
+      field: 'age',
+      title: '库存数量',
+      formatter ({ cellValue }) {
+        return `内容：${cellValue}`
+      },
+      footerFormatter ({ itemValue }) {
+        return `尾部：${itemValue}`
+      }
+    },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' },
+    { field: 'cardNo1', title: '交易流水号' },
+    { field: 'cardNo2', title: '交易流水号（文本）', cellType: 'string', visible: false }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', age: '999', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx',
+      columns: [
+        { field: 'seq' },
+        { field: 'id' },
+        {
+          field: 'group1',
+          children: [
+            { field: 'name' }
+          ]
+        },
+        { field: 'no1' },
+        { field: 'cardNo2' }
+      ]
+    })
+  }
+}
+</script>
+```
+
+**大数据量导出**
+
+当启用虚拟滚动后，可以配合 或 来格式化单元格值
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="loadList(500)">加载500行</vxe-button>
+    <vxe-button @click="loadList(2000)">加载2000行</vxe-button>
+    <vxe-button status="primary" @click="exportEvent">高级导出</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  code: string
+  num1: number | null
+  num2: number | null
+  amount1: number | null
+  amount2: number | null
+  imgUrl: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const imgUrlCellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'VxeImage',
+  props: {
+    width: 36,
+    height: 36
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 600,
+  loading: false,
+  showFooter: true,
+  showOverflow: true,
+  columnConfig: {
+    resizable: true
+  },
+  editConfig: {
+    trigger: 'click',
+    mode: 'cell'
+  },
+  mergeCells: [
+    { row: 0, col: 2, rowspan: 1, colspan: 2 },
+    { row: 2, col: 2, rowspan: 2, colspan: 1 }
+  ],
+  exportConfig: {
+    type: 'xlsx'
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 70 },
+    { field: 'seq', type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称', editRender: { name: 'VxeInput' } },
+    { field: 'code', title: '商品编码', cellType: 'string', editRender: { name: 'VxeInput' } },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'num1', title: '利润', editRender: { name: 'VxeNumberInput', props: { type: 'float' } } },
+        { field: 'num2', title: '利润（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'float' } } }
+      ]
+    },
+    { field: 'amount1', title: '成交金额', editRender: { name: 'VxeNumberInput', props: { type: 'amount', showCurrency: true } } },
+    { field: 'amount2', title: '成交金额（负数标红）', editRender: { name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } } },
+    { field: 'imgUrl', title: '图片', width: 80, cellRender: imgUrlCellRender }
+  ],
+  data: [],
+  footerData: [
+    { checkbox: '合计', name: '共 200 款', no1: 356 }
+  ]
+})
+
+// 模拟后端接口
+const loadList = (size: number) => {
+  gridOptions.loading = true
+  setTimeout(() => {
+    const list: RowVO[] = []
+    for (let i = 0; i < size; i++) {
+      if (i % 5 === 0) {
+        list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' })
+      } else if (i % 4 === 0) {
+        list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' })
+      } else if (i % 3 === 0) {
+        list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' })
+      } else if (i % 2 === 0) {
+        list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' })
+      } else {
+        list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' })
+      }
+    }
+    gridOptions.data = list
+    gridOptions.loading = false
+  }, 300)
+}
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.openExport()
+  }
+}
+
+loadList(200)
+</script>
+```
+
+##### 自定义样式
+
+**边框**
+
+通过设置 .sheetMethod 设置边框样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow(excelRow => {
+        excelRow.eachCell(excelCell => {
+        // 设置单元格边框
+          excelCell.border = {
+            top: {
+              style: 'thin',
+              color: {
+                argb: 'ff0000'
+              }
+            },
+            left: {
+              style: 'thin',
+              color: {
+                argb: 'ff0000'
+              }
+            },
+            bottom: {
+              style: 'thin',
+              color: {
+                argb: 'ff0000'
+              }
+            },
+            right: {
+              style: 'thin',
+              color: {
+                argb: 'ff0000'
+              }
+            }
+          }
+        })
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**字体**
+
+通过设置 .sheetMethod 设置字体样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow(excelRow => {
+        excelRow.eachCell(excelCell => {
+        // 设置单元格字体
+          excelCell.font = {
+            bold: true,
+            size: 16,
+            color: {
+              argb: 'ff0000'
+            }
+          }
+        })
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**表头背景**
+
+通过设置 .sheetMethod 设置表头背景样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow((excelRow, rowIndex) => {
+        if (rowIndex <= 2) {
+          excelRow.eachCell(excelCell => {
+          // 填充单元格背景
+            excelCell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: {
+                argb: 'c5d9f1'
+              }
+            }
+          })
+        }
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**列宽**
+
+通过设置 .sheetMethod 设置列宽
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    async sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.columns.forEach(sheetColumn => {
+      // 设置列宽
+        sheetColumn.width = 16
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**行高**
+
+通过设置 .sheetMethod 设置行高
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    async sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow((excelRow) => {
+      // 设置行高
+        excelRow.height = 60
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**超链接**
+
+通过设置 .sheetMethod 设置超链接
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    sheetMethod (params) {
+      const { worksheet } = params
+      worksheet.eachRow((excelRow, rowIndex) => {
+        if (rowIndex > 2) {
+          excelRow.eachCell((excelCell, columnIndex) => {
+            if (columnIndex === 2) {
+            // 设置指定单元格为超链接
+              excelCell.value = {
+                text: `${excelCell.value}`,
+                hyperlink: 'https://vxeui.com',
+                tooltip: 'vxeui.com'
+              }
+              // 设置单元格字体
+              excelCell.font = {
+                color: {
+                  argb: '0000ff'
+                }
+              }
+            }
+          })
+        }
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+**添加图片**
+
+通过设置 .sheetMethod 添加图片到单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  no1: string
+  no2: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showFooter: true,
+  exportConfig: {
+    async sheetMethod (params) {
+      const { worksheet, workbook } = params
+      // 加载图片
+      const buffer1 = await fetch('https://vxeui.com/logo.png').then(res => res.arrayBuffer())
+      const imageId1 = workbook.addImage({
+        buffer: buffer1,
+        extension: 'png'
+      })
+      worksheet.eachRow((excelRow, rowIndex) => {
+        if (rowIndex > 2) {
+        // 设置行高
+          excelRow.height = 60
+          excelRow.eachCell((excelCell, columnIndex) => {
+            if (columnIndex === 2) {
+              // 将图片添加到单元格
+              worksheet.addImage(imageId1, {
+                tl: { col: columnIndex - 1, row: rowIndex - 1 },
+                ext: { width: 40, height: 40 }
+              })
+            }
+          })
+        }
+      })
+    }
+  },
+  columns: [
+    { field: 'seq', type: 'seq', width: 70 },
+    {
+      title: '商品信息',
+      children: [
+        { field: 'name', title: '商品名称' },
+        { field: 'role', title: '商品分类' }
+      ]
+    },
+    { field: 'sex', title: '销售渠道' },
+    { field: 'no1', title: '订单编号' },
+    { field: 'no2', title: '订单编号（文本）', cellType: 'string' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+    { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+    { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+  ],
+  footerData: [
+    { seq: '合计', name: '共 4 款', no1: '356' }
+  ]
+})
+
+const exportEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.exportData({
+      type: 'xlsx'
+    })
+  }
+}
+</script>
+```
+
+### 右键菜单（plugin-menu）
+
+**插件说明**：该插件提供了在表格中提供便捷的右键菜单操作
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginMenu from '@vxe-ui/plugin-menu'
+import '@vxe-ui/plugin-menu/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginMenu)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-menu-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+**表头菜单**
+
+通过 menu-config.header 来配置表头右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'nickname', title: '商品编码' },
+    { field: 'age', title: '库存数量' },
+    { field: 'role', title: '商品分类' },
+    { field: 'address', title: '发货地' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+    { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+    { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+  ],
+  menuConfig: {
+    header: {
+      options: [
+        [
+          { code: 'COPY_TITLE', name: '复制列标题' },
+          { code: 'HIDDEN_COLUMN', name: '隐藏列' },
+          { code: 'RESET_COLUMN', name: '重置个性化设置' }
+        ]
+      ]
+    }
+  }
+})
+</script>
+```
+
+**单元格菜单**
+
+通过 menu-config.body 来配置单元格右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'nickname', title: '商品编码' },
+    { field: 'age', title: '库存数量' },
+    { field: 'role', title: '商品分类' },
+    { field: 'address', title: '发货地' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+    { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+    { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+  ],
+  menuConfig: {
+    body: {
+      options: [
+        [
+          { code: 'CLEAR_CELL', name: '清除值' },
+          { code: 'REVERT_CELL', name: '还原值' }
+        ],
+        [
+          { code: 'PRINT_ALL', name: '打印（Ctrl+P）', prefixConfig: { icon: 'vxe-icon-print' } },
+          { code: 'EXPORT_ROW', name: '导出当前行.csv', prefixConfig: { icon: 'vxe-icon-download' } },
+          { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+        ]
+      ]
+    }
+  }
+})
+</script>
+```
+
+**表尾菜单**
+
+通过 menu-config.footer 来配置表尾右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  showFooter: true,
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'nickname', title: '商品编码' },
+    { field: 'age', title: '库存数量' },
+    { field: 'role', title: '商品分类' },
+    { field: 'address', title: '发货地' }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+    { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+    { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+  ],
+  menuConfig: {
+    footer: {
+      options: [
+        [
+          { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+        ]
+      ]
+    }
+  },
+  footerData: [
+    { checkbox: '合计', age: 135 }
+  ]
+})
+</script>
+```
+
+**完整右键菜单**
+
+右键菜单，支持表头菜单、单元格菜单、表尾菜单，配置项 menu-config={header,body,footer}
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+  role: string
+  sex: string
+  age: number
+  address: string
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  showFooter: true,
+  keepSource: true,
+  mouseConfig: {
+    selected: true
+  },
+  editConfig: {
+    trigger: 'dblclick',
+    mode: 'cell',
+    showStatus: true
+  },
+  columns: [
+    { field: 'checkbox', type: 'checkbox', width: 50 },
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称', editRender: { name: 'input' } },
+    { field: 'nickname', title: '商品编码', editRender: { name: 'input' } },
+    { field: 'age', title: '库存数量', editRender: { name: 'input' } },
+    { field: 'role', title: '商品分类', sortable: true, editRender: { name: 'input' } },
+    { field: 'address', title: '发货地', sortable: true, editRender: { name: 'input' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+    { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+    { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+    { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+  ],
+  menuConfig: {
+    header: {
+      options: [
+        [
+          { code: 'COPY_TITLE', name: '复制列标题' },
+          { code: 'HIDDEN_COLUMN', name: '隐藏列' },
+          { code: 'CLEAR_SORT', name: '清除排序' },
+          { code: 'RESET_COLUMN', name: '重置个性化设置' }
+        ]
+      ]
+    },
+    body: {
+      options: [
+        [
+          { code: 'SYSTEM_PAGE_REFRESH', name: '重新加载 (F5)' },
+          { code: 'SYSTEM_PAGE_BACK', name: '后退 (Alt+向左箭头)' },
+          { code: 'SYSTEM_PAGE_FORWARD', name: '前进 (Alt+向右箭头)' }
+        ],
+        [
+          { code: 'CLEAR_CELL', name: '清除值' },
+          { code: 'REVERT_CELL', name: '还原值' }
+        ],
+        [
+          {
+            name: '插入单行数据',
+            children: [
+              { code: 'INSERT_AT_ROW', name: '插入单行' },
+              { code: 'INSERT_NEXT_AT_ROW', name: '插入单行 next' },
+              { code: 'INSERT_AT_EDIT_ROW', name: '插入单行并编辑' },
+              { code: 'INSERT_NEXT_AT_EDIT_ROW', name: '插入单行 next 并编辑' }
+            ]
+          },
+          {
+            name: '插入多行数据',
+            children: [
+              { code: 'BATCH_INSERT_AT_ROW', name: '插入多行' },
+              { code: 'BATCH_INSERT_NEXT_AT_ROW', name: '插入多行 next' },
+              { code: 'BATCH_INSERT_AT_EDIT_ROW', name: '插入多行并编辑' },
+              { code: 'BATCH_INSERT_NEXT_AT_EDIT_ROW', name: '插入多行 next 并编辑 ' }
+            ]
+          }
+        ],
+        [
+          {
+            name: '删除数据',
+            children: [
+              { code: 'DELETE_ROW', name: '删除行' },
+              { code: 'DELETE_CHECKBOX_ROW', name: '删除复选框勾选行' }
+            ]
+          }
+        ],
+        [
+          {
+            name: '排序',
+            children: [
+              { code: 'SORT_ASC', name: '升序' },
+              { code: 'SORT_DESC', name: '倒序' },
+              { code: 'CLEAR_SORT', name: '清除当前列排序' },
+              { code: 'CLEAR_ALL_SORT', name: '清除所有列排序' }
+            ]
+          }
+        ],
+        [
+          {
+            name: '打印',
+            prefixConfig: {
+              icon: 'vxe-icon-print'
+            },
+            children: [
+              { code: 'PRINT_CHECKBOX_ROW', name: '打印选中' },
+              { code: 'PRINT_ALL', name: '打印全部', suffixConfig: { content: 'Ctrl+P' } }
+            ]
+          }
+        ],
+        [
+          { code: 'EXPORT_ROW', name: '导出当前行.csv', prefixConfig: { icon: 'vxe-icon-download' } },
+          { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+        ]
+      ]
+    },
+    footer: {
+      options: [
+        [
+          { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+        ]
+      ]
+    }
+  },
+  footerData: [
+    { checkbox: '合计', age: 135 }
+  ]
+})
+</script>
+```
+
+### 渲染 ant-design-vue 组件（plugin-render-antd）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 ant-design-vue 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd, {
+  // prefixCls: 'ant'
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+import { AInput, AInputNumber, ASelect, ACascader, ADatePicker, ATimePicker } from 'ant-design-vue'
+// ...
+VxeUIPluginRenderAntd.component(AInput)
+VxeUIPluginRenderAntd.component(AInputNumber)
+VxeUIPluginRenderAntd.component(ASelect)
+VxeUIPluginRenderAntd.component(ACascader)
+VxeUIPluginRenderAntd.component(ADatePicker)
+VxeUIPluginRenderAntd.component(ATimePicker)
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-antd-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 ant-design-vue 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+##### 筛选 - 渲染
+
+**AInput**
+
+使用 filterRender 配置 AInput 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'AInput'
+})
+
+const nicknameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'AInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nicknameFilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #nameFilter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <a-input v-model:value="option.data" @change="changeFilterOption(option)"></a-input>
+        </div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'AInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: {},
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}`.indexOf(option.data) > -1
+        }
+        return true
+      },
+      slots: {
+        filter: 'nameFilter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+**ASelect**
+
+使用 filterRender 配置 ASelect 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+}
+
+const roleFilterRender = reactive<VxeColumnPropTypes.FilterRender & { options: any[] }>({
+  name: 'ASelect',
+  options: [
+    { label: '数码', value: '数码' },
+    { label: '家电', value: '家电' },
+    { label: '家居', value: '家居' },
+    { label: '食品', value: '食品' }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140
+    },
+    {
+      field: 'role',
+      title: '商品分类',
+      width: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: roleFilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码' },
+    { id: 10002, name: '机械键盘', role: '数码' },
+    { id: 10003, name: '空气净化器', role: '家电' },
+    { id: 10004, name: '智能台灯', role: '家居' },
+    { id: 10005, name: '坚果礼盒', role: '食品' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #roleFilter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <a-select v-model:value="option.data" :options="roleOptions" @change="changeFilterOption(option)"></a-select>
+        </div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const roleOptions = [
+  { label: '数码', value: '数码' },
+  { label: '家电', value: '家电' },
+  { label: '家居', value: '家居' },
+  { label: '食品', value: '食品' }
+]
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140
+    },
+    {
+      field: 'role',
+      title: '商品分类',
+      width: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: {},
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}` === option.data
+        }
+        return true
+      },
+      slots: {
+        filter: 'roleFilter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码' },
+    { id: 10002, name: '机械键盘', role: '数码' },
+    { id: 10003, name: '空气净化器', role: '家电' },
+    { id: 10004, name: '智能台灯', role: '家居' },
+    { id: 10005, name: '坚果礼盒', role: '食品' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+**ADatePicker**
+
+使用 filterRender 配置 ADatePicker 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'AInput'
+})
+
+const date1FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ADatePicker',
+  props: {
+    valueFormat: 'YYYY-MM-DD'
+  }
+})
+
+const date2FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ADatePicker',
+  props: {
+    showTime: true,
+    valueFormat: 'YYYY-MM-DD HH:mm:ss'
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date1FilterRender
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date2FilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #date1Filter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <a-date-picker v-model:value="option.data" value-format="YYYY-MM-DD" @change="changeFilterOption(option)"></a-date-picker>
+        </div>
+      </template>
+
+      <template #date2Filter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <a-date-picker v-model:value="option.data" show-time value-format="YYYY-MM-DD HH:mm:ss" @change="changeFilterOption(option)"></a-date-picker>
+        </div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'AInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        filter: 'date1Filter'
+      }
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        filter: 'date2Filter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+##### 单元格 - 渲染
+
+**ASwitch**
+
+使用 cellRender 配置 ASwitch 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  flag: boolean
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'flag', title: '上架状态', width: 200, cellRender: { name: 'ASwitch' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', flag: true },
+    { id: 10002, name: '机械键盘', flag: false }
+  ]
+})
+</script>
+```
+
+**ARate**
+
+使用 cellRender 配置 ARate 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number
+}
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'num', title: '评分', width: 200, cellRender: { name: 'ARate' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: 3 },
+    { id: 10002, name: '机械键盘', num: 2 }
+  ]
+})
+</script>
+```
+
+##### 可编辑 - 渲染
+
+**AInput**
+
+使用 editRender 配置 AInput 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'nickname', title: '商品编码', width: 200, editRender: { name: 'AInput' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**AInputNumber**
+
+使用 editRender 配置 AInputNumber 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number | null
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    num: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'num', title: '库存数量', width: 200, editRender: { name: 'AInputNumber' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: null },
+    { id: 10002, name: '机械键盘', num: 3 }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**AAutoComplete**
+
+使用 editRender 配置 AAutoComplete 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const restaurants = [
+  { value: '家居', name: '家居' },
+  { value: '数码', name: '数码' },
+  { value: '服饰', name: '服饰' },
+  { value: '食品', name: '食品' }
+]
+
+const roleEditRender = reactive<VxeColumnPropTypes.EditRender & { props: any }>({
+  name: 'AAutoComplete',
+  props: {
+    options: restaurants
+  },
+  events: {
+    search (params, queryString: any) {
+      roleEditRender.props.options = queryString ? restaurants.filter(item => (item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0)) : restaurants
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    role: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'role', title: '商品分类', width: 200, editRender: roleEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '' },
+    { id: 10002, name: '机械键盘', role: '数码' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**ASelect**
+
+使用 editRender 配置 ASelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  sex: string
+  sexList: string[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ASelect',
+  options: [
+    { label: '线上', value: '1' },
+    { label: '线下', value: '0' }
+  ]
+})
+
+const sexListEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ASelect',
+  props: {
+    mode: 'multiple'
+  },
+  options: [
+    { label: '线上', value: '1' },
+    { label: '线下', value: '0' }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'sex', title: '销售渠道', width: 200, editRender: sexEditRender },
+    { field: 'sexList', title: '销售渠道（多选）', width: 200, editRender: sexListEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', sex: '1', sexList: [] },
+    { id: 10002, name: '机械键盘', sex: '', sexList: ['0', '1'] }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**ACascader**
+
+使用 editRender 配置 ACascader 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  region: number[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const regionList = [
+  {
+    label: '北京',
+    value: 1,
+    children: [
+      { value: 3, label: '东城区' },
+      { value: 4, label: '西城区' }
+    ]
+  },
+  {
+    label: '上海',
+    value: 21,
+    children: [
+      { value: 23, label: '黄浦区' },
+      { value: 24, label: '卢湾区' }
+    ]
+  },
+  {
+    label: '广东',
+    value: 42,
+    children: [
+      { value: 43, label: '广州市' },
+      { value: 67, label: '深圳市' }
+    ]
+  }
+]
+
+const regionEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ACascader',
+  props: {
+    options: regionList
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    region: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'region', title: '发货地区', width: 200, editRender: regionEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', region: [] },
+    { id: 10002, name: '机械键盘', region: [21, 24] }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**ADatePicker**
+
+使用 editRender 配置 ADatePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+  date3: string
+  date4: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    date1: [
+      { required: true, content: '请输入' }
+    ],
+    date2: [
+      { required: true, content: '请输入' }
+    ],
+    date3: [
+      { required: true, content: '请输入' }
+    ],
+    date4: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'date1', title: '上架日期', width: 200, editRender: { name: 'ADatePicker', props: { valueFormat: 'YYYY-MM-DD' } } },
+    { field: 'date2', title: '创建时间', width: 200, editRender: { name: 'ADatePicker', props: { showTime: true, valueFormat: 'YYYY-MM-DD HH:mm:ss' } } },
+    { field: 'date3', title: '上架月份', width: 200, editRender: { name: 'ADatePicker', props: { picker: 'month', valueFormat: 'YYYY-MM' } } },
+    { field: 'date4', title: '上架年份', width: 200, editRender: { name: 'ADatePicker', props: { picker: 'year', valueFormat: 'YYYY' } } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '', date3: '', date4: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30', date3: '2018-01', date4: '2018' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+**ATimePicker**
+
+使用 editRender 配置 ATimePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { Modal } from 'ant-design-vue'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  time: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    time: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'AInput' } },
+    { field: 'time', title: '上架时间', width: 200, editRender: { name: 'ATimePicker', props: { valueFormat: 'HH:mm:ss' } } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', time: '' },
+    { id: 10002, name: '机械键盘', time: '10:30:"20"' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      Modal.success({
+        title: '提示',
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      Modal.info({
+        title: '提示',
+        content: '数据未改动！'
+      })
+    }
+  }
+}
+</script>
+```
+
+### 轻量级图表（plugin-render-chart）
+
+**插件说明**：该插件提供了在表格中渲染高性能的轻量级图表
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderChart from '@vxe-ui/plugin-render-chart'
+import '@vxe-ui/plugin-render-chart/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderChart)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-chart-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+**评分**
+
+在表格中高性能渲染评分
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num41: number
+  num42: number
+}
+
+const num41CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'rate'
+})
+
+const num42CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'rate',
+  props: {
+    colors: ['#91C7AE', '#D48265']
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'num41', title: '评分', width: 180, cellRender: num41CellRender },
+    { field: 'num42', title: '评分 - 自定义颜色', width: 180, cellRender: num42CellRender }
+  ],
+  data: [
+    { id: 101, name: '无线蓝牙耳机', num41: 1, num42: 4 },
+    { id: 102, name: '机械键盘', num41: 3, num42: 0 },
+    { id: 103, name: '4K 显示器', num41: 1, num42: 1 },
+    { id: 104, name: '智能手表', num41: 3, num42: 4 },
+    { id: 105, name: '便携音箱', num41: 1, num42: 3 },
+    { id: 106, name: '移动电源', num41: 3, num42: 3 },
+    { id: 107, name: '车载支架', num41: 2, num42: 1 },
+    { id: 108, name: '智能台灯', num41: 0, num42: 4 },
+    { id: 109, name: '空气净化器', num41: 1, num42: 2 },
+    { id: 1010, name: '扫地机器人', num41: 4, num42: 2 }
+  ]
+})
+</script>
+```
+
+**进度条**
+
+在表格中高性能渲染进度条
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num41: number
+  num42: number
+  num43: number
+}
+
+const num41CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'progress'
+})
+
+const num42CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'progress',
+  props: {
+    max: 10,
+    height: 30,
+    completedBgColor: '#D48265',
+    label: {
+      formatter: '{{value}}个'
+    }
+  }
+})
+
+const num43CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'progress',
+  props: {
+    completedBgColor ({ row }) {
+      if (row.num43 > 80) {
+        return '#8de0ba'
+      }
+      if (row.num43 > 60) {
+        return '#e0c43c'
+      }
+      return '#f18582'
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'num41', title: '进度条100', width: 180, cellRender: num41CellRender },
+    { field: 'num42', title: '进度条10', width: 180, cellRender: num42CellRender },
+    { field: 'num43', title: '进度条多颜色', width: 180, cellRender: num43CellRender }
+  ],
+  data: [
+    { id: 101, name: '无线蓝牙耳机', num41: 60, num42: 8, num43: 80 },
+    { id: 102, name: '机械键盘', num41: 30, num42: 5, num43: 50 },
+    { id: 103, name: '4K 显示器', num41: 71, num42: 9, num43: 60 },
+    { id: 104, name: '智能手表', num41: 97, num42: 4, num43: 100 },
+    { id: 105, name: '便携音箱', num41: 100, num42: 4, num43: 70 },
+    { id: 106, name: '移动电源', num41: 85, num42: 9, num43: 55 },
+    { id: 107, name: '车载支架', num41: 50, num42: 10, num43: 60 },
+    { id: 108, name: '智能台灯', num41: 73, num42: 4, num43: 100 },
+    { id: 109, name: '空气净化器', num41: 43, num42: 7, num43: 40 },
+    { id: 1010, name: '扫地机器人', num41: 66, num42: 6, num43: 88 }
+  ]
+})
+</script>
+```
+
+**柱状图**
+
+超高性能的在表格中渲染柱状图
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num10: number[]
+  num11: number[]
+  num12: number[]
+}
+
+const num10CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'bar',
+  props: {
+    bar: {
+      max: 100
+    },
+    label: {
+      formatter: '{value}%'
+    }
+  }
+})
+
+const num11CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'bar',
+  props: {
+    label: {
+      formatter: '{value}'
+    }
+  }
+})
+
+const num12CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'bar',
+  props: {
+    bar: {
+      max: 140
+    },
+    colors: ['#FFDB5C', '#91C7AE', '#D48265'],
+    labels: ['直营门店', '电商平台', '分销渠道'],
+    tooltip: {
+      formatter: '{label}：{value}%'
+    },
+    label: {
+      formatter: '{value}%'
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'num10', title: '柱状图', width: 200, cellRender: num10CellRender },
+    { field: 'num11', title: '柱状图 - 显示值', width: 200, cellRender: num11CellRender },
+    { field: 'num12', title: '柱状图 - 最大值', width: 200, cellRender: num12CellRender }
+  ],
+  data: [
+    { id: 101, name: '无线蓝牙耳机', num10: [60], num11: [60, 111], num12: [60, 134, 76] },
+    { id: 102, name: '机械键盘', num10: [85], num11: [33, 25], num12: [42, 73, 22] },
+    { id: 103, name: '4K 显示器', num10: [45], num11: [60, 104], num12: [6, 64, 44] },
+    { id: 104, name: '智能手表', num10: [88], num11: [76, 99], num12: [41, 81, 77] },
+    { id: 105, name: '便携音箱', num10: [72], num11: [27, 157], num12: [48, 101, 76] },
+    { id: 106, name: '移动电源', num10: [50], num11: [8, 111], num12: [60, 5, 19] },
+    { id: 107, name: '车载支架', num10: [16], num11: [60, 6], num12: [9, 57, 34] },
+    { id: 108, name: '智能台灯', num10: [24], num11: [23, 68], num12: [35, 111, 80] },
+    { id: 109, name: '空气净化器', num10: [100], num11: [14, 66], num12: [27, 34, 98] },
+    { id: 1010, name: '扫地机器人', num10: [98], num11: [44, 98], num12: [29, 107, 127] }
+  ]
+})
+</script>
+```
+
+**饼图**
+
+超高性能的在表格中渲染饼图
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num20: number[]
+  num21: number[]
+  num30: number[]
+  num31: number[][]
+  num23: number[]
+}
+
+const num20CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'pie',
+  props: {
+    ring: {
+      diameter: '60%'
+    }
+  }
+})
+
+const num21CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'pie',
+  props: {
+    colors: ['#FFDB5C', '#F0F0F0'],
+    ring: {
+      diameter: '60%'
+    },
+    label: {
+      formatter: '{value[0]}%'
+    }
+  }
+})
+
+const num23CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'pie'
+})
+
+const num30CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'pie',
+  props: {
+    colors: ['#FFDB5C', '#91C7AE', '#D48265'],
+    labels: ['直营门店', '电商平台', '分销渠道'],
+    ring: {
+      diameter: '60%',
+      color: '#2F4554'
+    },
+    tooltip: {
+      formatter: '{label}：{value}%'
+    },
+    label: {
+      color: '#ffffff',
+      formatter: '概况'
+    }
+  }
+})
+
+const num31CellRender = reactive<VxeColumnPropTypes.CellRender>({
+  name: 'pies',
+  children: [
+    {
+      props: {
+        tooltip: {
+          formatter: '值：{value}'
+        },
+        colors: ['#FFDB5C', '#D48265'],
+        ring: { diameter: '60%' }
+      }
+    },
+    {
+      props: {
+        tooltip: {
+          formatter: '值：{value}'
+        }
+      }
+    },
+    {
+      props: {
+        tooltip: {
+          formatter: '值：{value}'
+        }
+      }
+    }
+  ]
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  height: 500,
+  columnConfig: {
+    resizable: true
+  },
+  cellConfig: {
+    padding: {
+      top: false,
+      bottom: false
+    }
+  },
+  columns: [
+    { type: 'seq', width: 70 },
+    { field: 'name', title: '商品名称' },
+    { field: 'num20', title: '饼图 - 环形', width: 100, cellRender: num20CellRender },
+    { field: 'num21', title: '饼图 - 自定义环形', width: 140, cellRender: num21CellRender },
+    { field: 'num23', title: '饼图 - 实心', width: 100, cellRender: num23CellRender },
+    { field: 'num30', title: '饼图 - 自定义实心', width: 140, cellRender: num30CellRender },
+    { field: 'num31', title: '多种混合', width: 200, cellRender: num31CellRender }
+  ],
+  data: [
+    { id: 101, name: '无线蓝牙耳机', num20: [30, 70], num21: [30, 70], num30: [47, 67, 67], num31: [[60, 28, 26], [77, 100], [77, 100, 8, 55, 100, 77, 142]], num23: [20, 30, 50] },
+    { id: 102, name: '机械键盘', num20: [50, 50], num21: [60, 40], num30: [60, 83, 33], num31: [[28, 60, 32], [88, 40], [22, 100, 9, 55, 111, 86, 100]], num23: [200, 400, 500] },
+    { id: 103, name: '4K 显示器', num20: [33, 67], num21: [27, 78], num30: [84, 11, 14], num31: [[100, 17, 39], [100, 220], [7, 100, 11, 77, 105, 77, 100]], num23: [10, 80, 10] },
+    { id: 104, name: '智能手表', num20: [11, 89], num21: [50, 50], num30: [25, 71, 67], num31: [[19, 76, 99], [77, 702], [33, 100, 77, 66, 174, 69, 100]], num23: [80, 10, 10] },
+    { id: 105, name: '便携音箱', num20: [19, 81], num21: [67, 33], num30: [100, 29, 55], num31: [[35, 63, 100], [53, 8], [77, 100, 66, 33, 100, 97, 100]], num23: [18, 30, 26] },
+    { id: 106, name: '移动电源', num20: [16, 84], num21: [17, 83], num30: [66, 100, 67], num31: [[13, 57, 60], [330, 546], [11, 100, 58, 72, 100, 178, 100]], num23: [14, 33, 26] },
+    { id: 107, name: '车载支架', num20: [98, 2], num21: [86, 14], num30: [60, 9, 5], num31: [[60, 40, 0], [120, 100], [22, 100, 77, 44, 10, 77, 198]], num23: [20, 5, 15] },
+    { id: 108, name: '智能台灯', num20: [63, 37], num21: [99, 1], num30: [55, 76, 67], num31: [[46, 71, 83], [77, 100], [77, 100, 65, 97, 9, 59, 100]], num23: [10, 20, 30, 40] },
+    { id: 109, name: '空气净化器', num20: [48, 52], num21: [8, 92], num30: [97, 60, 41], num31: [[55, 33, 53], [747, 52], [73, 100, 78, 81, 100, 77, 174]], num23: [14, 20, 36] },
+    { id: 1010, name: '扫地机器人', num20: [72, 28], num21: [22, 78], num30: [17, 10, 31], num31: [[77, 100, 58], [75, 85], [14, 250, 59, 44, 16, 50, 100]], num23: [200, 400, 500] }
+  ]
+})
+</script>
+```
+
+### 渲染 element 组件（plugin-render-element）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 element-plus 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+import { ElInput, ElInputNumber, ElSelect, ElCascader, ElDatePicker, ElTimeSelect } from 'element-plus'
+// ...
+VxeUIPluginRenderElement.component(ElInput)
+VxeUIPluginRenderElement.component(ElInputNumber)
+VxeUIPluginRenderElement.component(ElSelect)
+VxeUIPluginRenderElement.component(ElCascader)
+VxeUIPluginRenderElement.component(ElDatePicker)
+VxeUIPluginRenderElement.component(ElTimeSelect)
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-element-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 element-plus 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装，全局安装方式
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+##### 筛选 - 渲染
+
+**ElInput**
+
+使用 filterRender 配置 ElInput 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const nicknameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nicknameFilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #nameFilter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <el-input v-model="option.data" @input="changeFilterOption(option)"></el-input>
+        </div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: {},
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}`.indexOf(option.data) > -1
+        }
+        return true
+      },
+      slots: {
+        filter: 'nameFilter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+**ElDatePicker**
+
+使用 filterRender 配置 ElDatePicker 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const date1FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElDatePicker',
+  props: {
+    valueFormat: 'YYYY-MM-DD'
+  }
+})
+
+const date2FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElDatePicker',
+  props: {
+    type: 'datetime',
+    valueFormat: 'YYYY-MM-DD HH:mm:ss'
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date1FilterRender
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date2FilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #date1Filter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <el-date-picker v-model="option.data" value-format="YYYY-MM-DD" @change="changeFilterOption(option)"></el-date-picker>
+        </div>
+      </template>
+
+      <template #date2Filter="{ column }">
+        <div v-for="(option, index) in column.filters" :key="index">
+          <el-date-picker v-model="option.data" type="datetime" value-format="YYYY-MM-DD HH:mm:s" @change="changeFilterOption(option)"></el-date-picker>
+        </div>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        filter: 'date1Filter'
+      }
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        filter: 'date2Filter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+  }
+}
+</script>
+```
+
+**ElInput**
+
+使用 filterRender 配置 ElInput 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const nicknameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nicknameFilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #nameFloatingFilter="{ option, column }">
+        <el-input v-model="option.data" @input="changeFilterOption(option, column)"></el-input>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes, VxeTableDefines } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'nickname',
+      title: '商品编码',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: {},
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return `${row[column.field]}`.indexOf(option.data) > -1
+        }
+        return true
+      },
+      slots: {
+        floatingFilter: 'nameFloatingFilter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' },
+    { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem, column: VxeTableDefines.ColumnInfo) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+    $grid.saveFilterByEvent(new Event('change'), column)
+  }
+}
+</script>
+```
+
+**ElDatePicker**
+
+使用 filterRender 配置 ElDatePicker 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-grid v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import type { VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const date1FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElDatePicker',
+  props: {
+    valueFormat: 'YYYY-MM-DD'
+  }
+})
+
+const date2FilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElDatePicker',
+  props: {
+    type: 'datetime',
+    valueFormat: 'YYYY-MM-DD HH:mm:ss'
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date1FilterRender
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: date2FilterRender
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #date1FloatingFilter="{ option, column }">
+        <el-date-picker v-model="option.data" value-format="YYYY-MM-DD" @change="changeFilterOption(option, column)"></el-date-picker>
+      </template>
+
+      <template #date2FloatingFilter="{ option, column }">
+        <el-date-picker v-model="option.data" type="datetime" value-format="YYYY-MM-DD HH:mm:s" @change="changeFilterOption(option, column)"></el-date-picker>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes, VxeTableDefines } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const nameFilterRender = reactive<VxeColumnPropTypes.FilterRender>({
+  name: 'ElInput'
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  height: 400,
+  floatingFilterConfig: {
+    enabled: true
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', width: 80 },
+    {
+      field: 'name',
+      title: '商品名称',
+      minWidth: 140,
+      filters: [
+        { data: '' }
+      ],
+      filterRender: nameFilterRender
+    },
+    {
+      field: 'date1',
+      title: '上架日期',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        floatingFilter: 'date1FloatingFilter'
+      }
+    },
+    {
+      field: 'date2',
+      title: '创建时间',
+      minWidth: 200,
+      filters: [
+        { data: '' }
+      ],
+      filterMethod ({ option, row, column }) {
+        if (option.data) {
+          return row[column.field] === option.data
+        }
+        return true
+      },
+      filterRender: {},
+      slots: {
+        floatingFilter: 'date2FloatingFilter'
+      }
+    }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+    { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+  ]
+})
+
+const changeFilterOption = (option: VxeColumnPropTypes.FilterItem, column: VxeTableDefines.ColumnInfo) => {
+  const $grid = gridRef.value
+  if ($grid) {
+    $grid.updateFilterOptionStatus(option, !!option.data)
+    $grid.saveFilterByEvent(new Event('change'), column)
+  }
+}
+</script>
+```
+
+##### 单元格 - 渲染
+
+**ElSwitch**
+
+使用 cellRender 配置 ElSwitch 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  flag: boolean
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'flag', title: '上架状态', width: 200, cellRender: { name: 'ElSwitch' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', flag: true },
+    { id: 10002, name: '机械键盘', flag: false }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      flag: false
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #default_flag="{ row }">
+        <el-switch v-model="row.flag"></el-switch>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  flag: boolean
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'flag', title: '上架状态', width: 200, slots: { default: 'default_flag' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', flag: true },
+    { id: 10002, name: '机械键盘', flag: false }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      flag: false
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElRate**
+
+使用 cellRender 配置 ElRate 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'num', title: '评分', width: 200, cellRender: { name: 'ElRate' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: 3 },
+    { id: 10002, name: '机械键盘', num: 2 }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      name: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #default_num="{ row }">
+        <el-rate v-model="row.num"></el-rate>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140 },
+    { field: 'num', title: '评分', width: 200, slots: { default: 'default_num' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: 3 },
+    { id: 10002, name: '机械键盘', num: 2 }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      name: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+##### 可编辑 - 渲染
+
+**ElInput**
+
+使用 editRender 配置 ElInput 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'nickname', title: '商品编码', width: 200, editRender: { name: 'ElInput' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      VxeUI.modal.message({
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      VxeUI.modal.message({
+        content: '数据未改动！',
+        status: 'warning'
+      })
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+
+      <template #edit_nickname="{ row }">
+        <el-input v-model="row.nickname"></el-input>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  nickname: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name' } },
+    { field: 'nickname', title: '商品编码', width: 200, editRender: { autoFocus: true }, slots: { edit: 'edit_nickname' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+    { id: 10002, name: '机械键盘', nickname: '' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      VxeUI.modal.message({
+        content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+      })
+    } else {
+      VxeUI.modal.message({
+        content: '数据未改动！',
+        status: 'warning'
+      })
+    }
+  }
+}
+</script>
+```
+
+**ElInputNumber**
+
+使用 editRender 配置 ElInputNumber 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number | null
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    num: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'num', title: '库存数量', width: 200, align: 'center', editRender: { name: 'ElInputNumber' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: null },
+    { id: 10002, name: '机械键盘', num: 3 }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+
+      <template #edit_num="{ row }">
+        <el-input-number v-model="row.num"></el-input-number>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  num: number | null
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    num: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name' } },
+    { field: 'num', title: '库存数量', width: 200, align: 'center', editRender: { autoFocus: true }, slots: { edit: 'edit_num' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', num: null },
+    { id: 10002, name: '机械键盘', num: 3 }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElAutocomplete**
+
+使用 editRender 配置 ElAutocomplete 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const restaurants = [
+  { value: '家居', name: '家居' },
+  { value: '数码', name: '数码' },
+  { value: '服饰', name: '服饰' },
+  { value: '食品', name: '食品' }
+]
+
+const roleEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElAutocomplete',
+  props: {
+    fetchSuggestions (queryString: any, cb: (params: any) => void) {
+      const results = queryString ? restaurants.filter(item => (item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0)) : restaurants
+      // 模拟后端接口
+      setTimeout(() => {
+        cb(results)
+      }, 500 * Math.random())
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    role: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'role', title: '商品分类', width: 200, editRender: roleEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '' },
+    { id: 10002, name: '机械键盘', role: '数码' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_role="{ row }">
+        <el-autocomplete v-model="row.role" :fetch-suggestions="roleFetchSuggestions"></el-autocomplete>
+      </template>
+      <template #default_role="{ row }">
+        <span>{{ row.role }}</span>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const restaurants = [
+  { value: '家居', name: '家居' },
+  { value: '数码', name: '数码' },
+  { value: '服饰', name: '服饰' },
+  { value: '食品', name: '食品' }
+]
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    role: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'role', title: '商品分类', width: 200, editRender: { autoFocus: true }, slots: { edit: 'edit_role', default: 'default_role' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '' },
+    { id: 10002, name: '机械键盘', role: '数码' }
+  ]
+})
+
+const roleFetchSuggestions = (queryString: any, cb: (params: any) => void) => {
+  const results = queryString ? restaurants.filter(item => (item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0)) : restaurants
+  // 模拟后端接口
+  setTimeout(() => {
+    cb(results)
+  }, 500 * Math.random())
+}
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElSelect**
+
+使用 editRender 配置 ElSelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElSelect',
+  options: [
+    { label: '线上', value: '1' },
+    { label: '线下', value: '0' }
+  ]
+})
+
+const sexListEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElSelect',
+  props: {
+    multiple: true
+  },
+  options: [
+    { label: '线上', value: '1' },
+    { label: '线下', value: '0' }
+  ],
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams)
+    }
+  }
+})
+
+const allList = [
+  { label: '数码', value: '数码' },
+  { label: '家电', value: '家电' },
+  { label: '服饰', value: '服饰' },
+  { label: '食品', value: '食品' }
+]
+
+const roleEditRender = reactive<VxeColumnPropTypes.EditRender & { props: any }>({
+  name: 'ElSelect',
+  options: [],
+  props: {
+    remote: true,
+    loading: false,
+    filterable: true,
+    remoteShowSuffix: true,
+    remoteMethod (query: string) {
+      if (query) {
+        roleEditRender.props.loading = true
+        setTimeout(() => {
+          roleEditRender.props.loading = false
+          roleEditRender.options = allList.filter((item) => {
+            return item.label.toLowerCase().includes(query.toLowerCase())
+          })
+        }, 200)
+      } else {
+        roleEditRender.options = []
+      }
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'sex', title: '销售渠道', width: 140, editRender: sexEditRender },
+    { field: 'sexList', title: '销售渠道（多选）', width: 200, editRender: sexListEditRender },
+    { field: 'role', title: '商品分类', width: 140, editRender: roleEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', sexList: [] },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '', sexList: ['0', '1'] },
+    { id: 10003, name: '4K 显示器', role: '', sex: '', sexList: ['0'] }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      name: '',
+      role: '',
+      sex: '',
+      sexList: []
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+
+      <template #default_sex="{ row }">
+        <span>{{ formatSexLabel([row.sex]) }}</span>
+      </template>
+      <template #edit_sex="{ row }">
+        <el-select v-model="row.sex">
+          <el-option v-for="item in sexOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+        </el-select>
+      </template>
+
+      <template #default_sexList="{ row }">
+        <span>{{ formatSexLabel(row.sexList) }}</span>
+      </template>
+      <template #edit_sexList="{ row }">
+        <el-select v-model="row.sexList" multiple @change="sexListChangeEvent">
+          <el-option v-for="item in sexOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+        </el-select>
+      </template>
+
+      <template #default_role="{ row }">
+        <span>{{ row.role }}</span>
+      </template>
+      <template #edit_role="{ row }">
+        <el-select v-model="row.role" :loading="roleLoading" :remote-method="roleRemoteMethod" filterable remote remote-show-suffix>
+          <el-option v-for="item in roleOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+        </el-select>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  role: string
+  sex: string
+  sexList: string[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const sexOptions = ref([
+  { label: '线上', value: '1' },
+  { label: '线下', value: '0' }
+])
+
+const allList = [
+  { label: '数码', value: '数码' },
+  { label: '家电', value: '家电' },
+  { label: '服饰', value: '服饰' },
+  { label: '食品', value: '食品' }
+]
+const roleOptions = ref<any[]>([])
+const roleLoading = ref(false)
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name' } },
+    { field: 'sex', title: '销售渠道', width: 140, editRender: {}, slots: { default: 'default_sex', edit: 'edit_sex' } },
+    { field: 'sexList', title: '销售渠道（多选）', width: 200, editRender: {}, slots: { default: 'default_sexList', edit: 'edit_sexList' } },
+    { field: 'role', title: '商品分类', width: 140, editRender: {}, slots: { default: 'default_role', edit: 'edit_role' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', sexList: [] },
+    { id: 10002, name: '机械键盘', role: '家电', sex: '', sexList: ['0', '1'] },
+    { id: 10003, name: '4K 显示器', role: '', sex: '', sexList: ['0'] }
+  ]
+})
+
+const formatSexLabel = (sexList: string[]) => {
+  if (sexList) {
+    return sexList.map(sex => {
+      const item = sexOptions.value.find(item => item.value === sex)
+      return item ? item.label : sex
+    }).join(',')
+  }
+  return ''
+}
+
+const roleRemoteMethod = (query: string) => {
+  if (query) {
+    roleLoading.value = true
+    setTimeout(() => {
+      roleLoading.value = false
+      roleOptions.value = allList.filter((item) => {
+        return item.label.toLowerCase().includes(query.toLowerCase())
+      })
+    }, 200)
+  } else {
+    roleOptions.value = []
+  }
+}
+const sexListChangeEvent = (eventParams) => {
+  console.log(eventParams)
+}
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      name: '',
+      role: '',
+      sex: '',
+      sexList: []
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElCascader**
+
+使用 editRender 配置 ElCascader 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  region: number[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const regionList = [
+  {
+    label: '北京',
+    value: 1,
+    children: [
+      { value: 3, label: '东城区' },
+      { value: 4, label: '西城区' }
+    ]
+  },
+  {
+    label: '上海',
+    value: 21,
+    children: [
+      { value: 23, label: '黄浦区' },
+      { value: 24, label: '卢湾区' }
+    ]
+  },
+  {
+    label: '广东',
+    value: 42,
+    children: [
+      { value: 43, label: '广州市' },
+      { value: 67, label: '深圳市' }
+    ]
+  }
+]
+
+const regionEditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElCascader',
+  props: {
+    options: regionList
+  },
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams)
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    region: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'region', title: '发货地区', width: 200, editRender: regionEditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', region: [] },
+    { id: 10002, name: '机械键盘', region: [21, 24] }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+      <template #default_name="{ row }">
+        <span>{{ row.name }}</span>
+      </template>
+
+      <template #edit_region="{ row }">
+        <el-cascader v-model="row.region" :options="regionList"></el-cascader>
+      </template>
+      <template #default_region="{ row }">
+        <span>{{ formatRegionLabel(row.region) }}</span>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  region: number[]
+}
+
+interface RegionVO {
+  label: string
+  value: number
+  children?: RegionVO[]
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const regionList: RegionVO[] = [
+  {
+    label: '北京',
+    value: 1,
+    children: [
+      { value: 3, label: '东城区' },
+      { value: 4, label: '西城区' }
+    ]
+  },
+  {
+    label: '上海',
+    value: 21,
+    children: [
+      { value: 23, label: '黄浦区' },
+      { value: 24, label: '卢湾区' }
+    ]
+  },
+  {
+    label: '广东',
+    value: 42,
+    children: [
+      { value: 43, label: '广州市' },
+      { value: 67, label: '深圳市' }
+    ]
+  }
+]
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    region: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name', default: 'default_name' } },
+    { field: 'region', title: '发货地区', width: 200, editRender: { autoFocus: true }, slots: { edit: 'edit_region', default: 'default_region' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', region: [] },
+    { id: 10002, name: '机械键盘', region: [21, 24] }
+  ]
+})
+
+const getLabelByValue = (vals: number[], list: RegionVO[], separator = '-') => {
+  let currentList = list
+  const labels: string[] = []
+  for (let i = 0; i < vals.length; i++) {
+    const targetValue = vals[i]
+    const found = currentList.find(item => item.value === targetValue)
+    if (!found) {
+      return ''
+    }
+    labels.push(found.label)
+    if (i < vals.length - 1) {
+      if (!found.children) {
+        return ''
+      }
+      currentList = found.children
+    }
+  }
+  return labels.join(separator)
+}
+
+const formatRegionLabel = (regionVals: number[]) => {
+  return getLabelByValue(regionVals, regionList)
+}
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElDatePicker**
+
+使用 editRender 配置 ElDatePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps, VxeColumnPropTypes } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const date1EditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElDatePicker',
+  props: {
+    type: 'date',
+    valueFormat: 'YYYY-MM-DD'
+  }
+})
+
+const date2EditRender = reactive<VxeColumnPropTypes.EditRender>({
+  name: 'ElDatePicker',
+  props: {
+    type: 'datetime',
+    valueFormat: 'YYYY-MM-DD HH:mm:ss'
+  },
+  events: {
+    change (cellParams, eventParams) {
+      const { row, column } = cellParams
+      console.log('change', row, column.field, eventParams)
+    }
+  }
+})
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    date1: [
+      { required: true, content: '请输入' }
+    ],
+    date2: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'date1', title: '上架日期', width: 200, editRender: date1EditRender },
+    { field: 'date2', title: '创建时间', width: 220, editRender: date2EditRender }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_date1="{ row }">
+        <el-date-picker v-model="row.date1" type="date" value-format="YYYY-MM-DD"></el-date-picker>
+      </template>
+
+      <template #edit_date2="{ row }">
+        <el-date-picker v-model="row.date2" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" @change="date2ChangeEvent"></el-date-picker>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  date1: string
+  date2: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions: VxeGridProps<RowVO> = {
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    date1: [
+      { required: true, content: '请输入' }
+    ],
+    date2: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'date1', title: '上架日期', width: 200, editRender: { autoFocus: true }, slots: { edit: 'edit_date1' } },
+    { field: 'date2', title: '创建时间', width: 220, editRender: { autoFocus: true }, slots: { edit: 'edit_date2' } }
+
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+    { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30' }
+  ]
+}
+
+const date2ChangeEvent = (eventParams) => {
+  console.log(eventParams)
+}
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+**ElTimePicker**
+
+使用 editRender 配置 ElTimeSelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  time: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    time: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { name: 'ElInput' } },
+    { field: 'time', title: '上架时间', width: 200, editRender: { name: 'ElTimeSelect' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', time: '' },
+    { id: 10002, name: '机械键盘', time: '10:30' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-grid ref="gridRef" v-bind="gridOptions">
+      <template #edit_name="{ row }">
+        <el-input v-model="row.name"></el-input>
+      </template>
+
+      <template #edit_time="{ row }">
+        <el-time-select v-model="row.time"></el-time-select>
+      </template>
+    </vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { ElMessageBox } from 'element-plus'
+import type { VxeGridInstance, VxeGridProps } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  name: string
+  time: string
+}
+
+const gridRef = ref<VxeGridInstance<RowVO>>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row'
+  },
+  editRules: {
+    time: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 60 },
+    { type: 'seq', title: '序号', width: 80 },
+    { field: 'name', title: '商品名称', minWidth: 140, editRender: { autoFocus: true }, slots: { edit: 'edit_name' } },
+    { field: 'time', title: '上架时间', width: 200, editRender: { autoFocus: true }, slots: { edit: 'edit_time' } }
+  ],
+  data: [
+    { id: 10001, name: '无线蓝牙耳机', time: '' },
+    { id: 10002, name: '机械键盘', time: '10:30' }
+  ]
+})
+
+const insertEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const record = {
+      nickname: ''
+    }
+    const { row: newRow } = await $grid.insert(record)
+    $grid.setEditRow(newRow)
+  }
+}
+
+const saveEvent = () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const { insertRecords, removeRecords, updateRecords } = $grid.getRecordset()
+    if (insertRecords.length || removeRecords.length || updateRecords.length) {
+      ElMessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+    } else {
+      ElMessageBox.alert('数据未改动！')
+    }
+  }
+}
+</script>
+```
+
+### 数据校验（plugin-validator）
+
+**插件说明**：该插件在表格或表单中提供了常用的校验
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginValidator from '@vxe-ui/plugin-validator'
+// ...
+
+VxeUI.use(VxeUIPluginValidator)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-validator-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Grid 配置式高级表格
+
+**常用校验**
+
+通过 editRules 配置常用校验规则，支持内置的手机号、邮箱、身份证等校验
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="saveEvent">校验</vxe-button>
+    <vxe-grid ref="gridRef" v-bind="gridOptions"></vxe-grid>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeUI } from 'vxe-pc-ui'
+import type { VxeGridProps, VxeGridInstance } from 'vxe-table'
+
+interface RowVO {
+  id: number
+  mobile: string
+  email: string
+  idCard: string
+  ipAddress: string
+  url: string
+  plateNumber: string
+}
+
+const gridRef = ref<VxeGridInstance>()
+
+const gridOptions = reactive<VxeGridProps<RowVO>>({
+  border: true,
+  showOverflow: true,
+  keepSource: true,
+  editConfig: {
+    trigger: 'click',
+    mode: 'row',
+    showStatus: true
+  },
+  editRules: {
+    mobile: [
+      { required: true, validator: 'MOBILE_NUMBER' }
+    ],
+    email: [
+      { required: true, validator: 'EMAIL_ADDRESS' }
+    ],
+    idCard: [
+      { required: true, validator: 'IDENTITY_CARD' }
+    ],
+    ipAddress: [
+      { required: true, validator: 'IP_ADDRESS' }
+    ],
+    url: [
+      { required: true, validator: 'URL' }
+    ],
+    plateNumber: [
+      { required: true, validator: 'PLATE_NUMBER' }
+    ]
+  },
+  columns: [
+    { field: 'mobile', title: '手机号', editRender: { name: 'VxeInput' } },
+    { field: 'email', title: '邮箱', editRender: { name: 'VxeInput' } },
+    { field: 'idCard', title: '身份证号码', editRender: { name: 'VxeInput' } },
+    { field: 'ipAddress', title: 'IP 地址', editRender: { name: 'VxeInput' } },
+    { field: 'url', title: 'URL', editRender: { name: 'VxeInput' } },
+    { field: 'plateNumber', title: '车牌号码', editRender: { name: 'VxeInput' } }
+  ],
+  data: [
+    { id: 10001, mobile: '', email: '', idCard: '', ipAddress: '', url: '', plateNumber: '' },
+    { id: 10002, mobile: '13600000003', email: '456@163.com', idCard: '111111191211111111', ipAddress: '192.168.0.2', url: 'https://vxetable.cn', plateNumber: '粤A99999' },
+    { id: 10003, mobile: '13600000002', email: 'abc@163.com', idCard: '111111191311111511', ipAddress: '192.168.0.3', url: 'https://vxeui.com', plateNumber: '京A99999' },
+    { id: 10004, mobile: '13600000004', email: '2536@163.com', idCard: '111111125363581511', ipAddress: '192.168.0.4', url: 'https://vxeui.com', plateNumber: '京A99999' }
+  ]
+})
+
+const saveEvent = async () => {
+  const $grid = gridRef.value
+  if ($grid) {
+    const errMap = await $grid.validate(true)
+    if (errMap) {
+      VxeUI.modal.message({
+        content: '请将必填项填写正确',
+        status: 'error'
+      })
+    } else {
+      VxeUI.modal.message({
+        content: '校验完成',
+        status: 'success'
+      })
+    }
+  }
+}
 </script>
 ```
 

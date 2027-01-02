@@ -1,15 +1,15 @@
 ---
 name: vxe-table
-description: 基于 vxe-table 的 Vue 2 数据表格代码。当用户要求使用 vxe-table 创建数据表格，涉及列定义（vxe-column）、排序、筛选、冻结列、单元格编辑、树结构（treeConfig）、展开行、合并单元格、行/列拖拽、虚拟滚动、右键菜单、工具栏、导入导出打印、分页、校验等表格能力时使用。普通表单/表单设计器不要用本组件；表格选择器用 table-select。
+description: 基于 vxe-table 的 Vue 2 基础表格代码。当用户要求使用 vxe-table 创建基础表格，涉及列定义（vxe-column）、排序、筛选、冻结列、单元格编辑、树结构（treeConfig）、展开行、合并单元格、行/列拖拽、虚拟滚动、右键菜单、工具栏、导入导出打印、分页、校验等表格能力时使用。普通表单/表单设计器不要用本组件；表格选择器用 table-select。
 ---
 
-# vxe-table 数据表格
+# vxe-table 基础表格
 
 用于展示结构化数据的表格组件，支持丰富的列能力与交互。
 
 命名约定与易混点：
 
-- `vxe-table` 来自 `vxe-table` 包，是数据表格；`vxe-grid` 是「表格 + 工具栏 + 分页 + 表单」的组合组件（见 grid 文件），只需要纯表格时用 `vxe-table`。
+- `vxe-table` 来自 `vxe-table` 包，是基础表格；`vxe-grid` 是配置式高级表格（表格 + 工具栏 + 分页 + 表单的组合组件，见 grid 文件），只需要纯表格时用 `vxe-table`。
 - 列用 `<vxe-column>` 子标签定义（`field`、`title`、`type`、`width` 等），数据用 `:data` 绑定；Vue 2 示例配置集中在 `data` 返回的对象并通过 `v-bind` 或单属性绑定。
 - 复杂配置集中在对象参数：`columnConfig`（列）、`rowConfig`（行）、`cellConfig`（单元格）、`headerCellConfig`（表头单元格）、`footerCellConfig`（表尾单元格）、`sortConfig`（排序）、`filterConfig`（筛选）、`treeConfig`（树）、`editConfig`（编辑）、`expansionConfig`（展开行）、`mergeConfig`（合并）、`menuConfig`（菜单）、`toolbarConfig`（工具栏）、`pagerConfig`（分页）、`validConfig`（校验）、`checkboxConfig`/`radioConfig`（选择）、`scrollbarConfig`（滚动条）、`customConfig`（列个性化）、`colDragConfig`/`rowDragConfig`（拖拽）、`resizableConfig`（拖拽尺寸）、`aggregateConfig`（分组聚合）、`seqConfig`（序号）、`transferConfig` 等。
 - 表格实例方法通过 `this.$refs.xxx` 获取：常用 `loadData`/`reloadData`/`clearData`/`insert`/`remove`/`update`/`commitProxy`/`queryData`/`getTableData`/`getCurrentRecord`/`setRowKey` 等。
@@ -52731,6 +52731,5260 @@ export default {
       rowConfig,
       editConfig,
       resizableConfig
+    }
+  }
+}
+</script>
+```
+
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other3`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（纯 JS 版），不重写语法。
+
+### 导出 PDF（plugin-export-pdf）
+
+**插件说明**：该插件用于支持在表格中导出 PDF 文件，基于 jspdf 实现
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-export-pdf jspdf@3.0.4
+```
+
+**使用（方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+'<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.js"></script>'
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportPDF from '@vxe-ui/plugin-export-pdf'
+// ...
+
+// 确保 window.jsPDF 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginExportPDF, {
+  // 安装中文字体
+  // fontName: 'SourceHanSans-Normal',
+  // fonts: [
+  //   {
+  //     fontName: 'SourceHanSans-Normal',
+  //     fontUrl: 'https://cdn.jsdelivr.net/npm/@vxe-ui/plugin-export-pdf/fonts/source-han-sans-normal.js' // 字体库非常大，建议下载到项目本地
+  //   }
+  // ]
+})
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportPDF from '@vxe-ui/plugin-export-pdf'
+import { jsPDF } from 'jspdf'
+// ...
+
+VxeUI.use(VxeUIPluginExportPDF, {
+  jsPDF,
+  // 安装中文字体
+  // fontName: 'SourceHanSans-Normal',
+  // fonts: [
+  //   {
+  //     fontName: 'SourceHanSans-Normal',
+  //     fontUrl: 'https://cdn.jsdelivr.net/npm/@vxe-ui/plugin-export-pdf/fonts/source-han-sans-normal.js' // 字体库非常大，建议下载到项目本地
+  //   }
+  // ]
+})
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-export-pdf-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 该导出插件基于 jsPDF 库实现，具体开源协议请自行去查看对应的库
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 使用 NPM 安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+**导出 PDF 文件**
+
+通过手动调用 exportData 方法可以直接导出文件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">直接导出 PDF 文件</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量"></vxe-column>
+      <vxe-column field="address" title="发货地"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+      { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: 356 }]
+    return {
+      tableData,
+      footerData
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'pdf'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**使用工具栏**
+
+可以通过 export-config.type 设置默认选择类型
+
+```vue
+<template>
+  <div>
+    <vxe-toolbar ref="toolbarRef" export></vxe-toolbar>
+    <vxe-table border ref="tableRef" :export-config="{ type: 'pdf' }" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+      { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+    ]
+    return {
+      tableData
+    }
+  },
+  mounted() {
+    const $table = this.$refs.tableRef
+    const $toolbar = this.$refs.toolbarRef
+    if ($table && $toolbar) {
+      $table.connect($toolbar)
+    }
+  }
+}
+</script>
+```
+
+**高级导出**
+
+通过调用 openExport 方法打开导出面板，可以自定义更多的设置
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">高级导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :export-config="{ type: 'pdf' }" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+      { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: 666 }]
+    return {
+      tableData,
+      footerData
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.openExport()
+      }
+    }
+  }
+}
+</script>
+```
+
+### 导入/导出 XLSX（plugin-export-xlsx）
+
+**插件说明**：该插件用于支持在表格中导出导入导出 XLSX 文件，基于 exceljs 实现
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-export-xlsx exceljs@4.4.0
+```
+
+**使用（使用 NPM 安装，方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx'
+// ...
+
+// 确保 window.ExcelJS 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginExportXLSX)
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**使用（使用 NPM 安装，方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import VxeUIPluginExportXLSX from '@vxe-ui/plugin-export-xlsx'
+import ExcelJS from 'exceljs'
+// ...
+
+VxeUI.use(VxeUIPluginExportXLSX, {
+  ExcelJS
+})
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-export-xlsx-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 该导出插件基于 exceljs 库实现，具体开源协议请自行去查看对应的库
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+**导出 XLSX 文件**
+
+通过手动调用 exportData 方法可以直接导出文件，导出时单元格类型默认是自动转换的，如果是需要字符串类型，可以通过 column.cell-type 设置
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-table show-footer ref="tableRef" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量" :formatter="ageFormatter" :footer-formatter="ageFooterFormatter"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+      <vxe-column field="cardNo1" title="交易流水号"></vxe-column>
+      <vxe-column field="cardNo2" title="交易流水号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: '999', no1: 356 }]
+    return {
+      tableData,
+      footerData
+    }
+  },
+  methods: {
+    ageFormatter({ cellValue }) {
+      return `内容：${cellValue}`
+    },
+    ageFooterFormatter({ itemValue }) {
+      return `尾部：${itemValue}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**导入 XLSX 格式**
+
+导入数据时需要列字段匹配上，可以在导出时将参数设置为 original 源数据导出
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-button @click="importEvent">直接导入 XLSX 文件</vxe-button>
+    <vxe-table border height="500" ref="tableRef" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="sex" title="性别"></vxe-column>
+      <vxe-column field="age" title="年龄"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, address: '浙江杭州' },
+      { id: 10002, name: '机械键盘', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 24, address: '上海' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx',
+          original: true
+        })
+      }
+    },
+    importEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.importData({
+          types: ['xlsx']
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**格式化单元格内容**
+
+通过 可以格式化导出单元格的内容 优先级 > > ，两者区别是一个会显示在单元格中，一个不会显示在单元格中
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道" :cell-render="sexCellRender"></vxe-column>
+      <vxe-column field="age" title="库存数量" :export-method="ageExportMethod" :footer-export-method="ageFooterExportMethod"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: '999', no1: 356 }]
+    const sexCellRender = {
+      name: 'FormatSelect',
+      options: [
+        { label: '线下', value: '0' },
+        { label: '线上', value: '1' }
+      ]
+    }
+    return {
+      tableData,
+      footerData,
+      sexCellRender
+    }
+  },
+  methods: {
+    ageExportMethod({ row }) {
+      return `内容：${row.age}`
+    },
+    ageFooterExportMethod({ row }) {
+      return `尾部：${row.age}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道" :cell-render="sexCellRender"></vxe-column>
+      <vxe-column field="age" title="库存数量" :formatter="ageFormatter" :footer-formatter="ageFooterFormatter"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: '999', no1: 356 }]
+    const sexCellRender = {
+      name: 'FormatSelect',
+      options: [
+        { label: '线下', value: '0' },
+        { label: '线上', value: '1' }
+      ]
+    }
+    return {
+      tableData,
+      footerData,
+      sexCellRender
+    }
+  },
+  methods: {
+    ageFormatter({ row }) {
+      return `内容：${row.age}`
+    },
+    ageFooterFormatter({ row }) {
+      return `尾部：${row.age}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**导出插槽模板内容**
+
+通过 来格式化导出单元格的内容
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出 XLSX 文件</vxe-button>
+    <vxe-table border ref="tableRef" :export-config="exportConfig" :data="tableData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="sex" title="销售渠道" :cell-render="sexCellRender"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="describe" title="商品详情" :export-method="describeExportMethod">
+        <template #default="{ row }">
+          <div>商品编号：{{ row.no1 }}</div>
+          <div>商品分类：{{ row.role }}</div>
+          <div>库存数量：{{ row.age }}</div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', age: 28, no1: '028', no2: '028', describe: '' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '0', age: 36, no1: '220', no2: '220', describe: '' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '1', age: 44, no1: '003200', no2: '003200', describe: '' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '0', age: 38, no1: '02040', no2: '02040', describe: '' }
+    ]
+    const exportConfig = {
+      async sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow, i) => {
+          // 设置行高
+          if (i > 2) {
+            excelRow.height = 80
+          }
+        })
+      }
+    }
+    const sexCellRender = {
+      name: 'FormatSelect',
+      options: [
+        { label: '线下', value: '0' },
+        { label: '线上', value: '1' }
+      ]
+    }
+    return {
+      tableData,
+      exportConfig,
+      sexCellRender
+    }
+  },
+  methods: {
+    describeExportMethod({ row }) {
+      return `自定义商品编号：${row.no1}\n自定义商品分类：${row.role}\n自定义库存数量：${row.age}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**使用工具栏**
+
+可以通过 export-config.type 设置默认选择类型
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-footer show-overflow ref="tableRef" :column-config="columnConfig" :export-config="exportConfig" :data="tableData" :merge-cells="mergeCells" :footer-data="footerData">
+      <vxe-column type="checkbox" width="70"></vxe-column>
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="code" title="商品编码" cell-type="string"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="num1" title="利润" :cell-render="{ name: 'FormatNumberInput', props: { type: 'float' } }"></vxe-column>
+        <vxe-column field="num2" title="利润（负数标红）" :cell-render="{ name: 'FormatNumberInput', showNegativeStatus: true, props: { type: 'float' } }"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="amount1" title="成交金额" :cell-render="{ name: 'FormatNumberInput', props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="amount2" title="成交金额（负数标红）" :cell-render="{ name: 'FormatNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="imgUrl" title="图片" width="80" :cell-render="imgUrlCellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' },
+      { id: 10002, name: '机械键盘', code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { id: 10003, name: '4K 显示器', code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' },
+      { id: 10004, name: '智能手表', code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { id: 10005, name: '便携音箱', code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' },
+      { id: 10006, name: '移动电源', code: '000369877575', num1: 1000000000, num2: -990000, amount1: -0.11, amount2: -990000, imgUrl: 'https://vxeui.com/resource/img/fj124.jpeg' }
+    ]
+    const footerData = [{ checkbox: '合计', name: '共 6 款', no1: 356 }]
+    const imgUrlCellRender = {
+      name: 'VxeImage',
+      props: {
+        width: 36,
+        height: 36
+      }
+    }
+    const columnConfig = {
+      resizable: true
+    }
+    const mergeCells = [
+      { row: 0, col: 2, rowspan: 1, colspan: 2 },
+      { row: 2, col: 2, rowspan: 2, colspan: 1 }
+    ]
+    const exportConfig = {
+      type: 'xlsx'
+    }
+    return {
+      tableData,
+      footerData,
+      imgUrlCellRender,
+      columnConfig,
+      mergeCells,
+      exportConfig
+    }
+  }
+}
+</script>
+```
+
+**高级导出**
+
+通过调用 openExport 方法打开导出面板，可以自定义更多的设置 如果想导出图片，需确保图片是有效链接，且允许跨域获取，否则不支持导出图片
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">高级导出</vxe-button>
+    <vxe-table border show-footer show-overflow ref="tableRef" :column-config="columnConfig" :edit-config="editConfig" :export-config="exportConfig" :menu-config="menuConfig" :data="tableData" :merge-cells="mergeCells" :footer-data="footerData">
+      <vxe-column type="checkbox" width="70"></vxe-column>
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称" :edit-render="{ name: 'VxeInput' }"></vxe-column>
+      <vxe-column field="code" title="商品编码" cell-type="string" :edit-render="{ name: 'VxeInput' }"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="num1" title="利润" :edit-render="{ name: 'VxeNumberInput', props: { type: 'float' } }"></vxe-column>
+        <vxe-column field="num2" title="利润（负数标红）" :edit-render="{ name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'float' } }"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="amount1" title="成交金额" :edit-render="{ name: 'VxeNumberInput', props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="amount2" title="成交金额（负数标红）" :edit-render="{ name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="imgUrl" title="图片" width="80" :cell-render="imgUrlCellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' },
+      { id: 10002, name: '机械键盘', code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' },
+      { id: 10003, name: '4K 显示器', code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' },
+      { id: 10004, name: '智能手表', code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' },
+      { id: 10005, name: '便携音箱', code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' },
+      { id: 10006, name: '移动电源', code: '000369877575', num1: 1000000000, num2: -990000, amount1: -0.11, amount2: -990000, imgUrl: 'https://vxeui.com/resource/img/fj124.jpeg' }
+    ]
+    const footerData = [{ checkbox: '合计', name: '共 6 款', no1: 356 }]
+    const imgUrlCellRender = {
+      name: 'VxeImage',
+      props: {
+        width: 36,
+        height: 36
+      }
+    }
+    const columnConfig = {
+      resizable: true
+    }
+    const editConfig = {
+      trigger: 'click',
+      mode: 'cell'
+    }
+    const mergeCells = [
+      { row: 0, col: 2, rowspan: 1, colspan: 2 },
+      { row: 2, col: 2, rowspan: 2, colspan: 1 }
+    ]
+    const exportConfig = {
+      type: 'xlsx'
+    }
+    const menuConfig = {
+      body: {
+        options: [[{ code: 'EXPORT_ALL', name: '导出.xlsx' }]]
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      imgUrlCellRender,
+      columnConfig,
+      editConfig,
+      mergeCells,
+      exportConfig,
+      menuConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.openExport()
+      }
+    }
+  }
+}
+</script>
+```
+
+**导出隐藏列**
+
+当导出表格数据时时，需要额外导出隐藏列时可以使用 . 额外设置导出隐藏的列，如果同时设置 . 或 . 则会被覆盖；哈还可以同时设置 . 来排除指定列
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">直接导出</vxe-button>
+    <vxe-button status="primary" @click="opentEvent">高级导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :export-config="exportConfig" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="id" title="ID" width="80" :visible="false"></vxe-column>
+      <vxe-colgroup title="商品信息" field="group1">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量" :formatter="ageFormatter" :footer-formatter="ageFooterFormatter"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+      <vxe-column field="cardNo1" title="交易流水号"></vxe-column>
+      <vxe-column field="cardNo2" title="交易流水号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: '999', no1: 356 }]
+    const exportConfig = {
+      type: 'xlsx',
+      extraFields: ['id']
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    ageFormatter({ cellValue }) {
+      return `内容：${cellValue}`
+    },
+    ageFooterFormatter({ itemValue }) {
+      return `尾部：${itemValue}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData()
+      }
+    },
+    opentEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.openExport()
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">导出指定列</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="id" title="ID" width="80" :visible="false"></vxe-column>
+      <vxe-colgroup title="商品信息" field="group1">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="age" title="库存数量" :formatter="ageFormatter" :footer-formatter="ageFooterFormatter"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+      <vxe-column field="cardNo1" title="交易流水号"></vxe-column>
+      <vxe-column field="cardNo2" title="交易流水号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', age: 28, no1: '028', no2: '028', cardNo1: '60001234567', cardNo2: '60001234567' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', age: 36, no1: '220', no2: '220', cardNo1: '50001234567', cardNo2: '50001234567' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', age: 44, no1: '003200', no2: '003200', cardNo1: '70001234567', cardNo2: '70001234567' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', age: 38, no1: '02040', no2: '02040', cardNo1: '10001234567', cardNo2: '10001234567' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', age: '999', no1: 356 }]
+    return {
+      tableData,
+      footerData
+    }
+  },
+  methods: {
+    ageFormatter({ cellValue }) {
+      return `内容：${cellValue}`
+    },
+    ageFooterFormatter({ itemValue }) {
+      return `尾部：${itemValue}`
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx',
+          columns: [
+            { field: 'seq' },
+            { field: 'id' },
+            {
+              field: 'group1',
+              children: [{ field: 'name' }]
+            },
+            { field: 'no1' },
+            { field: 'cardNo2' }
+          ]
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**大数据量导出**
+
+当启用虚拟滚动后，可以配合 或 来格式化单元格值
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="exportEvent">高级导出</vxe-button>
+    <vxe-table border show-footer show-overflow height="600" ref="tableRef" :loading="loading" :column-config="columnConfig" :edit-config="editConfig" :export-config="exportConfig" :data="tableData" :merge-cells="mergeCells" :footer-data="footerData">
+      <vxe-column type="checkbox" width="70"></vxe-column>
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称" :edit-render="{ name: 'VxeInput' }"></vxe-column>
+      <vxe-column field="code" title="商品编码" cell-type="string" :edit-render="{ name: 'VxeInput' }"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="num1" title="利润" :edit-render="{ name: 'VxeNumberInput', props: { type: 'float' } }"></vxe-column>
+        <vxe-column field="num2" title="利润（负数标红）" :edit-render="{ name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'float' } }"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="amount1" title="成交金额" :edit-render="{ name: 'VxeNumberInput', props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="amount2" title="成交金额（负数标红）" :edit-render="{ name: 'VxeNumberInput', showNegativeStatus: true, props: { type: 'amount', showCurrency: true } }"></vxe-column>
+      <vxe-column field="imgUrl" title="图片" width="80" :cell-render="imgUrlCellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const loading = false
+    const tableData = []
+    const footerData = [{ checkbox: '合计', name: '共 200 款', no1: 356 }]
+    const imgUrlCellRender = {
+      name: 'VxeImage',
+      props: {
+        width: 36,
+        height: 36
+      }
+    }
+    const columnConfig = {
+      resizable: true
+    }
+    const editConfig = {
+      trigger: 'click',
+      mode: 'cell'
+    }
+    const mergeCells = [
+      { row: 0, col: 2, rowspan: 1, colspan: 2 },
+      { row: 2, col: 2, rowspan: 2, colspan: 1 }
+    ]
+    const exportConfig = {
+      type: 'xlsx'
+    }
+    return {
+      loading,
+      tableData,
+      footerData,
+      imgUrlCellRender,
+      columnConfig,
+      editConfig,
+      mergeCells,
+      exportConfig
+    }
+  },
+  methods: {
+    // 模拟后端接口
+    loadList(size) {
+      this.loading = true
+      setTimeout(() => {
+        const list = []
+        for (let i = 0; i < size; i++) {
+          if (i % 5 === 0) {
+            list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '000528697411', num1: 0.32, num2: -0.11, amount1: 1000000000, amount2: -0.11, imgUrl: 'https://vxeui.com/resource/img/fj586.png' })
+          } else if (i % 4 === 0) {
+            list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '001236598563', num1: null, num2: 100000, amount1: -990000, amount2: 4, imgUrl: 'https://vxeui.com/resource/img/fj573.jpeg' })
+          } else if (i % 3 === 0) {
+            list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '001499675653', num1: 100000, num2: null, amount1: 1, amount2: 100000, imgUrl: 'https://vxeui.com/resource/img/fj567.jpeg' })
+          } else if (i % 2 === 0) {
+            list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '002568967545', num1: -0.11, num2: 1000000000, amount1: null, amount2: 1000000000, imgUrl: 'https://vxeui.com/resource/img/fj577.jpg' })
+          } else {
+            list.push({ id: 100000 + i, name: `商品${i + 1}`, code: '005233368777', num1: -990000, num2: 28, amount1: 100000, amount2: null, imgUrl: 'https://vxeui.com/resource/img/bq673.gif' })
+          }
+        }
+        this.tableData = list
+        this.loading = false
+      }, 300)
+    },
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.openExport()
+      }
+    }
+  },
+  created() {
+    this.loadList(200)
+  }
+}
+</script>
+```
+
+##### 自定义样式
+
+**边框**
+
+通过设置 .sheetMethod 设置边框样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow) => {
+          excelRow.eachCell((excelCell) => {
+            // 设置单元格边框
+            excelCell.border = {
+              top: {
+                style: 'thin',
+                color: {
+                  argb: 'ff0000'
+                }
+              },
+              left: {
+                style: 'thin',
+                color: {
+                  argb: 'ff0000'
+                }
+              },
+              bottom: {
+                style: 'thin',
+                color: {
+                  argb: 'ff0000'
+                }
+              },
+              right: {
+                style: 'thin',
+                color: {
+                  argb: 'ff0000'
+                }
+              }
+            }
+          })
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**字体**
+
+通过设置 .sheetMethod 设置字体样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow) => {
+          excelRow.eachCell((excelCell) => {
+            // 设置单元格字体
+            excelCell.font = {
+              bold: true,
+              size: 16,
+              color: {
+                argb: 'ff0000'
+              }
+            }
+          })
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**表头背景**
+
+通过设置 .sheetMethod 设置表头背景样式
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow, rowIndex) => {
+          if (rowIndex <= 2) {
+            excelRow.eachCell((excelCell) => {
+              // 填充单元格背景
+              excelCell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: {
+                  argb: 'c5d9f1'
+                }
+              }
+            })
+          }
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**列宽**
+
+通过设置 .sheetMethod 设置列宽
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      async sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.columns.forEach((sheetColumn) => {
+          // 设置列宽
+          sheetColumn.width = 16
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**行高**
+
+通过设置 .sheetMethod 设置行高
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      async sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow, rowIndex) => {
+          // 设置行高
+          excelRow.height = 60
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**超链接**
+
+通过设置 .sheetMethod 设置超链接
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      sheetMethod(params) {
+        const { worksheet } = params
+        worksheet.eachRow((excelRow, rowIndex) => {
+          if (rowIndex > 2) {
+            excelRow.eachCell((excelCell, columnIndex) => {
+              if (columnIndex === 2) {
+                // 设置指定单元格为超链接
+                excelCell.value = {
+                  text: `${excelCell.value}`,
+                  hyperlink: 'https://vxeui.com',
+                  tooltip: 'vxeui.com'
+                }
+                // 设置单元格字体
+                excelCell.font = {
+                  color: {
+                    argb: '0000ff'
+                  }
+                }
+              }
+            })
+          }
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+**添加图片**
+
+通过设置 .sheetMethod 添加图片到单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="exportEvent">点击导出</vxe-button>
+    <vxe-table border show-footer ref="tableRef" :data="tableData" :export-config="exportConfig" :footer-data="footerData">
+      <vxe-column field="seq" type="seq" width="70"></vxe-column>
+      <vxe-colgroup title="商品信息">
+        <vxe-column field="name" title="商品名称"></vxe-column>
+        <vxe-column field="role" title="商品分类"></vxe-column>
+      </vxe-colgroup>
+      <vxe-column field="sex" title="销售渠道"></vxe-column>
+      <vxe-column field="no1" title="订单编号"></vxe-column>
+      <vxe-column field="no2" title="订单编号（文本）" cell-type="string"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '线上', no1: '028', no2: '028' },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '线下', no1: '220', no2: '220' },
+      { id: 10003, name: '4K 显示器', role: '食品', sex: '线上', no1: '003200', no2: '003200' },
+      { id: 10004, name: '智能手表', role: '家居', sex: '线下', no1: '02040', no2: '02040' }
+    ]
+    const footerData = [{ seq: '合计', name: '共 4 款', no1: '356' }]
+    const exportConfig = {
+      async sheetMethod(params) {
+        const { worksheet, workbook } = params
+        // 加载图片
+        const buffer1 = await fetch('https://vxeui.com/logo.png').then((res) => res.arrayBuffer())
+        const imageId1 = workbook.addImage({
+          buffer: buffer1,
+          extension: 'png'
+        })
+        worksheet.eachRow((excelRow, rowIndex) => {
+          if (rowIndex > 2) {
+            // 设置行高
+            excelRow.height = 60
+            excelRow.eachCell((excelCell, columnIndex) => {
+              if (columnIndex === 2) {
+                // 将图片添加到单元格
+                worksheet.addImage(imageId1, {
+                  tl: { col: columnIndex - 1, row: rowIndex - 1 },
+                  ext: { width: 40, height: 40 }
+                })
+              }
+            })
+          }
+        })
+      }
+    }
+    return {
+      tableData,
+      footerData,
+      exportConfig
+    }
+  },
+  methods: {
+    exportEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.exportData({
+          type: 'xlsx'
+        })
+      }
+    }
+  }
+}
+</script>
+```
+
+### 右键菜单（plugin-menu）
+
+**插件说明**：该插件提供了在表格中提供便捷的右键菜单操作
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-menu
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginMenu from '@vxe-ui/plugin-menu'
+import '@vxe-ui/plugin-menu/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginMenu)
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-menu-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+**表头菜单**
+
+通过 menu-config.header 来配置表头右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow :menu-config="menuConfig" :data="tableData">
+      <vxe-column type="checkbox" width="50"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column title="商品名称" field="name"></vxe-column>
+      <vxe-column title="商品编码" field="nickname"></vxe-column>
+      <vxe-column title="库存数量" field="age"></vxe-column>
+      <vxe-column title="商品分类" field="role"></vxe-column>
+      <vxe-column title="发货地" field="address"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const menuConfig = {
+      header: {
+        options: [
+          [
+            { code: 'COPY_TITLE', name: '复制列标题' },
+            { code: 'HIDDEN_COLUMN', name: '隐藏列' },
+            { code: 'RESET_COLUMN', name: '重置个性化设置' }
+          ]
+        ]
+      }
+    }
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+      { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+      { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+    ]
+    return {
+      menuConfig,
+      tableData
+    }
+  }
+}
+</script>
+```
+
+**单元格菜单**
+
+通过 menu-config.body 来配置单元格右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow :menu-config="menuConfig" :data="tableData">
+      <vxe-column type="checkbox" width="50"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column title="商品名称" field="name"></vxe-column>
+      <vxe-column title="商品编码" field="nickname"></vxe-column>
+      <vxe-column title="库存数量" field="age"></vxe-column>
+      <vxe-column title="商品分类" field="role"></vxe-column>
+      <vxe-column title="发货地" field="address"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const menuConfig = {
+      body: {
+        options: [
+          [
+            { code: 'CLEAR_CELL', name: '清除值' },
+            { code: 'REVERT_CELL', name: '还原值' }
+          ],
+          [
+            { code: 'PRINT_ALL', name: '打印（Ctrl+P）', prefixConfig: { icon: 'vxe-icon-print' } },
+            { code: 'EXPORT_ROW', name: '导出当前行.csv', prefixConfig: { icon: 'vxe-icon-download' } },
+            { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+          ]
+        ]
+      }
+    }
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+      { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+      { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+    ]
+    return {
+      menuConfig,
+      tableData
+    }
+  }
+}
+</script>
+```
+
+**表尾菜单**
+
+通过 menu-config.footer 来配置表尾右键菜单
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow show-footer :menu-config="menuConfig" :data="tableData" :footer-data="footerData">
+      <vxe-column field="checkbox" type="checkbox" width="50"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column title="商品名称" field="name"></vxe-column>
+      <vxe-column title="商品编码" field="nickname"></vxe-column>
+      <vxe-column title="库存数量" field="age"></vxe-column>
+      <vxe-column title="商品分类" field="role"></vxe-column>
+      <vxe-column title="发货地" field="address"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const menuConfig = {
+      footer: {
+        options: [[{ code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }]]
+      }
+    }
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+      { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+      { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+    ]
+    const footerData = [{ checkbox: '合计', age: 135 }]
+    return {
+      menuConfig,
+      tableData,
+      footerData
+    }
+  }
+}
+</script>
+```
+
+**完整右键菜单**
+
+右键菜单，支持表头菜单、单元格菜单、表尾菜单，配置项 menu-config={header,body,footer}
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow show-footer keep-source :mouse-config="mouseConfig" :edit-config="editConfig" :menu-config="menuConfig" :data="tableData" :footer-data="footerData">
+      <vxe-column field="checkbox" type="checkbox" width="50"></vxe-column>
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column title="商品名称" field="name" :edit-render="{ name: 'input' }"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" :edit-render="{ name: 'input' }"></vxe-column>
+      <vxe-column title="库存数量" field="age" :edit-render="{ name: 'input' }"></vxe-column>
+      <vxe-column title="商品分类" field="role" sortable :edit-render="{ name: 'input' }"></vxe-column>
+      <vxe-column title="发货地" field="address" sortable :edit-render="{ name: 'input' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const editConfig = {
+      trigger: 'dblclick',
+      mode: 'cell',
+      showStatus: true
+    }
+    const mouseConfig = {
+      selected: true
+    }
+    const menuConfig = {
+      header: {
+        options: [
+          [
+            { code: 'COPY_TITLE', name: '复制列标题' },
+            { code: 'HIDDEN_COLUMN', name: '隐藏列' },
+            { code: 'CLEAR_SORT', name: '清除排序' },
+            { code: 'RESET_COLUMN', name: '重置个性化设置' }
+          ]
+        ]
+      },
+      body: {
+        options: [
+          [
+            { code: 'SYSTEM_PAGE_REFRESH', name: '重新加载 (F5)' },
+            { code: 'SYSTEM_PAGE_BACK', name: '后退 (Alt+向左箭头)' },
+            { code: 'SYSTEM_PAGE_FORWARD', name: '前进 (Alt+向右箭头)' }
+          ],
+          [
+            { code: 'CLEAR_CELL', name: '清除值' },
+            { code: 'REVERT_CELL', name: '还原值' }
+          ],
+          [
+            {
+              name: '插入单行数据',
+              children: [
+                { code: 'INSERT_AT_ROW', name: '插入单行' },
+                { code: 'INSERT_NEXT_AT_ROW', name: '插入单行 next' },
+                { code: 'INSERT_AT_EDIT_ROW', name: '插入单行并编辑' },
+                { code: 'INSERT_NEXT_AT_EDIT_ROW', name: '插入单行 next 并编辑' }
+              ]
+            },
+            {
+              name: '插入多行数据',
+              children: [
+                { code: 'BATCH_INSERT_AT_ROW', name: '插入多行' },
+                { code: 'BATCH_INSERT_NEXT_AT_ROW', name: '插入多行 next' },
+                { code: 'BATCH_INSERT_AT_EDIT_ROW', name: '插入多行并编辑' },
+                { code: 'BATCH_INSERT_NEXT_AT_EDIT_ROW', name: '插入多行 next 并编辑 ' }
+              ]
+            }
+          ],
+          [
+            {
+              name: '删除数据',
+              children: [
+                { code: 'DELETE_ROW', name: '删除行' },
+                { code: 'DELETE_CHECKBOX_ROW', name: '删除复选框勾选行' }
+              ]
+            }
+          ],
+          [
+            {
+              name: '排序',
+              children: [
+                { code: 'SORT_ASC', name: '升序' },
+                { code: 'SORT_DESC', name: '倒序' },
+                { code: 'CLEAR_SORT', name: '清除当前列排序' },
+                { code: 'CLEAR_ALL_SORT', name: '清除所有列排序' }
+              ]
+            }
+          ],
+          [
+            {
+              name: '打印',
+              prefixConfig: {
+                icon: 'vxe-icon-print'
+              },
+              children: [
+                { code: 'PRINT_CHECKBOX_ROW', name: '打印选中' },
+                { code: 'PRINT_ALL', name: '打印全部', suffixConfig: { content: 'Ctrl+P' } }
+              ]
+            }
+          ],
+          [
+            { code: 'EXPORT_ROW', name: '导出当前行.csv', prefixConfig: { icon: 'vxe-icon-download' } },
+            { code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }
+          ]
+        ]
+      },
+      footer: {
+        options: [[{ code: 'EXPORT_ALL', name: '导出全部数据.csv', prefixConfig: { icon: 'vxe-icon-download' } }]]
+      }
+    }
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001', role: '数码', sex: '线上', age: 28, address: '广东深圳' },
+      { id: 10002, name: '机械键盘', nickname: 'SKU-10002', role: '服饰', sex: '线下', age: 22, address: '广东广州' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003', role: '食品', sex: '线上', age: 32, address: '上海' },
+      { id: 10004, name: '智能手表', nickname: 'SKU-10004', role: '家居', sex: '线下', age: 23, address: '广东深圳' },
+      { id: 10005, name: '便携音箱', nickname: 'SKU-10005', role: '数码', sex: '线下', age: 30, address: '上海' }
+    ]
+    const footerData = [{ checkbox: '合计', age: 135 }]
+    return {
+      editConfig,
+      mouseConfig,
+      menuConfig,
+      tableData,
+      footerData
+    }
+  }
+}
+</script>
+```
+
+### 渲染 ant-design-vue 组件（plugin-render-antd）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 ant-design-vue 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd, {
+  // prefixCls: 'ant'
+})
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-antd-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 ant-design-vue 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+##### 筛选 - 渲染
+
+**AInput**
+
+使用 filterRender 配置 AInput 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :filters="nicknameFilterOptions" :filter-render="nicknameFilterRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'AInput'
+    }
+    const nicknameFilterOptions = [{ data: '' }]
+    const nicknameFilterRender = {
+      name: 'AInput'
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      nicknameFilterOptions,
+      nicknameFilterRender
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" ref="tableRef" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :filters="nicknameFilterOptions" :filter-render="{}" :filter-method="nicknameFilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <a-input v-model="option.data" @change="changeFilterOption(option)"></a-input>
+          </div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'AInput'
+    }
+    const nicknameFilterOptions = [{ data: '' }]
+    const nicknameFilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return `${row[column.field]}`.indexOf(option.data) > -1
+      }
+      return true
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      nicknameFilterOptions,
+      nicknameFilterMethod
+    }
+  },
+  methods: {
+    changeFilterOption(option) {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.updateFilterOptionStatus(option, !!option.data)
+      }
+    }
+  }
+}
+</script>
+```
+
+**ASelect**
+
+使用 filterRender 配置 ASelect 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :filters="roleFilterOptions" :filter-render="roleFilterRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码' },
+      { id: 10002, name: '机械键盘', role: '数码' },
+      { id: 10003, name: '空气净化器', role: '家电' },
+      { id: 10004, name: '智能台灯', role: '家居' },
+      { id: 10005, name: '坚果礼盒', role: '食品' }
+    ]
+    const roleFilterOptions = [{ data: '' }]
+    const roleFilterRender = {
+      name: 'ASelect',
+      options: [
+        { label: '数码', value: '数码' },
+        { label: '家电', value: '家电' },
+        { label: '家居', value: '家居' },
+        { label: '食品', value: '食品' }
+      ]
+    }
+    return {
+      tableData,
+      roleFilterOptions,
+      roleFilterRender
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" ref="tableRef" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :filters="roleFilterOptions" :filter-render="{}" :filter-method="roleFilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <a-select v-model="option.data" :options="roleOptions" @change="changeFilterOption(option)"></a-select>
+          </div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码' },
+      { id: 10002, name: '机械键盘', role: '数码' },
+      { id: 10003, name: '空气净化器', role: '家电' },
+      { id: 10004, name: '智能台灯', role: '家居' },
+      { id: 10005, name: '坚果礼盒', role: '食品' }
+    ]
+    const roleOptions = [
+      { label: '数码', value: '数码' },
+      { label: '家电', value: '家电' },
+      { label: '家居', value: '家居' },
+      { label: '食品', value: '食品' }
+    ]
+    const roleFilterOptions = [{ data: '' }]
+    const roleFilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return row[column.field] === option.data
+      }
+      return true
+    }
+    return {
+      tableData,
+      roleOptions,
+      roleFilterOptions,
+      roleFilterMethod
+    }
+  },
+  methods: {
+    changeFilterOption(option) {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.updateFilterOptionStatus(option, !!option.data)
+      }
+    }
+  }
+}
+</script>
+```
+
+**ADatePicker**
+
+使用 filterRender 配置 ADatePicker 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :filters="date1FilterOptions" :filter-render="date1FilterRender"></vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :filters="date2FilterOptions" :filter-render="date2FilterRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+      { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'AInput'
+    }
+    const date1FilterOptions = [{ data: '' }]
+    const date1FilterRender = {
+      name: 'ADatePicker',
+      props: {
+        valueFormat: 'YYYY-MM-DD'
+      }
+    }
+    const date2FilterOptions = [{ data: '' }]
+    const date2FilterRender = {
+      name: 'ADatePicker',
+      props: {
+        showTime: true,
+        valueFormat: 'YYYY-MM-DD HH:mm:ss'
+      }
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      date1FilterOptions,
+      date1FilterRender,
+      date2FilterOptions,
+      date2FilterRender
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" ref="tableRef" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :filters="date1FilterOptions" :filter-render="{}" :filter-method="date1FilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <a-date-picker v-model="option.data" value-format="YYYY-MM-DD" @change="changeFilterOption(option)"></a-date-picker>
+          </div>
+        </template>
+      </vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :filters="date2FilterOptions" :filter-render="{}" :filter-method="date2FilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <a-date-picker v-model="option.data" show-time value-format="YYYY-MM-DD HH:mm:ss" @change="changeFilterOption(option)"></a-date-picker>
+          </div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+      { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'AInput'
+    }
+    const date1FilterOptions = [{ data: '' }]
+    const date1FilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return row[column.field] === option.data
+      }
+      return true
+    }
+    const date2FilterOptions = [{ data: '' }]
+    const date2FilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return row[column.field] === option.data
+      }
+      return true
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      date1FilterOptions,
+      date1FilterMethod,
+      date2FilterOptions,
+      date2FilterMethod
+    }
+  },
+  methods: {
+    changeFilterOption(option) {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.updateFilterOptionStatus(option, !!option.data)
+      }
+    }
+  }
+}
+</script>
+```
+
+##### 单元格 - 渲染
+
+**ASwitch**
+
+使用 cellRender 配置 ASwitch 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow keep-source :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="上架状态" field="flag" width="200" :cell-render="{ name: 'ASwitch' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', flag: true },
+      { id: 10002, name: '机械键盘', flag: false }
+    ]
+    return {
+      tableData
+    }
+  }
+}
+</script>
+```
+
+**ARate**
+
+使用 cellRender 配置 ARate 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow keep-source ref="tableRef" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="评分" field="num" width="200" :cell-render="{ name: 'ARate' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: 3 },
+      { id: 10002, name: '机械键盘', num: 2 }
+    ]
+    return {
+      tableData
+    }
+  }
+}
+</script>
+```
+
+##### 可编辑 - 渲染
+
+**AInput**
+
+使用 editRender 配置 AInput 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :edit-render="{ name: 'AInput' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{}">
+        <template #edit="{ row }">
+          <a-input v-model="row.name"></a-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :edit-render="{}">
+        <template #edit="{ row }">
+          <a-input v-model="row.nickname"></a-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.nickname }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**AInputNumber**
+
+使用 editRender 配置 AInputNumber 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="库存数量" field="num" width="200" :edit-render="{ name: 'AInputNumber' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: null },
+      { id: 10002, name: '机械键盘', num: 3 }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**AAutoComplete**
+
+使用 editRender 配置 AAutoComplete 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :edit-render="roleEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '' },
+      { id: 10002, name: '机械键盘', role: '数码' }
+    ]
+    const restaurants = ['家居', '数码', '服饰', '食品']
+    const roleEditRender = {
+      name: 'AAutoComplete',
+      props: {
+        dataSource: restaurants
+      },
+      events: {
+        search(params, queryString) {
+          roleEditRender.props.dataSource = queryString ? restaurants.filter((name) => name.toLowerCase().indexOf(queryString.toLowerCase()) === 0) : restaurants
+        }
+      }
+    }
+    return {
+      tableData,
+      restaurants,
+      roleEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ASelect**
+
+使用 editRender 配置 ASelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row', showStatus: true }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="nameEditRender"></vxe-column>
+      <vxe-column title="销售渠道" field="sex" width="200" :edit-render="sexEditRender"></vxe-column>
+      <vxe-column title="销售渠道（多选）" field="sexList" width="200" :edit-render="sexListEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', sex: '1', sexList: [] },
+      { id: 10002, name: '机械键盘', sex: '', sexList: ['0', '1'] }
+    ]
+    const nameEditRender = {
+      name: 'AInput'
+    }
+    const sexEditRender = {
+      name: 'ASelect',
+      options: [
+        { label: '线上', value: '1' },
+        { label: '线下', value: '0' }
+      ]
+    }
+    const sexListEditRender = {
+      name: 'ASelect',
+      props: {
+        mode: 'multiple'
+      },
+      options: [
+        { label: '线上', value: '1' },
+        { label: '线下', value: '0' }
+      ]
+    }
+    return {
+      tableData,
+      nameEditRender,
+      sexEditRender,
+      sexListEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row', showStatus: true }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.ant-input' }">
+        <template #edit="{ row }">
+          <a-input v-model="row.name"></a-input>
+        </template>
+      </vxe-column>
+      <vxe-column title="销售渠道" field="sex" width="200" :edit-render="{}">
+        <template #default="{ row }">
+          <span>{{ formatSexLabel([row.sex]) }}</span>
+        </template>
+        <template #edit="{ row }">
+          <a-select v-model="row.sex" :options="sexOptions"></a-select>
+        </template>
+      </vxe-column>
+      <vxe-column title="销售渠道（多选）" field="sexList" width="200" :edit-render="{}">
+        <template #default="{ row }">
+          <span>{{ formatSexLabel(row.sexList) }}</span>
+        </template>
+        <template #edit="{ row }">
+          <a-select v-model="row.sexList" :options="sexOptions" mode="multiple"></a-select>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', sex: '1', sexList: [] },
+      { id: 10002, name: '机械键盘', sex: '', sexList: ['0', '1'] }
+    ]
+    const sexOptions = [
+      { label: '线上', value: '1' },
+      { label: '线下', value: '0' }
+    ]
+    return {
+      tableData,
+      sexOptions
+    }
+  },
+  methods: {
+    formatSexLabel(sexList) {
+      if (sexList) {
+        return sexList
+          .map((sex) => {
+            const item = this.sexOptions.find((item) => item.value === sex)
+            return item ? item.label : sex
+          })
+          .join(',')
+      }
+      return ''
+    },
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ACascader**
+
+使用 editRender 配置 ACascader 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="发货地区" field="region" width="200" :edit-render="regionEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', region: [] },
+      { id: 10002, name: '机械键盘', region: [21, 24] }
+    ]
+    const regionList = [
+      {
+        label: '北京',
+        value: 1,
+        children: [
+          { value: 3, label: '东城区' },
+          { value: 4, label: '西城区' }
+        ]
+      },
+      {
+        label: '上海',
+        value: 21,
+        children: [
+          { value: 23, label: '黄浦区' },
+          { value: 24, label: '卢湾区' }
+        ]
+      },
+      {
+        label: '广东',
+        value: 42,
+        children: [
+          { value: 43, label: '广州市' },
+          { value: 67, label: '深圳市' }
+        ]
+      }
+    ]
+    const regionEditRender = {
+      name: 'ACascader',
+      props: {
+        options: regionList
+      }
+    }
+    return {
+      tableData,
+      regionList,
+      regionEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ADatePicker**
+
+使用 editRender 配置 ADatePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :edit-render="{ name: 'ADatePicker', props: { valueFormat: 'YYYY-MM-DD' } }"></vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :edit-render="{ name: 'ADatePicker', props: { showTime: true, valueFormat: 'YYYY-MM-DD HH:mm:ss' } }"></vxe-column>
+      <vxe-column title="上架月份" field="date3" width="200" :edit-render="{ name: 'ADatePicker', props: { picker: 'month', valueFormat: 'YYYY-MM-DD' } }"></vxe-column>
+      <vxe-column title="上架年份" field="date4" width="200" :edit-render="{ name: 'ADatePicker', props: { picker: 'year', valueFormat: 'YYYY-MM-DD' } }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '', date3: '', date4: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30', date3: '2018-01', date4: '2018' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ATimePicker**
+
+使用 editRender 配置 ATimePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'AInput' }"></vxe-column>
+      <vxe-column title="上架时间" field="time" width="200" :edit-render="{ name: 'ATimePicker', props: { valueFormat: 'HH:mm:ss' } }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { Modal } from 'ant-design-vue'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', time: '' },
+      { id: 10002, name: '机械键盘', time: '10:30:20' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          Modal.success({
+            title: '提示',
+            content: `insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`
+          })
+        } else {
+          Modal.info({
+            title: '提示',
+            content: '数据未改动！'
+          })
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+### 轻量级图表（plugin-render-chart）
+
+**插件说明**：该插件提供了在表格中渲染高性能的轻量级图表
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-chart
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderChart from '@vxe-ui/plugin-render-chart'
+import '@vxe-ui/plugin-render-chart/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderChart)
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-chart-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+**评分**
+
+在表格中高性能渲染评分
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow height="500" :column-config="{ resizable: true }" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="num41" title="评分" width="180" :cell-render="num41CellRender"></vxe-column>
+      <vxe-column field="num42" title="评分 - 自定义颜色" width="180" :cell-render="num42CellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 101, name: '无线蓝牙耳机', num41: 1, num42: 4 },
+      { id: 102, name: '机械键盘', num41: 3, num42: 0 },
+      { id: 103, name: '4K 显示器', num41: 1, num42: 1 },
+      { id: 104, name: '智能手表', num41: 3, num42: 4 },
+      { id: 105, name: '便携音箱', num41: 1, num42: 3 },
+      { id: 106, name: '移动电源', num41: 3, num42: 3 },
+      { id: 107, name: '车载支架', num41: 2, num42: 1 },
+      { id: 108, name: '智能台灯', num41: 0, num42: 4 },
+      { id: 109, name: '空气净化器', num41: 1, num42: 2 },
+      { id: 1010, name: '扫地机器人', num41: 4, num42: 2 }
+    ]
+    const num41CellRender = {
+      name: 'rate'
+    }
+    const num42CellRender = {
+      name: 'rate',
+      props: {
+        colors: ['#91C7AE', '#D48265']
+      }
+    }
+    return {
+      tableData,
+      num41CellRender,
+      num42CellRender
+    }
+  }
+}
+</script>
+```
+
+**进度条**
+
+在表格中高性能渲染进度条
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow height="500" :column-config="{ resizable: true }" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="num41" title="进度条100" width="180" :cell-render="num41CellRender"></vxe-column>
+      <vxe-column field="num42" title="进度条10" width="180" :cell-render="num42CellRender"></vxe-column>
+      <vxe-column field="num43" title="进度条多颜色" width="180" :cell-render="num43CellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 101, name: '无线蓝牙耳机', num41: 60, num42: 8, num43: 80 },
+      { id: 102, name: '机械键盘', num41: 30, num42: 5, num43: 50 },
+      { id: 103, name: '4K 显示器', num41: 71, num42: 9, num43: 60 },
+      { id: 104, name: '智能手表', num41: 97, num42: 4, num43: 100 },
+      { id: 105, name: '便携音箱', num41: 100, num42: 4, num43: 70 },
+      { id: 106, name: '移动电源', num41: 85, num42: 9, num43: 55 },
+      { id: 107, name: '车载支架', num41: 50, num42: 10, num43: 60 },
+      { id: 108, name: '智能台灯', num41: 73, num42: 4, num43: 100 },
+      { id: 109, name: '空气净化器', num41: 43, num42: 7, num43: 40 },
+      { id: 1010, name: '扫地机器人', num41: 66, num42: 6, num43: 88 }
+    ]
+    const num41CellRender = {
+      name: 'progress'
+    }
+    const num42CellRender = {
+      name: 'progress',
+      props: {
+        max: 10,
+        height: 30,
+        completedBgColor: '#D48265',
+        label: {
+          formatter: '{{value}}个'
+        }
+      }
+    }
+    const num43CellRender = {
+      name: 'progress',
+      props: {
+        completedBgColor({ row }) {
+          if (row.num43 > 80) {
+            return '#8de0ba'
+          }
+          if (row.num43 > 60) {
+            return '#e0c43c'
+          }
+          return '#f18582'
+        }
+      }
+    }
+    return {
+      tableData,
+      num41CellRender,
+      num42CellRender,
+      num43CellRender
+    }
+  }
+}
+</script>
+```
+
+**柱状图**
+
+超高性能的在表格中渲染柱状图
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow height="500" :column-config="{ resizable: true }" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="num10" title="柱状图" width="200" :cell-render="num10CellRender"></vxe-column>
+      <vxe-column field="num11" title="柱状图 - 显示值" width="200" :cell-render="num11CellRender"></vxe-column>
+      <vxe-column field="num12" title="柱状图 - 最大值" width="200" :cell-render="num12CellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 101, name: '无线蓝牙耳机', num10: [60], num11: [60, 111], num12: [60, 134, 76] },
+      { id: 102, name: '机械键盘', num10: [85], num11: [33, 25], num12: [42, 73, 22] },
+      { id: 103, name: '4K 显示器', num10: [45], num11: [60, 104], num12: [6, 64, 44] },
+      { id: 104, name: '智能手表', num10: [88], num11: [76, 99], num12: [41, 81, 77] },
+      { id: 105, name: '便携音箱', num10: [72], num11: [27, 157], num12: [48, 101, 76] },
+      { id: 106, name: '移动电源', num10: [50], num11: [8, 111], num12: [60, 5, 19] },
+      { id: 107, name: '车载支架', num10: [16], num11: [60, 6], num12: [9, 57, 34] },
+      { id: 108, name: '智能台灯', num10: [24], num11: [23, 68], num12: [35, 111, 80] },
+      { id: 109, name: '空气净化器', num10: [100], num11: [14, 66], num12: [27, 34, 98] },
+      { id: 1010, name: '扫地机器人', num10: [98], num11: [44, 98], num12: [29, 107, 127] }
+    ]
+    const num10CellRender = {
+      name: 'bar',
+      props: {
+        bar: {
+          max: 100
+        },
+        label: {
+          formatter: '{value}%'
+        }
+      }
+    }
+    const num11CellRender = {
+      name: 'bar',
+      props: {
+        label: {
+          formatter: '{value}'
+        }
+      }
+    }
+    const num12CellRender = {
+      name: 'bar',
+      props: {
+        bar: {
+          max: 140
+        },
+        colors: ['#FFDB5C', '#91C7AE', '#D48265'],
+        labels: ['直营门店', '电商平台', '分销渠道'],
+        tooltip: {
+          formatter: '{label}：{value}%'
+        },
+        label: {
+          formatter: '{value}%'
+        }
+      }
+    }
+    return {
+      tableData,
+      num10CellRender,
+      num11CellRender,
+      num12CellRender
+    }
+  }
+}
+</script>
+```
+
+**饼图**
+
+超高性能的在表格中渲染饼图
+
+```vue
+<template>
+  <div>
+    <vxe-table border show-overflow height="500" :column-config="columnConfig" :cell-config="cellConfig" :data="tableData">
+      <vxe-column type="seq" width="70"></vxe-column>
+      <vxe-column field="name" title="商品名称"></vxe-column>
+      <vxe-column field="num20" title="饼图 - 环形" width="100" :cell-render="num20CellRender"></vxe-column>
+      <vxe-column field="num21" title="饼图 - 自定义环形" width="140" :cell-render="num21CellRender"></vxe-column>
+      <vxe-column field="num23" title="饼图 - 实心" width="100" :cell-render="num23CellRender"></vxe-column>
+      <vxe-column field="num30" title="饼图 - 自定义实心" width="140" :cell-render="num30CellRender"></vxe-column>
+      <vxe-column field="num31" title="多种混合" width="200" :cell-render="num31CellRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      {
+        id: 101,
+        name: '无线蓝牙耳机',
+        num20: [30, 70],
+        num21: [30, 70],
+        num30: [47, 67, 67],
+        num31: [
+          [60, 28, 26],
+          [77, 100],
+          [77, 100, 8, 55, 100, 77, 142]
+        ],
+        num23: [20, 30, 50]
+      },
+      {
+        id: 102,
+        name: '机械键盘',
+        num20: [50, 50],
+        num21: [60, 40],
+        num30: [60, 83, 33],
+        num31: [
+          [28, 60, 32],
+          [88, 40],
+          [22, 100, 9, 55, 111, 86, 100]
+        ],
+        num23: [200, 400, 500]
+      },
+      {
+        id: 103,
+        name: '4K 显示器',
+        num20: [33, 67],
+        num21: [27, 78],
+        num30: [84, 11, 14],
+        num31: [
+          [100, 17, 39],
+          [100, 220],
+          [7, 100, 11, 77, 105, 77, 100]
+        ],
+        num23: [10, 80, 10]
+      },
+      {
+        id: 104,
+        name: '智能手表',
+        num20: [11, 89],
+        num21: [50, 50],
+        num30: [25, 71, 67],
+        num31: [
+          [19, 76, 99],
+          [77, 702],
+          [33, 100, 77, 66, 174, 69, 100]
+        ],
+        num23: [80, 10, 10]
+      },
+      {
+        id: 105,
+        name: '便携音箱',
+        num20: [19, 81],
+        num21: [67, 33],
+        num30: [100, 29, 55],
+        num31: [
+          [35, 63, 100],
+          [53, 8],
+          [77, 100, 66, 33, 100, 97, 100]
+        ],
+        num23: [18, 30, 26]
+      },
+      {
+        id: 106,
+        name: '移动电源',
+        num20: [16, 84],
+        num21: [17, 83],
+        num30: [66, 100, 67],
+        num31: [
+          [13, 57, 60],
+          [330, 546],
+          [11, 100, 58, 72, 100, 178, 100]
+        ],
+        num23: [14, 33, 26]
+      },
+      {
+        id: 107,
+        name: '车载支架',
+        num20: [98, 2],
+        num21: [86, 14],
+        num30: [60, 9, 5],
+        num31: [
+          [60, 40, 0],
+          [120, 100],
+          [22, 100, 77, 44, 10, 77, 198]
+        ],
+        num23: [20, 5, 15]
+      },
+      {
+        id: 108,
+        name: '智能台灯',
+        num20: [63, 37],
+        num21: [99, 1],
+        num30: [55, 76, 67],
+        num31: [
+          [46, 71, 83],
+          [77, 100],
+          [77, 100, 65, 97, 9, 59, 100]
+        ],
+        num23: [10, 20, 30, 40]
+      },
+      {
+        id: 109,
+        name: '空气净化器',
+        num20: [48, 52],
+        num21: [8, 92],
+        num30: [97, 60, 41],
+        num31: [
+          [55, 33, 53],
+          [747, 52],
+          [73, 100, 78, 81, 100, 77, 174]
+        ],
+        num23: [14, 20, 36]
+      },
+      {
+        id: 1010,
+        name: '扫地机器人',
+        num20: [72, 28],
+        num21: [22, 78],
+        num30: [17, 10, 31],
+        num31: [
+          [77, 100, 58],
+          [75, 85],
+          [14, 250, 59, 44, 16, 50, 100]
+        ],
+        num23: [200, 400, 500]
+      }
+    ]
+    const columnConfig = {
+      resizable: true
+    }
+    const cellConfig = {
+      padding: {
+        top: false,
+        bottom: false
+      }
+    }
+    const num20CellRender = {
+      name: 'pie',
+      props: {
+        ring: {
+          diameter: '60%'
+        }
+      }
+    }
+    const num21CellRender = {
+      name: 'pie',
+      props: {
+        colors: ['#FFDB5C', '#F0F0F0'],
+        ring: {
+          diameter: '60%'
+        },
+        label: {
+          formatter: '{value[0]}%'
+        }
+      }
+    }
+    const num23CellRender = {
+      name: 'pie'
+    }
+    const num30CellRender = {
+      name: 'pie',
+      props: {
+        colors: ['#FFDB5C', '#91C7AE', '#D48265'],
+        labels: ['直营门店', '电商平台', '分销渠道'],
+        ring: {
+          diameter: '60%',
+          color: '#2F4554'
+        },
+        tooltip: {
+          formatter: '{label}：{value}%'
+        },
+        label: {
+          color: '#ffffff',
+          formatter: '概况'
+        }
+      }
+    }
+    const num31CellRender = {
+      name: 'pies',
+      children: [
+        {
+          props: {
+            tooltip: {
+              formatter: '值：{value}'
+            },
+            colors: ['#FFDB5C', '#D48265'],
+            ring: { diameter: '60%' }
+          }
+        },
+        {
+          props: {
+            tooltip: {
+              formatter: '值：{value}'
+            }
+          }
+        },
+        {
+          props: {
+            tooltip: {
+              formatter: '值：{value}'
+            }
+          }
+        }
+      ]
+    }
+    return {
+      tableData,
+      columnConfig,
+      cellConfig,
+      num20CellRender,
+      num21CellRender,
+      num23CellRender,
+      num30CellRender,
+      num31CellRender
+    }
+  }
+}
+</script>
+```
+
+### 渲染 element 组件（plugin-render-element）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 element-ui 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+Vue.use(VxeUIDesign)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-element-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 element-ui 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+##### 筛选 - 渲染
+
+**ElInput**
+
+使用 filterRender 配置 ElInput 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :filters="nicknameFilterOptions" :filter-render="nicknameFilterRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'ElInput'
+    }
+    const nicknameFilterOptions = [{ data: '' }]
+    const nicknameFilterRender = {
+      name: 'ElInput'
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      nicknameFilterOptions,
+      nicknameFilterRender
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" ref="tableRef" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :filters="nicknameFilterOptions" :filter-render="{}" :filter-method="nicknameFilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <el-input v-model="option.data" @input="changeFilterOption(option)"></el-input>
+          </div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' },
+      { id: 10003, name: '4K 显示器', nickname: 'SKU-10003' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'ElInput'
+    }
+    const nicknameFilterOptions = [{ data: '' }]
+    const nicknameFilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return `${row[column.field]}`.indexOf(option.data) > -1
+      }
+      return true
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      nicknameFilterOptions,
+      nicknameFilterMethod
+    }
+  },
+  methods: {
+    changeFilterOption(option) {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.updateFilterOptionStatus(option, !!option.data)
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElDatePicker**
+
+使用 filterRender 配置 ElDatePicker 筛选组件
+
+```vue
+<template>
+  <div>
+    <vxe-table border height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :filters="date1FilterOptions" :filter-render="date1FilterRender"></vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :filters="date2FilterOptions" :filter-render="date2FilterRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+      { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'ElInput'
+    }
+    const date1FilterOptions = [{ data: '' }]
+    const date1FilterRender = {
+      name: 'ElDatePicker',
+      props: {
+        valueFormat: 'yyyy-MM-dd'
+      }
+    }
+    const date2FilterOptions = [{ data: '' }]
+    const date2FilterRender = {
+      name: 'ElDatePicker',
+      props: {
+        type: 'datetime',
+        valueFormat: 'yyyy-MM-dd HH:mm:ss'
+      }
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      date1FilterOptions,
+      date1FilterRender,
+      date2FilterOptions,
+      date2FilterRender
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-table border ref="tableRef" height="400" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :filters="nameFilterOptions" :filter-render="nameFilterRender"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :filters="date1FilterOptions" :filter-render="{}" :filter-method="date1FilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <el-date-picker v-model="option.data" valueFormat="yyyy-MM-dd" @change="changeFilterOption(option)"></el-date-picker>
+          </div>
+        </template>
+      </vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :filters="date2FilterOptions" :filter-render="{}" :filter-method="date2FilterMethod">
+        <template #filter="{ column }">
+          <div v-for="(option, index) in column.filters" :key="index">
+            <el-date-picker v-model="option.data" type="datetime" valueFormat="yyyy-MM-dd HH:mm:s" @change="changeFilterOption(option)"></el-date-picker>
+          </div>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-02 10:10:30' },
+      { id: 10003, name: '机械键盘', date1: '2018-01-04', date2: '2018-01-10 10:10:30' }
+    ]
+    const nameFilterOptions = [{ data: '' }]
+    const nameFilterRender = {
+      name: 'ElInput'
+    }
+    const date1FilterOptions = [{ data: '' }]
+    const date2FilterOptions = [{ data: '' }]
+    const date1FilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return row[column.field] === option.data
+      }
+      return true
+    }
+    const date2FilterMethod = ({ option, row, column }) => {
+      if (option.data) {
+        return row[column.field] === option.data
+      }
+      return true
+    }
+    return {
+      tableData,
+      nameFilterOptions,
+      nameFilterRender,
+      date1FilterOptions,
+      date2FilterOptions,
+      date1FilterMethod,
+      date2FilterMethod
+    }
+  },
+  methods: {
+    changeFilterOption(option) {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        $table.updateFilterOptionStatus(option, !!option.data)
+      }
+    }
+  }
+}
+</script>
+```
+
+##### 单元格 - 渲染
+
+**ElSwitch**
+
+使用 cellRender 配置 ElSwitch 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="上架状态" field="flag" width="200" :cell-render="{ name: 'ElSwitch' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', flag: true },
+      { id: 10002, name: '机械键盘', flag: false }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          flag: false
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="上架状态" field="flag" width="200">
+        <template #default="{ row }">
+          <el-switch v-model="row.flag"></el-switch>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', flag: true },
+      { id: 10002, name: '机械键盘', flag: false }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          flag: false
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElRate**
+
+使用 cellRender 配置 ElRate 渲染单元格
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="评分" field="num" width="200" :cell-render="{ name: 'ElRate' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: 3 },
+      { id: 10002, name: '机械键盘', num: 2 }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140"></vxe-column>
+      <vxe-column title="评分" field="num" width="200">
+        <template #default="{ row }">
+          <el-rate v-model="row.num"></el-rate>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: 3 },
+      { id: 10002, name: '机械键盘', num: 2 }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+##### 可编辑 - 渲染
+
+**ElInput**
+
+使用 editRender 配置 ElInput 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-rules="editRules" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :edit-render="{ name: 'ElInput' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' }
+    ]
+    const editRules = {
+      nickname: [{ required: true, content: '请输入' }]
+    }
+    return {
+      tableData,
+      editRules
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-rules="editRules" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="商品编码" field="nickname" width="200" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.nickname"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.nickname }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', nickname: 'SKU-10001' },
+      { id: 10002, name: '机械键盘', nickname: '' }
+    ]
+    const editRules = {
+      nickname: [{ required: true, content: '请输入' }]
+    }
+    return {
+      tableData,
+      editRules
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElInputNumber**
+
+使用 editRender 配置 ElInputNumber 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="库存数量" field="num" width="200" align="center" :edit-render="{ name: 'ElInputNumber' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: null },
+      { id: 10002, name: '机械键盘', num: 3 }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+      </vxe-column>
+      <vxe-column title="库存数量" field="num" width="200" align="center" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input-number v-model="row.num"></el-input-number>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', num: null },
+      { id: 10002, name: '机械键盘', num: 3 }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElAutocomplete**
+
+使用 editRender 配置 ElAutocomplete 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :edit-render="roleEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '' },
+      { id: 10002, name: '机械键盘', role: '数码' }
+    ]
+    const restaurants = [
+      { value: '家居', name: '家居' },
+      { value: '数码', name: '数码' },
+      { value: '服饰', name: '服饰' },
+      { value: '食品', name: '食品' }
+    ]
+    const roleEditRender = {
+      name: 'ElAutocomplete',
+      props: {
+        fetchSuggestions(queryString, cb) {
+          const results = queryString ? restaurants.filter((item) => item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0) : restaurants
+          // 模拟后端接口
+          setTimeout(() => {
+            cb(results)
+          }, 500 * Math.random())
+        }
+      }
+    }
+    return {
+      tableData,
+      restaurants,
+      roleEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-autocomplete v-model="row.role" :fetch-suggestions="roleFetchSuggestions"></el-autocomplete>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.role }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '' },
+      { id: 10002, name: '机械键盘', role: '数码' }
+    ]
+    const roleList = [
+      { value: '家居', name: '家居' },
+      { value: '数码', name: '数码' },
+      { value: '服饰', name: '服饰' },
+      { value: '食品', name: '食品' }
+    ]
+    return {
+      tableData,
+      roleList
+    }
+  },
+  methods: {
+    roleFetchSuggestions(queryString, cb) {
+      const results = queryString ? this.roleList.filter((item) => item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0) : this.roleList
+      // 模拟后端接口
+      setTimeout(() => {
+        cb(results)
+      }, 500 * Math.random())
+    },
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          role: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElSelect**
+
+使用 editRender 配置 ElSelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="nameEditRender"></vxe-column>
+      <vxe-column title="销售渠道" field="sex" width="200" :edit-render="sexEditRender"></vxe-column>
+      <vxe-column title="销售渠道（多选）" field="sexList" width="200" :edit-render="sexListEditRender"></vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :edit-render="roleEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', sexList: [] },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '', sexList: ['0', '1'] },
+      { id: 10003, name: '4K 显示器', role: '', sex: '', sexList: ['0'] }
+    ]
+    const nameEditRender = {
+      name: 'ElInput'
+    }
+    const sexEditRender = {
+      name: 'ElSelect',
+      options: [
+        { label: '线上', value: '1' },
+        { label: '线下', value: '0' }
+      ]
+    }
+    const sexListEditRender = {
+      name: 'ElSelect',
+      props: {
+        multiple: true
+      },
+      options: [
+        { label: '线上', value: '1' },
+        { label: '线下', value: '0' }
+      ]
+    }
+    const allList = [
+      { label: '数码', value: '数码' },
+      { label: '家电', value: '家电' },
+      { label: '服饰', value: '服饰' },
+      { label: '食品', value: '食品' }
+    ]
+    const roleEditRender = {
+      name: 'ElSelect',
+      options: [],
+      props: {
+        remote: true,
+        loading: false,
+        filterable: true,
+        remoteShowSuffix: true,
+        remoteMethod(query) {
+          if (query) {
+            roleEditRender.props.loading = true
+            setTimeout(() => {
+              roleEditRender.props.loading = false
+              roleEditRender.options = allList.filter((item) => {
+                return item.label.toLowerCase().includes(query.toLowerCase())
+              })
+            }, 200)
+          } else {
+            roleEditRender.options = []
+          }
+        }
+      }
+    }
+    return {
+      tableData,
+      nameEditRender,
+      sexEditRender,
+      sexListEditRender,
+      roleEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          role: '',
+          sex: '',
+          sexList: []
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+      </vxe-column>
+      <vxe-column title="销售渠道" field="sex" width="200" :edit-render="{}">
+        <template #default="{ row }">
+          <span>{{ formatSexLabel([row.sex]) }}</span>
+        </template>
+        <template #edit="{ row }">
+          <el-select v-model="row.sex">
+            <el-option v-for="item in sexOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          </el-select>
+        </template>
+      </vxe-column>
+      <vxe-column title="销售渠道（多选）" field="sexList" width="200" :edit-render="{}">
+        <template #default="{ row }">
+          <span>{{ formatSexLabel(row.sexList) }}</span>
+        </template>
+        <template #edit="{ row }">
+          <el-select v-model="row.sexList" multiple>
+            <el-option v-for="item in sexOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          </el-select>
+        </template>
+      </vxe-column>
+      <vxe-column title="商品分类" field="role" width="200" :edit-render="{}">
+        <template #default="{ row }">
+          <span>{{ row.role }}</span>
+        </template>
+        <template #edit="{ row }">
+          <el-select v-model="row.role" :loading="roleLoading" :remote-method="roleRemoteMethod" filterable remote remote-show-suffix>
+            <el-option v-for="item in roleOptions" :key="item.value" :value="item.value" :label="item.label"></el-option>
+          </el-select>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', role: '数码', sex: '1', sexList: [] },
+      { id: 10002, name: '机械键盘', role: '家电', sex: '', sexList: ['0', '1'] },
+      { id: 10003, name: '4K 显示器', role: '', sex: '', sexList: ['0'] }
+    ]
+    const sexOptions = [
+      { label: '线上', value: '1' },
+      { label: '线下', value: '0' }
+    ]
+    const allList = [
+      { label: '数码', value: '数码' },
+      { label: '家电', value: '家电' },
+      { label: '服饰', value: '服饰' },
+      { label: '食品', value: '食品' }
+    ]
+    return {
+      tableData,
+      sexOptions,
+      allList,
+      roleOptions: [],
+      roleLoading: false
+    }
+  },
+  methods: {
+    formatSexLabel(sexList) {
+      if (sexList) {
+        return sexList
+          .map((sex) => {
+            const item = this.sexOptions.find((item) => item.value === sex)
+            return item ? item.label : sex
+          })
+          .join(',')
+      }
+      return ''
+    },
+    roleRemoteMethod(query) {
+      if (query) {
+        this.roleLoading = true
+        setTimeout(() => {
+          this.roleLoading = false
+          this.roleOptions = this.allList.filter((item) => {
+            return item.label.toLowerCase().includes(query.toLowerCase())
+          })
+        }, 200)
+      } else {
+        this.roleOptions = []
+      }
+    },
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          role: '',
+          sex: '',
+          sexList: []
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElCascader**
+
+使用 editRender 配置 ElCascader 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="发货地区" field="region" width="200" :edit-render="regionEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', region: [] },
+      { id: 10002, name: '机械键盘', region: [21, 24] }
+    ]
+    const regionList = [
+      {
+        label: '北京',
+        value: 1,
+        children: [
+          { value: 3, label: '东城区' },
+          { value: 4, label: '西城区' }
+        ]
+      },
+      {
+        label: '上海',
+        value: 21,
+        children: [
+          { value: 23, label: '黄浦区' },
+          { value: 24, label: '卢湾区' }
+        ]
+      },
+      {
+        label: '广东',
+        value: 42,
+        children: [
+          { value: 43, label: '广州市' },
+          { value: 67, label: '深圳市' }
+        ]
+      }
+    ]
+    const regionEditRender = {
+      name: 'ElCascader',
+      props: {
+        options: regionList
+      }
+    }
+    return {
+      tableData,
+      regionList,
+      regionEditRender
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="发货地区" field="region" width="200" :edit-render="{}">
+        <template #edit="{ row }">
+          <el-cascader v-model="row.region" :options="regionList"></el-cascader>
+        </template>
+        <template #default="{ row }">
+          <span>{{ formatRegionLabel(row.region) }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const regionList = [
+      {
+        label: '北京',
+        value: 1,
+        children: [
+          { value: 3, label: '东城区' },
+          { value: 4, label: '西城区' }
+        ]
+      },
+      {
+        label: '上海',
+        value: 21,
+        children: [
+          { value: 23, label: '黄浦区' },
+          { value: 24, label: '卢湾区' }
+        ]
+      },
+      {
+        label: '广东',
+        value: 42,
+        children: [
+          { value: 43, label: '广州市' },
+          { value: 67, label: '深圳市' }
+        ]
+      }
+    ]
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', region: [] },
+      { id: 10002, name: '机械键盘', region: [21, 24] }
+    ]
+    return {
+      regionList,
+      tableData
+    }
+  },
+  methods: {
+    getLabelByValue(vals, list, separator = '-') {
+      let currentList = list
+      const labels = []
+      for (let i = 0; i < vals.length; i++) {
+        const targetValue = vals[i]
+        const found = currentList.find((item) => item.value === targetValue)
+        if (!found) {
+          return ''
+        }
+        labels.push(found.label)
+        if (i < vals.length - 1) {
+          if (!found.children) {
+            return ''
+          }
+          currentList = found.children
+        }
+      }
+      return labels.join(separator)
+    },
+    formatRegionLabel(regionVals) {
+      return this.getLabelByValue(regionVals, this.regionList)
+    },
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          region: []
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElDatePicker**
+
+使用 editRender 配置 ElDatePicker 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :edit-render="{ name: 'ElDatePicker', props: { type: 'date', valueFormat: 'yyyy-MM-dd' } }"></vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :edit-render="{ name: 'ElDatePicker', props: { type: 'datetime', valueFormat: 'yyyy-MM-dd HH:mm:ss' } }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="上架日期" field="date1" width="200" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-date-picker v-model="row.date1" type="date" value-format="YYYY-MM-DD"></el-date-picker>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.date1 }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="创建时间" field="date2" width="200" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-date-picker v-model="row.date2" type="datetime" value-format="YYYY-MM-DD HH:mm:ss"></el-date-picker>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.date2 }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', date1: '', date2: '' },
+      { id: 10002, name: '机械键盘', date1: '2018-01-01', date2: '2018-01-01 10:10:30' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          date1: '',
+          date2: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+**ElTimePicker**
+
+使用 editRender 配置 ElTimeSelect 编辑组件
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ name: 'ElInput' }"></vxe-column>
+      <vxe-column title="上架时间" field="time" width="200" :edit-render="{ name: 'ElTimeSelect' }"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', time: '' },
+      { id: 10002, name: '机械键盘', time: '10:30' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-button @click="insertEvent">新增</vxe-button>
+    <vxe-button @click="saveEvent">保存</vxe-button>
+
+    <vxe-table border show-overflow keep-source ref="tableRef" :edit-config="{ trigger: 'click', mode: 'row' }" :data="tableData">
+      <vxe-column type="checkbox" width="60"></vxe-column>
+      <vxe-column type="seq" title="序号" width="80"></vxe-column>
+      <vxe-column title="商品名称" field="name" min-width="140" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-input v-model="row.name"></el-input>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.name }}</span>
+        </template>
+      </vxe-column>
+      <vxe-column title="上架时间" field="time" width="200" :edit-render="{ autofocus: '.el-input__inner' }">
+        <template #edit="{ row }">
+          <el-time-select v-model="row.time"></el-time-select>
+        </template>
+        <template #default="{ row }">
+          <span>{{ row.time }}</span>
+        </template>
+      </vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { MessageBox } from 'element-ui'
+export default {
+  data() {
+    const tableData = [
+      { id: 10001, name: '无线蓝牙耳机', time: '' },
+      { id: 10002, name: '机械键盘', time: '10:30' }
+    ]
+    return {
+      tableData
+    }
+  },
+  methods: {
+    async insertEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const record = {
+          name: '',
+          time: ''
+        }
+        const { row: newRow } = await $table.insert(record)
+        $table.setEditRow(newRow)
+      }
+    },
+    saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const { insertRecords, removeRecords, updateRecords } = $table.getRecordset()
+        if (insertRecords.length || removeRecords.length || updateRecords.length) {
+          MessageBox.alert(`insertRecords=${insertRecords.length}; removeRecords=${removeRecords.length}; updateRecords=${updateRecords.length}`)
+        } else {
+          MessageBox.alert('数据未改动！')
+        }
+      }
+    }
+  }
+}
+</script>
+```
+
+### 数据校验（plugin-validator）
+
+**插件说明**：该插件在表格或表单中提供了常用的校验
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginValidator from '@vxe-ui/plugin-validator'
+// ...
+
+VxeUI.use(VxeUIPluginValidator)
+
+Vue.use(VxeUIBase)
+Vue.use(VxeUITable)
+//...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-validator-v3.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Table 基础表格
+
+**常用校验**
+
+通过 editRules 配置常用校验规则，支持内置的手机号、邮箱、身份证等校验
+
+```vue
+<template>
+  <div>
+    <vxe-button status="primary" @click="saveEvent">校验</vxe-button>
+    <vxe-table border keep-source show-overflow ref="tableRef" :edit-config="editConfig" :edit-rules="editRules" :data="tableData">
+      <vxe-column field="mobile" title="手机号" :edit-render="mobileEditRender"></vxe-column>
+      <vxe-column field="email" title="邮箱" :edit-render="emailEditRender"></vxe-column>
+      <vxe-column field="idCard" title="身份证号码" :edit-render="idCardEditRender"></vxe-column>
+      <vxe-column field="ipAddress" title="IP 地址" :edit-render="ipAddressEditRender"></vxe-column>
+      <vxe-column field="url" title="URL" :edit-render="urlEditRender"></vxe-column>
+      <vxe-column field="plateNumber" title="车牌号码" :edit-render="plateNumberEditRender"></vxe-column>
+    </vxe-table>
+  </div>
+</template>
+
+<script>
+import { VxeUI } from 'vxe-pc-ui'
+export default {
+  data() {
+    const editConfig = {
+      trigger: 'click',
+      mode: 'row',
+      showStatus: true
+    }
+    const editRules = {
+      mobile: [{ required: true, validator: 'MOBILE_NUMBER' }],
+      email: [{ required: true, validator: 'EMAIL_ADDRESS' }],
+      idCard: [{ required: true, validator: 'IDENTITY_CARD' }],
+      ipAddress: [{ required: true, validator: 'IP_ADDRESS' }],
+      url: [{ required: true, validator: 'URL' }],
+      plateNumber: [{ required: true, validator: 'PLATE_NUMBER' }]
+    }
+    const mobileEditRender = {
+      name: 'VxeInput'
+    }
+    const emailEditRender = {
+      name: 'VxeInput'
+    }
+    const idCardEditRender = {
+      name: 'VxeInput'
+    }
+    const ipAddressEditRender = {
+      name: 'VxeInput'
+    }
+    const urlEditRender = {
+      name: 'VxeInput'
+    }
+    const plateNumberEditRender = {
+      name: 'VxeInput'
+    }
+    const tableData = [
+      { id: 10001, mobile: '', email: '', idCard: '', ipAddress: '', url: '', plateNumber: '' },
+      { id: 10002, mobile: '13600000003', email: '456@163.com', idCard: '111111191211111111', ipAddress: '192.168.0.2', url: 'https://vxetable.cn', plateNumber: '粤A99999' },
+      { id: 10003, mobile: '13600000002', email: 'abc@163.com', idCard: '111111191311111511', ipAddress: '192.168.0.3', url: 'https://vxeui.com', plateNumber: '京A99999' },
+      { id: 10004, mobile: '13600000004', email: '2536@163.com', idCard: '111111125363581511', ipAddress: '192.168.0.4', url: 'https://vxeui.com', plateNumber: '京A99999' }
+    ]
+    return {
+      editConfig,
+      editRules,
+      mobileEditRender,
+      emailEditRender,
+      idCardEditRender,
+      ipAddressEditRender,
+      urlEditRender,
+      plateNumberEditRender,
+      tableData
+    }
+  },
+  methods: {
+    async saveEvent() {
+      const $table = this.$refs.tableRef
+      if ($table) {
+        const errMap = await $table.validate(true)
+        if (errMap) {
+          VxeUI.modal.message({
+            content: '请将必填项填写正确',
+            status: 'error'
+          })
+        } else {
+          VxeUI.modal.message({
+            content: '校验完成',
+            status: 'success'
+          })
+        }
+      }
     }
   }
 }

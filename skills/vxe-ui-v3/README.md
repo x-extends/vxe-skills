@@ -1,6 +1,6 @@
 # vxe-ui-v3 组件库技能包
 
-基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 72 个组件与 6 个全局功能指南（含后台管理系统模板指南 guide-admin-template，整理 vxe-admin-template v3 的 Vue 2 布局、Vuex 权限体系、页签缓存、CRUD 页面与新增业务模块规则），提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明。
+基于 vxe-pc-ui 3.x（Vue 2）的 Agent 技能包，覆盖 72 个组件与 6 个全局功能指南（含后台管理系统模板指南 guide-admin-template，整理 vxe-admin-template v3 的 Vue 2 布局、Vuex 权限体系、页签缓存、CRUD 页面与新增业务模块规则），提供最小示例、关键用法模式与完整 API 表，供 AI 生成可运行的 vxe 组件代码；vxe-table/vxe-grid/vxe-gantt 文件内含「扩展插件（企业版）」章节，收录 单元格区域扩展、透视表、组合筛选、复杂输入筛选、下拉文本框编辑、甘特图扩展 6 个企业扩展插件的官方示例与安装授权说明；table/grid/form/button/icon-picker/toolbar 等文件含「扩展插件（官方）」章节，收录 第三方 iconfont 图标、导出 PDF、导入/导出 XLSX、右键菜单、渲染 ant-design-vue 组件、轻量级图表、渲染 element 组件、渲染 wangEditor 富文本、数据校验 9 个官方扩展插件示例。
 
 以 3.22.4 为参考版本，兼容 3.x 系列更早次版本。依赖参考版本（package.json 官方建议用 `~` 锁定次版本）：`vxe-pc-ui ~3.22.4`、`vxe-table ~3.26.18`、`vxe-gantt ~3.10.2`、`vxe-design ~3.0.3`、`vue 2.6.14`、`xe-utils ^4.4.2`。
 
@@ -31,7 +31,7 @@
 | vxe-form | Form 表单：表单、表单项、表单分组、校验 | references/form.md |
 | vxe-form-design | FormDesign 表单设计器：表单设计器、低代码表单搭建 | references/form-design.md |
 | vxe-flow-design | FlowDesign 流程设计器：流程图设计器（本版本占位组件，官方 v3 文档无示例与 API 数据） | references/flow-design.md |
-| vxe-grid | Grid 配置式表格：配置式数据网格（表单/工具栏/代理/分页/导出集成） | references/grid.md |
+| vxe-grid | Grid 配置式高级表格（表单/工具栏/代理/分页/导出集成） | references/grid.md |
 | vxe-gantt | Gantt 甘特图：甘特图、项目排期、任务条、里程碑 | references/gantt.md |
 | vxe-icon | Icon 图标：vxe 图标、图标字体展示 | references/icon.md |
 | vxe-icon-picker | IconPicker 图标选择：图标选择器面板 | references/icon-picker.md |
@@ -98,7 +98,7 @@
 
 1. 将本目录（`vxe-ui-v3/`）放入 Agent 技能目录。
 2. Agent 加载 `SKILL.md` 作为入口：先定位组件（含子组件归并映射），再读取对应 `references/<组件>.md`；全局功能（参数/主题/国际化/图标/权限/扩展）与后台管理模板（guide-admin-template）读 `references/guide-*.md`。
-3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、（如有）「扩展插件（企业版）」、完整 API 表、已知差异（如有）；table/grid/gantt 的插件章节置于 API 表之前。API 表即 vxe 组件 API 的白名单：只用表中列出的 Props/Methods/Events/Slots，禁止猜测或套用其他 vxe 组件的 API，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分的常规 DOM/JS 不受限）；不限制其他组件库共存，其他库 API 不受本白名单约束。
+3. 每个 reference 含 frontmatter（name/description）、最小示例、关键用法模式、完整 API 表、已知差异（如有）；table/grid/gantt 另含「扩展插件（企业版）」章节，相关组件另含「扩展插件（官方）」章节（均置于 API 表之前）。API 表即 vxe 组件 API 的白名单：只用表中列出的 Props/Methods/Events/Slots，禁止猜测或套用其他 vxe 组件的 API，不通过 DOM 绕过 vxe 组件自身功能（非 vxe 部分的常规 DOM/JS 不受限）；不限制其他组件库共存，其他库 API 不受本白名单约束。
 4. 生成代码遵循全局约定：模板 kebab-case、类型从对应包导入、status 用 `error` 表危险、size 值域 xlarge/large/default/medium/small/mini、图标 `vxe-icon-*`、2 空格缩进/单引号/无分号。
 5. v3 示例为纯 JS + `Vue.extend` + Options API，挂载用 `new Vue(App).$mount('#app')`；禁止混入 v4 的 `<script setup>`/Composition API、TS 类型标注或 `import Vue`。若目标项目是 Vue 3 / vxe-pc-ui 4.x，改用 vxe-ui-v4 技能包。
 6. 官方提供 AI Skill 技能包，可在项目中通过 npx 局部或全局导入：安装执行 `npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v3`，更新执行 `npx skills update vxe-ui-v3`；详情查看官方 GitHub 仓库 x-extends/vxe-skills。
@@ -108,8 +108,8 @@
 - API 表数据取自官方 API 数据仓库 `xe-api-create/dist/vxe-pc-ui-v3/api/vxe-*.json`，由脚本展开嵌套项、按同层去重生成；说明文案按 i18n `zh-CN.json` → 条目 `desc` → 留空的顺序取值，未编造。版本列保留官方原始值，为空表示官方未提供。
 - 示例取自官方文档仓库编译产物 `vxe-ui-docs/v3/dist/example/js/`，按功能归类照抄官方 Demo（纯 JS 版，经 oxfmt 格式化），不重写语法；场景标题与说明参考 `CodeExample.vue` 的 `#tip` 与导航配置。
 - 全局功能指南（guide-*.md）内容取自官方文档仓库 `v3/dist/example/js/start/`（config/i18n/i18nCDN/translate/icon/permission/theme/scrollbar/z-index）与 `v3/dist/example/js/global/`（formats/validators/commands/menus/interceptor/renderer），代码块原样提取自官方 `CodeExample.vue`，API 表取自对应 `global/*/api/CodeExample.vue` 与 `config.ts`。
-- 后台管理模板指南（guide-admin-template.md）取自 v3 后台模板仓库 `vxe-admin-template` v3（Vue 2 + Vuex + vue-router 3 + vue-cli）：main.js 全局注册、三层布局、PageView、Vue 2 keep-alive 页签缓存、Vuex 与 routeList 权限链路、VxeUI.setConfig 全局参数、axios 拦截与 `VUE_APP_*` 接口约定、vxe-grid 标准 CRUD 页面、五种交互范式与新增业务模块流程；组件级 API 仍以对应 `references/<组件>.md` 为准。
-- 扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v3/dist/example/js/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
+- 企业扩展插件示例取自官方插件文档仓库 `vxe-plugin-docs/v3/dist/example/js/`（extend-cell-area、extend-pivot-table、filters-combination、filters-complex-input、edit-down-textarea、extend-gantt-chart），按插件文档导航整合进 table/grid/gantt 的「扩展插件（企业版）」章节，每插件附安装与授权说明。
+- 官方扩展插件与 iconfont 示例取自官方文档仓库 `vxe-ui-docs/other3/dist/example/js/`（other-iconfont、plugin-export-pdf、plugin-export-xlsx、plugin-menu、plugin-render-antd、plugin-render-chart、plugin-render-element、plugin-render-wangeditor、plugin-validator），按官方导航与 i18n 归类整合进 table/grid/form/button/icon-picker/toolbar 的「扩展插件（官方）」章节，安装代码取自各插件 `start/*/NpmInstall.vue`。仅提供安装指南、无示例场景的插件（plugin-render-arco、plugin-render-iview、plugin-render-naive、plugin-render-tdesign、plugin-shortcut-key）不单独收录。
 - 安装/按需引入/CDN 信息取自官方文档仓库 `v3/src/views/start/`（useUI/useTable/useGantt/useDesign 安装页）、`v3/package.json` 与官方站点 CDN 示例资源（vxeui.com/resource/useCdn/*.html）。
 - 版本数据截至 `vxe-pc-ui ~3.22.4` / `vxe-table ~3.26.18`（2026-12）。
 

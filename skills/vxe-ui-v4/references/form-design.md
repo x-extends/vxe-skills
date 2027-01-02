@@ -561,6 +561,539 @@ const formDesignWidgets = ref<VxeFormDesignPropTypes.Widgets>([
 </script>
 ```
 
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other4`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（TS 版），不重写语法。
+
+### 渲染 ant-design-vue 组件（plugin-render-antd）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 ant-design-vue 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd, {
+  // prefixCls: 'ant'
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+import { AInput, AInputNumber, ASelect, ACascader, ADatePicker, ATimePicker } from 'ant-design-vue'
+// ...
+VxeUIPluginRenderAntd.component(AInput)
+VxeUIPluginRenderAntd.component(AInputNumber)
+VxeUIPluginRenderAntd.component(ASelect)
+VxeUIPluginRenderAntd.component(ACascader)
+VxeUIPluginRenderAntd.component(ADatePicker)
+VxeUIPluginRenderAntd.component(ATimePicker)
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-antd-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 ant-design-vue 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### FormDesign 表单设计器
+
+**渲染视图**
+
+在表单设计器中渲染 ant-design-vue 的组件
+
+```vue
+<template>
+  <div>
+    <div class="row-wrapper">
+      <vxe-tip status="success" title="表单设计器步骤">
+        <div>第一步，拖拽创建可视化表单 JSON，再传给列表设计器</div>
+        <div>第二步，根据 Form JSON 生成表单视图</div>
+      </vxe-tip>
+
+      <vxe-tabs v-model="selectTab" padding>
+        <vxe-tab-pane title="第一步，创建JSON" name="1">
+          <vxe-form-design ref="formDesignRef" :height="800" :widgets="formDesignWidgets" show-mobile />
+        </vxe-tab-pane>
+
+        <vxe-tab-pane title="第二步，生成视图" name="2">
+          <vxe-button status="success" @click="formViewEvent">点击生成表单</vxe-button>
+          <vxe-form-view v-model="formData" :config="designConfig" @submit="submitEvent">
+            <template #footer>
+              <div v-if="designConfig">
+                <vxe-button type="submit" status="primary" content="提交"></vxe-button>
+                <vxe-button type="reset" content="重置"></vxe-button>
+              </div>
+            </template>
+          </vxe-form-view>
+        </vxe-tab-pane>
+      </vxe-tabs>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeFormDesignInstance, VxeFormDesignPropTypes, VxeFormViewPropTypes } from 'vxe-design'
+
+const formDesignRef = ref<VxeFormDesignInstance>()
+const designConfig = ref<VxeFormViewPropTypes.Config>()
+const formData = ref()
+
+const selectTab = ref('1')
+
+const formDesignWidgets = ref<VxeFormDesignPropTypes.Widgets>([
+  {
+    group: 'base',
+    children: [
+      'AInputWidget',
+      'ATextareaWidget',
+      'ANumberInputWidget',
+      'ADatePickerWidget',
+      'ASelectWidget',
+      'ARadioWidget',
+      'ACheckboxWidget',
+      'ASwitchWidget'
+    ]
+  },
+  {
+    group: 'layout',
+    children: [
+      'title',
+      'row',
+      'subtable'
+    ]
+  }
+])
+
+const formViewEvent = () => {
+  const $formDesign = formDesignRef.value
+  if ($formDesign) {
+    designConfig.value = $formDesign.getConfig()
+  }
+}
+
+const submitEvent = () => {
+  console.log('提交表单', formData.value)
+}
+</script>
+```
+
+### 渲染 element 组件（plugin-render-element）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 element-plus 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+import { ElInput, ElInputNumber, ElSelect, ElCascader, ElDatePicker, ElTimeSelect } from 'element-plus'
+// ...
+VxeUIPluginRenderElement.component(ElInput)
+VxeUIPluginRenderElement.component(ElInputNumber)
+VxeUIPluginRenderElement.component(ElSelect)
+VxeUIPluginRenderElement.component(ElCascader)
+VxeUIPluginRenderElement.component(ElDatePicker)
+VxeUIPluginRenderElement.component(ElTimeSelect)
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-element-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 element-plus 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装，全局安装方式
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### FormDesign 表单设计器
+
+**渲染视图**
+
+在表单设计器中渲染 element-plus 的组件
+
+```vue
+<template>
+  <div>
+    <div class="row-wrapper">
+      <vxe-tip status="success" title="表单设计器步骤">
+        <div>第一步，拖拽创建可视化表单 JSON，再传给列表设计器</div>
+        <div>第二步，根据 Form JSON 生成表单视图</div>
+      </vxe-tip>
+
+      <vxe-tabs v-model="selectTab" padding>
+        <vxe-tab-pane title="第一步，创建JSON" name="1">
+          <vxe-form-design ref="formDesignRef" :height="800" :widgets="formDesignWidgets" show-mobile />
+        </vxe-tab-pane>
+
+        <vxe-tab-pane title="第二步，生成视图" name="2">
+          <vxe-button status="success" @click="formViewEvent">点击生成表单</vxe-button>
+          <vxe-form-view v-model="formData" :config="designConfig" @submit="submitEvent">
+            <template #footer>
+              <div v-if="designConfig">
+                <vxe-button type="submit" status="primary" content="提交"></vxe-button>
+                <vxe-button type="reset" content="重置"></vxe-button>
+              </div>
+            </template>
+          </vxe-form-view>
+        </vxe-tab-pane>
+      </vxe-tabs>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeFormDesignInstance, VxeFormDesignPropTypes, VxeFormViewPropTypes } from 'vxe-design'
+
+const formDesignRef = ref<VxeFormDesignInstance>()
+const designConfig = ref<VxeFormViewPropTypes.Config>()
+const formData = ref()
+
+const selectTab = ref('1')
+
+const formDesignWidgets = ref<VxeFormDesignPropTypes.Widgets>([
+  {
+    group: 'base',
+    children: [
+      'ElInputWidget',
+      'ElTextareaWidget',
+      'ElNumberInputWidget',
+      'ElDatePickerWidget',
+      'ElSelectWidget',
+      'ElRadioWidget',
+      'ElCheckboxWidget',
+      'ElSwitchWidget'
+    ]
+  },
+  {
+    group: 'layout',
+    children: [
+      'title',
+      'row',
+      'subtable'
+    ]
+  }
+])
+
+const formViewEvent = () => {
+  const $formDesign = formDesignRef.value
+  if ($formDesign) {
+    designConfig.value = $formDesign.getConfig()
+  }
+}
+
+const submitEvent = () => {
+  console.log('提交表单', formData.value)
+}
+</script>
+```
+
+### 渲染 wangEditor 富文本（plugin-render-wangeditor）
+
+**插件说明**：该插件提供了在 Vxe 组件中适配渲染第三方组件，用于兼容 wangEditor 富文本编辑器
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+```
+
+**使用（方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+            %3Clink%20rel%3D%22stylesheet%22%20href%3D%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40wangeditor%2Feditor%405.1.23%2Fdist%2Fcss%2Fstyle.css%22%3E
+            <!--引入 js-->
+            %3Cscript%20type%3D%22text%2Fjavascript%22%20src%3D%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40wangeditor%2Feditor%405.1.23%2Fdist%2Findex.js%22%3E%3C%2Fscript%3E
+            "
+>
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderWangEditor, { WangEditor } from '@vxe-ui/plugin-render-wangeditor'
+import '@vxe-ui/plugin-render-wangeditor/dist/style.css'
+// ...
+
+// 确保 window.wangEditor 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginRenderWangEditor, {
+  // 自定义上传图片方法
+  uploadImageMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  },
+  // 自定义上传视频方法
+  uploadVideoMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  }
+})
+
+// （可选组件）安装后可以独立使用
+app.use(WangEditor)
+// app.component('CustomWangEditor', WangEditor)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderWangEditor, { WangEditor } from '@vxe-ui/plugin-render-wangeditor'
+import '@vxe-ui/plugin-render-wangeditor/dist/style.css'
+import * as wangEditor from '@wangeditor/editor'
+// ...
+
+VxeUI.use(VxeUIPluginRenderWangEditor, {
+  wangEditor,
+  // 自定义上传图片方法
+  uploadImageMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  },
+  // 自定义上传视频方法
+  uploadVideoMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  }
+})
+
+// （可选组件）安装后可以独立使用
+app.use(WangEditor)
+// app.component('CustomWangEditor', WangEditor)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-wangeditor-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 使用 NPM 安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### FormDesign 表单设计器
+
+**渲染视图**
+
+在表单设计器中渲染 wangEditor 的组件
+
+```vue
+<template>
+  <div>
+    <div class="row-wrapper">
+      <vxe-tip status="success" title="表单设计器步骤">
+        <div>第一步，拖拽创建可视化表单 JSON，再传给列表设计器</div>
+        <div>第二步，根据 Form JSON 生成表单视图</div>
+      </vxe-tip>
+
+      <vxe-tabs v-model="selectTab" padding>
+        <vxe-tab-pane title="第一步，创建JSON" name="1">
+          <vxe-form-design ref="formDesignRef" :height="800" :widgets="formDesignWidgets" show-mobile />
+        </vxe-tab-pane>
+
+        <vxe-tab-pane title="第二步，生成视图" name="2">
+          <vxe-button status="success" @click="formViewEvent">点击生成表单</vxe-button>
+          <vxe-form-view v-model="formData" :config="designConfig" @submit="submitEvent">
+            <template #footer>
+              <div v-if="designConfig">
+                <vxe-button type="submit" status="primary" content="提交"></vxe-button>
+                <vxe-button type="reset" content="重置"></vxe-button>
+              </div>
+            </template>
+          </vxe-form-view>
+        </vxe-tab-pane>
+      </vxe-tabs>
+    </div>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeFormDesignInstance, VxeFormDesignPropTypes, VxeFormViewPropTypes } from 'vxe-design'
+
+const formDesignRef = ref<VxeFormDesignInstance>()
+const designConfig = ref<VxeFormViewPropTypes.Config>()
+const formData = ref()
+
+const selectTab = ref('1')
+
+const formDesignWidgets = ref<VxeFormDesignPropTypes.Widgets>([
+  {
+    group: 'base',
+    children: [
+      'WangEditorWidget'
+    ]
+  },
+  {
+    group: 'layout',
+    children: [
+      'title',
+      'row',
+      'subtable'
+    ]
+  }
+])
+
+const formViewEvent = () => {
+  const $formDesign = formDesignRef.value
+  if ($formDesign) {
+    designConfig.value = $formDesign.getConfig()
+  }
+}
+
+const submitEvent = () => {
+  console.log('提交表单', formData.value)
+}
+</script>
+```
+
 ## API
 
 ### vxe-form-design Props

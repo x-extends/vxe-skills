@@ -16676,6 +16676,3327 @@ const formOptions = reactive<VxeFormProps<FormDataVO>>({
 </script>
 ```
 
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other4`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（TS 版），不重写语法。
+
+### 渲染 ant-design-vue 组件（plugin-render-antd）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 ant-design-vue 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-antd
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd, {
+  // prefixCls: 'ant'
+})
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderAntd from '@vxe-ui/plugin-render-antd'
+import '@vxe-ui/plugin-render-antd/dist/style.css'
+// ...
+
+import { AInput, AInputNumber, ASelect, ACascader, ADatePicker, ATimePicker } from 'ant-design-vue'
+// ...
+VxeUIPluginRenderAntd.component(AInput)
+VxeUIPluginRenderAntd.component(AInputNumber)
+VxeUIPluginRenderAntd.component(ASelect)
+VxeUIPluginRenderAntd.component(ACascader)
+VxeUIPluginRenderAntd.component(ADatePicker)
+VxeUIPluginRenderAntd.component(ATimePicker)
+// ...
+
+VxeUI.use(VxeUIPluginRenderAntd)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-antd-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 ant-design-vue 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Form 表单
+
+##### 基础表单
+
+**AInput**
+
+在模板表单中通过 item-render 配置 AInput 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'AInput' }"></vxe-form-item>
+      <vxe-form-item title="商品编码" field="nickname" span="24" :item-render="{ name: 'AInput' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: ''
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <a-input v-model="formData.name"></a-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品编码" field="nickname" span="24" :item-render="{}">
+        <template #default>
+          <a-input v-model="formData.nickname"></a-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: ''
+})
+</script>
+```
+
+**ASelect**
+
+在模板表单中通过 item-render 配置 ASelect 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'AInput' }"></vxe-form-item>
+      <vxe-form-item title="销售渠道" field="sex" span="24" :item-render="sexItemRender"></vxe-form-item>
+      <vxe-form-item title="销售渠道（多选）" field="sexList" span="24" :item-render="sexListItemRender"></vxe-form-item>
+      <vxe-form-item title="商品品类" field="type" span="24" :item-render="typeItemRender"></vxe-form-item>
+      <vxe-form-item title="商品品类（多选）" field="typeList" span="24" :item-render="typeListItemRender"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const sexListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  props: {
+    mode: 'multiple'
+  },
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const typeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const typeListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  props: {
+    mode: 'multiple'
+  },
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: 'SKU-10001',
+  sex: '',
+  sexList: [],
+  type: '',
+  typeList: []
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <a-input v-model="formData.name"></a-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="销售渠道" field="sex" span="24" :item-render="{}">
+        <template #default>
+          <a-select v-model="formData.sex">
+            <a-select-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></a-select-option>
+          </a-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="销售渠道（多选）" field="sexList" span="24" :item-render="{}">
+        <template #default>
+          <a-select v-model="formData.sexList" mode="multiple">
+            <a-select-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></a-select-option>
+          </a-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品品类" field="type" span="24" :item-render="{}">
+        <template #default>
+          <a-select v-model="formData.type">
+            <a-select-opt-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+              <a-select-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></a-select-option>
+            </a-select-opt-group>
+          </a-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品品类（多选）" field="typeList" span="24" :item-render="{}">
+        <template #default>
+          <a-select v-model="formData.typeList" mode="multiple">
+            <a-select-opt-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+              <a-select-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></a-select-option>
+            </a-select-opt-group>
+          </a-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexOptions = ref([
+  { label: '线下', value: '线下' },
+  { label: '线上', value: '线上' }
+])
+
+const typeOptions = ref([
+  {
+    label: '数码产品',
+    value: '1',
+    options: [
+      { label: '手机', value: '1-1' },
+      { label: '笔记本', value: '1-2' }
+    ]
+  },
+  {
+    label: '家用电器',
+    value: '2',
+    options: [
+      { label: '空调', value: '2-1' },
+      { label: '冰箱', value: '2-2' }
+    ]
+  }
+])
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: 'SKU-10001',
+  sex: '',
+  sexList: [],
+  type: '',
+  typeList: []
+})
+</script>
+```
+
+**ASwitch**
+
+在模板表单中通过 item-render 配置 ASwitch 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'AInput' }"></vxe-form-item>
+      <vxe-form-item title="上架状态" field="flag" span="24" :item-render="{ name: 'ASwitch' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  flag: false
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <a-input v-model="formData.name"></a-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="上架状态" field="flag" span="24" :item-render="{}">
+        <template #default="{ data }">
+          <a-switch v-model="data.remark"></a-switch>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <a-button html-type="reset">重置</a-button>
+          <a-button html-type="submit" type="primary">提交</a-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  flag: false
+})
+</script>
+```
+
+##### 配置式表单
+
+**AInput**
+
+在配置式表单中通过 itemRender 配置 AInput 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: ''
+  },
+  rules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'AInput' } },
+    { field: 'nickname', title: '商品编码', span: 24, itemRender: { name: 'AInput' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <a-input v-model="data.name"></a-input>
+      </template>
+
+      <template #nickname="{ data }">
+        <a-input v-model="data.nickname"></a-input>
+      </template>
+
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: ''
+  },
+  rules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'nickname', title: '商品编码', span: 24, itemRender: {}, slots: { default: 'nickname' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ASelect**
+
+在配置式表单中通过 itemRender 配置 ASelect 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const sexListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  props: {
+    mode: 'multiple'
+  },
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const typeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const typeListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ASelect',
+  props: {
+    mode: 'multiple'
+  },
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 130,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: 'SKU-10001',
+    sex: '',
+    sexList: [],
+    type: '',
+    typeList: []
+  },
+  rules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ],
+    type: [
+      { required: true, content: '请输入' }
+    ],
+    typeList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'AInput' } },
+    { field: 'sex', title: '销售渠道', span: 24, itemRender: sexItemRender },
+    { field: 'sexList', title: '销售渠道（多选）', span: 24, itemRender: sexListItemRender },
+    { field: 'type', title: '商品品类', span: 24, itemRender: typeItemRender },
+    { field: 'typeList', title: '商品品类（多选）', span: 24, itemRender: typeListItemRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <a-input v-model="data.name"></a-input>
+      </template>
+
+      <template #sex="{ data }">
+        <a-select v-model="data.sex">
+          <a-select-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></a-select-option>
+        </a-select>
+      </template>
+
+      <template #sexList="{ data }">
+        <a-select v-model="data.sexList" mode="multiple">
+          <a-select-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></a-select-option>
+        </a-select>
+      </template>
+
+      <template #type="{ data }">
+        <a-select v-model="data.type">
+          <a-select-opt-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+            <a-select-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></a-select-option>
+          </a-select-opt-group>
+        </a-select>
+      </template>
+
+      <template #typeList="{ data }">
+        <a-select v-model="data.typeList" mode="multiple">
+          <a-select-opt-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+            <a-select-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></a-select-option>
+          </a-select-opt-group>
+        </a-select>
+      </template>
+
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexOptions = ref([
+  { label: '线下', value: '线下' },
+  { label: '线上', value: '线上' }
+])
+
+const typeOptions = ref([
+  {
+    label: '数码产品',
+    value: '1',
+    options: [
+      { label: '手机', value: '1-1' },
+      { label: '笔记本', value: '1-2' }
+    ]
+  },
+  {
+    label: '家用电器',
+    value: '2',
+    options: [
+      { label: '空调', value: '2-1' },
+      { label: '冰箱', value: '2-2' }
+    ]
+  }
+])
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 130,
+  data: {
+    name: '无线蓝牙耳机',
+    sex: '',
+    sexList: [],
+    type: '',
+    typeList: []
+  },
+  rules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ],
+    type: [
+      { required: true, content: '请输入' }
+    ],
+    typeList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'sex', title: '销售渠道', span: 24, itemRender: {}, slots: { default: 'sex' } },
+    { field: 'sexList', title: '销售渠道（多选）', span: 24, itemRender: {}, slots: { default: 'sexList' } },
+    { field: 'type', title: '商品品类', span: 24, itemRender: {}, slots: { default: 'type' } },
+    { field: 'typeList', title: '商品品类（多选）', span: 24, itemRender: {}, slots: { default: 'typeList' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ASwitch**
+
+在配置式表单中通过 itemRender 配置 ASwitch 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    flag: false
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'AInput' } },
+    { field: 'flag', title: '上架状态', span: 24, itemRender: { name: 'ASwitch' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <a-input v-model="data.name"></a-input>
+      </template>
+
+      <template #flag="{ data }">
+        <a-switch v-model="data.remark"></a-switch>
+      </template>
+
+      <template #action>
+        <a-button html-type="reset">重置</a-button>
+        <a-button html-type="submit" type="primary">提交</a-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    flag: false
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'flag', title: '上架状态', span: 24, itemRender: {}, slots: { default: 'flag' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+### 渲染 element 组件（plugin-render-element）
+
+**插件说明**：该插件提供了在表格中渲染第三方组件，用于兼容 element-plus 组件库
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-element
+```
+
+**使用（方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderElement from '@vxe-ui/plugin-render-element'
+import '@vxe-ui/plugin-render-element/dist/style.css'
+// ...
+
+import { ElInput, ElInputNumber, ElSelect, ElCascader, ElDatePicker, ElTimeSelect } from 'element-plus'
+// ...
+VxeUIPluginRenderElement.component(ElInput)
+VxeUIPluginRenderElement.component(ElInputNumber)
+VxeUIPluginRenderElement.component(ElSelect)
+VxeUIPluginRenderElement.component(ElCascader)
+VxeUIPluginRenderElement.component(ElDatePicker)
+VxeUIPluginRenderElement.component(ElTimeSelect)
+// ...
+
+VxeUI.use(VxeUIPluginRenderElement)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-element-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 兼容性提示：适配插件用于解决使用第三方组件时无法选中的问题，比如下拉框等无法选中被自动关闭的问题
+- 对应的第三方组件库 element-plus 需自行去安装，安装完成对应的组件库后就可以在表格中使用了
+- 使用 NPM 安装，全局安装方式
+- 自行去安装对应的第三方组件；如果需要使用配置式，则需要全局安装
+- 使用了自动导入的插件
+- 由于是通过插件自动注入的，所以无法识别到组件，需手动注册组件
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Form 表单
+
+##### 基础表单
+
+**ElInput**
+
+在模板表单中通过 item-render 配置 ElInput 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'ElInput' }"></vxe-form-item>
+      <vxe-form-item title="商品编码" field="nickname" span="24" :item-render="{ name: 'ElInput' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: ''
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <el-input v-model="formData.name"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品编码" field="nickname" span="24" :item-render="{}">
+        <template #default>
+          <el-input v-model="formData.nickname"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: ''
+})
+</script>
+```
+
+**ElSelect**
+
+在模板表单中通过 item-render 配置 ElSelect 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'ElInput' }"></vxe-form-item>
+      <vxe-form-item title="销售渠道" field="sex" span="24" :item-render="sexItemRender"></vxe-form-item>
+      <vxe-form-item title="销售渠道（多选）" field="sexList" span="24" :item-render="sexListItemRender"></vxe-form-item>
+      <vxe-form-item title="商品品类" field="type" span="24" :item-render="typeItemRender"></vxe-form-item>
+      <vxe-form-item title="商品品类（多选）" field="typeList" span="24" :item-render="typeListItemRender"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, reactive } from 'vue'
+import { VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const sexListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  props: {
+    multiple: true
+  },
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const typeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const typeListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  props: {
+    multiple: true
+  },
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: 'SKU-10001',
+  sex: '',
+  sexList: [],
+  type: '',
+  typeList: []
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <el-input v-model="formData.name"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="销售渠道" field="sex" span="24" :item-render="{}">
+        <template #default>
+          <el-select v-model="formData.sex">
+            <el-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></el-option>
+          </el-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="销售渠道（多选）" field="sexList" span="24" :item-render="{}">
+        <template #default>
+          <el-select v-model="formData.sexList" multiple>
+            <el-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></el-option>
+          </el-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品品类" field="type" span="24" :item-render="{}">
+        <template #default>
+          <el-select v-model="formData.type">
+            <el-option-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+              <el-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></el-option>
+            </el-option-group>
+          </el-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="商品品类（多选）" field="typeList" span="24" :item-render="{}">
+        <template #default>
+          <el-select v-model="formData.typeList" multiple>
+            <el-option-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+              <el-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></el-option>
+            </el-option-group>
+          </el-select>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexOptions = ref([
+  { label: '线下', value: '线下' },
+  { label: '线上', value: '线上' }
+])
+
+const typeOptions = ref([
+  {
+    label: '数码产品',
+    value: '1',
+    options: [
+      { label: '手机', value: '1-1' },
+      { label: '笔记本', value: '1-2' }
+    ]
+  },
+  {
+    label: '家用电器',
+    value: '2',
+    options: [
+      { label: '空调', value: '2-1' },
+      { label: '冰箱', value: '2-2' }
+    ]
+  }
+])
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: 'SKU-10001',
+  sex: '',
+  sexList: [],
+  type: '',
+  typeList: []
+})
+</script>
+```
+
+**ElSwitch**
+
+在模板表单中通过 item-render 配置 ElSwitch 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'ElInput' }"></vxe-form-item>
+      <vxe-form-item title="上架状态" field="flag" span="24" :item-render="{ name: 'ElSwitch' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  flag: false
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <el-input v-model="formData.name"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="上架状态" field="flag" span="24" :item-render="{}">
+        <template #default="{ data }">
+          <el-switch v-model="data.remark"></el-switch>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  flag: false
+})
+</script>
+```
+
+**ElRate**
+
+在模板表单中通过 item-render 配置 ElRate 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'ElInput' }"></vxe-form-item>
+      <vxe-form-item title="评分" field="num" span="24" :item-render="{ name: 'ElRate' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  num: number
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  num: 4
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <el-input v-model="formData.name"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="评分" field="num" span="24" :item-render="{}">
+        <template #default="{ data }">
+          <el-rate v-model="data.num"></el-rate>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <el-button native-type="reset">重置</el-button>
+          <el-button native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  num: number
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  num: 4
+})
+</script>
+```
+
+**只读模式**
+
+通过 参数设置表单只读，所有被支持的控件会默认继承该属性，如果是自定义的组件，通过插槽接收参数来设置 在只读模式中，校验功能是无效的
+
+```vue
+<template>
+  <div>
+    <el-button type="primary" @click="toggleReadonly">切换只读</el-button>
+
+    <vxe-form
+      title-colon
+      title-width="120"
+      title-align="right"
+      :readonly="isReadonly"
+      :data="formData"
+      :rules="formRules"
+    >
+      <vxe-form-group span="24">
+        <vxe-form-item title="商品名称" field="name" span="12" :item-render="{}">
+          <template #default="{ readonly }">
+            <span v-if="readonly">查看模式：{{ formData.name }}</span>
+            <el-input v-else v-model="formData.name"></el-input>
+          </template>
+        </vxe-form-item>
+        <vxe-form-item title="库存数量" field="num" span="8" :item-render="{}">
+          <template #default="{ readonly }">
+            <span v-if="readonly">查看模式：{{ formData.num }}</span>
+            <el-input v-else v-model="formData.num"></el-input>
+          </template>
+        </vxe-form-item>
+      </vxe-form-group>
+      <vxe-form-item title="发货地址" field="address" span="24" :item-render="{}">
+        <template #default="{ readonly }">
+          <span v-if="readonly">查看模式：{{ formData.address }}</span>
+          <el-input v-else v-model="formData.address" type="textarea"></el-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default="{ readonly }">
+          <el-button v-if="!readonly" native-type="reset">重置</el-button>
+          <el-button v-if="!readonly" native-type="submit" type="primary">提交</el-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeFormPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  num: number
+  float: number
+  integer: number
+  amount: number
+  address: string
+}
+
+const isReadonly = ref(false)
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  nickname: 'SKU-10001',
+  num: 4236985.3,
+  integer: 100000,
+  float: 31200.33,
+  amount: 100000,
+  address: '广东广州深圳市'
+})
+
+const formRules = ref<VxeFormPropTypes.Rules>({
+  num: [
+    { required: true, message: '必填' }
+  ]
+})
+
+const toggleReadonly = () => {
+  isReadonly.value = !isReadonly.value
+}
+</script>
+```
+
+##### 配置式表单
+
+**ElAutocomplete**
+
+在配置式表单中通过 itemRender 配置 ElAutocomplete 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+}
+
+const restaurants = [
+  { value: '家居', name: '家居' },
+  { value: '数码', name: '数码' },
+  { value: '服饰', name: '服饰' },
+  { value: '食品', name: '食品' }
+]
+
+const roleEditRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElAutocomplete',
+  props: {
+    fetchSuggestions (queryString: any, cb: (params: any) => void) {
+      const results = queryString ? restaurants.filter(item => (item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0)) : restaurants
+      // 模拟后端接口
+      setTimeout(() => {
+        cb(results)
+      }, 500 * Math.random())
+    }
+  }
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    role: ''
+  },
+  rules: {
+    role: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'role', title: '商品分类', span: 24, itemRender: roleEditRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #role="{ data }">
+        <el-autocomplete v-model="data.role" :fetch-suggestions="fetchSuggestions"></el-autocomplete>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  role: string
+}
+
+const restaurants = [
+  { value: '家居', name: '家居' },
+  { value: '数码', name: '数码' },
+  { value: '服饰', name: '服饰' },
+  { value: '食品', name: '食品' }
+]
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    role: ''
+  },
+  rules: {
+    role: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'role', title: '商品分类', span: 24, itemRender: {}, slots: { default: 'role' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+
+const fetchSuggestions = (queryString: any, cb: (params: any) => void) => {
+  const results = queryString ? restaurants.filter(item => (item.name.toLowerCase().indexOf(queryString.toLowerCase()) === 0)) : restaurants
+  // 模拟后端接口
+  setTimeout(() => {
+    cb(results)
+  }, 500 * Math.random())
+}
+</script>
+```
+
+**ElInput**
+
+在配置式表单中通过 itemRender 配置 ElInput 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: ''
+  },
+  rules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'nickname', title: '商品编码', span: 24, itemRender: { name: 'ElInput' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #nickname="{ data }">
+        <el-input v-model="data.nickname"></el-input>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: ''
+  },
+  rules: {
+    nickname: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'nickname', title: '商品编码', span: 24, itemRender: {}, slots: { default: 'nickname' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElInputNumber**
+
+在配置式表单中通过 itemRender 配置 ElInputNumber 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  num: number | null
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    num: null
+  },
+  rules: {
+    num: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'num', title: '库存数量', span: 24, itemRender: { name: 'ElInputNumber' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #num="{ data }">
+        <el-input-number v-model="data.num"></el-input-number>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  num: number | null
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    num: null
+  },
+  rules: {
+    num: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'num', title: '库存数量', span: 24, itemRender: {}, slots: { default: 'num' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElSelect**
+
+在配置式表单中通过 itemRender 配置 ElSelect 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const sexListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  props: {
+    multiple: true
+  },
+  options: [
+    { label: '线下', value: '线下' },
+    { label: '线上', value: '线上' }
+  ]
+})
+
+const typeItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const typeListItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElSelect',
+  props: {
+    multiple: true
+  },
+  optionGroups: [
+    {
+      label: '数码产品',
+      value: '1',
+      options: [
+        { label: '手机', value: '1-1' },
+        { label: '笔记本', value: '1-2' }
+      ]
+    },
+    {
+      label: '家用电器',
+      value: '2',
+      options: [
+        { label: '空调', value: '2-1' },
+        { label: '冰箱', value: '2-2' }
+      ]
+    }
+  ]
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 130,
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: 'SKU-10001',
+    sex: '',
+    sexList: [],
+    type: '',
+    typeList: []
+  },
+  rules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ],
+    type: [
+      { required: true, content: '请输入' }
+    ],
+    typeList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'sex', title: '销售渠道', span: 24, itemRender: sexItemRender },
+    { field: 'sexList', title: '销售渠道（多选）', span: 24, itemRender: sexListItemRender },
+    { field: 'type', title: '商品品类', span: 24, itemRender: typeItemRender },
+    { field: 'typeList', title: '商品品类（多选）', span: 24, itemRender: typeListItemRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #sex="{ data }">
+        <el-select v-model="data.sex">
+          <el-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></el-option>
+        </el-select>
+      </template>
+
+      <template #sexList="{ data }">
+        <el-select v-model="data.sexList" multiple>
+          <el-option v-for="(item, index) in sexOptions" :key="index" :label="item.label" :value="item.value"></el-option>
+        </el-select>
+      </template>
+
+      <template #type="{ data }">
+        <el-select v-model="data.type">
+          <el-option-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+            <el-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></el-option>
+          </el-option-group>
+        </el-select>
+      </template>
+
+      <template #typeList="{ data }">
+        <el-select v-model="data.typeList" multiple>
+          <el-option-group v-for="(item, i) in typeOptions" :key="i" :label="item.label">
+            <el-option v-for="(child, j) in item.options" :key="j" :label="child.label" :value="child.value"></el-option>
+          </el-option-group>
+        </el-select>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  sex: string
+  sexList: string[]
+  type: string
+  typeList: string[]
+}
+
+const sexOptions = ref([
+  { label: '线下', value: '线下' },
+  { label: '线上', value: '线上' }
+])
+
+const typeOptions = ref([
+  {
+    label: '数码产品',
+    value: '1',
+    options: [
+      { label: '手机', value: '1-1' },
+      { label: '笔记本', value: '1-2' }
+    ]
+  },
+  {
+    label: '家用电器',
+    value: '2',
+    options: [
+      { label: '空调', value: '2-1' },
+      { label: '冰箱', value: '2-2' }
+    ]
+  }
+])
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 130,
+  data: {
+    name: '无线蓝牙耳机',
+    sex: '',
+    sexList: [],
+    type: '',
+    typeList: []
+  },
+  rules: {
+    sex: [
+      { required: true, content: '请输入' }
+    ],
+    sexList: [
+      { required: true, type: 'array', content: '请输入' }
+    ],
+    type: [
+      { required: true, content: '请输入' }
+    ],
+    typeList: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'sex', title: '销售渠道', span: 24, itemRender: {}, slots: { default: 'sex' } },
+    { field: 'sexList', title: '销售渠道（多选）', span: 24, itemRender: {}, slots: { default: 'sexList' } },
+    { field: 'type', title: '商品品类', span: 24, itemRender: {}, slots: { default: 'type' } },
+    { field: 'typeList', title: '商品品类（多选）', span: 24, itemRender: {}, slots: { default: 'typeList' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElDatePicker**
+
+在配置式表单中通过 itemRender 配置 ElDatePicker 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  date1: string
+  date2: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    date1: '',
+    date2: ''
+  },
+  rules: {
+    date1: [
+      { required: true, content: '请输入' }
+    ],
+    date2: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'date1', title: '上架日期', span: 24, itemRender: { name: 'ElDatePicker', props: { type: 'date', valueFormat: 'YYYY-MM-DD' } } },
+    { field: 'date2', title: '创建时间', span: 24, itemRender: { name: 'ElDatePicker', props: { type: 'datetime', valueFormat: 'YYYY-MM-DD HH:mm:ss' } } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #date1="{ data }">
+        <el-date-picker v-model="data.date1" type="date" value-format="YYYY-MM-DD"></el-date-picker>
+      </template>
+
+      <template #date2="{ data }">
+        <el-date-picker v-model="data.date2" type="datetime" value-format="YYYY-MM-DD HH:mm:ss"></el-date-picker>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  date1: string
+  date2: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    date1: '',
+    date2: ''
+  },
+  rules: {
+    date1: [
+      { required: true, content: '请输入' }
+    ],
+    date2: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'date1', title: '上架日期', span: 24, itemRender: {}, slots: { default: 'date1' } },
+    { field: 'date2', title: '创建时间', span: 24, itemRender: {}, slots: { default: 'date2' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElTimePicker**
+
+在配置式表单中通过 itemRender 配置 ElTimeSelect 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  time: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    time: ''
+  },
+  rules: {
+    time: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'time', title: '上架时间', span: 24, itemRender: { name: 'ElTimeSelect' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #time="{ data }">
+        <el-time-select v-model="data.time"></el-time-select>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  time: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    time: ''
+  },
+  rules: {
+    time: [
+      { required: true, content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'time', title: '上架时间', span: 24, itemRender: {}, slots: { default: 'time' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElCascader**
+
+在配置式表单中通过 itemRender 配置 ElCascader 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  region: number[]
+}
+
+const regionList = [
+  {
+    label: '北京',
+    value: 1,
+    children: [
+      { value: 3, label: '东城区' },
+      { value: 4, label: '西城区' }
+    ]
+  },
+  {
+    label: '上海',
+    value: 21,
+    children: [
+      { value: 23, label: '黄浦区' },
+      { value: 24, label: '卢湾区' }
+    ]
+  },
+  {
+    label: '广东',
+    value: 42,
+    children: [
+      { value: 43, label: '广州市' },
+      { value: 67, label: '深圳市' }
+    ]
+  }
+]
+
+const regionItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElCascader',
+  props: {
+    options: regionList
+  }
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    region: []
+  },
+  rules: {
+    region: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'region', title: '发货地区', span: 24, itemRender: regionItemRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #region="{ data }">
+        <el-cascader v-model="data.region" :options="regionList"></el-cascader>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  region: number[]
+}
+
+const regionList = [
+  {
+    label: '北京',
+    value: 1,
+    children: [
+      { value: 3, label: '东城区' },
+      { value: 4, label: '西城区' }
+    ]
+  },
+  {
+    label: '上海',
+    value: 21,
+    children: [
+      { value: 23, label: '黄浦区' },
+      { value: 24, label: '卢湾区' }
+    ]
+  },
+  {
+    label: '广东',
+    value: 42,
+    children: [
+      { value: 43, label: '广州市' },
+      { value: 67, label: '深圳市' }
+    ]
+  }
+]
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    region: []
+  },
+  rules: {
+    region: [
+      { required: true, type: 'array', content: '请输入' }
+    ]
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'region', title: '发货地区', span: 24, itemRender: {}, slots: { default: 'region' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElSwitch**
+
+在配置式表单中通过 itemRender 配置 ElSwitch 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    flag: false
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'flag', title: '上架状态', span: 24, itemRender: { name: 'ElSwitch' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #flag="{ data }">
+        <el-switch v-model="data.remark"></el-switch>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  flag: boolean
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    flag: false
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'flag', title: '上架状态', span: 24, itemRender: {}, slots: { default: 'flag' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElRadioGroup**
+
+在配置式表单中通过 itemRender 配置 ElRadioGroup 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  hobbies1: string
+}
+
+const hobbies1ItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElRadioGroup',
+  options: [
+    { label: '空调', value: '1' },
+    { label: '平板', value: '2' },
+    { label: '耳机', value: '3' },
+    { label: '笔记本', value: '4' },
+    { label: '手机', value: '5' }
+  ]
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    hobbies1: ''
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'hobbies1', title: '商品品类', span: 24, itemRender: hobbies1ItemRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #hobbies1="{ data }">
+        <el-radio-group v-model="data.hobbies1">
+          <el-radio v-for="item in hobbies1Options" :key="item.value" :value="item.value">{{ item.label }}</el-radio>
+        </el-radio-group>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  hobbies1: string
+}
+
+const hobbies1Options = ref([
+  { label: '空调', value: '1' },
+  { label: '平板', value: '2' },
+  { label: '耳机', value: '3' },
+  { label: '笔记本', value: '4' },
+  { label: '手机', value: '5' }
+])
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    hobbies1: ''
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'hobbies1', title: '商品品类', span: 24, itemRender: {}, slots: { default: 'hobbies1' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElCheckboxGroup**
+
+在配置式表单中通过 itemRender 配置 ElCheckboxGroup 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps, VxeFormItemPropTypes } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  hobbiesList: string[]
+}
+
+const hobbies1ItemRender = reactive<VxeFormItemPropTypes.ItemRender>({
+  name: 'ElCheckboxGroup',
+  options: [
+    { label: '空调', value: '1' },
+    { label: '平板', value: '2' },
+    { label: '耳机', value: '3' },
+    { label: '笔记本', value: '4' },
+    { label: '手机', value: '5' }
+  ]
+})
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    hobbiesList: []
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'hobbiesList', title: '商品品类（多选）', span: 24, itemRender: hobbies1ItemRender },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #hobbiesList="{ data }">
+        <el-checkbox-group v-model="data.hobbiesList">
+          <el-checkbox v-for="item in hobbies1Options" :key="item.value" :value="item.value" :label="item.label"></el-checkbox>
+        </el-checkbox-group>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive, ref } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  hobbiesList: string[]
+}
+
+const hobbies1Options = ref([
+  { label: '空调', value: '1' },
+  { label: '平板', value: '2' },
+  { label: '耳机', value: '3' },
+  { label: '笔记本', value: '4' },
+  { label: '手机', value: '5' }
+])
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    hobbiesList: []
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'hobbiesList', title: '商品品类（多选）', span: 24, itemRender: {}, slots: { default: 'hobbiesList' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**ElRate**
+
+在配置式表单中通过 itemRender 配置 ElRate 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  num: number
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    num: 4
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'ElInput' } },
+    { field: 'num', title: '评分', span: 24, itemRender: { name: 'ElRate' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <el-input v-model="data.name"></el-input>
+      </template>
+
+      <template #num="{ data }">
+        <el-rate v-model="data.num"></el-rate>
+      </template>
+
+      <template #action>
+        <el-button native-type="reset">重置</el-button>
+        <el-button native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  num: number
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    num: 4
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'num', title: '评分', span: 24, itemRender: {}, slots: { default: 'num' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+**只读模式**
+
+通过 参数设置表单只读，所有被支持的控件会默认继承该属性，如果是自定义的组件，通过插槽接收参数来设置 在只读模式中，校验功能是无效的
+
+```vue
+<template>
+  <div>
+    <el-button type="primary" @click="toggleReadonly">切换只读</el-button>
+    <el-button @click="toggleBorder">显示边框</el-button>
+    <el-button @click="toggleBackground">显示背景</el-button>
+
+    <vxe-form ref="formRef" v-bind="formOptions">
+      <template #nameDefault="{ data, item, readonly }">
+        <span v-if="readonly">查看模式：{{ data[item.field] }}</span>
+        <el-input v-else v-model="data[item.field]"></el-input>
+      </template>
+
+      <template #numDefault="{ data, item, readonly }">
+        <span v-if="readonly">查看模式：{{ data[item.field] }}</span>
+        <el-input-number v-else v-model="data[item.field]"></el-input-number>
+      </template>
+
+      <template #addressDefault="{ data, item,readonly }">
+        <span v-if="readonly">查看模式：{{ data[item.field] }}</span>
+        <el-input v-else v-model="data[item.field]" type="textarea"></el-input>
+      </template>
+
+      <template #action="{ readonly }">
+        <el-button v-if="!readonly" native-type="reset">重置</el-button>
+        <el-button v-if="!readonly" native-type="submit" type="primary">提交</el-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  nickname: string
+  num: number
+  float: number
+  integer: number
+  amount: number
+  address: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  border: false,
+  readonly: false,
+  titleWidth: 140,
+  titleColon: true,
+  titleBackground: false,
+  titleAlign: 'right',
+  data: {
+    name: '无线蓝牙耳机',
+    nickname: 'SKU-10001',
+    num: 4236985.3,
+    integer: 100000,
+    float: 31200.33,
+    amount: 100000,
+    address: '广东广州深圳市'
+  },
+  items: [
+    {
+      span: 24,
+      children: [
+        { field: 'name', title: '商品名称', span: 12, itemRender: {}, slots: { default: 'nameDefault' } },
+        { field: 'num', title: '库存数量', span: 12, itemRender: {}, slots: { default: 'numDefault' } }
+      ]
+    },
+    { field: 'address', title: '发货地址', span: 24, itemRender: {}, slots: { default: 'addressDefault' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ],
+  rules: {
+    num: [
+      { required: true, message: '必填' }
+    ]
+  }
+})
+
+const toggleReadonly = () => {
+  formOptions.readonly = !formOptions.readonly
+}
+
+const toggleBorder = () => {
+  formOptions.border = !formOptions.border
+}
+
+const toggleBackground = () => {
+  formOptions.titleBackground = !formOptions.titleBackground
+}
+</script>
+```
+
+### 渲染 wangEditor 富文本（plugin-render-wangeditor）
+
+**插件说明**：该插件提供了在 Vxe 组件中适配渲染第三方组件，用于兼容 wangEditor 富文本编辑器
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-render-wangeditor @wangeditor/editor
+```
+
+**使用（方式一（推荐））**
+
+文件 `index.html`：
+
+```html
+            %3Clink%20rel%3D%22stylesheet%22%20href%3D%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40wangeditor%2Feditor%405.1.23%2Fdist%2Fcss%2Fstyle.css%22%3E
+            <!--引入 js-->
+            %3Cscript%20type%3D%22text%2Fjavascript%22%20src%3D%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40wangeditor%2Feditor%405.1.23%2Fdist%2Findex.js%22%3E%3C%2Fscript%3E
+            "
+>
+```
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderWangEditor, { WangEditor } from '@vxe-ui/plugin-render-wangeditor'
+import '@vxe-ui/plugin-render-wangeditor/dist/style.css'
+// ...
+
+// 确保 window.wangEditor 变量存在即表示安装完成
+VxeUI.use(VxeUIPluginRenderWangEditor, {
+  // 自定义上传图片方法
+  uploadImageMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  },
+  // 自定义上传视频方法
+  uploadVideoMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  }
+})
+
+// （可选组件）安装后可以独立使用
+app.use(WangEditor)
+// app.component('CustomWangEditor', WangEditor)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**使用（方式二）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginRenderWangEditor, { WangEditor } from '@vxe-ui/plugin-render-wangeditor'
+import '@vxe-ui/plugin-render-wangeditor/dist/style.css'
+import * as wangEditor from '@wangeditor/editor'
+// ...
+
+VxeUI.use(VxeUIPluginRenderWangEditor, {
+  wangEditor,
+  // 自定义上传图片方法
+  uploadImageMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  },
+  // 自定义上传视频方法
+  uploadVideoMethod ({ file }) {
+    const formData = new FormData()
+    formData.append('file', file)
+    return axios.post('/publicapi/api/pub/upload/single', formData).then((res) => {
+      // { url: '' }
+      return {
+        ...res.data
+      }
+    })
+  }
+})
+
+// （可选组件）安装后可以独立使用
+app.use(WangEditor)
+// app.component('CustomWangEditor', WangEditor)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-render-wangeditor-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 在 html 引入插件库，使用第三方 CDN 方式记得锁定版本号，避免受到非兼容性更新的影响
+- 不建议将第三方的 CDN 地址用于正式环境，因为该连接随时都可能会失效，建议将对应的包下载到本地后在引入
+- 使用 NPM 安装
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Form 表单
+
+**WangEditor 基础表单**
+
+在模板表单中通过 item-render 配置 WangEditor 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{ name: 'VxeInput' }"></vxe-form-item>
+      <vxe-form-item title="富文本" field="remark" span="24" :item-render="{ name: 'WangEditor' }"></vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <vxe-button type="reset">重置</vxe-button>
+          <vxe-button type="submit" status="primary">提交</vxe-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  remark: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  remark: ''
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form
+      title-width="120"
+      :data="formData"
+    >
+      <vxe-form-item title="商品名称" field="name" span="24" :item-render="{}">
+        <template #default>
+          <vxe-input v-model="formData.name"></vxe-input>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item title="富文本" field="remark" span="24" :item-render="{}">
+        <template #default="{ data }">
+          <wang-editor v-model="data.remark"></wang-editor>
+        </template>
+      </vxe-form-item>
+      <vxe-form-item align="center" span="24">
+        <template #default>
+          <vxe-button type="reset">重置</vxe-button>
+          <vxe-button type="submit" status="primary">提交</vxe-button>
+        </template>
+      </vxe-form-item>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+interface FormDataVO {
+  name: string
+  remark: string
+}
+
+const formData = ref<FormDataVO>({
+  name: '无线蓝牙耳机',
+  remark: ''
+})
+</script>
+```
+
+**WangEditor 配置式表单**
+
+在配置式表单中通过 itemRender 配置 WangEditor 组件
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <vxe-button type="reset">重置</vxe-button>
+        <vxe-button type="submit" status="primary">提交</vxe-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  remark: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    remark: ''
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: { name: 'VxeInput' } },
+    { field: 'remark', title: '富文本', span: 24, itemRender: { name: 'WangEditor' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #name="{ data }">
+        <vxe-input v-model="data.name"></vxe-input>
+      </template>
+
+      <template #remark="{ data }">
+        <wang-editor v-model="data.remark"></wang-editor>
+      </template>
+
+      <template #action>
+        <vxe-button type="reset">重置</vxe-button>
+        <vxe-button type="submit" status="primary">提交</vxe-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  name: string
+  remark: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    name: '无线蓝牙耳机',
+    remark: ''
+  },
+  items: [
+    { field: 'name', title: '商品名称', span: 24, itemRender: {}, slots: { default: 'name' } },
+    { field: 'remark', title: '富文本', span: 24, itemRender: {}, slots: { default: 'remark' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
+### 数据校验（plugin-validator）
+
+**插件说明**：该插件在表格或表单中提供了常用的校验
+
+**安装（NPM）**
+
+```shell
+npm install vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+yarn add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+# 或者
+pnpm add vxe-pc-ui vxe-table @vxe-ui/plugin-validator
+```
+
+**使用（使用 NPM 安装，方式一）**
+
+文件 `src/main`：
+
+```javascript
+// ...
+import VxeUIBase, { VxeUI } from 'vxe-pc-ui'
+import 'vxe-pc-ui/lib/style.css'
+import VxeUITable from 'vxe-table'
+// import VxeUITable, { VxeUI } from 'vxe-table'
+import 'vxe-table/lib/style.css'
+import VxeUIPluginValidator from '@vxe-ui/plugin-validator'
+// ...
+
+VxeUI.use(VxeUIPluginValidator)
+
+createApp(App).use(VxeUIBase).use(VxeUITable).mount('#app')
+// ...
+```
+
+**CDN 安装**：官方示例页 `https://vxeui.com/resource/useCdn/plugin-validator-v4.html`；生产环境建议自托管并锁定版本号。
+
+**注意事项**
+- 不建议将不受信任的第三方 CDN 用于正式环境，如确实需要使用第三方 CDN 链接记得锁定版本号，锁定版本的方法请查看第三方的说明。
+
+#### Form 表单
+
+**常用校验**
+
+在表单中通过 rules 配置常用校验规则
+
+```vue
+<template>
+  <div>
+    <vxe-form v-bind="formOptions">
+      <template #action>
+        <vxe-button type="reset">重置</vxe-button>
+        <vxe-button type="submit" status="primary">提交</vxe-button>
+      </template>
+    </vxe-form>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { reactive } from 'vue'
+import { VxeFormProps } from 'vxe-pc-ui'
+
+interface FormDataVO {
+  mobile: string
+  email: string
+  idCard: string
+  ipAddress: string
+  url: string
+  plateNumber: string
+}
+
+const formOptions = reactive<VxeFormProps<FormDataVO>>({
+  titleWidth: 120,
+  data: {
+    mobile: '',
+    email: '',
+    idCard: '',
+    ipAddress: '',
+    url: '',
+    plateNumber: ''
+  },
+  rules: {
+    mobile: [
+      { required: true, validator: 'MOBILE_NUMBER' }
+    ],
+    email: [
+      { required: true, validator: 'EMAIL_ADDRESS' }
+    ],
+    idCard: [
+      { required: true, validator: 'IDENTITY_CARD' }
+    ],
+    ipAddress: [
+      { required: true, validator: 'IP_ADDRESS' }
+    ],
+    url: [
+      { required: true, validator: 'URL' }
+    ],
+    plateNumber: [
+      { required: true, validator: 'PLATE_NUMBER' }
+    ]
+  },
+  items: [
+    { field: 'mobile', title: '手机号', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'email', title: '邮箱', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'idCard', title: '身份证号码', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'ipAddress', title: 'IP 地址', span: 12, itemRender: { name: 'VxeInput' } },
+    { field: 'url', title: 'URL', span: 24, itemRender: { name: 'VxeInput' } },
+    { field: 'plateNumber', title: '车牌号码', span: 12, itemRender: { name: 'VxeInput' } },
+    { align: 'center', span: 24, slots: { default: 'action' } }
+  ]
+})
+</script>
+```
+
 ## API
 
 ### vxe-form Props

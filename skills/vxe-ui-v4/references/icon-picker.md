@@ -472,6 +472,84 @@ const val2 = ref('')
 </script>
 ```
 
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other4`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（TS 版），不重写语法。
+
+### 使用第三方 iconfont 图标（other-iconfont）
+
+#### Font class
+
+**icon-picker**
+
+支持使用任意第三方字体图标，例如 iconfont ，在官网创建图标后，引入对应的 Font class 的 css 文件。
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="iconList" clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref('mytesticonfont mytest-customer-outline')
+const iconList = ref<VxeIconPickerPropTypes.Icons>([
+  { icon: 'mytesticonfont mytest-assets-2' },
+  { icon: 'mytesticonfont mytest-carrier-management-outline' },
+  { icon: 'mytesticonfont mytest-assets' },
+  { icon: 'mytesticonfont mytest-switch' },
+  { icon: 'mytesticonfont mytest-camera' },
+  { icon: 'mytesticonfont mytest-Clear' },
+  { icon: 'mytesticonfont mytest-closure' },
+  { icon: 'mytesticonfont mytest-link' },
+  { icon: 'mytesticonfont mytest-ransmission' },
+  { icon: 'mytesticonfont mytest-calendar' },
+  { icon: 'mytesticonfont mytest-customer-outline' },
+  { icon: 'mytesticonfont mytest-search' },
+  { icon: 'mytesticonfont mytest-Telephone' }
+])
+</script>
+```
+
+#### Symbol
+
+**icon-picker**
+
+支持使用任意第三方字体图标，例如 iconfont ，在官网创建图标后，引入对应的 Symbol 的 js 文件。
+
+```vue
+<template>
+  <div>
+    <vxe-icon-picker v-model="val1" :icons="iconList" clearable></vxe-icon-picker>
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+import { VxeIconPickerPropTypes } from 'vxe-pc-ui'
+
+const val1 = ref('mytest-customer-outline')
+const iconList = ref<VxeIconPickerPropTypes.Icons>([
+  { icon: 'mytest-assets-2', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-carrier-management-outline', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-assets', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-switch', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-camera', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-Clear', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-closure', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-link', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-ransmission', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-calendar', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-customer-outline', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-search', iconRender: { name: 'MytestIconfontSymbol' } },
+  { icon: 'mytest-Telephone', iconRender: { name: 'MytestIconfontSymbol' } }
+])
+</script>
+```
+
 ## API
 
 ### vxe-icon-picker Props

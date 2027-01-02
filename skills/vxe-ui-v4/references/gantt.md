@@ -26747,7 +26747,7 @@ const ganttOptions = reactive<VxeGanttProps<RowVO>>({
 
 #### 完整功能
 
-**完整功能**：配置式表格工具栏、编辑、分页、校验等完整功能示例
+**完整功能**：配置式高级表格的工具栏、编辑、分页、校验等完整功能示例
 
 ```vue
 <template>

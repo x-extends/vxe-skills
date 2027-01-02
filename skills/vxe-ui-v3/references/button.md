@@ -1528,6 +1528,72 @@ export default {
 </script>
 ```
 
+## 扩展插件（官方）
+
+官方扩展插件示例取自官方文档仓库 `other3`，按目标组件归集；每个插件先给出安装要点，再按官方导航分组给出场景示例。示例一律照抄官方编译产物（纯 JS 版），不重写语法。
+
+### 使用第三方 iconfont 图标（other-iconfont）
+
+#### Font class
+
+**button**
+
+支持使用任意第三方字体图标，例如 iconfont ，在官网创建图标后，引入对应的 Font class 的 css 文件。
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button mode="text" icon="mytesticonfont mytest-customer-outline"></vxe-button>
+      <vxe-button mode="text" status="primary" icon="mytesticonfont mytest-assets"></vxe-button>
+      <vxe-button mode="text" status="success" icon="mytesticonfont mytest-link"></vxe-button>
+      <vxe-button mode="text" status="info" icon="mytesticonfont mytest-calendar"></vxe-button>
+      <vxe-button mode="text" status="warning" icon="mytesticonfont mytest-search">按钮1</vxe-button>
+      <vxe-button mode="text" status="error" icon="mytesticonfont mytest-Telephone">按钮2</vxe-button>
+    </div>
+
+    <div>
+      <vxe-button icon="mytesticonfont mytest-customer-outline"></vxe-button>
+      <vxe-button status="primary" icon="mytesticonfont mytest-assets"></vxe-button>
+      <vxe-button status="success" icon="mytesticonfont mytest-link"></vxe-button>
+      <vxe-button status="info" icon="mytesticonfont mytest-calendar"></vxe-button>
+      <vxe-button status="warning" icon="mytesticonfont mytest-search">按钮1</vxe-button>
+      <vxe-button status="error" icon="mytesticonfont mytest-Telephone">按钮2</vxe-button>
+    </div>
+  </div>
+</template>
+```
+
+#### Symbol
+
+**button**
+
+支持使用任意第三方字体图标，例如 iconfont ，在官网创建图标后，引入对应的 Symbol 的 js 文件。
+
+```vue
+<template>
+  <div>
+    <div>
+      <vxe-button mode="text" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-customer-outline' } }"></vxe-button>
+      <vxe-button mode="text" status="primary" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-assets' } }"></vxe-button>
+      <vxe-button mode="text" status="success" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-link' } }"></vxe-button>
+      <vxe-button mode="text" status="info" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-calendar' } }"></vxe-button>
+      <vxe-button mode="text" status="warning" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-search' } }">按钮1</vxe-button>
+      <vxe-button mode="text" status="error" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-Telephone' } }">按钮2</vxe-button>
+    </div>
+
+    <div>
+      <vxe-button :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-customer-outline' } }"></vxe-button>
+      <vxe-button status="primary" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-assets' } }"></vxe-button>
+      <vxe-button status="success" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-link' } }"></vxe-button>
+      <vxe-button status="info" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-calendar' } }"></vxe-button>
+      <vxe-button status="warning" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-search' } }">按钮1</vxe-button>
+      <vxe-button status="error" :icon-render="{ name: 'MytestIconfontSymbol', props: { name: 'mytest-Telephone' } }">按钮2</vxe-button>
+    </div>
+  </div>
+</template>
+```
+
 ## API
 
 ### vxe-button Props

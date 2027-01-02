@@ -551,7 +551,7 @@ grid 的完整 API 白名单见 `references/grid.md`，列能力见 `references/
 | 渲染器、格式化器、校验器、命令、菜单、拦截器 | references/guide-extend.md |
 | 国际化 / 图标 | references/guide-i18n.md、references/guide-icon.md |
 | 布局容器与 aside/header/body/footer | references/layout.md |
-| 配置式表格（formConfig/toolbarConfig/proxyConfig/pagerConfig） | references/grid.md |
+| 配置式高级表格（formConfig/toolbarConfig/proxyConfig/pagerConfig） | references/grid.md |
 | 表格列能力 / 工具栏 / 分页 | references/table.md、references/toolbar.md、references/pager.md |
 | 菜单 / 页签 / 面包屑 / 链接 / 下拉容器 | references/menu.md、references/tabs.md、references/breadcrumb.md、references/link.md、references/pulldown.md |
 | 弹窗与全局方法（modal.confirm/message） | references/modal.md |
